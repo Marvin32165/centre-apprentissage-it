@@ -38,6 +38,7 @@ sections("atelier/index.html", "Atelier · table et index", "page", "Atelier");
 sections("docs/composants.html", "Guide · composants", "page");
 D.stage.jours.forEach((j) => sections(j.href, `Prépa · jour ${j.n} · ${j.court}`, "jour"));
 sections("stage/index.html", "Prépa · programme et entraînement", "page");
+sections("stage/plan-etude.html", "Prépa · plan d’étude", "page");
 sections("stage/outils.html", "Prépa · boîte à outils", "outils");
 sections("stage/revision.html", "Prépa · révision express", "page");
 sections("stage/tickets.html", "Prépa · entraînement aux tickets", "page");

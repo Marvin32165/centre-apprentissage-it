@@ -178,6 +178,9 @@
       }
     }
 
+    var court = document.querySelector("[data-plan-court]");
+    if (court && joursDuJour.length) court.href = "stage/plan-etude.html#essentiel-" + jourLong(today).split(" ")[0].toLowerCase();
+
     /* ---------- Compteurs des rubriques ---------- */
     var M = window.IT_MODULES;
     function units(id) { var r = DATA.rubriques.filter(function (x) { return x.id === id; })[0]; return (r && r.units) || []; }

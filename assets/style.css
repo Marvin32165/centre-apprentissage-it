@@ -1589,3 +1589,50 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
   .ins-ecran { fill: var(--code-bg); }
   .ins-ecran-t { fill: var(--code-ink); }
 }
+
+/* ===== Lot 51 — Plan d’étude ===== */
+.plan-etude-seance { margin-block: var(--s2); padding: 0 var(--s4); }
+.plan-etude-seance > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s2);
+  min-height: 48px;
+  padding-block: var(--s2);
+  font: 600 1rem/1.35 var(--font-ui);
+  cursor: pointer;
+}
+.plan-etude-seance > summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+.plan-etude-seance[open] > summary::before { transform: rotate(45deg); }
+.plan-etude-date { color: var(--ink-soft); font-weight: 400; font-size: 0.875rem; }
+.plan-etude-seance .fait { margin-left: auto; font-size: 0.875rem; }
+.plan-etude-etapes { margin: 0; padding: 0; list-style: none; }
+.plan-etude-etapes > li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--s2);
+  margin: 0;
+  padding-block: var(--s2);
+  border-top: 1px solid var(--line);
+}
+.plan-etude-etapes a { display: flex; align-items: center; min-height: 44px; font: 600 1rem/1.4 var(--font-ui); }
+.plan-etude-temps { padding-top: 14px; font: 500 0.8125rem var(--font-code); color: var(--accent); }
+.plan-etude-etapes p { margin: 0 0 var(--s2); font-size: 1.0625rem; }
+.plan-etude-fait {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  margin-bottom: var(--s2);
+  font: 600 0.9375rem var(--font-ui);
+  cursor: pointer;
+}
+.plan-etude-fait input { width: 20px; height: 20px; accent-color: var(--green); }
+.plan-etude-modules li { padding-block: var(--s2); }

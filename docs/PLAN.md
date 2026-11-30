@@ -663,8 +663,9 @@ Marvin commence le lundi 30 novembre. Le calendrier du lot 27 s’applique, avec
   Fait : accès direct au cours ou à la section en cours, rattrapage proposé si un jour est en retard, calendrier visible en entier sur mobile et exercice fictif reliant l’appel, son tri et la rédaction du ticket.
 - [x] 51.3 Transformer la révision express en entraînement ciblé et améliorer la reprise des quiz.
   Fait : fiches repliables et imprimables, tirages mélangés ou par groupe de jours, retour vers la fiche du cours, brouillon des quiz fixes et nouvel essai sur les erreurs après correction.
-- [ ] 51.4 Bâtir un plan d’étude court pour chaque séance et un parcours d’approfondissement pour le stage.
+- [x] 51.4 Bâtir un plan d’étude court pour chaque séance et un parcours d’approfondissement pour le stage.
+  Fait : sept plans de 30 minutes cochables, sept objectifs de semaine avec une production attendue et les quatorze modules orientés par situation rencontrée.
 - [ ] 51.5 Créer une permanence simulée avec prise d’appel, décision et transmission sur plusieurs dossiers.
 - [ ] 51.6 Vérifier le parcours de bout en bout, les contrôles complets et la publication.
 
-Reste : plan d’étude, permanence, puis contrôles et fusion.
+Reste : permanence, puis contrôles et fusion.

@@ -159,7 +159,7 @@
     marque.appendChild(el("p", null, "Ta progression reste dans ce navigateur."));
     fw.appendChild(marque);
     var plan = el("nav", { "class": "colo-plan", "aria-label": "Plan du site" });
-    [["Prépa stage", [["Programme", "stage/index.html"], ["Boîte à outils", "stage/outils.html"], ["Révision express", "stage/revision.html"], ["Entraînement aux tickets", "stage/tickets.html"], ["Glossaire", "stage/glossaire.html"]]],
+    [["Prépa stage", [["Programme", "stage/index.html"], ["Plan d’étude", "stage/plan-etude.html"], ["Boîte à outils", "stage/outils.html"], ["Révision express", "stage/revision.html"], ["Entraînement aux tickets", "stage/tickets.html"], ["Glossaire", "stage/glossaire.html"]]],
      ["Apprendre", [["Accueil", "index.html"], ["Modules", "modules/index.html"], ["Thèmes", "themes.html"], ["Atelier hardware", "atelier/index.html"]]]].forEach(function (col) {
       var d = el("div");
       d.appendChild(el("p", { "class": "colo-titre" }, col[0]));
@@ -967,6 +967,23 @@
     });
   }
 
+  function initPlanEtude() {
+    var seances = Array.prototype.slice.call(document.querySelectorAll(".plan-etude-seance"));
+    if (!seances.length) return;
+    function ouvrir(ancre) {
+      var seance = seances.find(function (s) { return "#" + s.id === ancre; });
+      if (seance) seance.open = true;
+    }
+    if (location.hash && location.hash !== "#trente-minutes") ouvrir(location.hash);
+    else {
+      var date = new Date();
+      var aujourdhui = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+      var seance = seances.find(function (s) { return s.getAttribute("data-date") === aujourdhui; });
+      if (seance) seance.open = true;
+    }
+    window.addEventListener("hashchange", function () { ouvrir(location.hash); });
+  }
+
   /* ---------- Démarrage ---------- */
   applyTheme(currentTheme());
   buildChrome();
@@ -974,6 +991,7 @@
   initCouvertures();
   initCours();
   initDone();
+  initPlanEtude();
   renderProgress();
   initCopy();
   initTableaux();
