@@ -1669,3 +1669,30 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
 .dossier-permanence > h3 { margin-top: 0; }
 .dossier-permanence :is(h3, h4, .permanence-score) { scroll-margin-top: 6rem; }
 .permanence-reponse { padding: var(--s3); border-left: 3px solid var(--accent); background: var(--accent-soft); }
+
+/* ===== Lot 51 — Suivi général ===== */
+.suivi > section { margin-block: var(--s6); }
+.suivi-etapes { max-width: 46rem; }
+.suivi-etapes li + li { margin-top: var(--s2); }
+.suivi-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--s3);
+}
+.suivi-cartes .bloc { margin: 0; padding: var(--s4); }
+.suivi-cartes h3 { margin-bottom: var(--s3); }
+.suivi-cartes .progress { margin: 0; }
+.suivi-cartes .bloc > p { margin-block: var(--s2) 0; }
+.suivi-cartes a, .suivi-jours a { display: inline-flex; align-items: center; min-height: 44px; }
+.suivi-jours { list-style: none; padding: 0; }
+.suivi-jours li { display: flex; flex-wrap: wrap; gap: 0 var(--s3); align-items: center; border-bottom: 1px solid var(--line); }
+.suivi-jours a { flex: 1 1 11rem; font: 600 1rem var(--font-ui); }
+.suivi-fait, .suivi-etat, .suivi-quiz { font: 500 0.875rem var(--font-ui); }
+.suivi-fait { color: var(--green); }
+.suivi-etat, .suivi-quiz { color: var(--ink-soft); }
+.transfert-progression { max-width: 46rem; }
+.transfert-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.transfert-apercu { margin-top: var(--s3); padding: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); }
+.transfert-apercu > p { margin: 0 0 var(--s2); }
+.pied-progression .transfert-apercu { background: transparent; border-color: currentColor; }
+.transfert-progression .pied-statut { color: var(--ink-soft); }

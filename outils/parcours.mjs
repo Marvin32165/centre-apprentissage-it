@@ -184,7 +184,47 @@ for(const mode of ['serveur','file']){
   assert.equal(await quiz.locator('.quiz-tete h3').evaluate(el=>el===document.activeElement),true);
  });
  await test(mode+' entraînement aux tickets',async()=>{await p.goto(base+'stage/tickets.html');const t=await p.evaluate(()=>window.IT_TICKETS[0]);const a=p.locator('#ticket-t01');assert.equal(await p.locator('.ticket-cas').count(),12);await a.getByRole('button',{name:'Valider'}).click();assert.match(await a.locator('.tk-msg').innerText(),/Réponds/);for(const k of ['type','impact','urgence','action'])await a.locator(`input[name="T01-${k}"][value="${t[k]}"]`).check();assert.match(await a.locator('.tk-prio').innerText(),/P4/);await a.getByRole('button',{name:'Valider'}).click();assert.equal(await a.locator('.tk-faux').count(),0);assert.equal(await a.locator('details.correction[open]').count(),0);assert.equal(JSON.parse(await p.evaluate(()=>localStorage.getItem('it.tickets'))).T01.justes,4)});
- await test(mode+' export puis import de la progression',async()=>{await p.goto(base+'stage/index.html');await p.evaluate(()=>{localStorage.setItem('it.done.stage-j2','1');localStorage.setItem('autre.cle','x')});const [dl]=await Promise.all([p.waitForEvent('download'),p.getByRole('button',{name:'Exporter ma progression'}).click()]);const contenu=JSON.parse(await readFile(await dl.path(),'utf8'));assert.equal(contenu.format,'apprentissage-it');assert.equal(contenu.cles['it.done.stage-j2'],'1');assert.ok(!('autre.cle' in contenu.cles));await p.evaluate(()=>{localStorage.removeItem('it.done.stage-j2');localStorage.removeItem('autre.cle')});await Promise.all([p.waitForEvent('load'),p.locator('.pied-progression input[type=file]').setInputFiles(await dl.path())]);assert.equal(await p.evaluate(()=>localStorage.getItem('it.done.stage-j2')),'1');await p.locator('.pied-progression input[type=file]').setInputFiles({name:'faux.json',mimeType:'application/json',buffer:Buffer.from('{"a":1}')});await p.waitForFunction(()=>/rien n'a été modifié/.test(document.querySelector('.pied-statut').textContent))});
+ await test(mode+' transfert du PC vers le mobile et ancien format',async()=>{
+  await p.goto(base+'suivi.html');
+  await p.evaluate(()=>{
+   localStorage.setItem('it.done.stage-j2','1');
+   localStorage.setItem('it.quiz.stage-j2','7 / 8');
+   localStorage.setItem('it.reprise',JSON.stringify({jour:3,url:'stage/j3.html#rediger',titre:'Bien rédiger un ticket'}));
+   localStorage.setItem('autre.cle','x');
+  });
+  const [dl]=await Promise.all([p.waitForEvent('download'),p.getByRole('button',{name:'Exporter ma progression'}).click()]);
+  const contenu=JSON.parse(await readFile(await dl.path(),'utf8'));
+  assert.equal(contenu.format,'apprentissage-it');
+  assert.equal(contenu.version,2);
+  assert.equal(contenu.cles['it.done.stage-j2'],'1');
+  assert.ok(!('autre.cle' in contenu.cles));
+
+  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+  try {
+   const m=await mobile.newPage();
+   await m.goto(base+'suivi.html');
+   await m.evaluate(()=>{localStorage.setItem('it.done.stage-j4','1');localStorage.setItem('autre.cle','autre appareil')});
+   const fichier=m.locator('[data-transfert] input[type=file]');
+   await fichier.setInputFiles(await dl.path());
+   await m.locator('.transfert-apercu').waitFor();
+   assert.equal(await m.evaluate(()=>localStorage.getItem('it.done.stage-j2')),null);
+   await m.getByRole('button',{name:'Annuler',exact:true}).click();
+   assert.equal(await m.locator('.transfert-apercu').isVisible(),false);
+   await fichier.setInputFiles(await dl.path());
+   await Promise.all([m.waitForEvent('load'),m.getByRole('button',{name:'Importer ce fichier',exact:true}).click()]);
+   assert.equal(await m.evaluate(()=>localStorage.getItem('it.done.stage-j2')),'1');
+   assert.equal(await m.evaluate(()=>localStorage.getItem('it.done.stage-j4')),null);
+   assert.equal(await m.evaluate(()=>localStorage.getItem('autre.cle')),'autre appareil');
+   assert.equal(await m.locator('[data-suivi-reprise]').getAttribute('href'),'stage/j3.html#rediger');
+   assert.match(await m.locator('.suivi-jours li').nth(1).innerText(),/Quiz 7 \/ 8/);
+   await fichier.setInputFiles({name:'historique.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'apprentissage-it',version:1,cles:{'it.done.stage-j5':'1'}}))});
+   await Promise.all([m.waitForEvent('load'),m.getByRole('button',{name:'Importer ce fichier',exact:true}).click()]);
+   assert.equal(await m.evaluate(()=>localStorage.getItem('it.done.stage-j5')),'1');
+   assert.equal(await m.evaluate(()=>localStorage.getItem('it.done.stage-j2')),'1');
+   await fichier.setInputFiles({name:'faux.json',mimeType:'application/json',buffer:Buffer.from('{"a":1}')});
+   await m.waitForFunction(()=>/rien n'a été modifié/.test(document.querySelector('.pied-statut').textContent));
+  } finally { await mobile.close(); }
+ });
  for(const m of ['support-windows','reseau-base','ad-support','itil','materiel-pc','depannage-distance','m365-messagerie','imprimantes-peripheriques','sous-reseaux'])await test(mode+` impression module ${m} : fiche sur une page A4`,async()=>{await p.goto(base+`modules/${m}.html`);await p.emulateMedia({media:'print'});const pdf=await p.pdf({format:'A4',printBackground:true});const count=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;assert.equal(count,1);await p.emulateMedia({media:'screen'})});
  for(let i=1;i<=9;i++)await test(mode+` impression J${i} : une page A4`,async()=>{await p.goto(base+`stage/j${i}.html`);await p.emulateMedia({media:'print'});const pdf=await p.pdf({format:'A4',printBackground:true});const count=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;assert.equal(count,1);await p.emulateMedia({media:'screen'})});
  await test(mode+' console',async()=>assert.deepEqual(errors,[]));await ctx.close();

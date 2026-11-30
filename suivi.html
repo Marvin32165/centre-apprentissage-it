@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi général — Apprentissage IT</title>
+<meta name="description" content="Retrouve ta progression de formation et transfère-la entre ton ordinateur et ton téléphone.">
+<meta property="og:title" content="Suivi général — Apprentissage IT">
+<meta property="og:description" content="Retrouve ta progression de formation et transfère-la entre ton ordinateur et ton téléphone.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem('it.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/permanence-data.js" defer></script>
+<script src="assets/app.js" defer></script>
+<script src="assets/suivi.js" defer></script>
+</head>
+<body data-root="" data-nav="suivi">
+<main id="contenu" class="wrap page suivi">
+  <p class="kicker">Apprentissage IT</p>
+  <h1>Ton <em>suivi général</em></h1>
+  <p class="lead">Retrouve la dernière section lue, les jours terminés et tes scores de quiz.</p>
+  <p><a class="btn" href="stage/j1.html" data-suivi-reprise>Commencer J1 · Service desk</a> <a class="btn ghost" href="#changer-appareil">Changer d’appareil</a></p>
+
+  <section aria-labelledby="changer-appareil">
+    <h2 id="changer-appareil">Passer du PC au téléphone</h2>
+    <ol class="suivi-etapes">
+      <li>Sur l’appareil où tu viens de travailler, exporte le fichier de progression. Enregistre-le dans un dossier accessible depuis les deux appareils, comme iCloud Drive ou Google Drive.</li>
+      <li>Sur l’autre appareil, ouvre cette page, choisis « Importer », puis sélectionne ce fichier et valide. « Reprendre » te ramène au cours importé.</li>
+      <li>Pour revenir au premier appareil, refais le transfert avec le fichier de la dernière séance.</li>
+    </ol>
+    <div data-transfert></div>
+  </section>
+
+  <section aria-labelledby="progression-generale">
+    <h2 id="progression-generale">Progression par rubrique</h2>
+    <div class="suivi-cartes">
+      <article class="bloc"><h3>Prépa stage</h3><div class="progress" data-progress="stage" data-progress-format="{d} / {t} jours terminés"></div><p><a href="stage/index.html#programme">Voir le programme</a></p></article>
+      <article class="bloc"><h3>Modules</h3><div class="progress" data-progress="modules" data-progress-format="{d} / {t} modules terminés"></div><p><a href="modules/index.html">Ouvrir les modules</a></p></article>
+      <article class="bloc"><h3>Atelier hardware</h3><div class="progress" data-progress="atelier" data-progress-format="{d} / {t} activités terminées"></div><p><a href="atelier/index.html">Ouvrir l’atelier</a></p></article>
+      <article class="bloc"><h3>Séances de 30 minutes</h3><p data-suivi-court></p><p><a href="stage/plan-etude.html#trente-minutes">Voir les séances courtes</a></p></article>
+      <article class="bloc"><h3>Permanence simulée</h3><p data-suivi-permanence></p><p><a href="stage/permanence.html">Ouvrir la file d’appels</a></p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="suivi-jours">
+    <h2 id="suivi-jours">Prépa et scores des quiz</h2>
+    <ul class="suivi-jours" data-suivi-jours></ul>
+  </section>
+</main>
+</body>
+</html>

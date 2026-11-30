@@ -34,6 +34,7 @@ function sections(fichier, origine, tag, groupe = "Notions") {
   }
 }
 sections("index.html", "Accueil", "page");
+sections("suivi.html", "Suivi général", "page");
 sections("atelier/index.html", "Atelier · table et index", "page", "Atelier");
 sections("docs/composants.html", "Guide · composants", "page");
 D.stage.jours.forEach((j) => sections(j.href, `Prépa · jour ${j.n} · ${j.court}`, "jour"));

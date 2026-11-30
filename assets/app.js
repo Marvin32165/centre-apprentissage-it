@@ -160,7 +160,7 @@
     fw.appendChild(marque);
     var plan = el("nav", { "class": "colo-plan", "aria-label": "Plan du site" });
     [["Prépa stage", [["Programme", "stage/index.html"], ["Plan d’étude", "stage/plan-etude.html"], ["Permanence simulée", "stage/permanence.html"], ["Boîte à outils", "stage/outils.html"], ["Révision express", "stage/revision.html"], ["Entraînement aux tickets", "stage/tickets.html"], ["Glossaire", "stage/glossaire.html"]]],
-     ["Apprendre", [["Accueil", "index.html"], ["Modules", "modules/index.html"], ["Thèmes", "themes.html"], ["Atelier hardware", "atelier/index.html"]]]].forEach(function (col) {
+     ["Apprendre", [["Accueil", "index.html"], ["Suivi général", "suivi.html"], ["Modules", "modules/index.html"], ["Thèmes", "themes.html"], ["Atelier hardware", "atelier/index.html"]]]].forEach(function (col) {
       var d = el("div");
       d.appendChild(el("p", { "class": "colo-titre" }, col[0]));
       var ul = el("ul");
@@ -173,21 +173,23 @@
     colo.appendChild(el("p", null, "Composé en Newsreader, Instrument Sans et IBM Plex Mono. HTML, CSS et JavaScript natifs, sans étape de construction."));
     plan.appendChild(colo);
     fw.appendChild(plan);
-    fw.appendChild(progressionPortable());
+    if (!document.querySelector("[data-transfert]")) fw.appendChild(progressionPortable(false));
     footer.appendChild(fw);
     body.appendChild(footer);
   }
 
-  /* ---------- Progression portable : exporter / importer les clés it.* dans un fichier JSON ----------
-     Sans serveur ni requête réseau, donc utilisable en file:// ; jamais d'alert : le résultat s'affiche dans le pied de page. */
-  function progressionPortable() {
-    var bloc = el("div", { "class": "pied-progression" });
-    var statut = el("p", { "class": "pied-statut", role: "status", "aria-live": "polite" });
-    var bExport = el("button", { type: "button", "class": "pied-btn" });
-    bExport.appendChild(icon("download")); bExport.appendChild(el("span", null, "Exporter ma progression"));
-    var bImport = el("button", { type: "button", "class": "pied-btn" });
-    bImport.appendChild(icon("upload")); bImport.appendChild(el("span", null, "Importer"));
+  /* ---------- Transfert de la progression entre navigateurs ---------- */
+  function progressionPortable(dedie) {
+    var bloc = el("div", { "class": dedie ? "transfert-progression" : "pied-progression" });
+    var actions = el("div", { "class": "transfert-actions" });
+    var classe = dedie ? "btn" : "pied-btn";
+    var statut = el("p", { "class": "pied-statut", role: "status" });
+    var bExport = el("button", { type: "button", "class": classe }, "Exporter ma progression");
+    var bImport = el("button", { type: "button", "class": dedie ? "btn ghost" : classe }, "Importer");
     var fichier = el("input", { type: "file", accept: "application/json,.json", hidden: "", "aria-label": "Fichier de progression à importer" });
+    var apercu = el("div", { "class": "transfert-apercu", hidden: "" });
+    var lecture = 0;
+
     function cles() {
       var out = {};
       try {
@@ -198,42 +200,114 @@
       } catch (e) { return null; }
       return out;
     }
-    bExport.addEventListener("click", function () {
+    function sauvegarde() {
       var c = cles();
-      if (!c) { statut.textContent = "Le stockage du navigateur est inaccessible : rien à exporter."; return; }
-      var n = Object.keys(c).length;
-      var donnees = { format: "apprentissage-it", version: 1, date: new Date().toISOString(), cles: c };
-      var url = URL.createObjectURL(new Blob([JSON.stringify(donnees, null, 1)], { type: "application/json" }));
-      var a = el("a", { href: url, download: "progression-it-" + new Date().toISOString().slice(0, 10) + ".json" });
-      document.body.appendChild(a); a.click(); a.remove();
+      if (!c) { statut.textContent = "Le stockage du navigateur est inaccessible."; return null; }
+      var date = new Date().toISOString();
+      var contenu = JSON.stringify({ format: "apprentissage-it", version: 2, date: date, cles: c }, null, 1);
+      var nom = "progression-it-" + date.slice(0, 16).replace("T", "-").replace(":", "h") + ".json";
+      return new File([contenu], nom, { type: "application/json" });
+    }
+    bExport.addEventListener("click", function () {
+      var copie = sauvegarde();
+      if (!copie) return;
+      var url = URL.createObjectURL(copie);
+      var a = el("a", { href: url, download: copie.name });
+      body.appendChild(a);
+      a.click();
+      a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      statut.textContent = n + " élément" + (n > 1 ? "s" : "") + " exporté" + (n > 1 ? "s" : "") + ". Garde le fichier pour l'importer sur un autre appareil.";
+      statut.textContent = "Fichier exporté. Ouvre « Suivi » sur l’autre appareil pour l’importer.";
     });
+    actions.appendChild(bExport);
+    if (dedie && typeof navigator.share === "function" && typeof navigator.canShare === "function" &&
+        navigator.canShare({ files: [new File(["{}"], "progression-it.json", { type: "application/json" })] })) {
+      var partager = el("button", { type: "button", "class": "btn ghost" }, "Partager le fichier");
+      partager.addEventListener("click", function () {
+        var copie = sauvegarde();
+        if (!copie) return;
+        navigator.share({ files: [copie], title: "Progression Apprentissage IT" }).catch(function (e) {
+          if (e.name !== "AbortError") statut.textContent = "Le partage a échoué. Tu peux télécharger le fichier avec « Exporter ma progression ».";
+        });
+      });
+      actions.appendChild(partager);
+    }
+    actions.appendChild(bImport);
     bImport.addEventListener("click", function () { fichier.click(); });
     fichier.addEventListener("change", function () {
       var f = fichier.files && fichier.files[0];
       if (!f) return;
+      fichier.value = "";
+      apercu.hidden = true;
+      apercu.textContent = "";
+      var numero = ++lecture;
+      statut.textContent = "";
+      if (f.size > 2 * 1024 * 1024) { statut.textContent = "Ce fichier est trop volumineux pour une sauvegarde de progression."; return; }
       var lecteur = new FileReader();
+      lecteur.onerror = function () { if (numero === lecture) statut.textContent = "Impossible de lire ce fichier."; };
       lecteur.onload = function () {
+        if (numero !== lecture) return;
         var d;
         try { d = JSON.parse(lecteur.result); } catch (e) { d = null; }
-        if (!d || d.format !== "apprentissage-it" || !d.cles || typeof d.cles !== "object") {
+        if (!d || d.format !== "apprentissage-it" || (d.version !== 1 && d.version !== 2) ||
+            !d.cles || typeof d.cles !== "object" || Array.isArray(d.cles)) {
           statut.textContent = "Ce fichier n'est pas un export de progression de ce site : rien n'a été modifié.";
-          fichier.value = ""; return;
+          return;
         }
-        var n = 0, ok = true;
-        Object.keys(d.cles).forEach(function (k) {
-          var v = d.cles[k];
-          if (k.indexOf(PREFIX) !== 0 || typeof v !== "string") return;
-          try { localStorage.setItem(k, v); n++; } catch (e) { ok = false; }
+        var entrants = Object.keys(d.cles).filter(function (k) { return k.indexOf(PREFIX) === 0 && typeof d.cles[k] === "string"; });
+        var avant = cles();
+        if (!avant) { statut.textContent = "Le stockage du navigateur est inaccessible."; return; }
+        var date = new Date(d.date), evoque = Number.isFinite(date.getTime()) ? " du " + date.toLocaleString("fr-BE") : "";
+        var remplace = d.version === 2;
+        statut.textContent = "";
+        apercu.appendChild(el("p", null, "Sauvegarde" + evoque + " · " + entrants.length + " éléments."));
+        if (remplace && Object.keys(avant).length) {
+          apercu.appendChild(el("p", null, "Cette sauvegarde va remplacer la progression de ce navigateur. Exporte d’abord la progression locale si tu veux en garder une copie."));
+        } else if (!remplace) {
+          apercu.appendChild(el("p", null, "Ancien format. Les données du fichier remplacent uniquement les éléments correspondants."));
+        }
+        var valider = el("button", { type: "button", "class": classe }, "Importer ce fichier");
+        var annuler = el("button", { type: "button", "class": dedie ? "btn ghost" : classe }, "Annuler");
+        var commandes = el("div", { "class": "transfert-actions" });
+        commandes.appendChild(valider);
+        commandes.appendChild(annuler);
+        apercu.appendChild(commandes);
+        apercu.hidden = false;
+        annuler.addEventListener("click", function () {
+          apercu.hidden = true;
+          bImport.focus();
         });
-        fichier.value = "";
-        statut.textContent = ok ? n + " élément" + (n > 1 ? "s" : "") + " importé" + (n > 1 ? "s" : "") + ". Mise à jour de la page…" : "Import incomplet : le stockage du navigateur a refusé certains éléments.";
-        if (ok) setTimeout(function () { location.reload(); }, 900);
+        valider.addEventListener("click", function () { importer(d.cles, entrants, remplace); });
+        valider.focus();
       };
       lecteur.readAsText(f);
     });
-    bloc.appendChild(bExport); bloc.appendChild(bImport); bloc.appendChild(fichier); bloc.appendChild(statut);
+
+    function importer(donnees, entrants, remplace) {
+      var avant = cles();
+      if (!avant) { statut.textContent = "Le stockage du navigateur est inaccessible."; return; }
+      try {
+        if (remplace) Object.keys(avant).forEach(function (k) { localStorage.removeItem(k); });
+        entrants.forEach(function (k) { localStorage.setItem(k, donnees[k]); });
+      } catch (e) {
+        try {
+          entrants.forEach(function (k) { localStorage.removeItem(k); });
+          Object.keys(avant).forEach(function (k) { localStorage.setItem(k, avant[k]); });
+          statut.textContent = "Import annulé. La progression précédente a été restaurée.";
+        } catch (e2) { statut.textContent = "Le stockage a refusé l’import et la restauration. Garde ton fichier pour réessayer."; }
+        apercu.hidden = true;
+        bImport.focus();
+        return;
+      }
+      apercu.hidden = true;
+      statut.textContent = "Progression importée. Actualisation de la page…";
+      setTimeout(function () { location.reload(); }, 650);
+    }
+
+    bloc.appendChild(actions);
+    bloc.appendChild(fichier);
+    bloc.appendChild(apercu);
+    bloc.appendChild(statut);
     return bloc;
   }
 
@@ -987,6 +1061,8 @@
   /* ---------- Démarrage ---------- */
   applyTheme(currentTheme());
   buildChrome();
+  var transfert = document.querySelector("[data-transfert]");
+  if (transfert) transfert.appendChild(progressionPortable(true));
   initSections();
   initCouvertures();
   initCours();
