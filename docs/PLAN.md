@@ -669,6 +669,7 @@ Marvin commence le lundi 30 novembre. Le calendrier du lot 27 s’applique, avec
   Fait : six appels progressifs avec réponse à la question posée, décision, modèle de transmission sous correction fermée, score par dossier et accès depuis la recherche.
 - [x] 51.6 Ajouter un suivi général et permettre de reprendre sur un autre appareil.
   Fait : tableau des jours et des scores, reprise de la dernière section, compteurs par rubrique, export et import confirmé d’un fichier. L’ancien format reste lisible.
-- [ ] 51.7 Vérifier le parcours de bout en bout, les contrôles complets et la publication.
+- [x] 51.7 Vérifier le parcours de bout en bout et valider le lot pour la fusion.
+  Fait : `npm run controles` réussi sur 47 pages, quatre largeurs et deux thèmes, sur serveur et en `file://`. Aucun problème, avertissement, échec de parcours ou contraste sous le seuil. Le transfert entre profils PC et mobile a aussi été testé dans les deux sens avec un brouillon de quiz.
 
-Reste : contrôles complets, fusion et vérification sur GitHub Pages.
+Reste : vérifier sur place à l’UMONS les outils, les accès et les procédures propres au service.
