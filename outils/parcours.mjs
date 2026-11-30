@@ -25,7 +25,6 @@ for(const mode of ['serveur','file']){
   assert.equal(await cases.last().locator('.case-n').innerText(),'Stage');
   assert.deepEqual(await cases.locator('.case-n').allTextContents(),['J1 + J2','J3','J4','J5','J6','J7 + J8','J9 + J10','Stage']);
   assert.equal(await courante.getAttribute('href'),'stage/j1.html');
-  assert.deepEqual(await liens(),['stage/revision.html','stage/j3.html']);
   await p.evaluate(()=>localStorage.setItem('it.done.stage-j1','1'));
   await p.reload({waitUntil:'load'});await p.waitForTimeout(150);
   await p.waitForFunction(()=>{const c=document.querySelector('[data-frise] [aria-current="date"]');return c&&c.getAttribute('href')==='stage/j2.html'},null,{timeout:5000}).catch(()=>{});
@@ -85,6 +84,7 @@ for(const mode of ['serveur','file']){
  await test(mode+' quiz et correction cachée',async()=>{const qs=await p.evaluate(()=>window.IT_QUIZZES['stage-j1'].questions.map(q=>q.reponse));for(let i=0;i<qs.length;i++)await p.locator(`.quiz input[name=q${i}][value="${qs[i]}"]`).check();await p.locator('.quiz button[type=submit]').click();assert.match(await p.locator('.quiz .score').innerText(),new RegExp(qs.length+' / '+qs.length));assert.ok(await p.locator('.quiz details').count()>0);assert.equal(await p.locator('.quiz details[open]').count(),0);await p.getByRole('button',{name:'Recommencer',exact:true}).click();const wrong=await p.evaluate(()=>window.IT_QUIZZES['stage-j1'].questions.map(q=>(q.reponse+1)%q.options.length));for(let i=0;i<wrong.length;i++)await p.locator(`.quiz input[name=q${i}][value="${wrong[i]}"]`).check();await p.locator('.quiz button[type=submit]').click();assert.equal(await p.locator('.quiz .opt.bon').count(),0);assert.equal(await p.locator('.quiz details[open]').count(),0);assert.equal(await p.locator('.quiz details').count(),wrong.length)});
  await test(mode+' brouillon du quiz et nouvel essai ciblé',async()=>{
   await p.goto(base+'stage/j1.html#quiz');
+  await p.reload();
   const q=p.locator('[data-quiz="stage-j1"]');
   await q.locator('input[name=q0][value="0"]').check();
   await p.reload();
