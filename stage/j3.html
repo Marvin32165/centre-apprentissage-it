@@ -28,13 +28,13 @@
 
 <h2 id="plan">Plan de la journée <span class="duree">≈ 3 h 30</span></h2>
 <ol class="plan-horaire">
-  <li><span class="h">25 min</span><span>Jira Service Management : portail, file d'attente, vue agent</span></li>
-  <li><span class="h">30 min</span><span>Anatomie d'un ticket et statuts</span></li>
-  <li><span class="h">30 min</span><span>Bien rédiger : résumé, description, étapes déjà faites</span></li>
-  <li><span class="h">25 min</span><span>Commentaires publics et notes internes</span></li>
-  <li><span class="h">15 min</span><span>La base de connaissances</span></li>
-  <li><span class="h">1 h 10</span><span>Labo : un mini-service desk dans Jira Service Management</span></li>
-  <li><span class="h">15 min</span><span>Mises en situation, quiz, fiche mémo</span></li>
+  <li><span class="h">25 min</span><a href="#jsm">Jira Service Management : portail, file d'attente, vue agent</a></li>
+  <li><span class="h">30 min</span><a href="#anatomie">Anatomie d'un ticket et statuts</a></li>
+  <li><span class="h">30 min</span><a href="#rediger">Bien rédiger : résumé, description, étapes déjà faites</a></li>
+  <li><span class="h">25 min</span><a href="#commentaires">Commentaires publics et notes internes</a></li>
+  <li><span class="h">15 min</span><a href="#kb">La base de connaissances</a></li>
+  <li><span class="h">1 h 10</span><a href="#labo">Labo : un mini-service desk dans Jira Service Management</a></li>
+  <li><span class="h">15 min</span><a href="#cas">Mises en situation, quiz, fiche mémo</a></li>
 </ol>
 
 <aside class="callout umons"><p>Ton stage utilise Jira, mais la configuration exacte (types de demande, champs obligatoires, statuts, SLA, noms des files) est propre à la DSI. Ce qui suit décrit Jira Service Management tel qu'on le trouve de façon courante ; confirme chaque point avec ton tuteur sur place.</p></aside>
@@ -154,7 +154,8 @@ Action prévue : ce que tu fais ou à qui tu passes la main</code></pre>
 <aside class="callout umons"><p>Où se trouve la base de connaissances de la DSI (Confluence ? autre ?), qui peut y écrire, et quel modèle d'article utiliser : à demander à ton tuteur.</p></aside>
 
 <h2 id="labo">Labo : un mini-service desk dans Jira Service Management <span class="duree">1 h 10</span></h2>
-<p>Tu reprends le site de test créé au jour 1. Toutes les données sont <strong>fictives</strong>.</p>
+<p>Toutes les données sont <strong>fictives</strong>. Si tu as un projet de test, fais le parcours Jira. Sur papier, <a href="#labo-papier">le parcours sans compte</a> permet de pratiquer le même travail de rédaction et de suivi.</p>
+<h3>Parcours Jira</h3>
 <ol>
   <li><strong>Types de demande</strong> : dans les paramètres du projet, repère la liste des types de demande et ce qu'ils créent (incident, demande…). Ajoute-en un : « Problème d'impression ».</li>
   <li><strong>Un ticket par le portail</strong> : crée-le comme un utilisateur, avec un résumé volontairement flou (« Ça marche pas »). Passe côté agent et note ce qui manque.</li>
@@ -163,6 +164,13 @@ Action prévue : ce que tu fais ou à qui tu passes la main</code></pre>
   <li><strong>Statuts</strong> : fais passer le ticket par « En attente du client », puis « En cours », puis « Résolu ». Observe l'effet sur le compteur SLA si le projet en affiche un.</li>
   <li><strong>Lien</strong> : crée un second ticket pour un même incident et relie-le au premier (type « Duplicate » ou « Relates », selon ce qui est proposé).</li>
   <li><strong>Un article</strong> : si Confluence est disponible, crée un article de base de connaissances « Imprimante : pages blanches » avec le plan ci-dessus. Sinon, rédige-le dans un fichier texte.</li>
+</ol>
+<h3 id="labo-papier">Sur papier ou dans un fichier texte</h3>
+<ol>
+  <li>Prends le troisième ticket de l’exercice ci-dessous. Écris deux questions que tu poserais avant de reformuler le ticket. Indique « à confirmer » pour les informations manquantes.</li>
+  <li>Réécris le ticket avec le <a href="outils.html#ticket">modèle de la boîte à outils</a>. Rédige un message public qui demande une précision, puis une note interne qui propose un test et indique le résultat attendu.</li>
+  <li>Note « En attente du client », puis choisis le statut qui suit si l’utilisateur rappelle avec la précision demandée. Si un collègue signale la même panne, indique quel ticket tu relierais et pourquoi.</li>
+  <li>Transforme les étapes vérifiées en brouillon d’article de base de connaissances. Relis ta copie face à la correction de l’exercice.</li>
 </ol>
 <h3>Exercice de réécriture</h3>
 <p>Voici trois tickets mal rédigés. Réécris le résumé et la description de chacun, <em>avant</em> d'ouvrir la correction.</p>

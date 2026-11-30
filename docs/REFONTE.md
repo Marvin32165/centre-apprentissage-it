@@ -48,18 +48,12 @@ Mêmes couleurs, même logo, mêmes règles (HTML/CSS/JS natifs, sans build, loc
 
 ### 2.1 Accueil = tableau de mission (`index.html`)
 - Calculer le **jour du jour** d'après la date. Sept séances, week-end compris : J1 et J2 le 30/11, J3 le 1/12, J4 le 2/12, J5 le 3/12, J6 le 4/12, J7 et J8 le 5/12, J9 et J10 le 6/12. Avant : « Commencer la prépa » ; entre la fin de la prépa et le stage (s'il reste un jour) : « Réviser » ; à partir du 7/12 : « Ton stage a commencé ».
-- Colonne gauche :
-  - kicker « Mardi 1er décembre · Jour 3 sur 10 » avec une pastille ;
-  - h1 « Aujourd'hui, *Jira*, de l'ouverture à la clôture. » ;
-  - chapeau du jour ;
-  - boutons « Commencer la séance » et « Voir le plan du jour » ;
-  - les 30/11, 5/12 et 6/12, titre avec les deux jours et un bouton par jour ;
-  - ligne « Reprise : § 2 … », à partir de la dernière section vue (clé `it.reprise`).
+- Colonne gauche : titre du travail du jour, boutons nommés par cours, accès au plan ou à la dernière section lue (`it.reprise`). Avant le stage, un jour en retard passe en premier et la séance prévue reste accessible. Une séance terminée propose de réviser.
 - Colonne droite : **carte-ticket sombre** « Ticket STAGE-0712 · ● Ouvert » :
   - le décompte en mono 96 px rouille clair avec « jours avant le premier appel » ;
   - une grille 2×2 : Où / Poste / Début / Horaires ;
   - la progression de la prépa.
-- **Frise** du 30/11 au 7/12 (8 cases, défilement horizontal sur mobile) :
+- **Calendrier** du 30/11 au 7/12 (8 cases, grille de 2, 4 ou 8 colonnes selon la largeur) :
   - jour courant plein rouille ;
   - jours faits avec ✓ ;
   - séance double dans une seule case, avec un lien vers le premier jour à terminer et un ✓ quand les deux sont faits ;
@@ -76,7 +70,7 @@ Mêmes couleurs, même logo, mêmes règles (HTML/CSS/JS natifs, sans build, loc
 - En dessous de 1100 px : une seule colonne. Les deux panneaux deviennent des tiroirs ouverts depuis l'en-tête (sommaire) et depuis le fil d'Ariane (jours).
 - **Minuteur de séance** : le plan horaire devient un panneau sombre.
   - Contenu : bloc courant, temps restant en mono 40 px, boutons Démarrer / Pause / Bloc suivant, et 6 segments (faits en vert, courant en rouille).
-  - Les durées sont lues dans le plan horaire existant (`.plan-horaire .h`).
+  - Les durées sont lues dans le plan horaire (`.plan-horaire .h`). Elles suivent la durée de la séance au calendrier. Le bloc actif et le détail du plan donnent accès à la section correspondante.
   - État dans `it.seance.jN`.
   - Sur mobile, le minuteur devient une pastille flottante en bas de l'écran.
 - **Matrice impact × urgence (J1)** : 3×3 boutons, priorité colorée par intensité (P1 rouge, P2 rouille, P3 rouille clair, P4 neutre), explication sous la grille au clic.
@@ -295,3 +289,9 @@ Décision de Marvin (28/11/2026) : l'atelier quitte le livre gravé ancien. Il d
 
 ### 7.6 Vérification
 Chaque lot : 390 px sombre et 1280 px clair, sans erreur console, clavier complet, `npm run controles` sans problème ; captures dans `docs/captures/lot-4N/`.
+
+## 8. Plan d’étude et permanence simulée (lot 51)
+- Le plan d’étude propose sept séances courtes en panneaux dépliables. Les tâches ont chacune une durée, un lien vers le cours ou l’exercice et un résultat à produire. La case de la séance courte est indépendante de la clôture du jour.
+- La permanence reprend le style des tickets. Une file montre l’état de chaque dossier. Le premier choix révèle la réponse de l’appelant, le second clôt le dossier. La correction avec le modèle de transmission reste repliée et renvoie au cours.
+- La révision express propose des fiches repliables, un tirage ciblé par groupe de jours et un nouvel essai sur les erreurs. Les quiz fixes restaurent le brouillon tant que les questions correspondent.
+- Le suivi général affiche la dernière section lue, les scores et les compteurs des rubriques. Sur « Changer d’appareil », le fichier exporté contient la progression entière. L’import montre d’abord la sauvegarde et demande une validation. Au format 2, le fichier remplace la progression du navigateur destinataire afin de répercuter aussi les activités rouvertes ; un export au format 1 met à jour les seules entrées présentes.

@@ -13,7 +13,7 @@ const texte = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&
 
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ["assets/data.js", "assets/modules.js", "assets/atelier-data.js", "assets/atelier-scenarios.js", "assets/atelier-demontage.js", "assets/atelier-fiches-data.js", "assets/atelier-missions-data.js", "assets/atelier-modeles-data.js", "assets/atelier-pannes-data.js", "assets/glossaire.js"]) vm.runInContext(lire(f), ctx, { filename: f });
+for (const f of ["assets/data.js", "assets/modules.js", "assets/atelier-data.js", "assets/atelier-scenarios.js", "assets/atelier-demontage.js", "assets/atelier-fiches-data.js", "assets/atelier-missions-data.js", "assets/atelier-modeles-data.js", "assets/atelier-pannes-data.js", "assets/glossaire.js", "assets/permanence-data.js"]) vm.runInContext(lire(f), ctx, { filename: f });
 const W = ctx.window, D = W.IT_DATA, M = W.IT_MODULES, A = W.IT_ATELIER;
 
 const entrees = [];
@@ -34,11 +34,18 @@ function sections(fichier, origine, tag, groupe = "Notions") {
   }
 }
 sections("index.html", "Accueil", "page");
+sections("suivi.html", "Suivi général", "page");
 sections("atelier/index.html", "Atelier · table et index", "page", "Atelier");
 sections("docs/composants.html", "Guide · composants", "page");
 D.stage.jours.forEach((j) => sections(j.href, `Prépa · jour ${j.n} · ${j.court}`, "jour"));
+sections("stage/index.html", "Prépa · programme et entraînement", "page");
+sections("stage/plan-etude.html", "Prépa · plan d’étude", "page");
 sections("stage/outils.html", "Prépa · boîte à outils", "outils");
 sections("stage/revision.html", "Prépa · révision express", "page");
+sections("stage/permanence.html", "Prépa · permanence simulée", "page");
+for (const cas of W.IT_PERMANENCE) {
+  ajoute("Notions", "exercice", cas.titre, "Prépa · dossier de permanence", `stage/permanence.html?cas=${cas.id}#dossier`, cas.appel);
+}
 sections("stage/tickets.html", "Prépa · entraînement aux tickets", "page");
 sections("stage/glossaire.html", "Prépa · glossaire", "page");
 M.modules.forEach((mo) => sections(`modules/${mo.id}.html`, `Module · ${mo.titre.split(" : ")[0]}`, "module"));

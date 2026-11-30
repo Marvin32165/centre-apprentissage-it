@@ -653,3 +653,23 @@ Reste : modèles effectivement en service et droits d'intervention à vérifier 
   Fait : `npm run controles` réussi sur les 44 pages, sur serveur et en `file://` avec zéro problème, zéro avertissement et zéro échec.
 
 Reste : rien pour ce lot.
+
+## Lot 51 — Prépa stage : rendre chaque séance utilisable dès l’ouverture
+Marvin commence le lundi 30 novembre. Le calendrier du lot 27 s’applique, avec 3 à 4 h par séance. Priorité au service desk, au téléphone et à la rédaction de tickets, avant les révisions techniques.
+
+- [x] 51.1 Aligner les minuteurs sur le calendrier, rendre chaque bloc accessible directement et lever le prérequis d’un compte Jira pour les labos de départ.
+  Fait : les quatre jours raccourcis ont un vrai plan de 105 min, chaque bloc mène à son contenu et les labos J1 à J3 ont une option sur papier. Un ancien minuteur d’un plan modifié repart au premier bloc.
+- [x] 51.2 Mettre le prochain travail à portée de main sur l’accueil et le programme, avec un exercice de départ guidé.
+  Fait : accès direct au cours ou à la section en cours, rattrapage proposé si un jour est en retard, calendrier visible en entier sur mobile et exercice fictif reliant l’appel, son tri et la rédaction du ticket.
+- [x] 51.3 Transformer la révision express en entraînement ciblé et améliorer la reprise des quiz.
+  Fait : fiches repliables et imprimables, tirages mélangés ou par groupe de jours, retour vers la fiche du cours, brouillon des quiz fixes et nouvel essai sur les erreurs après correction.
+- [x] 51.4 Bâtir un plan d’étude court pour chaque séance et un parcours d’approfondissement pour le stage.
+  Fait : sept plans de 30 minutes cochables, sept objectifs de semaine avec une production attendue et les quatorze modules orientés par situation rencontrée.
+- [x] 51.5 Créer une permanence simulée avec prise d’appel, décision et transmission sur plusieurs dossiers.
+  Fait : six appels progressifs avec réponse à la question posée, décision, modèle de transmission sous correction fermée, score par dossier et accès depuis la recherche.
+- [x] 51.6 Ajouter un suivi général et permettre de reprendre sur un autre appareil.
+  Fait : tableau des jours et des scores, reprise de la dernière section, compteurs par rubrique, export et import confirmé d’un fichier. L’ancien format reste lisible.
+- [x] 51.7 Vérifier le parcours de bout en bout et valider le lot pour la fusion.
+  Fait : `npm run controles` réussi sur 47 pages, quatre largeurs et deux thèmes, sur serveur et en `file://`. Aucun problème, avertissement, échec de parcours ou contraste sous le seuil. Le transfert entre profils PC et mobile a aussi été testé dans les deux sens avec un brouillon de quiz.
+
+Reste : vérifier sur place à l’UMONS les outils, les accès et les procédures propres au service.
