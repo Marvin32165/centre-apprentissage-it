@@ -255,6 +255,15 @@
   /* ---------- Progression ---------- */
   function isDone(id) { return store.get("done." + id) === "1"; }
 
+  function repriseStage() {
+    var reprise;
+    try { reprise = JSON.parse(store.get("reprise") || "null"); } catch (e) { return null; }
+    if (!reprise || typeof reprise.url !== "string" || typeof reprise.titre !== "string") return null;
+    var match = /^stage\/j(10|[1-9])\.html#[a-z0-9-]+$/.exec(reprise.url);
+    if (!match || +match[1] !== reprise.jour || isDone("stage-j" + reprise.jour)) return null;
+    return reprise;
+  }
+
   function initDone() {
     var boxes = document.querySelectorAll("input[data-done]");
     Array.prototype.forEach.call(boxes, function (box) {
@@ -474,6 +483,25 @@
         li.appendChild(meta);
       });
     }
+    var lReprise = document.querySelector("[data-programme-reprise]");
+    if (lReprise) {
+      var rendreReprise = function () {
+        var reprise = repriseStage();
+        var a = lReprise.querySelector("a");
+        if (!reprise) {
+          lReprise.hidden = true;
+          return;
+        }
+        a.href = root + reprise.url;
+        a.textContent = "Reprendre J" + reprise.jour + " " + reprise.titre;
+        lReprise.hidden = false;
+      };
+      rendreReprise();
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) { rendreReprise(); renderProgress(); }
+      });
+    }
+
     var tc = document.querySelector('meta[name="theme-color"]');
     if (!tc) { tc = el("meta", { name: "theme-color" }); document.head.appendChild(tc); }
     tc.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bar").trim() || "#2C1F16");
@@ -906,5 +934,5 @@
   /* Après les autres scripts différés (jour.js, modules-ui.js…), qui construisent encore du texte. */
   if (document.readyState === "complete") initTypo(); else document.addEventListener("DOMContentLoaded", initTypo);
 
-  window.IT = { store: store, el: el, icon: icon, picto: picto, isDone: isDone, renderProgress: renderProgress };
+  window.IT = { store: store, el: el, icon: icon, picto: picto, isDone: isDone, renderProgress: renderProgress, repriseStage: repriseStage };
 })();

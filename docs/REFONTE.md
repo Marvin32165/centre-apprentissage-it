@@ -48,18 +48,12 @@ Mêmes couleurs, même logo, mêmes règles (HTML/CSS/JS natifs, sans build, loc
 
 ### 2.1 Accueil = tableau de mission (`index.html`)
 - Calculer le **jour du jour** d'après la date. Sept séances, week-end compris : J1 et J2 le 30/11, J3 le 1/12, J4 le 2/12, J5 le 3/12, J6 le 4/12, J7 et J8 le 5/12, J9 et J10 le 6/12. Avant : « Commencer la prépa » ; entre la fin de la prépa et le stage (s'il reste un jour) : « Réviser » ; à partir du 7/12 : « Ton stage a commencé ».
-- Colonne gauche :
-  - kicker « Mardi 1er décembre · Jour 3 sur 10 » avec une pastille ;
-  - h1 « Aujourd'hui, *Jira*, de l'ouverture à la clôture. » ;
-  - chapeau du jour ;
-  - boutons « Commencer la séance » et « Voir le plan du jour » ;
-  - les 30/11, 5/12 et 6/12, titre avec les deux jours et un bouton par jour ;
-  - ligne « Reprise : § 2 … », à partir de la dernière section vue (clé `it.reprise`).
+- Colonne gauche : titre du travail du jour, boutons nommés par cours, accès au plan ou à la dernière section lue (`it.reprise`). Avant le stage, un jour en retard passe en premier et la séance prévue reste accessible. Une séance terminée propose de réviser.
 - Colonne droite : **carte-ticket sombre** « Ticket STAGE-0712 · ● Ouvert » :
   - le décompte en mono 96 px rouille clair avec « jours avant le premier appel » ;
   - une grille 2×2 : Où / Poste / Début / Horaires ;
   - la progression de la prépa.
-- **Frise** du 30/11 au 7/12 (8 cases, défilement horizontal sur mobile) :
+- **Calendrier** du 30/11 au 7/12 (8 cases, grille de 2, 4 ou 8 colonnes selon la largeur) :
   - jour courant plein rouille ;
   - jours faits avec ✓ ;
   - séance double dans une seule case, avec un lien vers le premier jour à terminer et un ✓ quand les deux sont faits ;

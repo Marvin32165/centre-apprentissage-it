@@ -659,8 +659,9 @@ Marvin commence le lundi 30 novembre. Le calendrier du lot 27 s’applique, avec
 
 - [x] 51.1 Aligner les minuteurs sur le calendrier, rendre chaque bloc accessible directement et lever le prérequis d’un compte Jira pour les labos de départ.
   Fait : les quatre jours raccourcis ont un vrai plan de 105 min, chaque bloc mène à son contenu et les labos J1 à J3 ont une option sur papier. Un ancien minuteur d’un plan modifié repart au premier bloc.
-- [ ] 51.2 Mettre le prochain travail à portée de main sur l’accueil et le programme, avec un exercice de départ guidé.
+- [x] 51.2 Mettre le prochain travail à portée de main sur l’accueil et le programme, avec un exercice de départ guidé.
+  Fait : accès direct au cours ou à la section en cours, rattrapage proposé si un jour est en retard, calendrier visible en entier sur mobile et exercice fictif reliant l’appel, son tri et la rédaction du ticket.
 - [ ] 51.3 Transformer la révision express en entraînement ciblé et améliorer la reprise des quiz.
 - [ ] 51.4 Vérifier les usages et lancer les contrôles complets avant fusion.
 
-Reste : accueil, révision, puis contrôles et fusion.
+Reste : révision, puis contrôles et fusion.

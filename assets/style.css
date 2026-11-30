@@ -290,7 +290,7 @@ details.correction .table-wrap, details.correction .code-block { margin-top: var
 .mission-texte h1 { font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4rem); line-height: 1.02; }
 .mission-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s1); }
 .mission-infos { display: flex; flex-wrap: wrap; gap: var(--s2) 22px; font-family: var(--font-ui); font-size: 0.875rem; color: var(--ink-pale); }
-.mission-infos a { display: inline-block; padding: 10px 0; }
+.mission-infos a { display: inline-flex; align-items: center; min-height: 44px; }
 .ticket { display: flex; flex-direction: column; gap: 18px; padding: 28px 28px 24px; background: var(--bar); color: var(--bar-ink); border-radius: var(--r-l); }
 :root[data-theme="dark"] .ticket { border: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ticket { border: 1px solid var(--line); } }
@@ -313,15 +313,18 @@ details.correction .table-wrap, details.correction .code-block { margin-top: var
 .titre-ligne { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); margin-bottom: var(--s4); }
 .titre-ligne h2 { margin: 0; }
 .titre-ligne .label { margin: 0; }
-.frise-defile { overflow-x: auto; padding-bottom: var(--s1); border-radius: var(--r-m); }
-.frise { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(72px, 1fr); gap: 6px; }
+.frise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+@media (min-width: 38rem) { .frise { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .frise { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.prepa-raccourcis { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin-top: var(--s2); font: 600 0.9375rem var(--font-ui); }
+.prepa-raccourcis a { display: inline-flex; align-items: center; min-height: 44px; }
 .frise li { margin: 0; }
 .case { display: flex; flex-direction: column; gap: var(--s1); min-height: 96px; height: 100%; padding: 10px 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); color: var(--ink); text-decoration: none; font-family: var(--font-ui); }
 a.case:hover { border-color: var(--accent); }
 .case-date { font-family: var(--font-code); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-pale); }
 .case-n { font-family: var(--font-text); font-size: 1.375rem; font-weight: 500; line-height: 1; }
 .case-double .case-n { font-size: 1rem; }
-.case-sujet { font-size: 0.75rem; line-height: 1.3; color: var(--ink-soft); }
+.case-sujet { font-size: 0.875rem; overflow-wrap: anywhere; line-height: 1.3; color: var(--ink-soft); }
 .case.fait .case-n { color: var(--green); }
 .case.auj { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .case.auj .case-date, .case.auj .case-sujet, .case.auj.fait .case-n { color: var(--on-accent); }
@@ -967,23 +970,13 @@ a.card:hover, a.mod-card:hover { transform: translateY(-2px); box-shadow: 0 10px
 .ticket-code { display: block; width: 9rem; height: 26px; opacity: 0.75; background: repeating-linear-gradient(90deg, var(--bar-ink) 0 2px, transparent 2px 4px, var(--bar-ink) 4px 5px, transparent 5px 8px, var(--bar-ink) 8px 11px, transparent 11px 12px, var(--bar-ink) 12px 13px, transparent 13px 16px); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ticket::before, :root:not([data-theme="light"]) .ticket::after { box-shadow: inset 0 0 0 1px var(--line); } }
 :root[data-theme="dark"] .ticket::before, :root[data-theme="dark"] .ticket::after { box-shadow: inset 0 0 0 1px var(--line); }
-/* Frise en ligne de temps */
-.frise { padding-bottom: 22px; }
-.frise li { position: relative; }
-.frise li::after { content: ""; position: absolute; left: -3px; right: -3px; bottom: -14px; height: 2px; background: var(--line); }
-.frise li:first-child::after { left: 50%; } .frise li:last-child::after { right: 50%; }
-.frise li::before { content: ""; position: absolute; z-index: 1; left: 50%; bottom: -18px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--paper); border: 2px solid var(--line); }
-.frise li:has(.fait)::before { background: var(--green); border-color: var(--green); }
-.frise li:has(.fait)::after { background: var(--green); }
-.frise li:has(.auj)::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.frise li:has(.stage)::before { background: var(--bar); border-color: var(--bar); }
 /* Programme de la prépa en sommaire de revue */
 .plan-jours.programme { border-top: 1px solid var(--ink); }
 .programme li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 2px var(--s4); align-items: baseline; padding: var(--s4) 0; }
 .prog-n { grid-row: span 2; font-family: var(--font-text); font-size: 2.25rem; font-style: italic; font-weight: 400; line-height: 1; color: var(--accent); font-variant-numeric: lining-nums; }
 .prog-corps { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .prog-titre { font-family: var(--font-text); font-size: 1.3rem; line-height: 1.25; }
-.prog-titre a { font-weight: 500; color: var(--ink); text-decoration: none; }
+.prog-titre a { display: flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--ink); text-decoration: none; }
 .prog-titre a:hover { color: var(--accent); text-decoration: underline; }
 .prog-desc { font-family: var(--font-ui); font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); }
 .prog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); font-family: var(--font-code); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-pale); }
