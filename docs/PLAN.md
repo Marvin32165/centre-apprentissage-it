@@ -665,7 +665,8 @@ Marvin commence le lundi 30 novembre. Le calendrier du lot 27 s’applique, avec
   Fait : fiches repliables et imprimables, tirages mélangés ou par groupe de jours, retour vers la fiche du cours, brouillon des quiz fixes et nouvel essai sur les erreurs après correction.
 - [x] 51.4 Bâtir un plan d’étude court pour chaque séance et un parcours d’approfondissement pour le stage.
   Fait : sept plans de 30 minutes cochables, sept objectifs de semaine avec une production attendue et les quatorze modules orientés par situation rencontrée.
-- [ ] 51.5 Créer une permanence simulée avec prise d’appel, décision et transmission sur plusieurs dossiers.
+- [x] 51.5 Créer une permanence simulée avec prise d’appel, décision et transmission sur plusieurs dossiers.
+  Fait : six appels progressifs avec réponse à la question posée, décision, modèle de transmission sous correction fermée, score par dossier et accès depuis la recherche.
 - [ ] 51.6 Vérifier le parcours de bout en bout, les contrôles complets et la publication.
 
-Reste : permanence, puis contrôles et fusion.
+Reste : contrôles complets, fusion et vérification sur GitHub Pages.

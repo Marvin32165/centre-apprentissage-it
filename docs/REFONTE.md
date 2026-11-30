@@ -289,3 +289,8 @@ Décision de Marvin (28/11/2026) : l'atelier quitte le livre gravé ancien. Il d
 
 ### 7.6 Vérification
 Chaque lot : 390 px sombre et 1280 px clair, sans erreur console, clavier complet, `npm run controles` sans problème ; captures dans `docs/captures/lot-4N/`.
+
+## 8. Plan d’étude et permanence simulée (lot 51)
+- Le plan d’étude propose sept séances courtes en panneaux dépliables. Les tâches ont chacune une durée, un lien vers le cours ou l’exercice et un résultat à produire. La case de la séance courte est indépendante de la clôture du jour.
+- La permanence reprend le style des tickets. Une file montre l’état de chaque dossier. Le premier choix révèle la réponse de l’appelant, le second clôt le dossier. La correction avec le modèle de transmission reste repliée et renvoie au cours.
+- La révision express propose des fiches repliables, un tirage ciblé par groupe de jours et un nouvel essai sur les erreurs. Les quiz fixes restaurent le brouillon tant que les questions correspondent.

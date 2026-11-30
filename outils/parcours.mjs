@@ -106,6 +106,46 @@ for(const mode of ['serveur','file']){
   assert.equal(await p.evaluate(()=>localStorage.getItem('it.quiz.stage-j1')),rep.length-1+' / '+rep.length);
  });
  await test(mode+' mouvement réduit : aucune animation du quiz ni apparition',async()=>{await p.emulateMedia({reducedMotion:'reduce'});await p.goto(base+'stage/j1.html');const qs=await p.evaluate(()=>window.IT_QUIZZES['stage-j1'].questions.map(q=>q.reponse));for(let i=0;i<qs.length;i++)await p.locator(`.quiz input[name=q${i}][value="${qs[i]}"]`).check();await p.locator('.quiz button[type=submit]').click();assert.equal(await p.locator('.quiz .opt.bon').first().evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await p.locator('.a-reveler').count(),0);assert.match(await p.locator('.score-grand').innerText(),new RegExp(qs.length+' / '+qs.length));await p.emulateMedia({reducedMotion:'reduce'})});
+ await test(mode+' séance courte indépendante et lien du calendrier',async()=>{
+  await p.goto(base+'index.html?date=2026-11-30');
+  await p.getByRole('link',{name:'Séance de 30 minutes',exact:true}).click();
+  const seance=p.locator('#essentiel-lundi');
+  assert.equal(await seance.getAttribute('open'),'');
+  assert.equal(await seance.locator('.plan-etude-etapes li').count(),3);
+  await seance.getByRole('checkbox').check();
+  await p.reload();
+  assert.equal(await seance.getByRole('checkbox').isChecked(),true);
+  assert.match(await seance.locator('[data-fait]').innerText(),/terminé/);
+  assert.equal(await p.evaluate(()=>localStorage.getItem('it.done.essentiel-lundi')),'1');
+  assert.equal(await p.evaluate(()=>localStorage.getItem('it.done.stage-j2')),null);
+  await seance.getByRole('checkbox').uncheck();
+ });
+ await test(mode+' permanence simulée : reprise, retour et dossier suivant',async()=>{
+  await p.goto(base+'stage/permanence.html?cas=reseau#dossier');
+  const dossier=p.locator('[data-permanence-cas]');
+  assert.equal(await p.locator('.permanence-file a').count(),6);
+  assert.equal(await dossier.getByRole('heading',{name:'Site inaccessible'}).count(),1);
+  await dossier.locator('input[value="2"]').check();
+  await dossier.getByRole('button',{name:'Poser la question'}).click();
+  assert.match(await dossier.locator('.permanence-reponse').innerText(),/adresse introuvable/i);
+  await p.reload();
+  assert.equal(await dossier.getByRole('heading',{name:'Réponse de l’appelant'}).count(),1);
+  await dossier.locator('input[value="0"]').check();
+  await dossier.getByRole('button',{name:'Terminer le dossier'}).click();
+  assert.match(await dossier.locator('.permanence-score').innerText(),/^1 \/ 2/);
+  assert.match(await p.locator('[data-permanence-bilan]').innerText(),/1 dossier traité sur 6/);
+  assert.equal(await dossier.locator('details[open]').count(),0);
+  await dossier.locator('details summary').click();
+  assert.equal(await dossier.getByRole('link',{name:'La méthode de diagnostic réseau'}).getAttribute('href'),'j5.html#methode');
+  await p.reload();
+  assert.match(await dossier.locator('.permanence-score').innerText(),/^1 \/ 2/);
+  await dossier.getByRole('link',{name:'Dossier suivant'}).click();
+  assert.match(await p.locator('#permanence-titre').innerText(),/Imprimante/);
+  await p.locator('.permanence-file').getByRole('link',{name:/Site inaccessible/}).click();
+  await dossier.getByRole('button',{name:'Rejouer ce dossier'}).click();
+  assert.equal(await dossier.getByRole('button',{name:'Poser la question'}).count(),1);
+  assert.match(await p.locator('[data-permanence-bilan]').innerText(),/0 dossiers traités sur 6/);
+ });
  await test(mode+' chaque destination de la recherche',async()=>{
   await p.goto(base+'index.html');await p.locator('[data-recherche]').click();await p.waitForFunction(()=>Array.isArray(window.IT_RECHERCHE));const entries=await p.evaluate(()=>[...new Map(window.IT_RECHERCHE.map(e=>[e.u,e])).values()]);
   for(const e of entries){
