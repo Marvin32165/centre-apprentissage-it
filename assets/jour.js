@@ -1,7 +1,7 @@
 /* Pages de jour (stage/j1.html à j10.html) : trois colonnes et tiroirs, sommaire actif, barre de lecture,
    minuteur de séance (it.seance.jN), matrice impact × urgence, mises en situation en tickets,
    clôture du jour avec tampon RÉSOLU (done.stage-jN, it.cloture.jN), fiche mémo imprimable.
-   Le HTML des jours n'est pas modifié : tout est construit ici à partir du contenu existant. */
+   Le plan et les liens des blocs viennent du HTML de chaque jour. */
 (function () {
   "use strict";
   var IT = window.IT, DATA = window.IT_DATA;
@@ -164,13 +164,23 @@
       var mh = /(\d+)\s*h/.exec(d), mm = /(\d+)\s*min/.exec(d), mhm = /h\s*(\d+)\s*$/.exec(d.trim());
       var min = (mh ? +mh[1] * 60 : 0) + (mm ? +mm[1] : 0) + (!mm && mhm ? +mhm[1] : 0);
       var t = h ? li.textContent.replace(h.textContent, "").trim() : li.textContent.trim();
-      return { d: d.trim(), min: min || 30, t: t };
+      var lien = li.querySelector("a[href]");
+      return { d: d.trim(), min: min || 30, t: t, href: lien && lien.getAttribute("href") };
     });
     var CLE = "seance.j" + N;
-    var st = { bloc: 0, restant: blocs[0].min * 60, marche: false, depuis: 0, fini: false };
-    try { var lu = JSON.parse(store.get(CLE) || "null"); if (lu && typeof lu.bloc === "number" && blocs[lu.bloc]) st = lu; } catch (e) { /* état neuf */ }
+    var version = plan.getAttribute("data-version") || undefined;
+    function etatInitial() {
+      return { bloc: 0, restant: blocs[0].min * 60, marche: false, depuis: 0, fini: false, version: version };
+    }
+    var st = etatInitial();
+    try {
+      var lu = JSON.parse(store.get(CLE) || "null");
+      if (lu && lu.version === version && Number.isInteger(lu.bloc) && blocs[lu.bloc] &&
+          Number.isInteger(lu.restant) && lu.restant >= 0 && lu.restant <= blocs[lu.bloc].min * 60 &&
+          typeof lu.marche === "boolean" && Number.isFinite(lu.depuis) && typeof lu.fini === "boolean") st = lu;
+    } catch (e) { /* état neuf */ }
     function sauver() { store.set(CLE, JSON.stringify(st)); }
-    function restant() { return st.marche ? Math.max(0, st.restant - Math.floor((Date.now() - st.depuis) / 1000)) : st.restant; }
+    function restant() { return st.marche ? Math.max(0, st.restant - Math.max(0, Math.floor((Date.now() - st.depuis) / 1000))) : st.restant; }
     function fmt(s) { var mn = Math.floor(s / 60), sc = s % 60; return (mn < 10 ? "0" : "") + mn + ":" + (sc < 10 ? "0" : "") + sc; }
 
     var panneau = el("section", { "class": "seance", "aria-label": "Minuteur de séance" });
@@ -186,6 +196,8 @@
     cmd.appendChild(temps); cmd.appendChild(bGo); cmd.appendChild(bNext);
     haut.appendChild(info); haut.appendChild(cmd);
     panneau.appendChild(haut);
+    var bOuvrir = el("a", { "class": "seance-ouvrir", hidden: "" }, "Ouvrir le bloc");
+    panneau.appendChild(bOuvrir);
     var segs = el("ol", { "class": "seance-segs", "aria-label": "Blocs de la séance" });
     var segEls = blocs.map(function (b, i) {
       var li = el("li", { title: b.t });
@@ -228,6 +240,9 @@
       temps.textContent = st.fini ? "00:00" : fmt(r);
       bGo.innerHTML = (st.marche ? ICON_PAUSE : ICON_PLAY) + "<span>" + (st.marche ? "Pause" : (r < b.min * 60 && !st.fini ? "Reprendre" : "Démarrer")) + "</span>";
       bGo.disabled = st.fini; bNext.disabled = st.fini;
+      bOuvrir.hidden = st.fini || !b.href;
+      if (b.href) bOuvrir.setAttribute("href", b.href);
+      bOuvrir.setAttribute("aria-label", "Ouvrir le bloc " + (st.bloc + 1) + " : " + b.t);
       segEls.forEach(function (s, i) {
         s.className = st.fini || i < st.bloc ? "fait" : i === st.bloc ? "courant" : "";
         if (i === st.bloc && !st.fini) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current");
@@ -256,11 +271,12 @@
         annonce.textContent = (auto ? "Bloc terminé. " : "") + "Bloc " + (st.bloc + 1) + " : " + blocs[st.bloc].t + ".";
       }
       sauver(); rendre();
+      if (!auto && st.fini) raz.focus();
     }
     bGo.addEventListener("click", basculer);
     pB.addEventListener("click", basculer);
     bNext.addEventListener("click", function () { suivant(false); });
-    raz.addEventListener("click", function () { st = { bloc: 0, restant: blocs[0].min * 60, marche: false, depuis: 0, fini: false }; sauver(); annonce.textContent = "Séance remise à zéro."; rendre(); });
+    raz.addEventListener("click", function () { st = etatInitial(); sauver(); annonce.textContent = "Séance remise à zéro."; rendre(); });
     setInterval(function () {
       if (!st.marche) return;
       if (restant() <= 0) { st.marche = false; suivant(true); return; }

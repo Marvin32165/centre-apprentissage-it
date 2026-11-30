@@ -76,7 +76,7 @@ Mêmes couleurs, même logo, mêmes règles (HTML/CSS/JS natifs, sans build, loc
 - En dessous de 1100 px : une seule colonne. Les deux panneaux deviennent des tiroirs ouverts depuis l'en-tête (sommaire) et depuis le fil d'Ariane (jours).
 - **Minuteur de séance** : le plan horaire devient un panneau sombre.
   - Contenu : bloc courant, temps restant en mono 40 px, boutons Démarrer / Pause / Bloc suivant, et 6 segments (faits en vert, courant en rouille).
-  - Les durées sont lues dans le plan horaire existant (`.plan-horaire .h`).
+  - Les durées sont lues dans le plan horaire (`.plan-horaire .h`). Elles suivent la durée de la séance au calendrier. Le bloc actif et le détail du plan donnent accès à la section correspondante.
   - État dans `it.seance.jN`.
   - Sur mobile, le minuteur devient une pastille flottante en bas de l'écran.
 - **Matrice impact × urgence (J1)** : 3×3 boutons, priorité colorée par intensité (P1 rouge, P2 rouille, P3 rouille clair, P4 neutre), explication sous la grille au clic.
