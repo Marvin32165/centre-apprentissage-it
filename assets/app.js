@@ -637,86 +637,107 @@
     if (mq.addEventListener) mq.addEventListener("change", appliquer); else if (mq.addListener) mq.addListener(appliquer);
   }
 
-  /* ---------- Moteur de quiz ----------
-     Données : window.IT_QUIZZES[id] = { titre, questions: [{ q, options: [..], reponse: index, explication }] }
-     Balisage : <div data-quiz="id"></div>
-     La correction (explication) reste dans un <details> fermé. */
-  function initQuizzes() {
-    var all = window.IT_QUIZZES || {};
-    var boxes = document.querySelectorAll("[data-quiz]");
-    Array.prototype.forEach.call(boxes, function (box) {
-      var id = box.getAttribute("data-quiz");
-      var quiz = all[id];
-      if (!quiz) return;
-      box.classList.add("quiz");
-      render();
+  /* ---------- Quiz : brouillon des questionnaires fixes, score et correction fermée ---------- */
+  function renderQuiz(box, quiz, focus) {
+    var id = box.getAttribute("data-quiz");
+    var cleScore = "quiz." + id + (quiz.sujet ? "." + quiz.sujet : "");
+    var cleBrouillon = quiz.tirage ? null : "quiz-brouillon." + id;
+    var signature = cleBrouillon && JSON.stringify(quiz.questions.map(function (q) { return [q.q, q.options]; }));
+    box.classList.add("quiz");
+    render(quiz.questions, false, focus);
 
-      function render() {
-        box.textContent = "";
-        box.classList.remove("corrige");
-        var n = quiz.questions.length;
-        var tete = el("div", { "class": "quiz-tete" });
-        tete.appendChild(el("p", { "class": "quiz-surtitre" }, "Quiz · " + n + " question" + (n > 1 ? "s" : "")));
-        if (quiz.titre) tete.appendChild(el("h3", null, quiz.titre));
-        var compte = el("p", { "class": "quiz-compte" }, "0 / " + n + " répondue");
-        var barre = el("div", { "class": "quiz-barre", "aria-hidden": "true" });
-        var jauge = el("span");
-        barre.appendChild(jauge);
-        tete.appendChild(compte);
-        tete.appendChild(barre);
-        box.appendChild(tete);
-        var form = el("form", { novalidate: "" });
-        quiz.questions.forEach(function (qu, i) {
-          var fs = el("fieldset", { "class": "q-carte" });
-          var lg = el("legend");
-          lg.appendChild(el("span", { "class": "q-num" }, String(i + 1)));
-          lg.appendChild(el("span", { "class": "q-texte" }, qu.q));
-          fs.appendChild(lg);
-          qu.options.forEach(function (opt, j) {
-            var label = el("label", { "class": "opt" });
-            var input = el("input", { type: "radio", name: "q" + i, value: String(j) });
-            label.appendChild(input);
-            label.appendChild(el("span", { "class": "lettre", "aria-hidden": "true" }, String.fromCharCode(65 + j)));
-            label.appendChild(el("span", { "class": "opt-texte" }, opt));
-            fs.appendChild(label);
-          });
-          form.appendChild(fs);
+    function lireBrouillon() {
+      if (!cleBrouillon) return [];
+      try {
+        var lu = JSON.parse(store.get(cleBrouillon) || "null");
+        if (lu && lu.signature === signature && Array.isArray(lu.choix)) return lu.choix;
+      } catch (e) { /* ignorer un ancien brouillon illisible */ }
+      return [];
+    }
+
+    function render(questions, erreurs, prendreFocus) {
+      var n = questions.length, brouillon = erreurs ? [] : lireBrouillon();
+      box.textContent = "";
+      box.classList.remove("corrige", "complet");
+      var tete = el("div", { "class": "quiz-tete" });
+      tete.appendChild(el("p", { "class": "quiz-surtitre" }, "Quiz · " + n + " question" + (n > 1 ? "s" : "")));
+      var titre = el("h3", { tabindex: "-1" }, erreurs ? "Reprendre les questions ratées" : quiz.titre || "Questionnaire");
+      tete.appendChild(titre);
+      var compte = el("p", { "class": "quiz-compte" });
+      var barre = el("div", { "class": "quiz-barre", "aria-hidden": "true" });
+      var jauge = el("span");
+      barre.appendChild(jauge);
+      tete.appendChild(compte);
+      tete.appendChild(barre);
+      box.appendChild(tete);
+
+      var form = el("form", { novalidate: "" });
+      var cartes = questions.map(function (qu, i) {
+        var fs = el("fieldset", { "class": "q-carte" });
+        var lg = el("legend");
+        lg.appendChild(el("span", { "class": "q-num" }, String(i + 1)));
+        lg.appendChild(el("span", { "class": "q-texte" }, qu.q));
+        fs.appendChild(lg);
+        qu.options.forEach(function (opt, j) {
+          var label = el("label", { "class": "opt" });
+          var input = el("input", { type: "radio", name: "q" + i, value: String(j) });
+          input.checked = brouillon[i] === j;
+          label.appendChild(input);
+          label.appendChild(el("span", { "class": "lettre", "aria-hidden": "true" }, String.fromCharCode(65 + j)));
+          label.appendChild(el("span", { "class": "opt-texte" }, opt));
+          fs.appendChild(label);
         });
-        form.addEventListener("change", function () {
-          var faites = 0;
-          for (var i = 0; i < n; i++) if (form.querySelector('input[name="q' + i + '"]:checked')) faites++;
-          compte.textContent = faites + " / " + n + " répondue" + (faites > 1 ? "s" : "");
-          jauge.style.width = Math.round(faites / n * 100) + "%";
-          box.classList.toggle("complet", faites === n);
+        form.appendChild(fs);
+        return fs;
+      });
+      function reponses() {
+        return cartes.map(function (carte) {
+          var choix = carte.querySelector("input:checked");
+          return choix ? +choix.value : null;
         });
-        var actions = el("div", { "class": "actions" });
-        var submit = el("button", { type: "submit", "class": "btn" }, "Corriger");
-        var out = el("p", { "class": "score", "aria-live": "polite" });
-        var prev = store.get("quiz." + id);
-        if (prev) out.textContent = "Dernier score : " + prev + ".";
-        actions.appendChild(submit);
-        actions.appendChild(out);
-        form.appendChild(actions);
-        form.addEventListener("submit", function (e) { e.preventDefault(); correct(form, submit, out); });
-        box.appendChild(form);
+      }
+      function rendreCompteur(choix) {
+        var faites = choix.filter(function (v) { return v !== null; }).length;
+        compte.textContent = faites + " / " + n + " répondue" + (faites === 1 ? "" : "s");
+        jauge.style.width = Math.round(faites / n * 100) + "%";
+        box.classList.toggle("complet", faites === n);
+      }
+      rendreCompteur(reponses());
+      form.addEventListener("change", function () {
+        var choix = reponses();
+        rendreCompteur(choix);
+        if (cleBrouillon && !erreurs) store.set(cleBrouillon, JSON.stringify({ signature: signature, choix: choix }));
+      });
+
+      var actions = el("div", { "class": "actions" });
+      var submit = el("button", { type: "submit", "class": "btn" }, "Corriger");
+      var out = el("p", { "class": "score", "aria-live": "polite", tabindex: "-1" });
+      var prev = !erreurs && store.get(cleScore);
+      if (prev) out.textContent = "Dernier score : " + prev + ".";
+      actions.appendChild(submit);
+      actions.appendChild(out);
+      form.appendChild(actions);
+      box.appendChild(form);
+      if (prendreFocus) {
+        titre.focus({ preventScroll: true });
+        box.scrollIntoView({ block: "start" });
       }
 
-      function correct(form, submit, out) {
-        var score = 0, missing = 0;
-        var sets = form.querySelectorAll("fieldset");
-        quiz.questions.forEach(function (qu, i) {
-          if (!form.querySelector('input[name="q' + i + '"]:checked')) missing++;
-        });
-        if (missing) { out.textContent = "Réponds à toutes les questions (" + missing + " restante" + (missing > 1 ? "s" : "") + ")."; return; }
-        quiz.questions.forEach(function (qu, i) {
-          var fs = sets[i];
-          var chosen = +form.querySelector('input[name="q' + i + '"]:checked').value;
-          var ok = chosen === qu.reponse;
-          if (ok) score++;
-          var labels = fs.querySelectorAll(".opt");
-          Array.prototype.forEach.call(labels, function (lab, j) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (box.classList.contains("corrige")) return;
+        var choix = reponses();
+        var manquantes = choix.filter(function (v) { return v === null; }).length;
+        if (manquantes) {
+          out.textContent = "Réponds à toutes les questions (" + manquantes + " restante" + (manquantes > 1 ? "s" : "") + ").";
+          cartes[choix.indexOf(null)].querySelector("input").focus();
+          return;
+        }
+        var aRevoir = questions.filter(function (qu, i) {
+          var fs = cartes[i], ok = choix[i] === qu.reponse;
+          Array.prototype.forEach.call(fs.querySelectorAll(".opt"), function (lab, j) {
             lab.querySelector("input").disabled = true;
-            if (j === chosen) lab.classList.add(ok ? "bon" : "faux");
+            if (j === choix[i]) lab.classList.add(ok ? "bon" : "faux");
           });
           fs.classList.add(ok ? "q-bon" : "q-faux");
           fs.appendChild(el("span", { "class": "q-tampon", "aria-hidden": "true" }, ok ? "Juste" : "À revoir"));
@@ -728,26 +749,56 @@
           d.appendChild(el("summary", null, "Voir la correction"));
           d.appendChild(el("p", null, "Réponse : " + qu.options[qu.reponse]));
           if (qu.explication) d.appendChild(el("p", null, qu.explication));
+          if (qu.jour) {
+            var lien = el("p");
+            lien.appendChild(el("a", { href: "j" + qu.jour + ".html#memo" }, "Relire la fiche du jour " + qu.jour));
+            d.appendChild(lien);
+          }
           fs.appendChild(d);
+          return !ok;
         });
-        var txt = score + " / " + quiz.questions.length;
-        store.set("quiz." + id, txt);
+        var score = n - aRevoir.length, txt = score + " / " + n;
+        if (!erreurs) {
+          store.set(cleScore, txt);
+          if (cleBrouillon) store.del(cleBrouillon);
+        }
         box.classList.add("corrige");
         submit.remove();
         out.textContent = "Score : " + txt + ".";
         var grand = el("p", { "class": "score-grand", "aria-hidden": "true" });
         var gN = el("span", { "class": "score-n" }, String(score));
-        grand.appendChild(gN); grand.appendChild(document.createTextNode(" / " + quiz.questions.length));
-        out.parentNode.insertBefore(grand, out);
+        grand.appendChild(gN);
+        grand.appendChild(document.createTextNode(" / " + n));
+        actions.insertBefore(grand, out);
         if (!mouvementReduit() && score > 0) {
           var t0 = null;
-          var pas = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 700); gN.textContent = String(Math.round(score * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(pas); };
-          gN.textContent = "0"; requestAnimationFrame(pas);
+          function pas(t) {
+            if (t0 === null) t0 = t;
+            var k = Math.min(1, (t - t0) / 700);
+            gN.textContent = String(Math.round(score * (1 - Math.pow(1 - k, 3))));
+            if (k < 1) requestAnimationFrame(pas);
+          }
+          gN.textContent = "0";
+          requestAnimationFrame(pas);
         }
-        var retry = el("button", { type: "button", "class": "btn ghost" }, "Recommencer");
-        retry.addEventListener("click", function () { render(); box.scrollIntoView({ block: "start" }); });
-        out.parentNode.appendChild(retry);
-      }
+        if (aRevoir.length) {
+          var reprise = el("button", { type: "button", "class": "btn" }, "Reprendre mes erreurs");
+          reprise.addEventListener("click", function () { render(aRevoir, true, true); });
+          actions.appendChild(reprise);
+        }
+        var retry = el("button", { type: "button", "class": "btn ghost" }, erreurs ? "Recommencer le quiz complet" : "Recommencer");
+        retry.addEventListener("click", function () { render(quiz.questions, false, true); });
+        actions.appendChild(retry);
+        out.focus();
+      });
+    }
+  }
+
+  function initQuizzes() {
+    var all = window.IT_QUIZZES || {};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-quiz]"), function (box) {
+      var quiz = all[box.getAttribute("data-quiz")];
+      if (quiz) renderQuiz(box, quiz, false);
     });
   }
 
@@ -934,5 +985,5 @@
   /* Après les autres scripts différés (jour.js, modules-ui.js…), qui construisent encore du texte. */
   if (document.readyState === "complete") initTypo(); else document.addEventListener("DOMContentLoaded", initTypo);
 
-  window.IT = { store: store, el: el, icon: icon, picto: picto, isDone: isDone, renderProgress: renderProgress, repriseStage: repriseStage };
+  window.IT = { store: store, el: el, icon: icon, picto: picto, isDone: isDone, renderProgress: renderProgress, repriseStage: repriseStage, renderQuiz: renderQuiz };
 })();

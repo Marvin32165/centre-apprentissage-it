@@ -661,7 +661,10 @@ Marvin commence le lundi 30 novembre. Le calendrier du lot 27 s’applique, avec
   Fait : les quatre jours raccourcis ont un vrai plan de 105 min, chaque bloc mène à son contenu et les labos J1 à J3 ont une option sur papier. Un ancien minuteur d’un plan modifié repart au premier bloc.
 - [x] 51.2 Mettre le prochain travail à portée de main sur l’accueil et le programme, avec un exercice de départ guidé.
   Fait : accès direct au cours ou à la section en cours, rattrapage proposé si un jour est en retard, calendrier visible en entier sur mobile et exercice fictif reliant l’appel, son tri et la rédaction du ticket.
-- [ ] 51.3 Transformer la révision express en entraînement ciblé et améliorer la reprise des quiz.
-- [ ] 51.4 Vérifier les usages et lancer les contrôles complets avant fusion.
+- [x] 51.3 Transformer la révision express en entraînement ciblé et améliorer la reprise des quiz.
+  Fait : fiches repliables et imprimables, tirages mélangés ou par groupe de jours, retour vers la fiche du cours, brouillon des quiz fixes et nouvel essai sur les erreurs après correction.
+- [ ] 51.4 Bâtir un plan d’étude court pour chaque séance et un parcours d’approfondissement pour le stage.
+- [ ] 51.5 Créer une permanence simulée avec prise d’appel, décision et transmission sur plusieurs dossiers.
+- [ ] 51.6 Vérifier le parcours de bout en bout, les contrôles complets et la publication.
 
-Reste : révision, puis contrôles et fusion.
+Reste : plan d’étude, permanence, puis contrôles et fusion.

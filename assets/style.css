@@ -431,8 +431,38 @@ h2 .duree { margin-left: var(--s2); vertical-align: 0.3em; }
 .memo-carte p { margin: 0 0 var(--s3); font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); }
 .memo-carte .label { margin-bottom: 6px; }
 .memo-carte .btn { width: 100%; }
-.revision-fiche { margin-block: var(--s3); }
-.revision-fiche h3 { margin-top: 0; }
+.revision-fiche { margin-block: var(--s2); padding: 0 var(--s4); }
+.revision-fiche summary {
+  display: list-item;
+  align-content: center;
+  min-height: 44px;
+  font: 600 1rem var(--font-ui);
+}
+.revision-memo { padding-block: var(--s3); }
+.revision-memo > :last-child { margin-bottom: 0; }
+.revision-commandes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+  font: 600 0.9375rem var(--font-ui);
+}
+.revision-commandes select {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+@media (min-width: 38rem) {
+  .revision-commandes { grid-template-columns: minmax(0, 1fr) auto; }
+  .revision-commandes label { grid-column: 1 / -1; }
+}
+.quiz-tete h3 { scroll-margin-top: 5rem; }
 .tk-bilan { font-family: var(--font-code); font-size: 0.875rem; }
 .tk-appel { font-style: italic; font-size: 1.0625rem; }
 .tk-form fieldset { min-width: 0; margin: 0; padding: var(--s3) 0 var(--s2); border: 0; border-top: 1px solid var(--line); }
