@@ -1,6 +1,1161 @@
 /* Parcours d'apprentissage — fichier GÉNÉRÉ par outils/cours.mjs depuis les pages et outils/cours-manifeste.mjs (ne pas modifier à la main). */
 window.IT_COURS = [
  {
+  "id": "sauvegarde-restauration",
+  "page": "modules/sauvegarde-restauration.html",
+  "titre": "Sauvegarde et restauration",
+  "quiz": "module-sauvegarde-restauration",
+  "chapitres": [
+   {
+    "id": "emplacements",
+    "section": "emplacements",
+    "titre": "Retrouver où sont les données",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Demande le **chemin ou le lien exact**, le compte utilisé et l’heure du dernier état correct. Vérifie si l’utilisateur a ouvert un dossier local, un emplacement OneDrive ou un partage réseau. Deux dossiers appelés « Documents » peuvent renvoyer à deux emplacements différents."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Emplacement",
+         "Où chercher"
+        ],
+        "lignes": [
+         [
+          "Profil local",
+          "Vérifie les dossiers concernés sur le poste, y compris les Téléchargements et les fichiers enregistrés ailleurs. Si un fichier est supprimé, regarde la corbeille de Windows et cherche une copie dans la sauvegarde disponible."
+         ],
+         [
+          "OneDrive",
+          "Si la sauvegarde des dossiers est activée, Bureau, Documents ou Images peuvent se trouver dans OneDrive. Ouvre le bon compte sur le web pour voir ce qui est arrivé au serveur. Un nuage bleu signale un fichier disponible en ligne uniquement."
+         ],
+         [
+          "Partage réseau",
+          "Relève le chemin partagé, par exemple `\\\\serveur-test\\dossier`. Vérifie les versions précédentes uniquement si le serveur les expose. Si nécessaire, transmets le chemin, l’heure et le fichier demandé à l’équipe qui gère le partage."
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "sauvegarde-restauration#emplacements:1",
+      "type": "ligne",
+      "carte": 1,
+      "entetes": [
+       "Emplacement",
+       "Où chercher"
+      ],
+      "lignes": [
+       [
+        "Profil local",
+        "Vérifie les dossiers concernés sur le poste, y compris les Téléchargements et les fichiers enregistrés ailleurs. Si un fichier est supprimé, regarde la corbeille de Windows et cherche une copie dans la sauvegarde disponible."
+       ],
+       [
+        "OneDrive",
+        "Si la sauvegarde des dossiers est activée, Bureau, Documents ou Images peuvent se trouver dans OneDrive. Ouvre le bon compte sur le web pour voir ce qui est arrivé au serveur. Un nuage bleu signale un fichier disponible en ligne uniquement."
+       ],
+       [
+        "Partage réseau",
+        "Relève le chemin partagé, par exemple `\\\\serveur-test\\dossier`. Vérifie les versions précédentes uniquement si le serveur les expose. Si nécessaire, transmets le chemin, l’heure et le fichier demandé à l’équipe qui gère le partage."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft : Dossiers sauvegardés avec OneDrive · Icônes et états de OneDrive · Versions précédentes sur un partage Windows · Récupérer des fichiers supprimés de OneDrive."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "onedrive",
+    "section": "onedrive",
+    "titre": "OneDrive : fichier écrasé ou supprimé",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Si l’élément se trouvait dans OneDrive, ouvre sa **Corbeille** sur le web, retrouve l’élément puis choisis **Restaurer**. Un fichier en ligne uniquement supprimé depuis le cloud peut être absent de la corbeille de Windows. Si c’est un fichier partagé par quelqu’un d’autre, identifie son emplacement et son propriétaire avant d’escalader."
+       }
+      ]
+     },
+     {
+      "k": "o1",
+      "parts": [
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "Dans OneDrive sur le web, sélectionne le fichier puis ouvre **Historique des versions**.",
+         "Repère la version d’après l’heure et le contenu attendu. Dans un cas réel, préserve d’abord l’état courant si une modification récente doit être conservée.",
+         "Dans le menu de la version voulue, choisis **Restaurer**. Elle devient la version courante. Microsoft indique que l’ancienne version courante reste dans l’historique. Rouvre le fichier et contrôle son contenu."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "La présence et la durée de conservation des versions et des éléments supprimés dépendent du compte et des paramètres. Vérifie ce qui est disponible dans le bon espace avant d’annoncer une récupération. Sur un poste avec des modifications encore en attente, préserve ces données avant de relancer une synchronisation."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "sauvegarde-restauration#onedrive:1",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "Dans OneDrive sur le web, sélectionne le fichier puis ouvre **Historique des versions**.",
+       "Repère la version d’après l’heure et le contenu attendu. Dans un cas réel, préserve d’abord l’état courant si une modification récente doit être conservée.",
+       "Dans le menu de la version voulue, choisis **Restaurer**. Elle devient la version courante. Microsoft indique que l’ancienne version courante reste dans l’historique. Rouvre le fichier et contrôle son contenu."
+      ]
+     },
+     {
+      "k": "sauvegarde-restauration#onedrive:2",
+      "type": "trou",
+      "carte": 0,
+      "t": "Si l’élément se trouvait dans OneDrive, ouvre sa Corbeille sur le web, retrouve l’élément puis choisis Restaurer. Un fichier en ligne uniquement supprimé depuis le cloud peut être absent de la corbeille de Windows. Si c’est un fichier partagé par quelqu’un d’autre, identifie son emplacement et son propriétaire avant d’escalader.",
+      "terme": "Corbeille",
+      "leurres": [
+       "Historique des versions",
+       "Corbeille du poste"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft : Restaurer une version précédente · Récupérer des fichiers supprimés de OneDrive · Icônes et états de OneDrive."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "historique-fichiers",
+    "section": "historique-fichiers",
+    "titre": "L'Historique des fichiers sous Windows",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Quand il est activé, l’**Historique des fichiers** enregistre des versions de fichiers et dossiers couverts sur un lecteur externe ou un emplacement réseau. Vérifie que le dossier était couvert, que la sauvegarde existait avant l’incident et que sa destination est disponible."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Dans l’Explorateur, remonte au dossier d’origine. Pour un fichier supprimé, sélectionne son **dossier parent**, puis ouvre **Restaurer les versions précédentes**. Choisis une version qui précède l’incident. Pour contrôler le contenu, développe **Ouvrir** puis choisis **Ouvrir dans l’historique des fichiers**. Pour préserver l’état actuel, développe **Restaurer** et choisis **Restaurer sur…** : **Restaurer** seul remplace définitivement la version actuelle. Si l’interface du poste affiche un autre libellé, c’est à vérifier sur place."
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Si le fichier était sur un partage, sa liste de versions dépend du serveur et de la configuration du partage. Transmets au responsable de la sauvegarde si la version recherchée n’est pas exposée."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "sauvegarde-restauration#historique-fichiers:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Dans l’Explorateur, remonte au dossier d’origine. Pour un fichier supprimé, sélectionne son dossier parent, puis ouvre Restaurer les versions précédentes. Choisis une version qui précède l’incident. Pour contrôler le contenu, développe Ouvrir puis choisis Ouvrir dans l’historique des fichiers. Pour préserver l’état actuel, développe Restaurer et choisis Restaurer sur… : Restaurer seul remplace définitivement la version actuelle. Si l’interface du poste affiche un autre libellé, c’est à vérifier sur place.",
+      "terme": "dossier parent",
+      "leurres": [
+       "disque système",
+       "dossier Téléchargements"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft : Historique des fichiers de Windows · Versions précédentes sur un partage Windows."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "avant-intervention",
+    "section": "avant-intervention",
+    "titre": "Sauvegarder avant d'intervenir",
+    "cartes": [
+     {
+      "k": "o1",
+      "parts": [
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Quoi ?** Avec l’utilisateur, recense les fichiers nécessaires et les données locales que l’opération peut toucher : dossiers de travail, fichiers en attente de synchronisation, données d’une application ou archives locales.",
+         "**Où ?** Choisis un emplacement approuvé et distinct de ce qui va être modifié. Note le périmètre, la destination et l’heure dans le ticket, en respectant les règles d’accès.",
+         "**Comment vérifier ?** Contrôle que les données attendues figurent dans la copie. Restaure un échantillon dans un emplacement autorisé, vérifie qu’il s’ouvre et que son contenu correspond. Escalade si une donnée indispensable reste sans copie récupérable."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Comme repère de stratégie, Microsoft documente la stratégie **3-2-1-1-0** : trois copies au total (la production et au moins deux sauvegardes), des sauvegardes réparties sur deux types de stockage, au moins une sauvegarde hors site, au moins une isolée ou immuable, et zéro erreur de restauration grâce à des tests réguliers. En support, vérifie surtout quel point de restauration est récupérable et qui peut l’utiliser."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "sauvegarde-restauration#avant-intervention:1",
+      "type": "ordre",
+      "carte": 0,
+      "items": [
+       "**Quoi ?** Avec l’utilisateur, recense les fichiers nécessaires et les données locales que l’opération peut toucher : dossiers de travail, fichiers en attente de synchronisation, données d’une application ou archives locales.",
+       "**Où ?** Choisis un emplacement approuvé et distinct de ce qui va être modifié. Note le périmètre, la destination et l’heure dans le ticket, en respectant les règles d’accès.",
+       "**Comment vérifier ?** Contrôle que les données attendues figurent dans la copie. Restaure un échantillon dans un emplacement autorisé, vérifie qu’il s’ouvre et que son contenu correspond. Escalade si une donnée indispensable reste sans copie récupérable."
+      ]
+     },
+     {
+      "k": "sauvegarde-restauration#avant-intervention:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Comme repère de stratégie, Microsoft documente la stratégie 3-2-1-1-0 : trois copies au total (la production et au moins deux sauvegardes), des sauvegardes réparties sur deux types de stockage, au moins une sauvegarde hors site, au moins une isolée ou immuable, et zéro erreur de restauration grâce à des tests réguliers. En support, vérifie surtout quel point de restauration est récupérable et qui peut l’utiliser.",
+      "terme": "3-2-1-1-0",
+      "leurres": [
+       "1-1-1",
+       "2-2-2-0"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft : Dossiers sauvegardés avec OneDrive · Stratégie Azure Backup et vérification d’une restauration."
+    ],
+    "umons": [],
+    "n": 4
+   }
+  ]
+ },
+ {
+  "id": "securite-poste",
+  "page": "modules/securite-poste.html",
+  "titre": "Sécurité du poste",
+  "quiz": "module-securite-poste",
+  "chapitres": [
+   {
+    "id": "hameconnage",
+    "section": "hameconnage",
+    "titre": "Reconnaître un hameçonnage",
+    "cartes": [
+     {
+      "k": "p1+l1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un message d'hameçonnage (phishing) cherche à faire cliquer, saisir un mot de passe ou ouvrir une pièce jointe. Microsoft liste des signes qui doivent alerter :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "un **lien** dont l'adresse réelle ne correspond pas au texte affiché, ou qui mène vers un site sans rapport avec l'expéditeur (survole le lien sans cliquer) ;",
+         "une **demande d'informations personnelles** ou financières : les communications officielles n'en demandent généralement pas par courriel ;",
+         "une **adresse d'expéditeur** presque juste (chiffres ajoutés, lettres changées), ou qui ne correspond pas à la signature ;",
+         "un message **inattendu**, venant de quelqu'un avec qui on échange rarement ;",
+         "une demande d'**activer des macros**, de modifier des réglages de sécurité ou d'installer une application ;",
+         "des **fautes**, de nombreux destinataires pris au hasard, une formule d'appel qui ne te nomme pas correctement ;",
+         "une page de connexion **presque familière** (logo ancien, faute, informations demandées en plus)."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Le bon réflexe, en cas de doute : **vérifier par un canal connu** (le numéro habituel, pas celui du message) et **signaler**. Microsoft demande aux organisations d'apprendre aux employés à signaler la menace tout de suite à l'équipe de sécurité. Au service desk, si l'utilisateur a déjà cliqué ou saisi son mot de passe, ce n'est plus un simple message douteux : c'est un incident de sécurité (§4)."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Ne transfère pas le message suspect à tes collègues « pour avis » et ne clique pas sur le lien pour « voir » : suis le canal de signalement de la DSI."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "securite-poste#hameconnage:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Le bon réflexe, en cas de doute : vérifier par un canal connu (le numéro habituel, pas celui du message) et signaler. Microsoft demande aux organisations d'apprendre aux employés à signaler la menace tout de suite à l'équipe de sécurité. Au service desk, si l'utilisateur a déjà cliqué ou saisi son mot de passe, ce n'est plus un simple message douteux : c'est un incident de sécurité (§4).",
+      "terme": "vérifier par un canal connu",
+      "leurres": [
+       "répondre au message",
+       "cliquer pour vérifier"
+      ]
+     },
+     {
+      "k": "securite-poste#hameconnage:2",
+      "type": "trou",
+      "carte": 0,
+      "t": "une demande d'activer des macros, de modifier des réglages de sécurité ou d'installer une application ;",
+      "terme": "activer des macros",
+      "leurres": [
+       "lire le message",
+       "fermer la fenêtre"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : How to protect against phishing attacks (signes d'un hameçonnage, signalement à l'équipe des opérations de sécurité, vérification par des canaux connus)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "defender",
+    "section": "defender",
+    "titre": "Microsoft Defender et Sécurité Windows",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "L'application **Sécurité Windows** regroupe Microsoft Defender Antivirus, le pare-feu Windows et Smart App Control, qui assurent une protection en temps réel. Ce que tu dois savoir y lire :"
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Protection contre les virus et les menaces** : l'état de l'antivirus et l'**Analyse rapide**, que Microsoft conseille de lancer tout de suite si l'on soupçonne un programme malveillant.",
+         "**Historique de la protection** : les actions de Defender (menaces bloquées, mises en quarantaine, applications indésirables retirées, services importants désactivés). Il ne garde les événements que **deux semaines**."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Un élément **mis en quarantaine** est bloqué mais pas encore supprimé ; il ne devrait plus présenter de risque. Deux actions sont possibles : **Supprimer**, ou **Restaurer** (le fichier revient, Defender le détecte de nouveau et crée un nouvel élément « Menace trouvée - action nécessaire »). Pour une menace qui attend une décision, **Autoriser sur l'appareil** laisse passer le fichier : Microsoft prévient que, s'il s'agissait bien d'une menace, les données et l'appareil sont alors exposés, et que **dans le doute, il vaut mieux la quarantaine**."
+       }
+      ]
+     },
+     {
+      "k": "p3+t1",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "`Get-MpComputerStatus` affiche l'état de l'antivirus. Les lignes utiles au support :"
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Propriété",
+         "Ce qu'elle dit"
+        ],
+        "lignes": [
+         [
+          "`AMRunningMode`",
+          "**Normal** : Defender est l'antivirus actif. **Passive mode** : il tourne, mais un autre produit est l'antivirus principal (cas des postes inscrits à Defender for Endpoint)."
+         ],
+         [
+          "`AntivirusEnabled`, `RealTimeProtectionEnabled`",
+          "Antivirus et protection en temps réel activés (`True`) ou non."
+         ],
+         [
+          "`AntivirusSignatureLastUpdated`",
+          "Date de la dernière mise à jour des définitions."
+         ],
+         [
+          "`QuickScanEndTime`",
+          "Fin de la dernière analyse rapide."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p4",
+      "parts": [
+       {
+        "k": "p4",
+        "genre": "texte",
+        "t": "Sur les postes gérés, la **protection contre les falsifications** (tamper protection) empêche de modifier ces réglages : la protection en temps réel, la protection cloud et les mises à jour de sécurité restent actives. Au service desk, on **ne désactive pas l'antivirus** pour « faire passer » une installation : on escalade."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "securite-poste#defender:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Historique de la protection : les actions de Defender (menaces bloquées, mises en quarantaine, applications indésirables retirées, services importants désactivés). Il ne garde les événements que deux semaines.",
+      "terme": "Historique de la protection",
+      "leurres": [
+       "Pare-feu et protection du réseau",
+       "Contrôle des applications"
+      ]
+     },
+     {
+      "k": "securite-poste#defender:2",
+      "type": "paires",
+      "carte": 3,
+      "entetes": [
+       "Propriété",
+       "Ce qu'elle dit"
+      ],
+      "lignes": [
+       [
+        "`AMRunningMode`",
+        "**Normal** : Defender est l'antivirus actif. **Passive mode** : il tourne, mais un autre produit est l'antivirus principal (cas des postes inscrits à Defender for Endpoint)."
+       ],
+       [
+        "`AntivirusEnabled`, `RealTimeProtectionEnabled`",
+        "Antivirus et protection en temps réel activés (`True`) ou non."
+       ],
+       [
+        "`AntivirusSignatureLastUpdated`",
+        "Date de la dernière mise à jour des définitions."
+       ],
+       [
+        "`QuickScanEndTime`",
+        "Fin de la dernière analyse rapide."
+       ]
+      ]
+     },
+     {
+      "k": "securite-poste#defender:3",
+      "type": "trou",
+      "carte": 2,
+      "t": "Un élément mis en quarantaine est bloqué mais pas encore supprimé ; il ne devrait plus présenter de risque. Deux actions sont possibles : Supprimer, ou Restaurer (le fichier revient, Defender le détecte de nouveau et crée un nouvel élément « Menace trouvée - action nécessaire »). Pour une menace qui attend une décision, Autoriser sur l'appareil laisse passer le fichier : Microsoft prévient que, s'il s'agissait bien d'une menace, les données et l'appareil sont alors exposés, et que dans le doute, il vaut mieux la quarantaine.",
+      "terme": "mis en quarantaine",
+      "leurres": [
+       "supprimé définitivement",
+       "autorisé"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Rester protégé avec Sécurité Windows (analyse rapide), Historique de la protection (deux semaines, quarantaine, Autoriser sur l'appareil) ; Microsoft Learn : Get-MpComputerStatus, Microsoft Defender Antivirus in Windows (`AMRunningMode`), Tamper protection."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "mises-a-jour",
+    "section": "mises-a-jour",
+    "titre": "Mises à jour et redémarrages",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Pour installer les mises à jour (Windows 11) : **Démarrer → Paramètres → Windows Update → Rechercher des mises à jour Windows**, puis **Télécharger & installer** si des mises à jour sont proposées ; **redémarrer** quand Windows le demande, pour appliquer les mises à jour. Tant qu'un poste n'a pas redémarré, les mises à jour qui demandent un redémarrage ne sont pas appliquées : un poste qui « n'a pas redémarré depuis des semaines » se vérifie dans Windows Update."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Windows 10 n'est plus pris en charge depuis le **14 octobre 2025** : Microsoft ne fournit plus de mises à jour gratuites par Windows Update. Un poste encore sous Windows 10 se signale selon la procédure (remplacement, mise à niveau ou programme de mises à jour étendues : à vérifier sur place)."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Avec l'utilisateur : propose un créneau (pause de midi, fin de journée) plutôt qu'un redémarrage immédiat, et note dans le ticket si le poste a été redémarré et quelle mise à jour restait en attente."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "securite-poste#mises-a-jour:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Windows 10 n'est plus pris en charge depuis le 14 octobre 2025 : Microsoft ne fournit plus de mises à jour gratuites par Windows Update. Un poste encore sous Windows 10 se signale selon la procédure (remplacement, mise à niveau ou programme de mises à jour étendues : à vérifier sur place).",
+      "terme": "14 octobre 2025",
+      "leurres": [
+       "1er janvier 2024",
+       "31 décembre 2026"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Installer les mises à jour Windows (chemin, redémarrage, fin de prise en charge de Windows 10 le 14 octobre 2025)."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "compromis",
+    "section": "compromis",
+    "titre": "Compte compromis : dans quel ordre",
+    "cartes": [
+     {
+      "k": "p1+l1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Microsoft liste les signes qui doivent faire penser qu'un compte de messagerie Microsoft 365 est compromis :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "la boîte est **bloquée à l'envoi** ; des messages ont disparu ou ont été supprimés ;",
+         "des **règles de boîte de réception** suspectes : transfert automatique vers des adresses inconnues, déplacement vers Notes, Courrier indésirable ou Flux RSS ;",
+         "des messages suspects dans **Éléments envoyés** ou **Éléments supprimés** ;",
+         "des **changements de mot de passe** fréquents ou des **verrouillages** inexpliqués ; un **transfert externe** récemment ajouté ; une signature de message suspecte (fausse signature bancaire, par exemple)."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "o1",
+      "parts": [
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Prendre au sérieux** : l'utilisateur a saisi son mot de passe sur une page douteuse, ou un signe ci-dessus apparaît.",
+         "**Signaler tout de suite** selon la procédure de sécurité, en priorité haute ; ne pas attendre la fin de l'appel pour prévenir.",
+         "**Noter les faits** dans le ticket : heure du clic, message reçu (sans le transférer), ce que l'utilisateur a saisi, symptômes.",
+         "**Suivre la procédure** pour le mot de passe : il est changé selon la procédure de la DSI, et le nouveau est transmis par un canal sûr, jamais par courriel (l'attaquant a peut-être accès à la boîte).",
+         "**Ne rien effacer** : messages, règles et journaux sont des indices pour l'équipe de sécurité."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "La reprise du compte est un travail d'administrateur : Microsoft recommande de **désactiver le compte** pendant l'enquête ou, à défaut, de **réinitialiser le mot de passe**, sans jamais envoyer le nouveau mot de passe par courriel (l'attaquant lit peut-être la boîte), puis de nettoyer règles, transferts et mots de passe d'application. Ta part, au service desk :"
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "securite-poste#compromis:1",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "**Prendre au sérieux** : l'utilisateur a saisi son mot de passe sur une page douteuse, ou un signe ci-dessus apparaît.",
+       "**Signaler tout de suite** selon la procédure de sécurité, en priorité haute ; ne pas attendre la fin de l'appel pour prévenir.",
+       "**Noter les faits** dans le ticket : heure du clic, message reçu (sans le transférer), ce que l'utilisateur a saisi, symptômes.",
+       "**Suivre la procédure** pour le mot de passe : il est changé selon la procédure de la DSI, et le nouveau est transmis par un canal sûr, jamais par courriel (l'attaquant a peut-être accès à la boîte).",
+       "**Ne rien effacer** : messages, règles et journaux sont des indices pour l'équipe de sécurité."
+      ]
+     },
+     {
+      "k": "securite-poste#compromis:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Ne rien effacer : messages, règles et journaux sont des indices pour l'équipe de sécurité.",
+      "terme": "Ne rien effacer",
+      "leurres": [
+       "Tout supprimer",
+       "Vider la corbeille"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Responding to a compromised email account (signes, désactivation du compte, réinitialisation du mot de passe, « ne pas envoyer le nouveau mot de passe par courriel »). Réflexes de la prépa : jour 8, incident de sécurité."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "usb",
+    "section": "usb",
+    "titre": "Clé USB inconnue",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Une clé USB peut transporter un programme malveillant qui infecte l'ordinateur sur lequel on la branche ; elle se perd et se vole aussi très facilement. La CISA (agence américaine de cybersécurité) est claire :"
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**ne pas brancher une clé inconnue** sur son ordinateur ;",
+         "une clé **trouvée** se remet aux personnes désignées (service de sécurité du lieu, service informatique), sans la brancher pour voir son contenu ou retrouver son propriétaire ;",
+         "**l'exécution automatique** (AutoRun) des supports amovibles doit être désactivée, pour qu'un code malveillant ne s'ouvre pas tout seul."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "securite-poste#usb:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "l'exécution automatique (AutoRun) des supports amovibles doit être désactivée, pour qu'un code malveillant ne s'ouvre pas tout seul.",
+      "terme": "l'exécution automatique",
+      "leurres": [
+       "la mise en veille",
+       "le pare-feu"
+      ]
+     }
+    ],
+    "source": [
+     "CISA : Using Caution with USB Drives (page archivée, publiée le 1er février 2021)."
+    ],
+    "umons": [],
+    "n": 5
+   },
+   {
+    "id": "verrouillage",
+    "section": "verrouillage",
+    "titre": "Données du poste et verrouillage",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un poste ouvert sans surveillance donne accès à la messagerie, aux partages et aux applications de son utilisateur. Le raccourci Windows + L **verrouille le PC** immédiatement. Au service desk, montre l'exemple : verrouille ton poste dès que tu le quittes, et ne laisse pas ouvert celui d'un utilisateur après une intervention sur place."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Les sorties de commandes, captures et journaux contiennent des identifiants et des informations réseau : on ne les copie que dans le ticket. La classification des données de l'université (ce qui est sensible, où on a le droit de le stocker) est à vérifier sur place."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "securite-poste#verrouillage:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Un poste ouvert sans surveillance donne accès à la messagerie, aux partages et aux applications de son utilisateur. Le raccourci Windows + L verrouille le PC immédiatement. Au service desk, montre l'exemple : verrouille ton poste dès que tu le quittes, et ne laisse pas ouvert celui d'un utilisateur après une intervention sur place.",
+      "terme": "sans surveillance",
+      "leurres": [
+       "éteint",
+       "en veille prolongée"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Keyboard shortcuts in Windows (Windows + L : verrouiller le PC)."
+    ],
+    "umons": [],
+    "n": 6
+   }
+  ]
+ },
+ {
+  "id": "deploiement-postes",
+  "page": "modules/deploiement-postes.html",
+  "titre": "Déploiement et gestion des postes",
+  "quiz": "module-deploiement-postes",
+  "chapitres": [
+   {
+    "id": "cycle",
+    "section": "cycle",
+    "titre": "Le cycle de vie d'un poste",
+    "cartes": [
+     {
+      "k": "p1+o1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un poste passe par des étapes qui se retrouvent dans toutes les organisations ; les outils et les responsables changent, pas la logique :"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Réception** : contrôle du colis et du bon de livraison, relevé du numéro de série (jour 9).",
+         "**Inventaire** : étiquette, enregistrement (numéro d'inventaire, série, modèle, lieu, état).",
+         "**Préparation** : installation ou transformation de Windows, nom, jonction, logiciels, mises à jour, chiffrement (jour 9).",
+         "**Remise** à l'utilisateur, avec un test de ses usages et la mise à jour de l'inventaire.",
+         "**Vie du poste** : mises à jour, dépannages, changements d'utilisateur.",
+         "**Retrait** : sauvegarde des données utiles, effacement, sortie d'inventaire, recyclage ou réemploi (§6)."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Microsoft présente Windows Autopilot comme une façon de simplifier ce cycle « du premier déploiement à la fin de vie » : il sert aussi à **réinitialiser, réaffecter et récupérer** des appareils."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "deploiement-postes#cycle:1",
+      "type": "ordre",
+      "carte": 0,
+      "items": [
+       "**Réception** : contrôle du colis et du bon de livraison, relevé du numéro de série (jour 9).",
+       "**Inventaire** : étiquette, enregistrement (numéro d'inventaire, série, modèle, lieu, état).",
+       "**Préparation** : installation ou transformation de Windows, nom, jonction, logiciels, mises à jour, chiffrement (jour 9).",
+       "**Remise** à l'utilisateur, avec un test de ses usages et la mise à jour de l'inventaire.",
+       "**Vie du poste** : mises à jour, dépannages, changements d'utilisateur.",
+       "**Retrait** : sauvegarde des données utiles, effacement, sortie d'inventaire, recyclage ou réemploi (§6)."
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Overview of Windows Autopilot (cycle de vie, réinitialiser, réaffecter, récupérer)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "methodes",
+    "section": "methodes",
+    "titre": "Les méthodes de déploiement",
+    "cartes": [
+     {
+      "k": "p1+t1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Microsoft range les façons de déployer Windows en trois familles, et recommande les méthodes **modernes** sauf besoin particulier :"
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Famille",
+         "Scénarios",
+         "En une phrase"
+        ],
+        "lignes": [
+         [
+          "Moderne",
+          "Windows Autopilot ; mise à niveau sur place",
+          "Autopilot personnalise la première mise en route (OOBE) et livre un poste déjà configuré ; la mise à niveau sur place change de version en gardant applications et réglages (retour arrière dans `Windows.old`)."
+         ],
+         [
+          "Dynamique",
+          "Activation par abonnement ; Microsoft Entra ID et MDM ; packages d'approvisionnement",
+          "On configure le poste existant (passage de Pro à Entreprise, jonction et configuration automatiques, package appliqué) sans le réinstaller."
+         ],
+         [
+          "Traditionnelle",
+          "Installation sur poste vierge (bare metal) ; actualisation (refresh) ; remplacement (replace)",
+          "On applique une **image** : sur un poste neuf ou effacé ; en sauvegardant l'état de l'utilisateur, en effaçant puis en le restaurant (« effacer et recharger ») ; ou en transférant cet état vers un nouveau poste."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "La différence de fond : la méthode traditionnelle construit et entretient des **images** de référence, alors qu'Autopilot part de la version de Windows **installée par le constructeur** et la transforme en poste d'entreprise (réglages et stratégies, applications, changement d'édition), sans réimager."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "deploiement-postes#methodes:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Famille",
+       "Scénarios"
+      ],
+      "lignes": [
+       [
+        "Moderne",
+        "Windows Autopilot ; mise à niveau sur place"
+       ],
+       [
+        "Dynamique",
+        "Activation par abonnement ; Microsoft Entra ID et MDM ; packages d'approvisionnement"
+       ],
+       [
+        "Traditionnelle",
+        "Installation sur poste vierge (bare metal) ; actualisation (refresh) ; remplacement (replace)"
+       ]
+      ]
+     },
+     {
+      "k": "deploiement-postes#methodes:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "La différence de fond : la méthode traditionnelle construit et entretient des images de référence, alors qu'Autopilot part de la version de Windows installée par le constructeur et la transforme en poste d'entreprise (réglages et stratégies, applications, changement d'édition), sans réimager.",
+      "terme": "images",
+      "leurres": [
+       "licences",
+       "tickets"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Windows deployment scenarios (moderne, dynamique, traditionnel) ; Overview of Windows Autopilot (version du constructeur, pas d'image à maintenir)."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "autopilot-intune",
+    "section": "autopilot-intune",
+    "titre": "Windows Autopilot et Microsoft Intune",
+    "cartes": [
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Microsoft Intune** est un service de gestion des appareils dans le cloud : il inscrit, configure, sécurise et met à jour les appareils, déploie et protège les applications, et contrôle quels utilisateurs et appareils accèdent aux ressources. En gestion des appareils (MDM), le poste est inscrit par l'utilisateur via le **Portail d'entreprise** ou automatiquement via Autopilot, et Intune gère alors tout l'appareil.",
+         "**Windows Autopilot** : selon Microsoft, la seule intervention demandée à l'utilisateur est de se connecter à un réseau et de vérifier ses identifiants ; tout le reste est automatisé (jonction, stratégies, applications).",
+         "**Réinitialisation à distance** (Wipe dans Intune, « Effacer » en français) : remet l'appareil aux paramètres d'usine en supprimant toutes les données personnelles et professionnelles, applications et configurations ; on l'utilise pour un appareil retiré, réaffecté, à réinitialiser pour un dépannage, ou perdu ou volé."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Une réinitialisation efface tout : le service desk ne la lance pas sans procédure, sans ticket et sans s'être assuré que les données utiles sont sauvegardées."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "deploiement-postes#autopilot-intune:1",
+      "type": "notion",
+      "carte": 0,
+      "items": [
+       [
+        "Microsoft Intune",
+        "est un service de gestion des appareils dans le cloud : il inscrit, configure, sécurise et met à jour les appareils, déploie et protège les applications, et contrôle quels utilisateurs et appareils accèdent aux ressources. En gestion des appareils (MDM), le poste est inscrit par l'utilisateur via le **Portail d'entreprise** ou automatiquement via Autopilot, et Intune gère alors tout l'appareil."
+       ],
+       [
+        "Windows Autopilot",
+        "selon Microsoft, la seule intervention demandée à l'utilisateur est de se connecter à un réseau et de vérifier ses identifiants ; tout le reste est automatisé (jonction, stratégies, applications)."
+       ],
+       [
+        "Réinitialisation à distance",
+        "(Wipe dans Intune, « Effacer » en français) : remet l'appareil aux paramètres d'usine en supprimant toutes les données personnelles et professionnelles, applications et configurations ; on l'utilise pour un appareil retiré, réaffecté, à réinitialiser pour un dépannage, ou perdu ou volé."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : What is Microsoft Intune? (MDM, Portail d'entreprise, Autopilot) ; Overview of Windows Autopilot (réseau et identifiants, le reste automatisé) ; Wipe devices with Microsoft Intune."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "jonction",
+    "section": "jonction",
+    "titre": "Joint à quoi ? `dsregcmd /status`",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un poste peut être joint à un domaine Active Directory, à Microsoft Entra ID, ou aux deux. La commande `dsregcmd /status`, lancée avec un compte utilisateur du domaine, affiche dans sa section **Device State** trois indicateurs qui disent lequel :"
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "AzureAdJoined",
+         "EnterpriseJoined",
+         "DomainJoined",
+         "État du poste"
+        ],
+        "lignes": [
+         [
+          "YES",
+          "NO",
+          "NO",
+          "Joint à Microsoft Entra"
+         ],
+         [
+          "NO",
+          "NO",
+          "YES",
+          "Joint au domaine"
+         ],
+         [
+          "YES",
+          "NO",
+          "YES",
+          "Joint hybride (domaine et Microsoft Entra)"
+         ],
+         [
+          "NO",
+          "YES",
+          "YES",
+          "Joint au service d'inscription local (DRS)"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "L'état **inscrit à Microsoft Entra** (Workplace Joined), celui d'un compte professionnel ajouté sur un appareil, apparaît dans la section **User State** (`WorkplaceJoined : YES`)."
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Côté interface : **Paramètres → Comptes → Accès Professionnel ou Scolaire** liste les comptes professionnels connectés. Le bouton **Déconnecter** retire la jonction ou l'inscription : sur un poste joint à Microsoft Entra, on ne peut ensuite plus ouvrir de session avec un compte Microsoft Entra (il faut un compte administrateur local) ; sur un appareil inscrit, l'inscription à Microsoft Entra est supprimée. C'est une action à ne faire que dans le cadre d'une procédure."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "deploiement-postes#jonction:1",
+      "type": "ligne",
+      "carte": 1,
+      "entetes": [
+       "État du poste",
+       "AzureAdJoined"
+      ],
+      "lignes": [
+       [
+        "Joint à Microsoft Entra",
+        "YES"
+       ],
+       [
+        "Joint au domaine",
+        "NO"
+       ],
+       [
+        "Joint hybride (domaine et Microsoft Entra)",
+        "YES"
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Troubleshoot devices by using the dsregcmd command (tableau des états, section User State), Microsoft Entra device management FAQ (Déconnecter : jonction et inscription) ; Microsoft Support : Ajouter votre compte professionnel ou scolaire à un appareil Windows (Comptes → Accès Professionnel ou Scolaire, Déconnecter)."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "inventaire",
+    "section": "inventaire",
+    "titre": "Nommer et inventorier",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un inventaire n'est utile que s'il est juste. Pour chaque poste : numéro d'inventaire, **numéro de série**, fabricant et modèle, nom du poste, lieu, utilisateur, état (en stock, en service, en réparation, retiré). Le numéro de série et le modèle se lisent sur le poste lui-même, sans ouvrir le boîtier :"
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Le **nom du poste** suit la nomenclature de l'organisation (souvent lieu ou service, puis un numéro) : c'est lui qu'on retrouve dans l'annuaire, l'inventaire et les tickets. Un poste renommé ou déplacé sans mise à jour de l'inventaire devient introuvable."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "deploiement-postes#inventaire:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Un inventaire n'est utile que s'il est juste. Pour chaque poste : numéro d'inventaire, numéro de série, fabricant et modèle, nom du poste, lieu, utilisateur, état (en stock, en service, en réparation, retiré). Le numéro de série et le modèle se lisent sur le poste lui-même, sans ouvrir le boîtier :",
+      "terme": "numéro de série",
+      "leurres": [
+       "mot de passe",
+       "adresse IP"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Get-CimInstance ; classes Win32_BIOS (`SerialNumber`) et Win32_ComputerSystem (`Manufacturer`, `Model`). Identifier un poste : module Matériel et PC, §1."
+    ],
+    "umons": [],
+    "n": 5
+   },
+   {
+    "id": "retrait",
+    "section": "retrait",
+    "titre": "Retrait et effacement",
+    "cartes": [
+     {
+      "k": "p1+o1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Avant qu'un poste quitte son utilisateur (départ, remplacement, réemploi, recyclage) :"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Sauvegarder** ce qui doit l'être, et vérifier qu'un échantillon se restaure (module Sauvegarde et restauration).",
+         "**Effacer** selon la procédure : réinitialisation gérée (Intune), réinstallation, ou effacement du support.",
+         "**Mettre à jour** l'inventaire et l'annuaire (objet ordinateur) ; après une réinitialisation gérée, Microsoft indique qu'on peut aussi retirer l'appareil de Windows Autopilot et de Microsoft Entra ID pour le détacher complètement de l'organisation ; puis clôturer le ticket."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Pour l'effacement des supports, la référence est le guide du NIST sur l'assainissement des supports (SP 800-88, révision 2 de septembre 2025) : **assainir** un support, c'est rendre l'accès aux données infaisable pour un niveau d'effort donné, et la technique se choisit selon la **sensibilité** des informations. Supprimer des fichiers ou vider la corbeille ne suffit pas."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "deploiement-postes#retrait:1",
+      "type": "ordre",
+      "carte": 0,
+      "items": [
+       "**Sauvegarder** ce qui doit l'être, et vérifier qu'un échantillon se restaure (module Sauvegarde et restauration).",
+       "**Effacer** selon la procédure : réinitialisation gérée (Intune), réinstallation, ou effacement du support.",
+       "**Mettre à jour** l'inventaire et l'annuaire (objet ordinateur) ; après une réinitialisation gérée, Microsoft indique qu'on peut aussi retirer l'appareil de Windows Autopilot et de Microsoft Entra ID pour le détacher complètement de l'organisation ; puis clôturer le ticket."
+      ]
+     }
+    ],
+    "source": [
+     "NIST : SP 800-88 Rev. 2, Guidelines for Media Sanitization (septembre 2025) ; Microsoft Learn : Wipe devices with Microsoft Intune."
+    ],
+    "umons": [],
+    "n": 6
+   }
+  ]
+ },
+ {
   "id": "materiel-pc",
   "page": "modules/materiel-pc.html",
   "titre": "Matériel et PC",

@@ -7,6 +7,72 @@
 // trou (phrase copiée de la carte, un terme masqué ; leurres choisis à la main, de même nature).
 export default [
   {
+    id: "sauvegarde-restauration", page: "modules/sauvegarde-restauration.html", titre: "Sauvegarde et restauration", quiz: "module-sauvegarde-restauration",
+    chapitres: [
+      { section: "emplacements", titre: "Retrouver où sont les données", cartes: ["p1", "t1"],
+        exercices: [ { type: "ligne", carte: "t1", colonnes: [0, 1] } ] },
+      { section: "onedrive", titre: "OneDrive : fichier écrasé ou supprimé", cartes: ["p1", "o1", "c1"],
+        exercices: [
+          { type: "ordre", carte: "o1" },
+          { type: "trou", ref: "p1", terme: "Corbeille", leurres: ["Historique des versions", "Corbeille du poste"] }
+        ] },
+      { section: "historique-fichiers", titre: "L'Historique des fichiers sous Windows", cartes: ["p1", "p2", "p3"],
+        exercices: [ { type: "trou", ref: "p2", terme: "dossier parent", leurres: ["disque système", "dossier Téléchargements"] } ] },
+      { section: "avant-intervention", titre: "Sauvegarder avant d'intervenir", cartes: ["o1", "c1"],
+        exercices: [
+          { type: "ordre", carte: "o1" },
+          { type: "trou", ref: "c1", terme: "3-2-1-1-0", leurres: ["1-1-1", "2-2-2-0"] }
+        ] }
+    ]
+  },
+  {
+    id: "securite-poste", page: "modules/securite-poste.html", titre: "Sécurité du poste", quiz: "module-securite-poste",
+    chapitres: [
+      { section: "hameconnage", titre: "Reconnaître un hameçonnage", cartes: ["p1+l1", "p2", "c1"],
+        exercices: [
+          { type: "trou", ref: "p2", terme: "vérifier par un canal connu", leurres: ["répondre au message", "cliquer pour vérifier"] },
+          { type: "trou", ref: "l1.5", terme: "activer des macros", leurres: ["lire le message", "fermer la fenêtre"] }
+        ] },
+      { section: "defender", titre: "Microsoft Defender et Sécurité Windows", cartes: ["p1", "l1", "p2", "p3+t1", "p4"],
+        exercices: [
+          { type: "trou", ref: "l1.2", terme: "Historique de la protection", leurres: ["Pare-feu et protection du réseau", "Contrôle des applications"] },
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "p2", terme: "mis en quarantaine", leurres: ["supprimé définitivement", "autorisé"] }
+        ] },
+      { section: "mises-a-jour", titre: "Mises à jour et redémarrages", cartes: ["p1", "p2", "c1"],
+        exercices: [ { type: "trou", ref: "p2", terme: "14 octobre 2025", leurres: ["1er janvier 2024", "31 décembre 2026"] } ] },
+      { section: "compromis", titre: "Compte compromis : dans quel ordre", cartes: ["p1+l1", "o1", "p2"],
+        exercices: [
+          { type: "ordre", carte: "o1" },
+          { type: "trou", ref: "o1.5", terme: "Ne rien effacer", leurres: ["Tout supprimer", "Vider la corbeille"] }
+        ] },
+      { section: "usb", titre: "Clé USB inconnue", cartes: ["p1", "l1"],
+        exercices: [ { type: "trou", ref: "l1.3", terme: "l'exécution automatique", leurres: ["la mise en veille", "le pare-feu"] } ] },
+      { section: "verrouillage", titre: "Données du poste et verrouillage", cartes: ["p1", "p2"],
+        exercices: [ { type: "trou", ref: "p1", terme: "sans surveillance", leurres: ["éteint", "en veille prolongée"] } ] }
+    ]
+  },
+  {
+    id: "deploiement-postes", page: "modules/deploiement-postes.html", titre: "Déploiement et gestion des postes", quiz: "module-deploiement-postes",
+    chapitres: [
+      { section: "cycle", titre: "Le cycle de vie d'un poste", cartes: ["p1+o1", "p2"],
+        exercices: [ { type: "ordre", carte: "o1" } ] },
+      { section: "methodes", titre: "Les méthodes de déploiement", cartes: ["p1+t1", "p2"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "p2", terme: "images", leurres: ["licences", "tickets"] }
+        ] },
+      { section: "autopilot-intune", titre: "Windows Autopilot et Microsoft Intune", cartes: ["l1", "c1"],
+        exercices: [ { type: "notion", carte: "l1" } ] },
+      { section: "jonction", titre: "Joint à quoi ? `dsregcmd /status`", cartes: ["p1", "t1", "p2", "p3"],
+        exercices: [ { type: "ligne", carte: "t1", colonnes: [3, 0], lignes: [1, 2, 3] } ] },
+      { section: "inventaire", titre: "Nommer et inventorier", cartes: ["p1", "p2"],
+        exercices: [ { type: "trou", ref: "p1", terme: "numéro de série", leurres: ["mot de passe", "adresse IP"] } ] },
+      { section: "retrait", titre: "Retrait et effacement", cartes: ["p1+o1", "p2"],
+        exercices: [ { type: "ordre", carte: "o1" } ] }
+    ]
+  },
+  {
     id: "materiel-pc", page: "modules/materiel-pc.html", titre: "Matériel et PC", quiz: "module-materiel-pc",
     chapitres: [
       { section: "identifier", titre: "Identifier un poste et ses pièces", cartes: ["p1", "t1", "c1"],
