@@ -17,7 +17,7 @@ window.IT_DATA = {
       { n: 7, date: "2026-12-04", href: "stage/j7.html", court: "Microsoft 365", sujet: "messagerie et <em>Microsoft 365</em>", chapeau: "Outlook, Teams, OneDrive et MFA : les demandes les plus fréquentes du quotidien.", duree: "≈ 1 h 45", blocs: 7 },
       { n: 8, date: "2026-12-05", href: "stage/j8.html", court: "À distance", sujet: "dépannage à distance et <em>méthode</em>", chapeau: "Assistance rapide, RDP, consentement, méthode de diagnostic et incident de sécurité.", duree: "≈ 1 h 45", blocs: 7 },
       { n: 9, date: "2026-12-05", href: "stage/j9.html", court: "Matériel", sujet: "matériel et <em>PC</em>", chapeau: "BIOS/UEFI, TPM, BitLocker, déploiement, salles informatiques, colis et inventaire.", duree: "≈ 1 h 45", blocs: 6 },
-      { n: 10, date: "2026-12-06", href: "stage/j10.html", court: "Révision", sujet: "<em>révision</em> et répétition générale", chapeau: "Dix appels simulés, examen blanc, permanence simulée et check-list du premier jour.", duree: "≈ 2 h", blocs: 2 }
+      { n: 10, date: "2026-12-06", href: "stage/j10.html", court: "Révision", sujet: "<em>révision</em> et répétition générale", chapeau: "Dix appels simulés, examen blanc, permanence simulée et check-list du premier jour.", duree: "≈ 2 h", blocs: 5 }
     ]
   },
   rubriques: [

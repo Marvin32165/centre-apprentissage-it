@@ -79,7 +79,13 @@ window.IT_QUIZZES["stage-j3"] = { titre: "Quiz du jour 3", questions: [
     explication: "On cherche d'abord pour éviter les doublons et améliorer l'existant." },
   { q: "Tu as saisi un commentaire technique en commentaire public par erreur. Tu…",
     options: ["Ne dis rien", "Préviens ton responsable et corriges selon la procédure", "Ferme le ticket", "Supprimes le ticket entier"], reponse: 1,
-    explication: "On reconnaît l'erreur tout de suite, on corrige selon la procédure et on retient le réflexe de vérifier avant d'envoyer." }
+    explication: "On reconnaît l'erreur tout de suite, on corrige selon la procédure et on retient le réflexe de vérifier avant d'envoyer." },
+  { q: "Une collègue a le même problème que M. Z, dont le ticket est ouvert depuis hier. Que fais-tu ?",
+    options: ["Tu commentes le ticket existant, tu relies le ticket de la collègue au ticket principal et tu revois l'impact", "Tu fermes le ticket de M. Z et tu en ouvres un pour les deux", "Tu ne changes rien : la priorité a été fixée hier", "Tu envoies la note technique en commentaire public"], reponse: 0,
+    explication: "Pas de doublon : on commente le ticket existant et on relie les signalements. Plus de personnes touchées, c'est un impact plus grand : la priorité se revoit." },
+  { q: "Un collègue t'a dit « c'est sûrement le serveur ». Où le notes-tu ?",
+    options: ["Dans le résumé, comme cause", "En commentaire public, pour rassurer l'utilisateur", "En note interne, comme piste non vérifiée, avec sa source", "Nulle part"], reponse: 2,
+    explication: "Une hypothèse n'est pas un fait : elle va en note interne comme piste, citée avec sa source si elle est utile." }
 ] };
 
 window.IT_QUIZZES["stage-j4"] = { titre: "Quiz du jour 4", questions: [
@@ -106,7 +112,13 @@ window.IT_QUIZZES["stage-j4"] = { titre: "Quiz du jour 4", questions: [
     explication: "Le journal CBS.log est dans C:\\Windows\\Logs\\CBS ; celui de DISM est dans C:\\Windows\\Logs\\DISM." },
   { q: "En labo sur ton propre PC, pourquoi lancer sfc /verifyonly plutôt que sfc /scannow ?",
     options: ["Parce qu'il vérifie l'intégrité des fichiers système sans rien réparer", "Parce qu'il est plus rapide", "Parce qu'il répare davantage", "Parce que /scannow n'existe plus"], reponse: 0,
-    explication: "/verifyonly analyse sans modifier ; la réparation (DISM puis sfc /scannow) se fait selon la procédure, sur un poste qui en a besoin." }
+    explication: "/verifyonly analyse sans modifier ; la réparation (DISM puis sfc /scannow) se fait selon la procédure, sur un poste qui en a besoin." },
+  { q: "Le disque est à 100 % en permanence et aucune tâche évidente (mise à jour, antivirus) ne tourne. Ensuite ?",
+    options: ["Tu lances une réinitialisation du PC", "Priorité à la sauvegarde, puis escalade au N2 pour un diagnostic matériel", "Tu désactives le service Windows Update", "Tu clôtures : un disque occupé est normal"], reponse: 1,
+    explication: "Si le disque semble en cause, on sauvegarde d'abord, puis on transmet au N2 pour le diagnostic matériel, avec ce qui a été observé." },
+  { q: "Le service Windows Update est désactivé sur un poste géré dont les mises à jour échouent. Que fais-tu ?",
+    options: ["Tu le réactives et tu forces les mises à jour", "Tu supprimes l'historique des mises à jour", "Tu lances sfc /scannow tout de suite", "Tu le notes dans le ticket avec l'historique et l'espace disque, sans rien changer sans l'accord de l'équipe qui gère le parc"], reponse: 3,
+    explication: "Un service désactivé ne redémarre pas seul : c'est une piste. Dans un parc géré, on ne force rien sans l'équipe qui gère les postes." }
 ] };
 
 window.IT_QUIZZES["stage-j5"] = { titre: "Quiz du jour 5", questions: [
@@ -133,7 +145,13 @@ window.IT_QUIZZES["stage-j5"] = { titre: "Quiz du jour 5", questions: [
     explication: "Pour un service précis, on teste le port avec Test-NetConnection plutôt que de conclure d'un simple ping." },
   { q: "Plusieurs personnes d'un même bâtiment ont une adresse 169.254.x.x. Que fais-tu ?",
     options: ["Je traite chaque poste séparément", "J'escalade immédiatement au réseau : incident de masse probable", "Je leur dis d'attendre", "Je réinstalle leurs postes"], reponse: 1,
-    explication: "Plusieurs personnes touchées indiquent un problème commun (DHCP, réseau) : escalade immédiate avec le bâtiment et la prise." }
+    explication: "Plusieurs personnes touchées indiquent un problème commun (DHCP, réseau) : escalade immédiate avec le bâtiment et la prise." },
+  { q: "Deux voisins de bureau ont une adresse 169.254.x.x et un cours commence dans dix minutes. Que fais-tu ?",
+    options: ["Tu fais renouveler l'adresse à chacun, puis tu attends", "Tu réinstalles la carte réseau du premier poste", "Tu mesures le périmètre et tu escalades tout de suite à l'équipe réseau, avec bâtiment, étage et postes touchés", "Tu proposes de redémarrer la box"], reponse: 2,
+    explication: "Plusieurs personnes touchées : panne de masse, escalade immédiate, avec les informations qui permettent d'agir." },
+  { q: "Quel couple de tests montre que le serveur DNS configuré est faux ?",
+    options: ["nslookup d'un nom échoue, ping d'une adresse IP réussit", "ping de 127.0.0.1 et ipconfig /flushdns", "tracert réussit et ping échoue", "Test-NetConnection sur le port 3389"], reponse: 0,
+    explication: "Le réseau fonctionne (l'adresse IP répond) mais le poste ne traduit plus les noms : piste DNS." }
 ] };
 
 window.IT_QUIZZES["stage-j6"] = { titre: "Quiz du jour 6", questions: [
@@ -160,7 +178,13 @@ window.IT_QUIZZES["stage-j6"] = { titre: "Quiz du jour 6", questions: [
     explication: "Les cmdlets « Get- » sont des lectures ; « Set-/Unlock- » modifient." },
   { q: "Un poste n'a pas la GPO de sa salle, ses voisins l'ont. Cause plausible ?",
     options: ["Le poste est rangé dans la mauvaise OU", "Le routeur est cassé", "L'écran est trop petit", "Le clavier est défectueux"], reponse: 0,
-    explication: "Un poste mal rangé dans l'annuaire n'a pas les bonnes stratégies (ou ne joint pas le contrôleur de domaine)." }
+    explication: "Un poste mal rangé dans l'annuaire n'a pas les bonnes stratégies (ou ne joint pas le contrôleur de domaine)." },
+  { q: "Après une réinitialisation de mot de passe, que contient le ticket ?",
+    options: ["La méthode de vérification d'identité, l'état du compte et l'action faite, sans aucun mot de passe", "Le mot de passe temporaire, pour l'équipe suivante", "Les réponses de l'utilisateur aux questions de vérification", "Rien : une réinitialisation ne se trace pas"], reponse: 0,
+    explication: "On trace l'action, jamais le mot de passe, ni temporaire ni définitif." },
+  { q: "Quel conseil évite que le compte se verrouille le lendemain d'une réinitialisation ?",
+    options: ["Ne plus jamais changer de mot de passe", "Désactiver la stratégie de verrouillage", "Noter le mot de passe sur un papier", "Mettre à jour le nouveau mot de passe sur ses autres appareils (téléphone, messagerie)"], reponse: 3,
+    explication: "Un appareil qui garde l'ancien mot de passe provoque des échecs de connexion, donc un verrouillage." }
 ] };
 
 window.IT_QUIZZES["stage-j7"] = { titre: "Quiz du jour 7", questions: [
@@ -187,7 +211,13 @@ window.IT_QUIZZES["stage-j7"] = { titre: "Quiz du jour 7", questions: [
     explication: "En cliquant dessus, on lit l'état et les messages d'erreur." },
   { q: "Un fichier est resté en « en ligne seulement » sans connexion. Que se passe-t-il ?",
     options: ["Il s'ouvre normalement", "Il n'est pas disponible tant qu'il n'est pas téléchargé", "Il est supprimé", "Il est copié sur le serveur DHCP"], reponse: 1,
-    explication: "Le fichier n'est pas sur le disque : il faut une connexion ou l'avoir rendu disponible hors connexion." }
+    explication: "Le fichier n'est pas sur le disque : il faut une connexion ou l'avoir rendu disponible hors connexion." },
+  { q: "Le collègue voit l'ancienne version d'un fichier OneDrive, et le web montre aussi l'ancienne version. Conclusion ?",
+    options: ["Le serveur a perdu le fichier", "La modification n'a pas quitté le poste : on lit l'état de l'icône OneDrive avant de toucher à quoi que ce soit", "Il faut réinitialiser OneDrive tout de suite", "Le collègue n'a pas les droits"], reponse: 1,
+    explication: "Le web montre ce qui est sur le serveur ; une modification pas encore synchronisée n'existe que sur le poste." },
+  { q: "Un utilisateur veut supprimer son fichier .pst « pour faire de la place ». Tu…",
+    options: ["l'aides à le supprimer : ce n'est qu'une copie", "le remplaces par un .ost", "refuses sans accord ni vérification : il peut contenir des messages que le serveur n'a plus", "le déplaces dans la corbeille de OneDrive"], reponse: 2,
+    explication: "C'est le .ost qui n'est qu'une copie ; un .pst est un fichier local qui peut contenir des messages absents du serveur." }
 ] };
 
 window.IT_QUIZZES["stage-j8"] = { titre: "Quiz du jour 8", questions: [
@@ -214,7 +244,13 @@ window.IT_QUIZZES["stage-j8"] = { titre: "Quiz du jour 8", questions: [
     explication: "Tu ne regardes que ce qui est nécessaire au dépannage." },
   { q: "Quelle est la première étape de la méthode de diagnostic ?",
     options: ["Réinstaller", "Décrire précisément le symptôme avec les mots de l'utilisateur", "Escalader", "Fermer le ticket"], reponse: 1,
-    explication: "Symptôme → cadrage → reproduction → hypothèse → un test à la fois → confirmation → documentation." }
+    explication: "Symptôme → cadrage → reproduction → hypothèse → un test à la fois → confirmation → documentation." },
+  { q: "Excel se ferme sur un fichier précis. Après avoir reproduit le problème, quel est ton premier test ?",
+    options: ["Ouvrir un autre fichier, pour savoir si la piste est le fichier ou Excel", "Réinstaller Office", "Changer trois réglages d'un coup", "Redémarrer le serveur de fichiers"], reponse: 0,
+    explication: "Un test à la fois, qui départage deux hypothèses ; on note le résultat." },
+  { q: "Que doit tracer le ticket d'une prise en main à distance ?",
+    options: ["Seulement la solution", "Le mot de passe de l'utilisateur", "Une capture de tout son bureau", "L'accord obtenu, l'heure, l'outil, les actions menées et le résultat"], reponse: 3,
+    explication: "Tracer : accord, heure, outil, actions, résultat." }
 ] };
 
 window.IT_QUIZZES["stage-j9"] = { titre: "Quiz du jour 9", questions: [
@@ -241,7 +277,13 @@ window.IT_QUIZZES["stage-j9"] = { titre: "Quiz du jour 9", questions: [
     explication: "La position dans l'annuaire détermine les stratégies appliquées." },
   { q: "« Aucun périphérique de démarrage » alors que le disque est visible. Piste ?",
     options: ["Le mode de démarrage (UEFI/Legacy) et l'ordre de démarrage", "La couleur du boîtier", "Le clavier", "L'imprimante"], reponse: 0,
-    explication: "L'installation et le mode de démarrage doivent correspondre ; on vérifie aussi l'ordre et les clés USB branchées." }
+    explication: "L'installation et le mode de démarrage doivent correspondre ; on vérifie aussi l'ordre et les clés USB branchées." },
+  { q: "Quel ordre suit l'intégration d'un PC neuf ?",
+    options: ["Inventaire, puis logiciels, puis nom", "BitLocker, puis nom, puis réception du colis", "Test avec le compte de l'utilisateur, puis nom", "Nom, domaine et bonne OU, logiciels et mises à jour, BitLocker, test, inventaire"], reponse: 3,
+    explication: "Principe du jour 9 : nom, domaine (bonne OU), logiciels, BitLocker avec clé sauvegardée, test avec un compte de test, inventaire." },
+  { q: "Une responsable demande l'installation du PC d'un nouvel arrivant pour lundi. Type de ticket ?",
+    options: ["Incident, priorité maximale", "Problème", "Demande de service planifiée, avec l'échéance de lundi", "Changement d'urgence"], reponse: 2,
+    explication: "Un besoin standard et planifié est une demande ; l'échéance est notée dans le ticket." }
 ] };
 
 window.IT_QUIZZES["stage-j10"] = { titre: "Quiz final", questions: [
