@@ -85,6 +85,9 @@
       d.appendChild(el("span", { "class": "label" }, s[0])); d.appendChild(el("strong", null, s[1])); stats.appendChild(d);
     });
     box.appendChild(stats);
+    if (window.IT_JEUX && window.IT_JEUX.recompenses) {
+      var pa = el("p", { "class": "pratique-mod-actions" }); pa.appendChild(el("a", { "class": "btn", href: "../parcours.html" }, "Jouer le parcours de A à Z")); box.appendChild(pa);
+    }
     var jauge = el("div", { "class": "pratique-jauge", role: "progressbar", "aria-label": "Objectif du jour", "aria-valuemin": "0", "aria-valuemax": String(OBJECTIF), "aria-valuenow": String(Math.min(xpJour, OBJECTIF)) });
     var rempli = el("span"); rempli.style.width = Math.min(100, Math.round(xpJour / OBJECTIF * 100)) + "%"; jauge.appendChild(rempli);
     box.appendChild(jauge);
