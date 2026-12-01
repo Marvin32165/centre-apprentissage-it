@@ -197,6 +197,9 @@
     ligne("Prérequis", pre);
     box.textContent = "";
     box.appendChild(dl);
+    var pr = el("p", { "class": "module-pratique" });
+    pr.appendChild(el("a", { "class": "btn ghost", href: "pratique.html?m=" + m.id }, "Pratique express : une leçon de 5 minutes"));
+    box.appendChild(pr);
     if (m.prepa && m.prepa.length) {
       var p = el("p", { "class": "mod-prepa" });
       p.appendChild(el("strong", null, "Approfondit la prépa stage : "));
@@ -241,6 +244,7 @@
     D.modules.forEach(function (x) { if (x.prerequis.indexOf(m.id) >= 0 && ids.indexOf(x.id) < 0) ids.push(x.id); });
     var nav = el("nav", { "class": "jours-nav", "aria-label": "Suite" });
     nav.appendChild(el("a", { "class": "btn ghost", href: "index.html" }, "← Tous les modules"));
+    nav.appendChild(el("a", { "class": "btn", href: "pratique.html?m=" + m.id }, "S’entraîner en 5 minutes"));
     ids.forEach(function (id) {
       var s = mod(id);
       if (s) nav.appendChild(el("a", { "class": "btn ghost", href: s.id + ".html" }, "Ensuite : " + s.titre.split(" : ")[0] + " →"));

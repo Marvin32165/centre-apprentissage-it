@@ -47,7 +47,7 @@
   <li><span class="h">25 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
 <aside class="callout attention"><p>Windows 10 version 22H2 (éditions Famille, Professionnel, Entreprise, Éducation) n'est plus pris en charge depuis le 14 octobre 2025, sauf programme de mises à jour de sécurité étendues (ESU) ; certaines éditions LTSC ont leur propre calendrier (Windows 10 Entreprise LTSC 2021 : janvier 2027). Sources : <a href="https://learn.microsoft.com/en-us/lifecycle/announcements/windows-10-end-of-support">fin de support de Windows 10</a>, <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-ltsc-2021">cycle de vie de LTSC 2021</a>. Dans une organisation, tu verras sans doute les deux versions : demande à ton tuteur quel parc tu auras en charge.</p></aside>
-<aside class="callout umons"><p>Les droits dont dispose le service desk sur les postes (administrateur local ou non), les outils de gestion de parc et les procédures de réinstallation de l'UMONS : à demander à ton tuteur. Ce que tu pratiques ici se fait sur <strong>ton propre PC</strong>, en lecture seulement.</p></aside>
+<aside class="callout umons"><p>Les droits dont dispose le service desk sur les postes (administrateur local ou non), les outils de gestion de parc et les procédures de réinstallation de l'UMONS : à demander à ton tuteur. Les exercices de ce jour se font sans PC ; les gestes facultatifs « Plus tard, sur un PC » se font sur <strong>ton propre PC</strong>, en lecture seulement.</p></aside>
 
 <div class="bloc rappel" id="rappel">
 <p><strong>Échauffement sur les jours 1 à 3 (3 min).</strong> Réponds de mémoire, à voix haute ou sur ta feuille, puis vérifie.</p>
@@ -181,7 +181,7 @@ sfc /scannow</code></pre>
 <h2 id="labo">Exercices guidés : lire un poste sans le toucher <span class="duree">20 min</span></h2>
 <p>Pas de PC à manipuler : on te décrit ce que montre l'écran, tu conclus, tu dis la suite et ce que tu dis à l'utilisateur. Les observations reprennent les sections 1 à 5.</p>
 <h3>1. Je montre : des fichiers système abîmés</h3>
-<p>Sur un poste qui plante au hasard, <code>sfc /verifyonly</code> (console administrateur) trouve des violations d'intégrité. Raisonnement : la vérification ne répare rien ; la réparation se fait <strong>selon la procédure</strong>, sur le poste qui en a besoin, dans l'ordre <code>DISM /Online /Cleanup-Image /RestoreHealth</code> puis <code>sfc /scannow</code> (en administrateur), puis un redémarrage ; on note dans le ticket les deux résultats et les journaux. Une action plus lourde (WinRE, réinitialisation) vient après, et toujours avec une sauvegarde avant toute action destructive. À l'utilisateur : « Des fichiers de Windows sont abîmés ; je lance une réparation qui demandera un redémarrage. Pouvez-vous enregistrer votre travail ? »</p>
+<p>Sur un poste qui plante au hasard, <code>sfc /verifyonly</code> (console administrateur), qui contrôle les fichiers système sans les modifier, trouve des violations d'intégrité. Raisonnement : la vérification ne répare rien ; la réparation se fait <strong>selon la procédure</strong>, sur le poste qui en a besoin, dans l'ordre <code>DISM /Online /Cleanup-Image /RestoreHealth</code> puis <code>sfc /scannow</code> (en administrateur), puis un redémarrage ; on note dans le ticket les deux résultats et les journaux. Une action plus lourde (WinRE, réinitialisation) vient après, et toujours avec une sauvegarde avant toute action destructive. À l'utilisateur : « Des fichiers de Windows sont abîmés ; je lance une réparation qui demandera un redémarrage. Pouvez-vous enregistrer votre travail ? »</p>
 <h3>2. On fait ensemble : quel outil pour quel symptôme ?</h3>
 <ol class="guide">
   <li>Une souris USB neuve ne fonctionne pas.
@@ -204,7 +204,7 @@ sfc /scannow</code></pre>
 <ol>
   <li>Un service désactivé ne redémarre pas seul : c'est une piste sérieuse pour l'échec. On note l'état et le type de démarrage dans le ticket, avec l'historique et l'espace disque ; dans un parc géré, on ne change rien sans l'accord de l'équipe qui gère les postes.</li>
   <li>L'image et les fichiers système semblent sains : la réparation DISM puis sfc n'est pas la piste prioritaire ; on cherche ailleurs (historique des mises à jour, espace disque, journal Système).</li>
-  <li>L'ancien profil n'est pas effacé. On note le message exact, le nom du poste et du compte, on demande de ne rien enregistrer sur ce profil, on ne supprime rien et on escalade.</li>
+  <li>Le profil temporaire n'efface pas l'ancien profil (ses données y sont en général encore, à vérifier). On note le message exact, le nom du poste et du compte, on demande de ne rien enregistrer sur ce profil, on ne supprime rien et on escalade.</li>
   <li>C'est l'entrée vers l'écran de récupération (WinRE). Selon la procédure : Réparation du démarrage, puis Désinstaller les mises à jour, puis Restauration du système si un point existe. Réinitialiser reste le dernier recours, après sauvegarde.</li>
 </ol>
 </details>

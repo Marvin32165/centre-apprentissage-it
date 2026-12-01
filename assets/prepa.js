@@ -146,10 +146,10 @@ window.IT_QUIZZES["stage-j5"] = { titre: "Quiz du jour 5", questions: [
   { q: "Plusieurs personnes d'un même bâtiment ont une adresse 169.254.x.x. Que fais-tu ?",
     options: ["Je traite chaque poste séparément", "J'escalade immédiatement au réseau : incident de masse probable", "Je leur dis d'attendre", "Je réinstalle leurs postes"], reponse: 1,
     explication: "Plusieurs personnes touchées indiquent un problème commun (DHCP, réseau) : escalade immédiate avec le bâtiment et la prise." },
-  { q: "Deux voisins de bureau ont une adresse 169.254.x.x et un cours commence dans dix minutes. Que fais-tu ?",
-    options: ["Tu fais renouveler l'adresse à chacun, puis tu attends", "Tu réinstalles la carte réseau du premier poste", "Tu mesures le périmètre et tu escalades tout de suite à l'équipe réseau, avec bâtiment, étage et postes touchés", "Tu proposes de redémarrer la box"], reponse: 2,
-    explication: "Plusieurs personnes touchées : panne de masse, escalade immédiate, avec les informations qui permettent d'agir." },
-  { q: "Quel couple de tests montre que le serveur DNS configuré est faux ?",
+  { q: "La passerelle configurée n'existe pas. Que montrent les tests ?",
+    options: ["Une adresse en 169.254.x.x", "« Média déconnecté »", "Le réseau local répond, le ping de la passerelle échoue et rien ne passe au-delà", "Tout fonctionne sauf les noms"], reponse: 2,
+    explication: "Adresse valide et réseau local OK, mais la passerelle (différente de celle des postes qui marchent) ne répond pas : rien au-delà. "},
+  { q: "Quel couple de tests oriente vers un problème de DNS (à confirmer en comparant avec un poste qui marche) ?",
     options: ["nslookup d'un nom échoue, ping d'une adresse IP réussit", "ping de 127.0.0.1 et ipconfig /flushdns", "tracert réussit et ping échoue", "Test-NetConnection sur le port 3389"], reponse: 0,
     explication: "Le réseau fonctionne (l'adresse IP répond) mais le poste ne traduit plus les noms : piste DNS." }
 ] };
