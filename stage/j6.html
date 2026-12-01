@@ -25,17 +25,43 @@
 <p class="kicker">Prépa stage · Jour 6 · vendredi 4 décembre</p>
 <h1><em>Active Directory</em> côté support</h1>
 <p class="lead">Mot de passe oublié, compte verrouillé, « je n'ai plus accès à ce dossier » : une grande partie des appels passe par l'annuaire. Aujourd'hui, tu comprends comment il est organisé, ce que le support y fait (et ne fait pas), et comment lire l'état d'un compte ou d'un poste sans rien casser.</p>
+<aside class="callout" data-titre="Objectifs du jour">
+<p>En fin de séance, tu sais :</p>
+<ul>
+  <li>distinguer OU, groupe et GPO, et dire lequel examiner selon la question ;</li>
+  <li>réinitialiser un mot de passe ou déverrouiller un compte dans les règles, et chercher la cause d'un reverrouillage ;</li>
+  <li>traiter une demande d'accès : validation, ajout au groupe, nouvelle ouverture de session.</li>
+</ul>
+<p><strong>Production attendue :</strong> le ticket d'une réinitialisation de mot de passe, sans aucun mot de passe écrit.</p>
+</aside>
 <h2 id="plan">Plan de la journée <span class="duree">≈ 3 h 30</span></h2>
-<ol class="plan-horaire">
-  <li><span class="h">25 min</span><a href="#notions">Ce qu'est Active Directory : domaine, utilisateurs, ordinateurs, OU, groupes</a></li>
-  <li><span class="h">30 min</span><a href="#actes">Les actes du support : mot de passe, déverrouillage, groupes</a></li>
-  <li><span class="h">20 min</span><a href="#gpo">Les GPO : gpupdate et gpresult</a></li>
-  <li><span class="h">20 min</span><a href="#powershell">PowerShell en lecture</a></li>
-  <li><span class="h">1 h 20</span><a href="#labo">Labo : ton PC en lecture, puis l'annuaire sur papier</a></li>
-  <li><span class="h">35 min</span><a href="#cas">Mises en situation, quiz, fiche mémo</a></li>
+<aside class="callout astuce"><p><strong>Séance double du vendredi 4 décembre</strong>, avec le <a href="j7.html">jour 7</a> : ≈ 1 h 45 par jour. L'essentiel : vérifier l'identité avant tout acte, trouver pourquoi un compte se reverrouille, et ne jamais donner un droit sans validation.</p></aside>
+<ol class="plan-horaire" data-version="2">
+  <li><span class="h">15 min</span><a href="#rappel">Échauffement, puis ce qu'est Active Directory : domaine, utilisateurs, ordinateurs, OU, groupes</a></li>
+  <li><span class="h">20 min</span><a href="#actes">Les actes du support : mot de passe, déverrouillage, groupes</a></li>
+  <li><span class="h">15 min</span><a href="#gpo">Les GPO : gpupdate et gpresult</a></li>
+  <li><span class="h">10 min</span><a href="#powershell">PowerShell en lecture</a></li>
+  <li><span class="h">25 min</span><a href="#labo">Exercices guidés : l'annuaire sur papier</a></li>
+  <li><span class="h">20 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
 
 <aside class="callout umons"><p>Les droits exacts du service desk dans l'annuaire (réinitialiser un mot de passe, déverrouiller, modifier des groupes ou non), les outils utilisés (console, portail de gestion) et la procédure de vérification d'identité : à demander à ton tuteur. Ici, tu pratiques sur ton propre PC (en lecture) et sur papier.</p></aside>
+
+<div class="bloc rappel" id="rappel">
+<p><strong>Échauffement sur les jours 1, 4 et 5 (3 min).</strong> Réponds de mémoire, à voix haute ou sur ta feuille, puis vérifie.</p>
+<ol>
+  <li>Une adresse en 169.254.x.x signifie… ?</li>
+  <li>Une adresse IP répond au ping, mais pas le nom du serveur : quelle piste ?</li>
+  <li>« Vous êtes connecté avec un profil temporaire » : tes trois réflexes ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>Le poste n'a pas joint de serveur DHCP. Voir <a href="j5.html#notions">jour 5</a>.</li>
+  <li>Le DNS. Voir <a href="j5.html#methode">jour 5</a>.</li>
+  <li>Noter le message exact, ne rien supprimer, escalader : l'ancien profil n'est pas effacé. Voir <a href="j4.html#profils">jour 4</a>.</li>
+</ol>
+</details>
+</div>
 
 <h2 id="notions">1. Les notions utiles</h2>
 <div class="table-wrap"><table>
@@ -143,17 +169,9 @@ klist</code></pre>
 <p><code>nltest /dsgetdc:</code> teste la localisation d'un contrôleur de domaine et affiche celui qui est trouvé (le résultat peut venir du cache). Un échec oriente vers la découverte du domaine ou la connectivité (réseau, DNS, VPN), sans désigner seul la cause.</p>
 <aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser">Get-ADUser</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/unlock-adaccount">Unlock-ADAccount</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountpassword">Set-ADAccountPassword</a> (module ActiveDirectory) ; <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/dc-locator">Locating Active Directory domain controllers</a> (localisation et cache), <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/cached-domain-logon-information">Cached domain logon information</a> (ouverture de session en cache) ; <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/account-lockout-threshold">Account lockout threshold</a> (seuil à 0 : pas de verrouillage).</p></aside>
 
-<h2 id="labo">Labo : ton PC en lecture, puis l'annuaire sur papier <span class="duree">1 h 20</span></h2>
-<p>Pas de machine virtuelle, donc pas de domaine de test : tu lis ce que ton propre PC sait de toi, puis tu prépares sur papier les gestes de l'annuaire. Le domaine de test se pratiquera au stage, si ton tuteur te donne accès à un environnement de test (à vérifier sur place).</p>
-<h3>Sur ton PC (rien n'est modifié)</h3>
-<ol>
-  <li><code>whoami</code> puis <code>whoami /groups</code> : quel est ton nom de compte, et dans quels groupes locaux es-tu (Administrateurs, Utilisateurs…) ?</li>
-  <li><code>net user %USERNAME%</code> (invite de commandes) : date du dernier changement de mot de passe, compte actif ou non. Si ton compte est un compte Microsoft, le nom local peut différer de ton adresse : compare avec <code>whoami</code>.</li>
-  <li><code>net accounts</code> : quels sont le seuil de verrouillage, la durée de verrouillage et la longueur minimale du mot de passe de ton PC ?</li>
-  <li><code>gpresult /r</code> : sur un PC qui n'est pas dans un domaine, que liste la partie « Objets de stratégie de groupe appliqués » ?</li>
-  <li><code>nltest /dsgetdc:lab.local</code> et <code>klist</code> : que répondent-ils sur un PC hors domaine ?</li>
-</ol>
-<h3>Sur papier : un petit annuaire</h3>
+<h2 id="labo">Exercices guidés : l'annuaire sur papier <span class="duree">25 min</span></h2>
+<p>Pas de domaine de test : tu prépares sur papier les gestes de l'annuaire. Le domaine de test se pratiquera au stage, si ton tuteur te donne accès à un environnement de test (à vérifier sur place).</p>
+<p><strong>Je montre</strong> : un compte verrouillé se traite toujours dans le même ordre. Vérification d'identité ; lecture de l'état du compte (<code>Search-ADAccount -LockedOut</code> ou <code>Get-ADUser … -Properties LockedOut</code>) ; recherche de la cause (téléphone, session ouverte ailleurs) ; déverrouillage dans le cadre de ta procédure ; note de ticket avec l'heure, la cause trouvée et l'action, sans mot de passe. <strong>On fait ensemble</strong> les deux premiers points ci-dessous (dessine, puis compare avec les repères), <strong>tu fais seul</strong> les trois suivants.</p>
 <ol>
   <li>Dessine l'arbre d'un domaine <code>lab.local</code> avec deux OU, « Salle01 » (les ordinateurs d'une salle) et « Personnel » (les comptes), deux utilisateurs <code>etu.test</code> et <code>prof.test</code> et un groupe <code>GRP-Partage-Test</code> qui donne accès à un dossier. Place chaque objet.</li>
   <li><code>etu.test</code> appelle : compte verrouillé. Écris, dans l'ordre, les commandes de lecture puis d'action (§4) et la note de ticket, sans mot de passe.</li>
@@ -172,8 +190,19 @@ klist</code></pre>
 </ul>
 <p>Sources : les encadrés des §1 à §4 ; <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami">whoami</a>, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/net-commands-on-operating-systems">commandes net</a>.</p>
 </details>
+<details class="plus-tard"><summary>Plus tard, sur un PC : ce que ton propre poste sait de toi (facultatif, rien n'est modifié)</summary>
+<ol>
+  <li><code>whoami</code> puis <code>whoami /groups</code> : quel est ton nom de compte, et dans quels groupes locaux es-tu (Administrateurs, Utilisateurs…) ?</li>
+  <li><code>net user %USERNAME%</code> (invite de commandes) : date du dernier changement de mot de passe, compte actif ou non. Si ton compte est un compte Microsoft, le nom local peut différer de ton adresse : compare avec <code>whoami</code>.</li>
+  <li><code>net accounts</code> : quels sont le seuil de verrouillage, la durée de verrouillage et la longueur minimale du mot de passe de ton PC ?</li>
+  <li><code>gpresult /r</code> : sur un PC qui n'est pas dans un domaine, que liste la partie « Objets de stratégie de groupe appliqués » ?</li>
+  <li><code>nltest /dsgetdc:lab.local</code> et <code>klist</code> : que répondent-ils sur un PC hors domaine ?</li>
+</ol>
+<p>Les repères ci-dessus (« Sur ton PC ») te permettent de contrôler tes résultats.</p>
+</details>
 
 <h2 id="cas">Mises en situation</h2>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t06">T06</a> (accès à un dossier) et <a href="tickets.html#ticket-t10">T10</a> (un faux directeur), et le <a href="permanence.html?cas=compte#dossier">dossier de permanence « Compte verrouillé »</a>.</p>
 <h3>1. « Mon compte est bloqué »</h3>
 <p>Une enseignante appelle à 9 h : impossible de se connecter. Tu déverrouilles son compte ; à 9 h 20, elle rappelle : de nouveau bloqué. Elle a changé son mot de passe hier.</p>
 <details class="correction"><summary>Voir la correction</summary>
@@ -193,6 +222,30 @@ klist</code></pre>
 <p>Quelqu'un se présente comme un directeur, très pressé, et demande de réinitialiser son mot de passe sur le champ « parce qu'il est en réunion à l'extérieur ». Il refuse de répondre aux questions de vérification.</p>
 <details class="correction"><summary>Voir la correction</summary>
 <p>La procédure de vérification s'applique à tout le monde, quelle que soit la fonction. On reste poli et ferme : « Je comprends l'urgence, la vérification est obligatoire pour protéger votre compte. » S'il refuse toujours, on ne réinitialise pas, on note la demande et on informe ton tuteur ou l'équipe sécurité selon la procédure : c'est un schéma classique d'ingénierie sociale.</p>
+</details>
+
+<h3>De l'appel au ticket : le mot de passe oublié</h3>
+<p>Appel fictif : un chercheur appelle : « Je rentre de congé et j'ai oublié mon mot de passe, je n'arrive plus à ouvrir ma session. »</p>
+<p><strong>On fait ensemble.</strong> Réponds à chaque étape avant d'ouvrir son indice.</p>
+<ol class="guide">
+  <li>Que fais-tu avant toute action ?
+    <details class="correction"><summary>Indice</summary><p>La vérification d'identité selon la procédure (jour 2), quelle que soit la fonction : jamais de réinitialisation sur la seule base « c'est moi ».</p></details></li>
+  <li>Que lis-tu sur son compte ?
+    <details class="correction"><summary>Indice</summary><p>S'il est aussi verrouillé : <code>Get-ADUser … -Properties LockedOut</code> ou <code>Search-ADAccount -LockedOut</code> (lecture seule).</p></details></li>
+  <li>Quelle action, et quel conseil pour éviter qu'il appelle encore demain ?
+    <details class="correction"><summary>Indice</summary><p>Mot de passe temporaire, avec changement obligatoire à la prochaine ouverture de session, transmis par le canal prévu. Conseil : mettre à jour le nouveau mot de passe sur ses autres appareils (téléphone, messagerie), sinon le compte risque de se verrouiller.</p></details></li>
+</ol>
+<p><strong>Tu fais seul.</strong> Rédige le résumé et la description du ticket, puis ta phrase de clôture. Relis-toi : aucun mot de passe ne doit apparaître.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<ul>
+  <li><strong>Résumé</strong> : « Réinitialisation du mot de passe de M. X (chercheur, laboratoire fictif) après vérification d'identité ».</li>
+  <li><strong>Symptôme</strong> : ne peut plus ouvrir de session, mot de passe oublié au retour de congé.</li>
+  <li><strong>Impact</strong> : une personne ; l'urgence dépend de ce qu'il ne peut pas faire (échéance ?) : P4 ou P3 dans la matrice d'exemple.</li>
+  <li><strong>Déjà fait</strong> : identité vérifiée selon la procédure (méthode notée, pas les réponses) ; état du compte lu ; mot de passe temporaire défini avec changement obligatoire à la prochaine ouverture de session ; transmis par le canal prévu.</li>
+  <li><strong>Action prévue</strong> : aucune ; ticket résolu après confirmation que la session s'ouvre.</li>
+  <li><strong>Clôture</strong> : « Votre session s'ouvre avec le nouveau mot de passe. Pensez à le mettre à jour sur votre téléphone et votre messagerie, sinon votre compte risque de se bloquer. Ticket SD-…. Autre chose ? »</li>
+  <li><strong>Jamais</strong> le mot de passe, ni temporaire ni définitif, dans le ticket.</li>
+</ul>
 </details>
 
 <h2 id="quiz">Quiz</h2>
