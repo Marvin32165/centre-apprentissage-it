@@ -1915,3 +1915,24 @@ a.az-rond:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--line); 
 @keyframes az-pulse { 0% { box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 70% { box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 0 0 16px transparent; } 100% { box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 0 0 0 transparent; } }
 @keyframes az-flotter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .az-bulle, .az-noeud.courant .az-rond { animation: none; } .az-rond { transition: none; } }
+/* Retours du test en situation (lot 56) */
+.pratique-option, .az-rond, .jeu-son, .pratique-quitter, .jeu-coffre-btn { -webkit-tap-highlight-color: transparent; }
+.jeu-question .pratique-consigne { padding-right: 104px; }
+button.pratique-quitter { min-height: 44px; background: transparent; border: 0; color: var(--ink-soft); cursor: pointer; font: inherit; }
+.jeu-quitter { margin: 0 0 var(--s3); padding: var(--s3) var(--s4); background: var(--surface); border: 2px solid var(--accent); border-radius: var(--r-m); font-family: var(--font-ui); }
+.jeu-quitter p { margin: 0 0 var(--s2); }
+.jeu-recompenses { list-style: none; padding: 0; margin: var(--s3) auto; display: grid; gap: var(--s2); max-width: 28rem; text-align: left; font-family: var(--font-ui); font-size: 0.875rem; }
+.jeu-recompenses li { padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--r-m); }
+.jeu-recompenses li.rec-badge { border-left-color: var(--accent); font-weight: 600; }
+.jeu-chef { font-style: italic; color: var(--ink-soft); }
+.jeu-coffre-dessin { display: flex; justify-content: center; margin-bottom: var(--s2); }
+.jeu-coffre-dessin .corps { fill: color-mix(in srgb, var(--amber) 75%, var(--surface)); stroke: var(--amber); stroke-width: 3; }
+.jeu-coffre-dessin .bande { fill: var(--amber); }
+.jeu-coffre-dessin .serrure { fill: var(--surface); stroke: var(--amber); stroke-width: 2; }
+.jeu-coffre-dessin .couvercle { transform-origin: 14px 44px; transition: transform 0.45s cubic-bezier(.3,1.6,.5,1); }
+.jeu-coffre.ouvert .couvercle { transform: rotate(-28deg) translateY(-6px); }
+.az-noeud { width: 150px; margin-left: -75px; }
+.az-noeud.courant .az-noeud-titre { -webkit-line-clamp: 3; }
+.az-noeud-titre { hyphens: none; }
+@media (prefers-reduced-motion: reduce) { .jeu-coffre-dessin .couvercle { transition: none; } }
+.jeu-bilan { overflow: hidden; padding-bottom: var(--s2); }

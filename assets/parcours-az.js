@@ -72,7 +72,7 @@
     box.appendChild(stats);
     var j = el("div", { "class": "pratique-jauge", role: "progressbar", "aria-label": "Chapitres acquis sur tout le parcours", "aria-valuemin": "0", "aria-valuemax": String(nbCh.length), "aria-valuenow": String(acquis) });
     var r = el("span"); r.style.width = Math.round(acquis / nbCh.length * 100) + "%"; j.appendChild(r); box.appendChild(j);
-    box.appendChild(el("p", { "class": "pratique-aide" }, acquis + " chapitres acquis sur " + nbCh.length + " · " + AZ.unites.length + " unités · " + C.length + " cours."));
+    box.appendChild(el("p", { "class": "pratique-aide" }, acquis + (acquis > 1 ? " chapitres acquis" : " chapitre acquis") + " sur " + nbCh.length + " · " + AZ.unites.length + " unités · " + C.length + " cours."));
 
     // Prochaine étape et révisions du jour
     var next = el("section", { "class": "az-prochaine", "aria-labelledby": "az-prochaine-titre" });

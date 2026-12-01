@@ -100,24 +100,28 @@
     }
 
     /* ---------- Exercices : chaque exercice du manifeste devient une ou plusieurs questions ---------- */
+    function maj1(s) { s = String(s); return s.charAt(0).toUpperCase() + s.slice(1); }
     function questions(ex, ch, crs) {
       var lien = "../" + (crs || cours).page + "#" + ch.section;
+      // Contexte de la carte (intertitre) : « Complète la phrase · Incident ».
+      var carteEx = ch.cartes[ex.carte], intertitre = "";
+      if (carteEx) carteEx.parts.forEach(function (p) { if (p.genre === "titre" && !intertitre) intertitre = nu(p.t); });
       function q(o) { o.k = ex.k; o.lien = lien; o.carte = ex.carte; return o; }
       if (ex.type === "notion") {
         var termes = ex.items.map(function (x) { return x[0]; });
         return melange(ex.items).slice(0, 2).map(function (it) {
-          return q({ type: "choix", consigne: "Quelle notion correspond à cette description ?", enonce: it[1], options: [it[0]].concat(melange(termes.filter(function (t) { return t !== it[0]; })).slice(0, 3)), rep: it[0], expl: "**" + nu(it[0]) + "** : " + it[1] });
+          return q({ type: "choix", consigne: "Quelle notion correspond à cette description ?", enonce: maj1(it[1]), options: [it[0]].concat(melange(termes.filter(function (t) { return t !== it[0]; })).slice(0, 3)), rep: it[0], expl: "**" + nu(it[0]) + "** : " + it[1] });
         });
       }
       if (ex.type === "trou") {
         // Toutes les occurrences du terme (mot entier) sont masquées, pour ne pas donner la réponse plus loin dans la phrase.
         var motif = new RegExp("(^|[^\\p{L}\\d])" + ex.terme.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\d])", "gu");
-        return [q({ type: "choix", consigne: "Complète la phrase.", enonce: ex.t.replace(motif, "$1_____"), options: [ex.terme].concat(ex.leurres), rep: ex.terme, expl: ex.t })];
+        return [q({ type: "choix", consigne: "Complète la phrase" + (intertitre ? " · " + intertitre : " · " + ch.titre), enonce: ex.t.replace(motif, "$1_____"), options: [ex.terme].concat(ex.leurres), rep: ex.terme, expl: ex.t })];
       }
       if (ex.type === "ligne") {
         var col = ex.lignes.map(function (l) { return l[0]; });
         return melange(ex.lignes).slice(0, 2).map(function (l) {
-          return q({ type: "choix", consigne: ex.entetes[1] + " : à quel élément (« " + nu(ex.entetes[0]).toLowerCase() + " ») cela correspond-il ?", enonce: l[1], options: [l[0]].concat(melange(col.filter(function (c) { return c !== l[0]; })).slice(0, 3)), rep: l[0], expl: "**" + nu(l[0]) + "** : " + l[1] });
+          return q({ type: "choix", consigne: "Choisis la bonne réponse dans la colonne « " + nu(ex.entetes[0]) + " ».", enonce: l[1], options: [l[0]].concat(melange(col.filter(function (c) { return c !== l[0]; })).slice(0, 3)), rep: l[0], expl: "**" + nu(l[0]) + "** : " + l[1] });
         });
       }
       if (ex.type === "saisie") {
@@ -170,11 +174,21 @@
     function seance(etapes, opts) {
       // etapes : [{ carte }, { q }] ; opts : { titre, vies, fin(st, bilan), sansRejeu, sources, umons, nouveau, revision, coffre }
       var st = etat(), file = etapes.map(function (e) { return { e: e, rejoue: false }; });
-      var nbQ = etapes.filter(function (e) { return e.q; }).length, vies = opts.vies, justes = 0, erreurs = 0, faits = 0, combo = 0, comboMax = 0;
+      var nbQ = etapes.filter(function (e) { return e.q; }).length, vies = opts.vies, justes = 0, erreurs = 0, faits = 0, combo = 0, comboMax = 0, bonusSerie = 0;
       document.body.classList.add("jeu-focus");
       box.textContent = "";
       var tete = el("div", { "class": "pratique-tete jeu-tete-lecon" });
-      tete.appendChild(el("a", { "class": "pratique-quitter", href: urlCours, "aria-label": "Quitter et revenir au parcours" }, "✕"));
+      var bq = el("button", { type: "button", "class": "pratique-quitter", "aria-label": "Quitter la séance" }, "✕");
+      bq.addEventListener("click", function () {
+        if (box.querySelector(".jeu-quitter")) return;
+        var pq = el("div", { "class": "jeu-quitter", role: "alertdialog", "aria-label": "Quitter la séance ?" });
+        pq.appendChild(el("p", null, "Quitter ? La séance en cours ne sera pas comptée."));
+        var oui = el("a", { "class": "btn", href: urlCours }, "Quitter"), non = el("button", { type: "button", "class": "btn ghost" }, "Continuer la séance");
+        non.addEventListener("click", function () { pq.parentNode.removeChild(pq); bq.focus(); });
+        var pa = el("p", { "class": "pratique-mod-actions" }); pa.appendChild(oui); pa.appendChild(non); pq.appendChild(pa);
+        tete.parentNode.insertBefore(pq, tete.nextSibling); non.focus();
+      });
+      tete.appendChild(bq);
       var barre = el("div", { "class": "pratique-jauge jeu-barre", role: "progressbar", "aria-label": "Avancement", "aria-valuemin": "0", "aria-valuemax": String(etapes.length), "aria-valuenow": "0" });
       var rempli = el("span"); barre.appendChild(rempli); tete.appendChild(barre);
       var comboEl = el("span", { "class": "jeu-combo", "aria-live": "polite" }); tete.appendChild(comboEl);
@@ -194,7 +208,7 @@
       function fermerVerdict() { fb.textContent = ""; fb.className = "pratique-retour jeu-verdict"; document.body.classList.remove("verdict-ouvert"); }
       function retour(ok, cur, bonne, expl, lien) {
         var x = cur.e.q;
-        if (ok) { if (!cur.rejoue) { justes++; combo++; comboMax = Math.max(comboMax, combo); } delete st.erreursCours[x.k]; faits++; }
+        if (ok) { if (!cur.rejoue) { justes++; combo++; comboMax = Math.max(comboMax, combo); if (combo >= 5) bonusSerie++; } delete st.erreursCours[x.k]; faits++; }
         else {
           erreurs++; combo = 0; if (vies < 99) vies--; st.erreursCours[x.k] = 1;
           if (!cur.rejoue && !opts.sansRejeu) file.push({ e: cur.e, rejoue: true }); else faits++;
@@ -206,7 +220,7 @@
           if (ok) {
             FX.son(combo === 3 || combo === 5 || combo === 10 ? "combo" : "juste");
             if (question) FX.tampon(question, "Juste");
-            FX.flotte(barre, "+1 XP");
+            FX.flotte(barre, combo >= 5 ? "+2 XP" : "+1 XP");
             if (combo >= 2) FX.pop(comboEl);
           } else {
             FX.son("faux"); FX.vibrer(60);
@@ -291,8 +305,9 @@
             if (actif === i) {
               [gauche[i], b].forEach(function (y) { y.setAttribute("disabled", ""); y.classList.add("juste"); y.setAttribute("aria-pressed", "false"); if (FX) FX.pop(y); });
               actif = null; reste--; fb.className = "pratique-retour"; fb.textContent = "✓ Paire trouvée."; FX && FX.son("clic");
+              var suivanteG = gauche.filter(function (y) { return !y.hasAttribute("disabled"); })[0]; if (suivanteG) suivanteG.focus({ preventScroll: true });
               if (!reste) { fb.textContent = ""; retour(fautes === 0, cur, null, fautes ? fautes + (fautes > 1 ? " associations fausses" : " association fausse") + " avant de tout trouver." : "Toutes les paires du premier coup.", x.lien); }
-            } else { fautes++; fb.className = "pratique-retour ko"; fb.textContent = "✗ Ce n’est pas la bonne paire, essaie encore."; if (FX) { FX.secousse(b); FX.son("faux"); } }
+            } else { fautes++; fb.className = "pratique-retour ko"; fb.textContent = "✗ Ce n’est pas la bonne paire, essaie encore (l’exercice comptera comme une erreur)."; if (FX) { FX.secousse(b); FX.son("faux"); } }
           });
           cd.appendChild(b);
         });
@@ -336,7 +351,7 @@
         var cur = file.shift();
         if (cur.e.carte) {
           var d = rendreCarte(cur.e.ch, cur.e.carte, zone);
-          var b = el("button", { type: "button", "class": "btn pratique-verifier" }, "J’ai lu, je m’entraîne");
+          var b = el("button", { type: "button", "class": "btn pratique-verifier" }, file.length && file[0].e.carte ? "J’ai lu, carte suivante" : "J’ai lu, je m’entraîne");
           b.addEventListener("click", function () { faits++; maj(); FX && FX.son("clic"); suivant(); });
           d.appendChild(b); b.focus({ preventScroll: true }); window.scrollTo(0, 0);
           return;
@@ -344,7 +359,7 @@
         var t = cur.e.q.type;
         if (t === "paires") paires(cur); else if (t === "ordre") ordre(cur); else if (t === "saisie") saisie(cur); else choix(cur);
         window.scrollTo(0, 0);
-        var premier = zone.querySelector("input, .pratique-option"); if (premier) premier.focus({ preventScroll: true });
+        var champ = zone.querySelector("input"); if (champ) champ.focus({ preventScroll: true }); else if (question) { question.setAttribute("tabindex", "-1"); question.focus({ preventScroll: true }); }
       }
       // Raccourcis : 1 à 9 choisissent une réponse, Entrée vérifie ou continue (coupés pendant une saisie, sans / ni Ctrl+K).
       function touches(e) {
@@ -366,7 +381,7 @@
         var reussi = vies > 0;
         st = etat();
         var res = opts.fin(st, { reussi: reussi, justes: justes, erreurs: erreurs, nbQ: nbQ });
-        var gain = res.gain;
+        var gain = res.gain + (reussi ? bonusSerie : 0);
         st.xp += gain; st.jours[api.auj] = (st.jours[api.auj] || 0) + gain;
         var rec = REC ? REC.seance(st, { gain: gain, reussi: reussi, erreurs: erreurs, nouveau: opts.nouveau && reussi, revision: opts.revision && reussi }) : null;
         api.ecrire(st);
@@ -380,29 +395,39 @@
           var d = el("div", { "class": "pratique-stat" }); d.appendChild(el("span", { "class": "label" }, s[0])); d.appendChild(el("strong", null, s[1])); tuiles.appendChild(d);
         });
         b.appendChild(tuiles);
-        b.appendChild(el("p", null, justes + " bonne" + (justes > 1 ? "s" : "") + " réponse" + (justes > 1 ? "s" : "") + " du premier coup sur " + nbQ + (erreurs ? " · " + erreurs + " erreur" + (erreurs > 1 ? "s" : "") : " · aucune erreur") + " · aujourd’hui : " + (st.jours[api.auj] || 0) + " / 20 XP."));
+        b.appendChild(el("p", null, justes + " bonne" + (justes > 1 ? "s" : "") + " réponse" + (justes > 1 ? "s" : "") + " du premier coup sur " + nbQ + (erreurs ? " · " + erreurs + " erreur" + (erreurs > 1 ? "s" : "") : " · aucune erreur") + "."));
+        var ligneJour = el("p", { "class": "pratique-aide" }, "Aujourd’hui : " + (st.jours[api.auj] || 0) + " XP" + (reussi && bonusSerie ? " · dont bonus de série : +" + bonusSerie + " XP" : ""));
+        b.appendChild(ligneJour);
+        if (nbQ) { var prc = justes / nbQ; b.appendChild(el("p", { "class": "jeu-chef" }, "Le chef de poste : « " + (!reussi ? "Pas grave. Relis les cartes, puis retente : ça va venir." : prc >= 0.9 ? "Prêt pour le standard !" : prc >= 0.7 ? "Solide. Un passage de plus et c’est acquis." : "Ça rentre. Refais ce chapitre demain pour l’ancrer.") + " »")); }
         if (res.texte) b.appendChild(el("p", null, res.texte));
         // Coffre : petite récompense variable, seulement après une séance réussie (jamais à la place de l'exercice).
         if (reussi && opts.coffre && REC) {
           var cf = el("div", { "class": "jeu-coffre" });
+          var dessin = el("div", { "class": "jeu-coffre-dessin", "aria-hidden": "true" });
+          dessin.innerHTML = '<svg viewBox="0 0 120 90" width="120" height="90"><rect class="corps" x="14" y="42" width="92" height="42" rx="6"/><rect class="bande" x="54" y="42" width="12" height="42"/><g class="couvercle"><path class="corps" d="M14 44v-14a16 16 0 0 1 16-16h60a16 16 0 0 1 16 16v14z"/><rect class="bande" x="54" y="14" width="12" height="30"/></g><rect class="serrure" x="54" y="46" width="12" height="12" rx="2"/></svg>';
+          cf.appendChild(dessin);
           var bc = el("button", { type: "button", "class": "btn jeu-coffre-btn" }, "Ouvrir le coffre");
           bc.addEventListener("click", function () {
             var bonus = REC.coffre(), s2 = etat();
             s2.xp += bonus; s2.jours[api.auj] = (s2.jours[api.auj] || 0) + bonus; s2.defis[api.auj] = s2.defis[api.auj] || {}; s2.defis[api.auj].xp = (s2.defis[api.auj].xp || 0) + bonus;
             api.ecrire(s2);
+            cf.classList.add("ouvert");
             bc.setAttribute("disabled", ""); bc.textContent = "Coffre ouvert : +" + bonus + " XP";
+            var avant = +gv.textContent || gain; if (FX) FX.compter(gv, avant, avant + bonus, 600); else gv.textContent = avant + bonus;
+            ligneJour.textContent = "Aujourd’hui : " + (s2.jours[api.auj] || 0) + " XP (coffre compris)";
             if (FX) { FX.son("coffre"); FX.pop(bc); FX.confettis(cf); }
           });
           cf.appendChild(bc);
           b.appendChild(cf);
         }
         if (rec) {
-          b.appendChild(el("p", { "class": "pratique-aide" }, "Défis du jour : " + rec.defisFaits + " / 3" + (rec.joker ? " · joker de série gagné" : "")));
-          if (FX) {
-            rec.badges.forEach(function (x, i) { setTimeout(function () { FX.toast("Badge : " + x.titre, x.texte); }, 500 + i * 700); });
-            if (rec.joker) FX.toast("Joker de série gagné", "Il protégera un jour manqué.");
-            if (rec.defisFaits > rec.defisAvant) FX.toast("Défi du jour réussi", rec.defisFaits + " / 3");
-          }
+          var ul = el("ul", { "class": "jeu-recompenses" });
+          rec.badges.forEach(function (x) { ul.appendChild(el("li", { "class": "rec-badge" }, "Nouveau badge : " + x.titre + " · " + x.texte)); });
+          if (rec.defisFaits > rec.defisAvant) ul.appendChild(el("li", null, "Défi du jour réussi : " + rec.defisFaits + " / 3"));
+          else ul.appendChild(el("li", null, "Défis du jour : " + rec.defisFaits + " / 3"));
+          if (rec.joker) ul.appendChild(el("li", { "class": "rec-badge" }, "Joker de série gagné : il protégera un jour manqué"));
+          b.appendChild(ul);
+          if (FX) Array.prototype.forEach.call(ul.children, function (li, i) { setTimeout(function () { FX.apparition(li); }, 300 + i * 200); });
         }
         (opts.sources || []).forEach(function (s) { b.appendChild(riche(el("aside", { "class": "callout source" }), s)); });
         (opts.umons || []).forEach(function (s) { b.appendChild(riche(el("aside", { "class": "callout umons" }), s)); });
@@ -519,11 +544,11 @@
         var base = "pratique.html?c=" + cours.id + suffixe + (retourAZ ? "&az=1" : "");
         if (retourAZ && b.reussi) suite = ["Étape suivante du parcours", retourAZ];
         else if (b.reussi) suite = suivantCh ? ["Chapitre suivant : " + suivantCh.titre, base + "&ch=" + suivantCh.id] : quizOk(st) ? ["Passer le contrôle du module", base + "&ch=controle"] : null;
-        else suite = ["Recommencer le chapitre", base + "&ch=" + chap.id];
+        else suite = ["Recommencer le chapitre", base + "&ch=" + chap.id + (n0 ? "&relire=1" : "")];
         return { titre: b.reussi ? (avant ? "Révision terminée" : "Chapitre acquis") : "Plus de vies",
           tampon: b.reussi && !avant ? "Acquis" : "",
           gain: b.reussi ? (avant ? 10 : 15) + b.justes + (b.erreurs ? 0 : 5) : b.justes,
-          texte: b.reussi ? "Niveau du chapitre : " + nv + " / " + NIV_MAX + "." : "Relis les cartes (« Relire les cartes » sur le parcours), puis recommence.",
+          texte: b.reussi ? "Niveau du chapitre : " + nv + " / " + NIV_MAX + "." : "Les cartes du chapitre sont là pour ça : « Recommencer le chapitre » les remontre avant les exercices.",
           suite: suite };
       } });
     return true;
