@@ -751,3 +751,9 @@ Décision de Marvin (1/12) : « oui » à l'entrée du parcours dans le menu pri
   Fait : passage scripté animations actives (erreur, réponse juste, bilan, coffre : aucune erreur console, 390 px sans débordement) ; `test-chef` (voir 56.5) ; `npm run controles` : 0 problème, 0 avertissement, 0 échec, contrastes à 0.
 
 Reste : mises en situation « mini-appel » par chapitre (à bâtir à partir des dossiers de permanence existants, sans fait nouveau) ; relecture des leurres par un autre agent ; le son reste coupé par défaut (bouton « Son »).
+
+## Lot 57 — Pédagogie, mises en situation et tests rejouables dans Jouer
+
+- [ ] 57.1 Étudier le rappel actif, la variation des exemples et le retour pédagogique. Écrire des situations fictives reliées à chaque cours.
+- [ ] 57.2 Élargir les pools et renouveler les tirages des contrôles, examens et tests de positionnement. Ajouter des missions guidées et un corrigé exploitable.
+- [ ] 57.3 Revoir le parcours et l’écran de leçon à 390 et 1280 px, vérifier les tirages, la progression et les contrôles du dépôt.
