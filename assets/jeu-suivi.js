@@ -23,6 +23,14 @@
     return typeof lien === "string" && LIEN_COURS.test(lien) ? lien : "";
   }
 
+  function textes(liste) {
+    return Array.isArray(liste) && liste.every(function (t) { return typeof t === "string"; });
+  }
+
+  function texteFacultatif(t) {
+    return t == null || typeof t === "string";
+  }
+
   function validite(s) {
     if (!s || s.v !== V || typeof s.id !== "string" || typeof s.titre !== "string" || !s.params ||
         !Array.isArray(s.plan) || !s.plan.length || s.plan.length > 100 || !Array.isArray(s.file) ||
@@ -35,26 +43,32 @@
     return s.plan.every(function (e) {
       if (!e || typeof e !== "object") return false;
       if (e.carte) return e.ch && typeof e.ch.titre === "string" && Array.isArray(e.carte.parts) && e.carte.parts.every(function (p) {
-        return p && (p.genre === "tableau" ? Array.isArray(p.entetes) && Array.isArray(p.lignes) && p.lignes.every(Array.isArray) :
-          p.genre === "liste" || p.genre === "etapes" ? Array.isArray(p.items) : typeof p.t === "string");
+        return p && (p.genre === "tableau" ? textes(p.entetes) && Array.isArray(p.lignes) && p.lignes.every(textes) :
+          p.genre === "liste" || p.genre === "etapes" ? textes(p.items) : typeof p.t === "string" && texteFacultatif(p.nature));
       });
       var q = e.q;
-      if (!q || typeof q.k !== "string" || !/^[a-z0-9-]+#/.test(q.k) || typeof q.consigne !== "string") return false;
-      if (q.type === "paires") return Array.isArray(q.lignes) && q.lignes.length > 0 && q.lignes.every(function (l) { return Array.isArray(l) && l.length >= 2; });
-      if (q.type === "ordre") return Array.isArray(q.items);
+      if (!q || typeof q.k !== "string" || !/^[a-z0-9-]+#/.test(q.k) || typeof q.consigne !== "string" ||
+          ![q.enonce, q.dossier, q.indice, q.expl].every(texteFacultatif)) return false;
+      if (q.type === "paires") return Array.isArray(q.lignes) && q.lignes.length > 0 && q.lignes.every(function (l) { return textes(l) && l.length >= 2; });
+      if (q.type === "ordre") return textes(q.items);
       if (q.type === "saisie") return typeof q.rep === "string";
-      return q.type === "choix" && Array.isArray(q.options) && q.options.includes(q.rep);
+      return q.type === "choix" && textes(q.options) && q.options.includes(q.rep);
     }) && s.file.every(function (e) {
       return e && Number.isInteger(e.i) && e.i >= 0 && e.i < s.plan.length && typeof e.rejoue === "boolean";
     }) && s.corrections.every(function (r) {
-      return r && Number.isInteger(r.i) && r.i >= 0 && s.plan[r.i] && s.plan[r.i].q;
+      return r && Number.isInteger(r.i) && r.i >= 0 && s.plan[r.i] && s.plan[r.i].q &&
+        [r.reponse, r.attendue, r.explication].every(texteFacultatif);
     });
   }
 
   function liste(st) {
     return Object.entries(st.seances || {}).flatMap(function (e) {
       var s = e[1], r = s && s.params && route(s.params);
-      return r && r.cle === e[0] && validite(s) ? [{ cle: r.cle, href: r.href, titre: s.titre, faits: s.bilan.faits, total: s.plan.length, date: s.date }] : [];
+      if (!r || r.cle !== e[0] || !validite(s)) return [];
+      var dossier = r.params.ch === "mission" && s.plan[0].q && s.plan[0].q.dossier;
+      var restantes = s.file.filter(function (tour) { return !tour.rejoue; }).length;
+      return [{ cle: r.cle, href: r.href, titre: dossier ? s.titre + " · " + dossier : s.titre,
+        faits: s.plan.length - restantes, total: s.plan.length, date: s.date }];
     }).sort(function (a, b) { return b.date - a.date; });
   }
 

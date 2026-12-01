@@ -771,4 +771,7 @@ Reste : rien pour ce lot.
   Fait : liste des séances et des rappels par cours, révision mêlée de dix erreurs au maximum, rappel le lendemain après rejeu réussi et compteurs de chapitres réellement acquis.
 - [x] 58.3 Aligner le positionnement et l’examen final sur les compétences effectivement évaluées.
   Fait : un positionnement vaut pour l’unité testée. L’examen final vérifie la validation des dix unités à son ouverture.
-- [ ] 58.4 Vérifier les interruptions, la reprise entre appareils, la correction différée et le parcours au clavier et sur mobile.
+- [x] 58.4 Vérifier les interruptions, la reprise entre appareils, la correction différée et le parcours au clavier et sur mobile.
+  Fait : exercices et évaluations vérifiés sur serveur et en fichier local, avec conflit d’onglets, rechargement, transfert vers le profil mobile et rappel le lendemain. Pages Jouer, Pratique et Suivi auditées à 320, 390 et 1280 px dans les deux thèmes.
+
+Reste : fusion du lot après audit GitHub et autorisation.

@@ -277,7 +277,8 @@ for(const mode of ['serveur','file']){
   await p.getByRole('button',{name:'Quitter la séance'}).click();
   await p.getByRole('link',{name:'Mettre en pause'}).click();
   await p.goto(base+'suivi.html');
-  await p.locator('[data-suivi-jeu]').getByRole('link',{name:'Mise en situation',exact:true}).waitFor();
+  await p.locator('[data-suivi-jeu]').getByRole('link',{name:/Mise en situation · /}).waitFor();
+  assert.match(await p.locator('[data-suivi-jeu] .jeu-reprise-liste').first().innerText(),/1 \/ 2 étapes/);
   const [backup]=await Promise.all([p.waitForEvent('download'),p.locator('[data-transfert]').getByRole('button',{name:'Exporter ma progression'}).click()]);
   const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
   try {
@@ -285,7 +286,7 @@ for(const mode of ['serveur','file']){
    await m.goto(base+'suivi.html');
    await m.locator('[data-transfert] input[type=file]').setInputFiles(await backup.path());
    await Promise.all([m.waitForEvent('load'),m.getByRole('button',{name:'Importer ce fichier',exact:true}).click()]);
-   await m.locator('[data-suivi-jeu]').getByRole('link',{name:'Mise en situation',exact:true}).click();
+   await m.locator('[data-suivi-jeu]').getByRole('link',{name:/Mise en situation · /}).click();
    assert.equal(await actif(m).getAttribute('data-k'),premier.plan[1].q.k);
    assert.equal((await brouillon(m)).id,premier.id);
    for(let i=0;i<2;i++){
