@@ -673,3 +673,12 @@ Marvin commence le lundi 30 novembre. Le calendrier du lot 27 s’applique, avec
   Fait : `npm run controles` réussi sur 47 pages, quatre largeurs et deux thèmes, sur serveur et en `file://`. Aucun problème, avertissement, échec de parcours ou contraste sous le seuil. Le transfert entre profils PC et mobile a aussi été testé dans les deux sens avec un brouillon de quiz.
 
 Reste : vérifier sur place à l’UMONS les outils, les accès et les procédures propres au service.
+
+## Lot 52 — Pédagogie de la prépa, jours 3 à 10
+Demande de Marvin (1/12) : grosse étude de la pédagogie à partir du mardi (jour 3), améliorer l'usage et la pertinence. Travail sur la branche de session (pas de push permis sur `lot-52`). Aucun fait nouveau ; ne pas toucher au plan ni à l'ordre du quiz du J3 (jour en cours).
+- [x] 52.1 Audit en grille : `docs/relectures/pedagogie-j3-j10.md` (montre / ensemble / seul, part de pratique, missions, réemploi de l'appel et du ticket, quiz, liens).
+  Fait : sept constats (pas d'objectifs, aucun rappel, pas d'étape « ensemble », cas arrêtés au diagnostic, entraînements isolés, J4 sans temps de pratique, J10 sans bilan par mission).
+- [ ] 52.2 J4 à J6 : objectifs, échauffement, cas « De l'appel au ticket », renvois aux entraînements ; plan du J4 rééquilibré.
+- [ ] 52.3 J7 à J9 : même travail.
+- [ ] 52.4 J3 (sans toucher au plan ni au quiz) et J10 (où te réentraîner selon la mission).
+- [ ] 52.5 `npm run controles`, vérification visuelle, coche.
