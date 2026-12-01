@@ -7,6 +7,162 @@
 // trou (phrase copiée de la carte, un terme masqué ; leurres choisis à la main, de même nature).
 export default [
   {
+    id: "ad-support", page: "modules/ad-support.html", titre: "Active Directory pour le support", quiz: "module-ad-support",
+    chapitres: [
+      { section: "structure", titre: "La structure de l'annuaire", cartes: ["t1", "p1+l1", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "notion", carte: "l1" }
+        ] },
+      { section: "dns-dc", titre: "L'annuaire repose sur le DNS", cartes: ["p1", "p2"],
+        exercices: [
+          { type: "trou", ref: "p1", terme: "par le DNS", leurres: ["par le DHCP", "par diffusion"] },
+          { type: "trou", ref: "p1", terme: "SRV", leurres: ["MX", "PTR"] }
+        ] },
+      { section: "kerberos", titre: "L'ouverture de session et Kerberos", cartes: ["p1+o1", "p2+l1", "p3", "c1"],
+        exercices: [
+          { type: "ordre", carte: "o1" },
+          { type: "trou", ref: "o1.1", terme: "ticket d'octroi de tickets", leurres: ["ticket de service", "jeton d'accès"] },
+          { type: "trou", ref: "l1.1", terme: "5 minutes", leurres: ["30 secondes", "1 heure"] }
+        ] },
+      { section: "comptes", titre: "L'état d'un compte et les politiques", cartes: ["p1+t1", "l1+p2", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 2] },
+          { type: "trou", ref: "c1", terme: "4625", leurres: ["1001", "6008"] }
+        ] },
+      { section: "groupes", titre: "Les groupes : AGDLP et jeton d'accès", cartes: ["p1+l1", "p2", "p3", "c1"],
+        exercices: [
+          { type: "trou", ref: "l1.1", terme: "distribution", leurres: ["délégation", "réplication"] },
+          { type: "trou", ref: "p3", terme: "imbriqués", leurres: ["supprimés", "verrouillés"] }
+        ] },
+      { section: "replication", titre: "Réplication : pourquoi ça n'est pas instantané", cartes: ["p1", "l1", "p2"],
+        exercices: [
+          { type: "trou", ref: "p2", terme: "patienter quelques minutes", leurres: ["redémarrer le contrôleur", "recréer le compte"] }
+        ] },
+      { section: "delegation", titre: "Délégation et limites du service desk", cartes: ["p1", "p2", "c1"],
+        exercices: [
+          { type: "trou", ref: "c1", terme: "tracer", leurres: ["improviser", "attendre"] }
+        ] }
+    ]
+  },
+  {
+    id: "m365-messagerie", page: "modules/m365-messagerie.html", titre: "Microsoft 365 et messagerie", quiz: "module-m365-messagerie",
+    chapitres: [
+      { section: "deux-outlook", titre: "Deux Outlook pour Windows", cartes: ["p1", "l1"],
+        exercices: [
+          { type: "trou", ref: "p1", terme: "olk.exe", leurres: ["teams.exe", "onedrive.exe"] },
+          { type: "trou", ref: "l1.2", terme: "l'Outlook classique", leurres: ["Outlook sur le web", "Microsoft Teams"] }
+        ] },
+      { section: "commutateurs", titre: "Démarrer Outlook pour dépanner", cartes: ["p1+t1", "p2"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1], lignes: [1, 3, 5, 6] },
+          { type: "saisie", carte: "t1", colonnes: [0, 1], lignes: [1, 3, 6] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] }
+        ] },
+      { section: "boite-partagee", titre: "Boîte partagée : voir n'est pas envoyer", cartes: ["p1", "t1", "p2"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] }
+        ] },
+      { section: "teams", titre: "Teams : le cache, avec prudence", cartes: ["c1", "p1+o1", "p2"],
+        exercices: [
+          { type: "trou", ref: "c1", terme: "messages manquants", leurres: ["mots de passe oubliés", "écrans noirs"] }
+        ] },
+      { section: "onedrive", titre: "OneDrive : place disque et réinitialisation", cartes: ["t1", "l1", "p1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "l1.1", terme: "Libérer de l'espace", leurres: ["Supprimer", "Déplacer"] },
+          { type: "trou", ref: "l1.2", terme: "partout", leurres: ["seulement sur ce poste", "nulle part"] }
+        ] },
+      { section: "mfa", titre: "MFA : pourquoi on tape un nombre", cartes: ["p1", "c1", "l1"],
+        exercices: [
+          { type: "trou", ref: "p1", terme: "correspondance de nombres", leurres: ["vérification par SMS", "code par courriel"] },
+          { type: "trou", ref: "l1.2", terme: "hameçonnage à distance", leurres: ["panne de courant", "perte de licence"] }
+        ] }
+    ]
+  },
+  {
+    id: "support-windows", page: "modules/support-windows.html", titre: "Support poste Windows", quiz: "module-support-windows",
+    chapitres: [
+      { section: "axes", titre: "Quatre axes pour localiser une panne", cartes: ["p1+t1", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 2] },
+          { type: "ligne", carte: "t1", colonnes: [2, 0] },
+          { type: "trou", ref: "c1", terme: "une seule chose à la fois", leurres: ["tous les réglages d'un coup", "deux choses à la fois"] }
+        ] },
+      { section: "demarrage", titre: "La chaîne de démarrage", cartes: ["p1+t1", "p2", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 2] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "c1", terme: "clé de récupération", leurres: ["mot de passe administrateur", "code PIN du BIOS"] }
+        ] },
+      { section: "journaux", titre: "Lire les journaux", cartes: ["p1", "c1", "p3+t1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "c1", terme: "répétition", leurres: ["gravité", "couleur"] }
+        ] },
+      { section: "ecran-bleu", titre: "L'écran bleu : noter, pas deviner", cartes: ["p1", "p2", "t1", "c1"],
+        exercices: [
+          { type: "ligne", carte: "t1", colonnes: [0, 1], lignes: [1, 2, 3] },
+          { type: "trou", ref: "p2", terme: "noter le code et l'heure", leurres: ["redémarrer aussitôt", "réinstaller Windows"] }
+        ] },
+      { section: "lenteur", titre: "La lenteur : trouver le goulot", cartes: ["p1", "t1", "c1"],
+        exercices: [
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "paires", carte: "t1", colonnes: [0, 2] },
+          { type: "trou", ref: "c1", terme: "escalade", leurres: ["termine-le", "redémarre le poste"] }
+        ] },
+      { section: "applications", titre: "Une application qui plante", cartes: ["o1", "p1"],
+        exercices: [
+          { type: "ordre", carte: "o1" },
+          { type: "trou", ref: "o1.3", terme: "Réinitialiser", leurres: ["Désinstaller", "Mettre à jour"] }
+        ] }
+    ]
+  },
+  {
+    id: "reseau-base", page: "modules/reseau-base.html", titre: "Réseau de base", quiz: "module-reseau-base",
+    chapitres: [
+      { section: "couches", titre: "Les couches : ranger les pannes", cartes: ["p1+t1", "p2"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 3] },
+          { type: "trou", ref: "p2", terme: "du bas vers le haut", leurres: ["du haut vers le bas", "au hasard"] }
+        ] },
+      { section: "adresses", titre: "Adresses, masques et passerelle", cartes: ["p1", "p2", "p3+l1", "c1", "t1"],
+        exercices: [
+          { type: "trou", ref: "c1", terme: "passerelle", leurres: ["DNS", "DHCP"] },
+          { type: "paires", carte: "t1", colonnes: [0, 1] }
+        ] },
+      { section: "dns", titre: "Le DNS : le répertoire des noms", cartes: ["p1", "t1", "p2", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "p2", terme: "ipconfig /flushdns", leurres: ["ipconfig /renew", "ipconfig /release"] },
+          { type: "trou", ref: "c1", terme: "la résolution échoue", leurres: ["le câble est débranché", "la passerelle est fausse"] }
+        ] },
+      { section: "dhcp", titre: "Le DHCP : la distribution des adresses", cartes: ["p1", "l1", "c1"],
+        exercices: [
+          { type: "trou", ref: "l1.1", terme: "port UDP 68", leurres: ["port TCP 80", "port UDP 53"] },
+          { type: "trou", ref: "l1.2", terme: "relais DHCP", leurres: ["serveur DNS", "pare-feu"] },
+          { type: "trou", ref: "c1", terme: "conflit d'adresses", leurres: ["bail expiré", "diffusion"] }
+        ] },
+      { section: "ports", titre: "Les ports : choisir la bonne porte", cartes: ["p1", "t1", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "paires", carte: "t1", colonnes: [2, 3] },
+          { type: "trou", ref: "c1", terme: "ICMP", leurres: ["TCP", "DHCP"] }
+        ] },
+      { section: "local", titre: "Réseau local : commutateur, VLAN, Wi-Fi", cartes: ["l1"],
+        exercices: [
+          { type: "trou", ref: "l1.2", terme: "VLAN", leurres: ["bail DHCP", "serveur DNS"] },
+          { type: "trou", ref: "l1.1", terme: "commutateur", leurres: ["routeur", "pare-feu"] }
+        ] }
+    ]
+  },
+  {
     id: "itil", page: "modules/itil.html", titre: "ITIL 4 pour le service desk", quiz: "module-itil",
     chapitres: [
       { section: "svs", cle: "svs-dimensions", titre: "Valeur, quatre dimensions et principes",
