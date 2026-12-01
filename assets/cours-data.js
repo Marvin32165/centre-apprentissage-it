@@ -1,6 +1,1829 @@
 /* Parcours d'apprentissage — fichier GÉNÉRÉ par outils/cours.mjs depuis les pages et outils/cours-manifeste.mjs (ne pas modifier à la main). */
 window.IT_COURS = [
  {
+  "id": "materiel-pc",
+  "page": "modules/materiel-pc.html",
+  "titre": "Matériel et PC",
+  "quiz": "module-materiel-pc",
+  "chapitres": [
+   {
+    "id": "identifier",
+    "section": "identifier",
+    "titre": "Identifier un poste et ses pièces",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Avant de diagnostiquer, de commander une pièce ou de remplir l'inventaire, il faut savoir **quelle machine** on a sous les yeux. L'étiquette sous le portable ou à l'arrière de la tour donne le modèle et le numéro de série ; Windows donne le reste, sans ouvrir le boîtier :"
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Ce que tu cherches",
+         "Où le lire",
+         "À quoi ça sert"
+        ],
+        "lignes": [
+         [
+          "Fabricant et modèle",
+          "`Win32_ComputerSystem`, `msinfo32`",
+          "Trouver le manuel, les pilotes et les pièces de rechange."
+         ],
+         [
+          "Numéro de série",
+          "`Win32_BIOS` (`SerialNumber`), étiquette",
+          "Garantie, inventaire, ticket chez le constructeur."
+         ],
+         [
+          "Version du micrologiciel",
+          "`SMBIOSBIOSVersion`, `msinfo32`",
+          "Savoir si une mise à jour du BIOS/UEFI est proposée par le constructeur."
+         ],
+         [
+          "Barrettes de mémoire",
+          "`Win32_PhysicalMemory` (une ligne par barrette, avec son emplacement)",
+          "Savoir combien d'emplacements sont occupés et quelle référence ajouter."
+         ],
+         [
+          "Disques",
+          "`Get-PhysicalDisk` (`BusType` : NVMe, SATA, USB…)",
+          "Savoir quel disque remplacer et lequel est externe."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Colle ces lignes dans le ticket ou la fiche d'inventaire plutôt que de recopier à la main : un numéro de série mal recopié fait perdre une demi-journée avec le constructeur. Sur une machine qui ne démarre plus, l'étiquette et l'écran d'informations du firmware (UEFI) donnent l'essentiel."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "materiel-pc#identifier:1",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "Ce que tu cherches",
+       "Où le lire"
+      ],
+      "lignes": [
+       [
+        "Fabricant et modèle",
+        "`Win32_ComputerSystem`, `msinfo32`"
+       ],
+       [
+        "Numéro de série",
+        "`Win32_BIOS` (`SerialNumber`), étiquette"
+       ],
+       [
+        "Version du micrologiciel",
+        "`SMBIOSBIOSVersion`, `msinfo32`"
+       ],
+       [
+        "Barrettes de mémoire",
+        "`Win32_PhysicalMemory` (une ligne par barrette, avec son emplacement)"
+       ],
+       [
+        "Disques",
+        "`Get-PhysicalDisk` (`BusType` : NVMe, SATA, USB…)"
+       ]
+      ]
+     },
+     {
+      "k": "materiel-pc#identifier:2",
+      "type": "ligne",
+      "carte": 1,
+      "entetes": [
+       "Ce que tu cherches",
+       "À quoi ça sert"
+      ],
+      "lignes": [
+       [
+        "Fabricant et modèle",
+        "Trouver le manuel, les pilotes et les pièces de rechange."
+       ],
+       [
+        "Numéro de série",
+        "Garantie, inventaire, ticket chez le constructeur."
+       ],
+       [
+        "Version du micrologiciel",
+        "Savoir si une mise à jour du BIOS/UEFI est proposée par le constructeur."
+       ],
+       [
+        "Barrettes de mémoire",
+        "Savoir combien d'emplacements sont occupés et quelle référence ajouter."
+       ],
+       [
+        "Disques",
+        "Savoir quel disque remplacer et lequel est externe."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Dell : numéro de service lu par Win32_BIOS ; Microsoft Learn : Win32_PhysicalMemory, msinfo32, « Get-CimInstance », classes WMI `Win32_ComputerSystem`, `Win32_BIOS`, `Win32_Processor`, `Win32_PhysicalMemory` ; « Get-PhysicalDisk » (module Storage) ; « Informations système (msinfo32) »."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "compatibilite",
+    "section": "compatibilite",
+    "titre": "Compatibilité des pièces",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Une pièce « qui a l'air pareille » peut ne pas fonctionner. Vérifie toujours dans la **fiche technique** de la carte mère (ou du modèle de PC) et de la pièce :"
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Processeur et carte mère** : même socket (par exemple LGA 1700 chez Intel, AM5 chez AMD) et processeur présent dans la liste de compatibilité de la carte, parfois après une mise à jour du BIOS.",
+         "**Mémoire** : le type (DDR4 ou DDR5) est fixé par la carte mère ; le format aussi (DIMM pour une tour, SO-DIMM pour un portable ou un mini-PC).",
+         "**Stockage M.2** : un emplacement M.2 accepte NVMe, SATA ou les deux, et des longueurs précises (2242, 2280…, soit 22 mm de large et 42 ou 80 mm de long) : c'est écrit dans le manuel.",
+         "**Format** : carte mère (ATX, micro-ATX, mini-ITX) et boîtier, longueur de la carte graphique, hauteur du ventirad, format de l'alimentation (ATX, SFX).",
+         "**Graphique** : sur un PC dont les sorties vidéo de la carte mère sont reliées au graphique du processeur (cas courant), il faut, sans carte graphique dédiée, un processeur doté d'un graphique intégré, et l'écran se branche sur la carte mère. Vérifie dans le manuel ce que fournit la plateforme : certaines cartes ont leur propre contrôleur vidéo."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "Les vérifications de compatibilité autour de la carte mèreAutour de la carte mère : le processeur (socket et liste de compatibilité), la mémoire (DDR4 ou DDR5, DIMM ou SO-DIMM), le stockage M.2 (NVMe ou SATA, longueur), le format (carte, boîtier, alimentation) et le graphique (intégré au processeur ou carte dédiée). Carte mère sa fiche technique Processeur socket, liste de la carte Mémoire DDR4 ou DDR5 DIMM ou SO-DIMM Stockage M.2 NVMe ou SATA, longueur Format carte, boîtier, alimentation Graphique intégré ? Fig. Avant d'acheter ou de poser une pièce : cinq vérifications dans les fiches de la carte mère et des pièces. Sur un PC de marque (Dell, HP, Lenovo…), la meilleure source est la **page du modèle chez le constructeur**, retrouvée avec le numéro de série : elle liste les pièces de service compatibles. Les combinaisons se pratiquent sans risque dans l'atelier hardware."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "materiel-pc#compatibilite:1",
+      "type": "notion",
+      "carte": 1,
+      "items": [
+       [
+        "Processeur et carte mère",
+        "même socket (par exemple LGA 1700 chez Intel, AM5 chez AMD) et processeur présent dans la liste de compatibilité de la carte, parfois après une mise à jour du BIOS."
+       ],
+       [
+        "Mémoire",
+        "le type (DDR4 ou DDR5) est fixé par la carte mère ; le format aussi (DIMM pour une tour, SO-DIMM pour un portable ou un mini-PC)."
+       ],
+       [
+        "Stockage M.2",
+        "un emplacement M.2 accepte NVMe, SATA ou les deux, et des longueurs précises (2242, 2280…, soit 22 mm de large et 42 ou 80 mm de long) : c'est écrit dans le manuel."
+       ],
+       [
+        "Format",
+        "carte mère (ATX, micro-ATX, mini-ITX) et boîtier, longueur de la carte graphique, hauteur du ventirad, format de l'alimentation (ATX, SFX)."
+       ],
+       [
+        "Graphique",
+        "sur un PC dont les sorties vidéo de la carte mère sont reliées au graphique du processeur (cas courant), il faut, sans carte graphique dédiée, un processeur doté d'un graphique intégré, et l'écran se branche sur la carte mère. Vérifie dans le manuel ce que fournit la plateforme : certaines cartes ont leur propre contrôleur vidéo."
+       ]
+      ]
+     },
+     {
+      "k": "materiel-pc#compatibilite:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Mémoire : le type (DDR4 ou DDR5) est fixé par la carte mère ; le format aussi (DIMM pour une tour, SO-DIMM pour un portable ou un mini-PC).",
+      "terme": "SO-DIMM",
+      "leurres": [
+       "M.2",
+       "SATA"
+      ]
+     }
+    ],
+    "source": [
+     "Intel : processeurs et mise à jour du BIOS de la carte ; Dell : types de mémoire, formats et clés M.2. Fiches et listes de compatibilité des constructeurs : Intel (ark.intel.com), AMD (amd.com, spécifications des processeurs), manuels des cartes mères ; JEDEC pour les normes DDR4 et DDR5 ; PCI-SIG pour le format M.2."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "post",
+    "section": "post",
+    "titre": "Avant Windows : POST, bips, LED",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "À l'allumage, le firmware fait le **POST** (Power-On Self-Test) : il vérifie le processeur, la mémoire et la sortie vidéo avant de chercher un disque de démarrage. Quand il échoue, il ne peut souvent rien afficher : il parle par **bips**, par **LED** de diagnostic sur la carte mère ou par un **code de clignotement** de la LED d'alimentation (fréquent sur les portables)."
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "La signification des bips et des clignotements **dépend du constructeur et du modèle** : on ne la devine pas, on la lit dans le manuel ou la page d'assistance du modèle. Note le motif exact (par exemple « 2 orange, 3 blanc »).",
+         "Beaucoup de cartes mères récentes ont quatre LED étiquetées CPU, DRAM, VGA, BOOT : celle qui reste allumée désigne l'étape qui bloque."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2+o1",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Quand rien ne s'affiche, on retire tout ce qui n'est pas indispensable au POST, puis on rajoute **une pièce à la fois** :"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "machine éteinte et débranchée, décharge électrostatique (jour 9) ;",
+         "garder carte mère, processeur et son ventirad, **une seule** barrette de mémoire, alimentation, sortie vidéo ;",
+         "débrancher disques, cartes d'extension, périphériques USB ;",
+         "si le POST passe, rajouter une pièce, rallumer, et recommencer : la pièce qui fait rechuter devient la suspecte. Vérifie alors son câble, son emplacement et sa compatibilité avant de la déclarer défectueuse. Si seule une carte graphique dédiée donne l'image, elle reste dans la configuration minimale."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Sur un poste chiffré par BitLocker, changer une pièce ou un réglage du firmware peut faire demander la **clé de récupération** au prochain démarrage : vérifie qu'elle est disponible avant d'intervenir (jour 9)."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "materiel-pc#post:1",
+      "type": "ordre",
+      "carte": 2,
+      "items": [
+       "machine éteinte et débranchée, décharge électrostatique (jour 9) ;",
+       "garder carte mère, processeur et son ventirad, **une seule** barrette de mémoire, alimentation, sortie vidéo ;",
+       "débrancher disques, cartes d'extension, périphériques USB ;",
+       "si le POST passe, rajouter une pièce, rallumer, et recommencer : la pièce qui fait rechuter devient la suspecte. Vérifie alors son câble, son emplacement et sa compatibilité avant de la déclarer défectueuse. Si seule une carte graphique dédiée donne l'image, elle reste dans la configuration minimale."
+      ]
+     },
+     {
+      "k": "materiel-pc#post:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Beaucoup de cartes mères récentes ont quatre LED étiquetées CPU, DRAM, VGA, BOOT : celle qui reste allumée désigne l'étape qui bloque.",
+      "terme": "CPU, DRAM, VGA, BOOT",
+      "leurres": [
+       "USB, LAN, WIFI, BT",
+       "HDD, SSD, NVMe, SATA"
+      ]
+     },
+     {
+      "k": "materiel-pc#post:3",
+      "type": "trou",
+      "carte": 3,
+      "t": "Sur un poste chiffré par BitLocker, changer une pièce ou un réglage du firmware peut faire demander la clé de récupération au prochain démarrage : vérifie qu'elle est disponible avant d'intervenir (jour 9).",
+      "terme": "clé de récupération",
+      "leurres": [
+       "mot de passe du BIOS",
+       "clé de licence"
+      ]
+     }
+    ],
+    "source": [
+     "ASUS, pas d'affichage : configuration minimale, ASUS Q-LED ; manuels et pages d'assistance des constructeurs (codes de bips et de LED par modèle) ; documentation de diagnostic Dell, HP et Lenovo sur leurs sites d'assistance."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "stockage",
+    "section": "stockage",
+    "titre": "Le stockage : SATA, NVMe, état du disque",
+    "cartes": [
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Type",
+         "Forme",
+         "Branchement",
+         "À savoir"
+        ],
+        "lignes": [
+         [
+          "**Disque dur** (HDD)",
+          "3,5 ou 2,5 pouces",
+          "Câble de données SATA + câble d'alimentation SATA",
+          "Mécanique : sensible aux chocs, lent, bruit anormal = danger."
+         ],
+         [
+          "**SSD SATA**",
+          "2,5 pouces ou M.2",
+          "SATA (câbles, ou slot M.2 compatible SATA)",
+          "Bien plus rapide qu'un disque dur, limité par l'interface SATA."
+         ],
+         [
+          "**SSD NVMe**",
+          "M.2 (le plus souvent ; il existe d'autres formats PCIe)",
+          "Slot M.2 relié au bus PCIe, sans câble",
+          "En général le plus rapide des trois, selon le modèle et l'usage ; au format M.2, il ne fonctionne que dans un slot M.2 qui gère le NVMe."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Les disques tiennent des indicateurs de santé (**SMART** et équivalents) ; Windows en donne un résumé, avec les compteurs que le pilote et le fournisseur exposent :"
+       }
+      ]
+     },
+     {
+      "k": "c2",
+      "parts": [
+       {
+        "k": "c2",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "Pour démarrer Windows en mode UEFI, le disque système doit être partitionné en **GPT** (l'ancien schéma MBR va avec le mode Legacy/CSM). Un disque cloné ou déplacé d'un vieux poste peut ne pas démarrer pour cette seule raison ; l'outil `mbr2gpt` de Microsoft convertit un disque système, après sauvegarde."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Erreurs de lecture, bruit de cliquetis, disque qui disparaît par moments, erreurs « Disk » ou « Ntfs » dans le journal Système : **sauvegarde d'abord** (si la procédure le permet), diagnostic ensuite. Chaque redémarrage d'un disque mourant peut être le dernier. Ne lance pas une réparation longue (`chkdsk /r`) sur un disque qui contient des données uniques sans copie."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "materiel-pc#stockage:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Type",
+       "Branchement"
+      ],
+      "lignes": [
+       [
+        "**Disque dur** (HDD)",
+        "Câble de données SATA + câble d'alimentation SATA"
+       ],
+       [
+        "**SSD SATA**",
+        "SATA (câbles, ou slot M.2 compatible SATA)"
+       ],
+       [
+        "**SSD NVMe**",
+        "Slot M.2 relié au bus PCIe, sans câble"
+       ]
+      ]
+     },
+     {
+      "k": "materiel-pc#stockage:2",
+      "type": "ligne",
+      "carte": 0,
+      "entetes": [
+       "Type",
+       "À savoir"
+      ],
+      "lignes": [
+       [
+        "**Disque dur** (HDD)",
+        "Mécanique : sensible aux chocs, lent, bruit anormal = danger."
+       ],
+       [
+        "**SSD SATA**",
+        "Bien plus rapide qu'un disque dur, limité par l'interface SATA."
+       ],
+       [
+        "**SSD NVMe**",
+        "En général le plus rapide des trois, selon le modèle et l'usage ; au format M.2, il ne fonctionne que dans un slot M.2 qui gère le NVMe."
+       ]
+      ]
+     },
+     {
+      "k": "materiel-pc#stockage:3",
+      "type": "trou",
+      "carte": 2,
+      "t": "Pour démarrer Windows en mode UEFI, le disque système doit être partitionné en GPT (l'ancien schéma MBR va avec le mode Legacy/CSM). Un disque cloné ou déplacé d'un vieux poste peut ne pas démarrer pour cette seule raison ; l'outil mbr2gpt de Microsoft convertit un disque système, après sauvegarde.",
+      "terme": "GPT",
+      "leurres": [
+       "MBR",
+       "NTFS"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : MSFT_StorageReliabilityCounter, MSFT_PhysicalDisk, « Get-StorageReliabilityCounter », « Get-PhysicalDisk », « MBR2GPT.EXE », « Partitions de disque UEFI/GPT » ; PCI-SIG et NVM Express (nvmexpress.org) pour NVMe ; SATA-IO pour SATA."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "alimentation",
+    "section": "alimentation",
+    "titre": "L'alimentation et la batterie",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Une alimentation trop faible ou fatiguée donne des **arrêts sous charge** (en jeu, en rendu, au démarrage d'un logiciel lourd) et des redémarrages sans écran bleu ; dans le journal Système, on retrouve souvent l'événement 41 (Kernel-Power), qui dit seulement que Windows ne s'est pas arrêté proprement : la cause peut être l'alimentation, un blocage ou une autre erreur. La certification **80 PLUS** (Bronze à Titanium) mesure le rendement, pas la qualité ni la puissance."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Connecteur",
+         "Alimente"
+        ],
+        "lignes": [
+         [
+          "ATX 24 broches",
+          "La carte mère."
+         ],
+         [
+          "EPS 8 broches (4+4), parfois deux",
+          "Le processeur, près du socket."
+         ],
+         [
+          "PCIe 8 broches (6+2), ou 16 broches 12V-2x6 / 12VHPWR",
+          "La carte graphique dédiée, selon le modèle."
+         ],
+         [
+          "SATA (alimentation)",
+          "Disques SATA, certains accessoires."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "l1+p2",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Vérifie le **chargeur d'origine** (puissance en watts sur l'étiquette) avant tout : un chargeur trop faible charge lentement ou pas du tout sous charge. En USB-C, la charge passe par USB Power Delivery ; tous les ports USB-C d'un portable ne l'acceptent pas.",
+         "Une batterie s'use : sa capacité réelle baisse avec les cycles. Windows le mesure avec un rapport :"
+        ]
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Dans le rapport, compare Design capacity (capacité d'origine) et Full charge capacity (capacité actuelle) ; l'historique montre la durée réelle d'autonomie."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "**On n'ouvre jamais un bloc d'alimentation** : des condensateurs y gardent une charge dangereuse même débranché. Un bloc suspect se remplace en entier. Un connecteur 16 broches de carte graphique doit être enfoncé à fond : mal inséré, il peut chauffer."
+       }
+      ]
+     },
+     {
+      "k": "c2",
+      "parts": [
+       {
+        "k": "c2",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Une batterie **gonflée** (pavé tactile qui se soulève, coque qui bâille) est un danger : on n'utilise plus l'appareil, on ne la perce pas, on ne la charge plus, et on suit la procédure de remplacement et de recyclage."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "materiel-pc#alimentation:1",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "Connecteur",
+       "Alimente"
+      ],
+      "lignes": [
+       [
+        "ATX 24 broches",
+        "La carte mère."
+       ],
+       [
+        "EPS 8 broches (4+4), parfois deux",
+        "Le processeur, près du socket."
+       ],
+       [
+        "PCIe 8 broches (6+2), ou 16 broches 12V-2x6 / 12VHPWR",
+        "La carte graphique dédiée, selon le modèle."
+       ],
+       [
+        "SATA (alimentation)",
+        "Disques SATA, certains accessoires."
+       ]
+      ]
+     },
+     {
+      "k": "materiel-pc#alimentation:2",
+      "type": "trou",
+      "carte": 3,
+      "t": "On n'ouvre jamais un bloc d'alimentation : des condensateurs y gardent une charge dangereuse même débranché. Un bloc suspect se remplace en entier. Un connecteur 16 broches de carte graphique doit être enfoncé à fond : mal inséré, il peut chauffer.",
+      "terme": "condensateurs",
+      "leurres": [
+       "fusibles",
+       "ventilateurs"
+      ]
+     },
+     {
+      "k": "materiel-pc#alimentation:3",
+      "type": "trou",
+      "carte": 4,
+      "t": "Une batterie gonflée (pavé tactile qui se soulève, coque qui bâille) est un danger : on n'utilise plus l'appareil, on ne la perce pas, on ne la charge plus, et on suit la procédure de remplacement et de recyclage.",
+      "terme": "gonflée",
+      "leurres": [
+       "chaude",
+       "déchargée"
+      ]
+     }
+    ],
+    "source": [
+     "Intel : guide de conception des alimentations ATX, version 3 (connecteurs, dont 12V-2x6) ; programme 80 PLUS (CLEAResult) ; USB-IF : « USB Power Delivery » ; Microsoft Learn : « Powercfg command-line options » (`/batteryreport`)."
+    ],
+    "umons": [],
+    "n": 5
+   },
+   {
+    "id": "refroidissement",
+    "section": "refroidissement",
+    "titre": "Le refroidissement",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un processeur trop chaud **réduit sa fréquence** pour se protéger (on dit qu'il « bride ») : le poste devient lent sous charge. S'il chauffe encore, il **coupe** la machine net, sans écran bleu. Indices :"
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "ventilateur qui hurle, ou au contraire qui ne tourne pas ;",
+         "lenteur qui apparaît après quelques minutes d'effort et disparaît au repos ;",
+         "aérations bouchées par la poussière, portable posé sur un lit ou un canapé ;",
+         "arrêt brutal pendant une tâche lourde, alors que le chargeur et la batterie sont bons."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "Nettoyage des **aérations accessibles** : machine éteinte et débranchée, air sec en courtes rafales, comme l'indiquent les constructeurs. L'accès au ventilateur, le remplacement de la pâte thermique ou le démontage d'un portable suivent le manuel de maintenance du modèle, la procédure et la garantie : à vérifier avant."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "materiel-pc#refroidissement:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Un processeur trop chaud réduit sa fréquence pour se protéger (on dit qu'il « bride ») : le poste devient lent sous charge. S'il chauffe encore, il coupe la machine net, sans écran bleu. Indices :",
+      "terme": "réduit sa fréquence",
+      "leurres": [
+       "augmente sa fréquence",
+       "coupe l'écran"
+      ]
+     },
+     {
+      "k": "materiel-pc#refroidissement:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "Nettoyage des aérations accessibles : machine éteinte et débranchée, air sec en courtes rafales, comme l'indiquent les constructeurs. L'accès au ventilateur, le remplacement de la pâte thermique ou le démontage d'un portable suivent le manuel de maintenance du modèle, la procédure et la garantie : à vérifier avant.",
+      "terme": "courtes rafales",
+      "leurres": [
+       "jet continu au plus près",
+       "chiffon humide"
+      ]
+     }
+    ],
+    "source": [
+     "Dell : surchauffe et nettoyage des aérations ; Intel et AMD : documentation sur la protection thermique des processeurs ; manuels de maintenance des constructeurs (nettoyage, remplacement du ventilateur et de la pâte)."
+    ],
+    "umons": [],
+    "n": 6
+   },
+   {
+    "id": "connectique",
+    "section": "connectique",
+    "titre": "Ports, câbles, stations et écrans",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "**USB-C est une forme de prise, pas une vitesse.** Derrière le même connecteur, un port peut offrir de l'USB 2.0 ou de l'USB4, de la vidéo (DisplayPort en mode alternatif), du Thunderbolt et la charge, ou seulement une partie de tout cela. Les logos à côté du port et la fiche du modèle le disent. Il en va de même pour les **câbles** : un câble de charge bon marché peut ne transporter ni la vidéo ni le haut débit."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Symptôme",
+         "Pistes, dans l'ordre"
+        ],
+        "lignes": [
+         [
+          "Écran noir « aucun signal »",
+          "Bonne entrée choisie sur l'écran ; câble bien branché aux deux bouts ; sur une tour, écran branché sur la carte graphique dédiée et non sur la carte mère ; autre câble ; autre écran."
+         ],
+         [
+          "Écran branché à la station d'accueil, rien ne s'affiche",
+          "Le port du portable gère-t-il la vidéo ? Câble d'origine de la station ; mise à jour du firmware et des pilotes de la station (outil du constructeur) ; brancher l'écran directement sur le portable pour comparer."
+         ],
+         [
+          "Résolution ou fréquence limitée",
+          "Version du câble et du port (HDMI, DisplayPort), adaptateur intermédiaire, réglages d'affichage de Windows."
+         ],
+         [
+          "Périphérique USB qui se déconnecte",
+          "Pistes : autre port, autre câble, hub non alimenté qui manque de courant, gestion de l'alimentation USB dans le Gestionnaire de périphériques (onglet Gestion de l'alimentation du concentrateur)."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Le **Gestionnaire de périphériques** (`devmgmt.msc`) montre les périphériques en erreur (triangle jaune) et, dans leurs propriétés, l'état du pilote. Débrancher et rebrancher pendant qu'il est ouvert montre si Windows voit seulement l'appareil."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "materiel-pc#connectique:1",
+      "type": "ligne",
+      "carte": 1,
+      "entetes": [
+       "Symptôme",
+       "Pistes, dans l'ordre"
+      ],
+      "lignes": [
+       [
+        "Écran noir « aucun signal »",
+        "Bonne entrée choisie sur l'écran ; câble bien branché aux deux bouts ; sur une tour, écran branché sur la carte graphique dédiée et non sur la carte mère ; autre câble ; autre écran."
+       ],
+       [
+        "Écran branché à la station d'accueil, rien ne s'affiche",
+        "Le port du portable gère-t-il la vidéo ? Câble d'origine de la station ; mise à jour du firmware et des pilotes de la station (outil du constructeur) ; brancher l'écran directement sur le portable pour comparer."
+       ],
+       [
+        "Résolution ou fréquence limitée",
+        "Version du câble et du port (HDMI, DisplayPort), adaptateur intermédiaire, réglages d'affichage de Windows."
+       ],
+       [
+        "Périphérique USB qui se déconnecte",
+        "Pistes : autre port, autre câble, hub non alimenté qui manque de courant, gestion de l'alimentation USB dans le Gestionnaire de périphériques (onglet Gestion de l'alimentation du concentrateur)."
+       ]
+      ]
+     },
+     {
+      "k": "materiel-pc#connectique:2",
+      "type": "trou",
+      "carte": 0,
+      "t": "USB-C est une forme de prise, pas une vitesse. Derrière le même connecteur, un port peut offrir de l'USB 2.0 ou de l'USB4, de la vidéo (DisplayPort en mode alternatif), du Thunderbolt et la charge, ou seulement une partie de tout cela. Les logos à côté du port et la fiche du modèle le disent. Il en va de même pour les câbles : un câble de charge bon marché peut ne transporter ni la vidéo ni le haut débit.",
+      "terme": "forme de prise",
+      "leurres": [
+       "vitesse garantie",
+       "norme vidéo"
+      ]
+     }
+    ],
+    "source": [
+     "USB-IF (usb.org) : spécifications USB Type-C, USB4 et USB Power Delivery ; VESA : DisplayPort et DisplayPort Alt Mode ; HDMI Licensing Administrator (hdmi.org) ; Intel : Thunderbolt ; Microsoft Learn : Gestionnaire de périphériques."
+    ],
+    "umons": [],
+    "n": 7
+   },
+   {
+    "id": "diagnostic",
+    "section": "diagnostic",
+    "titre": "Diagnostics constructeur et garantie",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Les grandes marques intègrent un **diagnostic matériel** dans le firmware, lancé avant Windows (il fonctionne donc même si Windows ne démarre plus), et proposent une version à lancer sous Windows : Dell SupportAssist (diagnostics avant démarrage), HP PC Hardware Diagnostics, Lenovo Diagnostics, par exemple. Ils testent mémoire, disque, batterie, ventilateurs, écran, et donnent en cas d'échec un **code d'erreur** que le support du constructeur demande."
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "La touche pour y entrer au démarrage dépend du constructeur et du modèle : elle s'affiche souvent sur l'écran de démarrage, sinon elle est dans la page d'assistance du modèle. **À vérifier sur le modèle.**",
+         "Note le code d'échec, le numéro de série et le test qui a échoué : ce sont les informations qui permettent d'ouvrir le dossier ; la prise en charge dépend ensuite de la couverture, du diagnostic et du contrat du parc.",
+         "Le numéro de série saisi sur le site du constructeur affiche l'état de la garantie, les pilotes et les mises à jour du firmware."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "materiel-pc#diagnostic:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Note le code d'échec, le numéro de série et le test qui a échoué : ce sont les informations qui permettent d'ouvrir le dossier ; la prise en charge dépend ensuite de la couverture, du diagnostic et du contrat du parc.",
+      "terme": "le code d'échec",
+      "leurres": [
+       "la couleur du boîtier",
+       "l'heure de démarrage"
+      ]
+     }
+    ],
+    "source": [
+     "Dell : diagnostics intégrés et étapes après un échec ; Lenovo : état de la garantie ; sites d'assistance Dell, HP et Lenovo : documentation de SupportAssist, HP PC Hardware Diagnostics et Lenovo Diagnostics ; pages de garantie des constructeurs."
+    ],
+    "umons": [
+     "Dans une organisation, la garantie passe souvent par un contrat ou un fournisseur, avec une procédure et un interlocuteur désignés. Qui ouvre la demande, qui accueille le technicien, où sont les pièces de rechange : à vérifier sur place."
+    ],
+    "n": 8
+   }
+  ]
+ },
+ {
+  "id": "depannage-distance",
+  "page": "modules/depannage-distance.html",
+  "titre": "Dépannage à distance",
+  "quiz": "module-depannage-distance",
+  "chapitres": [
+   {
+    "id": "choisir",
+    "section": "choisir",
+    "titre": "Choisir l'outil",
+    "cartes": [
+     {
+      "k": "p1+t1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Trois familles d'outils, pour trois situations différentes :"
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Outil",
+         "Quand",
+         "Ce qu'il faut"
+        ],
+        "lignes": [
+         [
+          "**Assistance rapide** (Quick Assist)",
+          "L'utilisateur est devant son poste et accepte de partager son écran.",
+          "Côté support : un compte Microsoft ou Microsoft Entra ID. Côté utilisateur : aucune authentification, il saisit un code. Passe par Internet (port 443)."
+         ],
+         [
+          "**Bureau à distance** (RDP, `mstsc`)",
+          "Se connecter à un poste ou un serveur avec un compte autorisé, par exemple pour administrer.",
+          "Un poste hôte en édition Pro, Entreprise ou Éducation (pas Famille), le Bureau à distance activé, un compte autorisé, le port TCP 3389 joignable."
+         ],
+         [
+          "**Outil de l'organisation** (par exemple Remote Help d'Intune)",
+          "C'est souvent l'outil prévu en entreprise : contrôle d'accès, rôles, journal des sessions.",
+          "À vérifier sur place."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "La commande `mstsc` a une option `/noConsentPrompt` qui permet d'observer la session d'un utilisateur **sans son accord**. Qu'elle existe ne veut pas dire qu'on peut s'en servir : au service desk, on obtient toujours le consentement de l'utilisateur avant de voir son écran, sauf procédure écrite contraire."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Microsoft recommande aux organisations qui utilisent un autre outil, comme Remote Help, de désactiver ou de retirer Assistance rapide. Ne sois donc pas surpris s'il est absent des postes de l'UMONS."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "depannage-distance#choisir:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Outil",
+       "Quand"
+      ],
+      "lignes": [
+       [
+        "**Assistance rapide** (Quick Assist)",
+        "L'utilisateur est devant son poste et accepte de partager son écran."
+       ],
+       [
+        "**Bureau à distance** (RDP, `mstsc`)",
+        "Se connecter à un poste ou un serveur avec un compte autorisé, par exemple pour administrer."
+       ],
+       [
+        "**Outil de l'organisation** (par exemple Remote Help d'Intune)",
+        "C'est souvent l'outil prévu en entreprise : contrôle d'accès, rôles, journal des sessions."
+       ]
+      ]
+     },
+     {
+      "k": "depannage-distance#choisir:2",
+      "type": "ligne",
+      "carte": 0,
+      "entetes": [
+       "Outil",
+       "Ce qu'il faut"
+      ],
+      "lignes": [
+       [
+        "**Assistance rapide** (Quick Assist)",
+        "Côté support : un compte Microsoft ou Microsoft Entra ID. Côté utilisateur : aucune authentification, il saisit un code. Passe par Internet (port 443)."
+       ],
+       [
+        "**Bureau à distance** (RDP, `mstsc`)",
+        "Un poste hôte en édition Pro, Entreprise ou Éducation (pas Famille), le Bureau à distance activé, un compte autorisé, le port TCP 3389 joignable."
+       ],
+       [
+        "**Outil de l'organisation** (par exemple Remote Help d'Intune)",
+        "À vérifier sur place."
+       ]
+      ]
+     },
+     {
+      "k": "depannage-distance#choisir:3",
+      "type": "trou",
+      "carte": 1,
+      "t": "La commande mstsc a une option /noConsentPrompt qui permet d'observer la session d'un utilisateur sans son accord. Qu'elle existe ne veut pas dire qu'on peut s'en servir : au service desk, on obtient toujours le consentement de l'utilisateur avant de voir son écran, sauf procédure écrite contraire.",
+      "terme": "sans son accord",
+      "leurres": [
+       "avec son accord",
+       "après un redémarrage"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Use Quick Assist to help users (comptes, réseau, Remote Help) ; Microsoft Support : How to use Remote Desktop ; Microsoft Learn : Enable Remote Desktop on your PC (éditions) ; Microsoft Learn : mstsc, port d'écoute du Bureau à distance (3389 par défaut)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "assistance-rapide",
+    "section": "assistance-rapide",
+    "titre": "Assistance rapide pas à pas",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Libellés de l'interface française (ceux de la version française de la page Microsoft), avec l'anglais entre parenthèses. Avant d'ouvrir l'outil : ticket, identité vérifiée et accord explicite (§6)."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Toi (le support, helper)",
+         "L'utilisateur (sharer)"
+        ],
+        "lignes": [
+         [
+          "1. Ouvre Assistance rapide et choisis **Aider quelqu'un** (Help someone). Un **code de sécurité à 6 chiffres**, valable un temps limité, s'affiche.",
+          ""
+         ],
+         [
+          "2. Donne-lui le code au téléphone.",
+          "3. Ouvre Assistance rapide (raccourci Ctrl + Windows + Q), saisit le code dans **Code de l'assistant** (Code from assistant), puis **Envoyer** (Submit)."
+         ],
+         [
+          "",
+          "4. Clique sur **Autoriser** (Allow) pour autoriser la connexion et le partage d'écran."
+         ],
+         [
+          "5. Tu vois l'écran : pointeur laser, annotation et conversation sont disponibles. Si tu dois agir, clique sur **Demander le contrôle** (Request control).",
+          "6. Accepte (**Autoriser**) ou refuse. Il peut reprendre la main à tout moment avec **Annuler le contrôle** (Cancel control)."
+         ],
+         [
+          "7. À la fin : **Quitter** (Leave).",
+          "Ou lui-même : **Quitter**."
+         ],
+         [
+          "8. Note la session dans le ticket : outil, heures, accord, actions, résultat (§6).",
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Avec le contrôle, tu as les **mêmes droits que l'utilisateur**, pas plus. Certaines invites (contrôle de compte d'utilisateur, UAC) demandent que **l'utilisateur** réponde lui-même.",
+         "**Aucun journal** n'est créé sur ton poste ni sur celui de l'utilisateur. Microsoft garde seulement des données minimales (heures, erreurs, fonctions utilisées), au plus trois jours. La trace de la session, c'est donc **ton ticket**.",
+         "Assistance rapide se trouve dans le menu Démarrer (Windows 11 : **Toutes les applications** ; Windows 10 : **Accessoires Windows**) ; sa version actuelle s'installe et se déploie depuis le Microsoft Store, et une organisation peut l'avoir retiré. Sa présence sur un poste donné se vérifie : ne la suppose pas."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "depannage-distance#assistance-rapide:1",
+      "type": "trou",
+      "carte": 2,
+      "t": "Avec le contrôle, tu as les mêmes droits que l'utilisateur, pas plus. Certaines invites (contrôle de compte d'utilisateur, UAC) demandent que l'utilisateur réponde lui-même.",
+      "terme": "mêmes droits que l'utilisateur",
+      "leurres": [
+       "droits d'administrateur du domaine",
+       "droits du service desk"
+      ]
+     },
+     {
+      "k": "depannage-distance#assistance-rapide:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "Aucun journal n'est créé sur ton poste ni sur celui de l'utilisateur. Microsoft garde seulement des données minimales (heures, erreurs, fonctions utilisées), au plus trois jours. La trace de la session, c'est donc ton ticket.",
+      "terme": "Aucun journal",
+      "leurres": [
+       "Un journal complet",
+       "Un enregistrement vidéo"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Solve PC problems remotely using Quick Assist (étapes des deux côtés) ; Microsoft Learn : Use Quick Assist to help users (UAC, journalisation, installation) ; Microsoft Security : article du 15 mai 2024 (raccourci clavier)."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "bureau-distance",
+    "section": "bureau-distance",
+    "titre": "Le Bureau à distance",
+    "cartes": [
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Il doit être en édition **Pro**, **Entreprise** ou **Éducation** (ou un Windows Server) : une édition Famille ne peut pas recevoir de connexion. Le poste depuis lequel tu te connectes, lui, peut être de n'importe quelle édition, voire un autre système.",
+         "Activation : **Paramètres → Système → Bureau à distance**, activer, puis confirmer. Le **nom du PC** affiché sur cette page sert à la connexion.",
+         "Le service écoute par défaut sur le **port TCP 3389** (valeur `PortNumber` sous `HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp`). Dans une organisation, on ne change pas ce réglage soi-même."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Option",
+         "Effet"
+        ],
+        "lignes": [
+         [
+          "`/v:nom[:port]`",
+          "L'ordinateur distant (et le port, s'il n'est pas le port par défaut)."
+         ],
+         [
+          "`/prompt`",
+          "Demande les identifiants à la connexion."
+         ],
+         [
+          "`/f`",
+          "Plein écran."
+         ],
+         [
+          "`/w:` et `/h:`",
+          "Largeur et hauteur de la fenêtre, à utiliser ensemble."
+         ],
+         [
+          "`/admin`",
+          "Session d'administration d'un serveur."
+         ],
+         [
+          "`/shadow:ID`, `/control`",
+          "Observer (et contrôler) une session existante : réservé aux procédures qui le prévoient."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "`Test-NetConnection … -Port 3389` (jour 5) dit si le port répond : s'il ne répond pas, inutile d'insister avec `mstsc`, la cause est le réseau, le pare-feu ou un Bureau à distance désactivé."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "depannage-distance#bureau-distance:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Il doit être en édition Pro, Entreprise ou Éducation (ou un Windows Server) : une édition Famille ne peut pas recevoir de connexion. Le poste depuis lequel tu te connectes, lui, peut être de n'importe quelle édition, voire un autre système.",
+      "terme": "Famille",
+      "leurres": [
+       "Pro",
+       "Éducation"
+      ]
+     },
+     {
+      "k": "depannage-distance#bureau-distance:2",
+      "type": "trou",
+      "carte": 0,
+      "t": "Le service écoute par défaut sur le port TCP 3389 (valeur PortNumber sous HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp). Dans une organisation, on ne change pas ce réglage soi-même.",
+      "terme": "port TCP 3389",
+      "leurres": [
+       "port TCP 443",
+       "port UDP 53"
+      ]
+     },
+     {
+      "k": "depannage-distance#bureau-distance:3",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "Option",
+       "Effet"
+      ],
+      "lignes": [
+       [
+        "`/v:nom[:port]`",
+        "L'ordinateur distant (et le port, s'il n'est pas le port par défaut)."
+       ],
+       [
+        "`/prompt`",
+        "Demande les identifiants à la connexion."
+       ],
+       [
+        "`/f`",
+        "Plein écran."
+       ],
+       [
+        "`/admin`",
+        "Session d'administration d'un serveur."
+       ]
+      ]
+     },
+     {
+      "k": "depannage-distance#bureau-distance:4",
+      "type": "saisie",
+      "carte": 1,
+      "entetes": [
+       "Option",
+       "Effet"
+      ],
+      "lignes": [
+       [
+        "`/prompt`",
+        "Demande les identifiants à la connexion."
+       ],
+       [
+        "`/f`",
+        "Plein écran."
+       ],
+       [
+        "`/admin`",
+        "Session d'administration d'un serveur."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : How to use Remote Desktop ; Microsoft Learn : Enable Remote Desktop on your PC (éditions hôtes), mstsc, Change Remote Desktop listening port, Test-NetConnection."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "powershell",
+    "section": "powershell",
+    "titre": "PowerShell à distance",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Pour lire une information sur un poste sans déranger l'utilisateur, PowerShell peut exécuter des commandes sur un autre ordinateur, si les deux machines ont été **configurées pour le travail à distance** (ce que décide l'organisation)."
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "`Enter-PSSession` ouvre une session **interactive** sur un seul ordinateur : l'invite affiche le nom de l'ordinateur distant, et chaque commande s'exécute là-bas.",
+         "`Invoke-Command` exécute un bloc de commandes sur un ou plusieurs ordinateurs et rapporte le résultat."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "En stage, reste en **lecture** (afficher, jamais modifier) et seulement si ton tuteur te l'a montré : une commande lancée sur le mauvais poste agit pour de vrai."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "depannage-distance#powershell:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Invoke-Command exécute un bloc de commandes sur un ou plusieurs ordinateurs et rapporte le résultat.",
+      "terme": "Invoke-Command",
+      "leurres": [
+       "Enter-PSSession",
+       "Get-WinEvent"
+      ]
+     },
+     {
+      "k": "depannage-distance#powershell:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "En stage, reste en lecture (afficher, jamais modifier) et seulement si ton tuteur te l'a montré : une commande lancée sur le mauvais poste agit pour de vrai.",
+      "terme": "lecture",
+      "leurres": [
+       "écriture",
+       "administration"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : about_Remote (Enter-PSSession, Invoke-Command) ; les prérequis sont dans about_Remote_Requirements."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "faux-support",
+    "section": "faux-support",
+    "titre": "Le faux support",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "En mai 2024, l'équipe de renseignement sur les menaces de Microsoft a publié l'analyse d'attaques où un groupe criminel, qu'elle nomme Storm-1811, appelait des employés en se faisant passer pour le support informatique, puis envoyait des messages Teams signés « Help Desk » ou « IT Support ». Le déroulé :"
+       }
+      ]
+     },
+     {
+      "k": "o1",
+      "parts": [
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "un appel ou un message « du support », pour une prétendue correction ;",
+         "la demande d'ouvrir Assistance rapide avec Ctrl + Windows + Q et de saisir un code fourni par l'attaquant ;",
+         "l'acceptation du partage d'écran, puis du contrôle total ;",
+         "ensuite : téléchargement d'outils malveillants, faux formulaires qui volent des identifiants, et pour finir un rançongiciel."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Ce que Microsoft conseille aux utilisateurs : **n'autoriser un aidant que si l'on a soi-même contacté le support**, ne pas céder à quelqu'un qui invoque l'urgence, se déconnecter et signaler en cas de doute. Aux organisations : retirer Assistance rapide s'il n'est pas utilisé et former les utilisateurs."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "Ta propre pratique doit rendre ce conseil facile à suivre : c'est l'utilisateur qui a appelé, ou tu le rappelles sur un numéro connu de l'organisation ; tu expliques qui tu es et pourquoi tu demandes l'accès ; et tu ne demandes **jamais** de mot de passe ni de code reçu par SMS (jour 2)."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "depannage-distance#faux-support:1",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "un appel ou un message « du support », pour une prétendue correction ;",
+       "la demande d'ouvrir Assistance rapide avec Ctrl + Windows + Q et de saisir un code fourni par l'attaquant ;",
+       "l'acceptation du partage d'écran, puis du contrôle total ;",
+       "ensuite : téléchargement d'outils malveillants, faux formulaires qui volent des identifiants, et pour finir un rançongiciel."
+      ]
+     },
+     {
+      "k": "depannage-distance#faux-support:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "Ce que Microsoft conseille aux utilisateurs : n'autoriser un aidant que si l'on a soi-même contacté le support, ne pas céder à quelqu'un qui invoque l'urgence, se déconnecter et signaler en cas de doute. Aux organisations : retirer Assistance rapide s'il n'est pas utilisé et former les utilisateurs.",
+      "terme": "si l'on a soi-même contacté le support",
+      "leurres": [
+       "si l'appelant semble pressé",
+       "si le code est court"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Security : Threat actors misusing Quick Assist in social engineering attacks leading to ransomware (15 mai 2024) ; Microsoft Learn : Use Quick Assist to help users (conseils de sécurité)."
+    ],
+    "umons": [],
+    "n": 5
+   },
+   {
+    "id": "deroule",
+    "section": "deroule",
+    "titre": "Une session de bout en bout",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Cette trame est une **méthode d'exercice**, qui applique le consentement et la traçabilité vus au jour 8 ; la procédure de la DSI passe avant."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Moment",
+         "Ce que tu fais"
+        ],
+        "lignes": [
+         [
+          "**Avant**",
+          "Ticket ouvert ; identité vérifiée selon la procédure ; tu expliques ce que tu vas voir et faire ; tu obtiens un accord **explicite** ; tu proposes de fermer les documents et messageries personnels."
+         ],
+         [
+          "**Pendant**",
+          "Tu regardes d'abord, tu ne demandes le contrôle que si c'est utile ; tu annonces chaque action (« j'ouvre les paramètres réseau ») ; tu laisses l'utilisateur répondre aux invites UAC et saisir ses mots de passe."
+         ],
+         [
+          "**Après**",
+          "Tu quittes la session (**Quitter**) et tu vérifies avec l'utilisateur que tout fonctionne ; tu notes dans le ticket l'outil, l'heure de début et de fin, l'accord obtenu, les actions faites et le résultat."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "le poste n'a pas de réseau, ou ne démarre pas jusqu'à Windows ;",
+         "le problème est matériel (écran, câble, périphérique, bruit, odeur) ;",
+         "l'utilisateur refuse la prise en main, ou il n'est pas là pour donner son accord ;",
+         "il faut des droits que tu n'as pas, ou la procédure l'impose."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "depannage-distance#deroule:1",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "Moment",
+       "Ce que tu fais"
+      ],
+      "lignes": [
+       [
+        "**Avant**",
+        "Ticket ouvert ; identité vérifiée selon la procédure ; tu expliques ce que tu vas voir et faire ; tu obtiens un accord **explicite** ; tu proposes de fermer les documents et messageries personnels."
+       ],
+       [
+        "**Pendant**",
+        "Tu regardes d'abord, tu ne demandes le contrôle que si c'est utile ; tu annonces chaque action (« j'ouvre les paramètres réseau ») ; tu laisses l'utilisateur répondre aux invites UAC et saisir ses mots de passe."
+       ],
+       [
+        "**Après**",
+        "Tu quittes la session (**Quitter**) et tu vérifies avec l'utilisateur que tout fonctionne ; tu notes dans le ticket l'outil, l'heure de début et de fin, l'accord obtenu, les actions faites et le résultat."
+       ]
+      ]
+     },
+     {
+      "k": "depannage-distance#deroule:2",
+      "type": "ligne",
+      "carte": 1,
+      "entetes": [
+       "Moment",
+       "Ce que tu fais"
+      ],
+      "lignes": [
+       [
+        "**Avant**",
+        "Ticket ouvert ; identité vérifiée selon la procédure ; tu expliques ce que tu vas voir et faire ; tu obtiens un accord **explicite** ; tu proposes de fermer les documents et messageries personnels."
+       ],
+       [
+        "**Pendant**",
+        "Tu regardes d'abord, tu ne demandes le contrôle que si c'est utile ; tu annonces chaque action (« j'ouvre les paramètres réseau ») ; tu laisses l'utilisateur répondre aux invites UAC et saisir ses mots de passe."
+       ],
+       [
+        "**Après**",
+        "Tu quittes la session (**Quitter**) et tu vérifies avec l'utilisateur que tout fonctionne ; tu notes dans le ticket l'outil, l'heure de début et de fin, l'accord obtenu, les actions faites et le résultat."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Use Quick Assist to help users (accord de l'utilisateur, contrôle retirable, invites UAC, absence de journal sur les postes, d'où la note dans le ticket) ; Microsoft Support : Solve PC problems remotely using Quick Assist (fin de session). La trame et la liste « sur place » sont une méthode d'exercice, pas une norme : la procédure de la DSI passe avant (à vérifier sur place)."
+    ],
+    "umons": [],
+    "n": 6
+   }
+  ]
+ },
+ {
+  "id": "jira-quotidien",
+  "page": "modules/jira-quotidien.html",
+  "titre": "Jira Service Management au quotidien",
+  "quiz": "module-jira-quotidien",
+  "chapitres": [
+   {
+    "id": "files-filtres",
+    "section": "files-filtres",
+    "titre": "Files et filtres JQL",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Une **file** affiche les demandes qui satisfont un filtre. Une file montre des demandes selon leur type, leur statut ou une instruction JQL plus précise. Les agents peuvent affiner une vue par type de demande, statut ou personne assignée. Lis le nom de la file, ses filtres et la colonne de tri avant de décider lequel de ses tickets traiter."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "JQL (Jira Query Language) exprime le filtre. Cet exemple de lecture affiche les demandes sans personne assignée dont la catégorie de statut n’est pas terminée. Il place les demandes créées le plus tôt en haut. Utilise-le dans le périmètre de l’espace de test ou ajoute son filtre de projet dans une recherche plus large."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "jira-quotidien#files-filtres:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "JQL (Jira Query Language) exprime le filtre. Cet exemple de lecture affiche les demandes sans personne assignée dont la catégorie de statut n’est pas terminée. Il place les demandes créées le plus tôt en haut. Utilise-le dans le périmètre de l’espace de test ou ajoute son filtre de projet dans une recherche plus large.",
+      "terme": "JQL",
+      "leurres": [
+       "SQL",
+       "CSV"
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian : Files et filtres · Créer une file et utiliser JQL · Champs JQL · Opérateurs JQL · Mots-clés JQL (ORDER BY)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "sla",
+    "section": "sla",
+    "titre": "Lire un compteur SLA",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un SLA mesure le délai par rapport à un **objectif de service**. Lis d’abord son nom. La première réponse et la résolution peuvent être mesurées séparément. Dans Jira Service Management, les conditions définissent quand la mesure commence, s’arrête ou se met en pause. Le calendrier détermine quelles heures sont comptées."
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**En cours** : lis le temps restant dans le ticket ou la file. Compare-le à l’impact et aux consignes de priorisation du service.",
+         "**En pause** : identifie la condition qui suspend le compteur. Une attente de réponse du client ne suspend le compteur que si elle a été configurée ainsi.",
+         "**Objectif dépassé** : relève de quel objectif il s’agit. Indique la prochaine action ou transmets selon la procédure du service."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "jira-quotidien#sla:1",
+      "type": "notion",
+      "carte": 1,
+      "items": [
+       [
+        "En cours",
+        "lis le temps restant dans le ticket ou la file. Compare-le à l’impact et aux consignes de priorisation du service."
+       ],
+       [
+        "En pause",
+        "identifie la condition qui suspend le compteur. Une attente de réponse du client ne suspend le compteur que si elle a été configurée ainsi."
+       ],
+       [
+        "Objectif dépassé",
+        "relève de quel objectif il s’agit. Indique la prochaine action ou transmets selon la procédure du service."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian : Lire les SLA · Configurer objectifs, conditions et calendrier · Conditions de début, pause et fin · Calendriers SLA."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "commentaires",
+    "section": "commentaires",
+    "titre": "Répondre au client et documenter",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "**Reply to customer** publie une réponse destinée au client. **Add internal note** ajoute une note que le client ne voit pas. Vérifie le canal et les pièces jointes avant d’envoyer."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Où écrire",
+         "Quoi écrire"
+        ],
+        "lignes": [
+         [
+          "Résumé et description",
+          "Service, symptôme, début, périmètre et message exact utile. Exemple fictif : « Impression indisponible dans la salle de test depuis 9 h, trois postes touchés »."
+         ],
+         [
+          "Réponse au client",
+          "Ce qui a été compris, la prochaine action et le suivi que tu peux assurer. Exemple : « Pouvez-vous préciser si d’autres postes sont touchés ? Je vérifie la file d’impression. »"
+         ],
+         [
+          "Note interne",
+          "Heure, test effectué, résultat, hypothèse ouverte, relais attendu. Garde les secrets et les données sans rapport avec le dépannage hors du ticket."
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "jira-quotidien#commentaires:1",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "Où écrire",
+       "Quoi écrire"
+      ],
+      "lignes": [
+       [
+        "Résumé et description",
+        "Service, symptôme, début, périmètre et message exact utile. Exemple fictif : « Impression indisponible dans la salle de test depuis 9 h, trois postes touchés »."
+       ],
+       [
+        "Réponse au client",
+        "Ce qui a été compris, la prochaine action et le suivi que tu peux assurer. Exemple : « Pouvez-vous préciser si d’autres postes sont touchés ? Je vérifie la file d’impression. »"
+       ],
+       [
+        "Note interne",
+        "Heure, test effectué, résultat, hypothèse ouverte, relais attendu. Garde les secrets et les données sans rapport avec le dépannage hors du ticket."
+       ]
+      ]
+     },
+     {
+      "k": "jira-quotidien#commentaires:2",
+      "type": "trou",
+      "carte": 0,
+      "t": "Reply to customer publie une réponse destinée au client. Add internal note ajoute une note que le client ne voit pas. Vérifie le canal et les pièces jointes avant d’envoyer.",
+      "terme": "Add internal note",
+      "leurres": [
+       "Reply to customer",
+       "Link work item"
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian : Échanges avec le client et l’équipe · Décrire une demande et ajouter les éléments utiles."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "liens-tickets",
+    "section": "liens-tickets",
+    "titre": "Lier sans perdre le suivi",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Depuis un ticket, **Link work item** permet de rechercher un autre élément et de choisir le type de relation disponible. Utilise par exemple relates to pour un ticket lié ou is blocked by si une action dépend de cet autre ticket. Lis la relation depuis le ticket courant pour vérifier son sens."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Pour deux demandes qui semblent relever d’un même incident, lie-les à l’incident de référence s’il est identifié. Conserve dans chacune les éléments propres à l’utilisateur et note qui donne le prochain point de situation."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "jira-quotidien#liens-tickets:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Depuis un ticket, Link work item permet de rechercher un autre élément et de choisir le type de relation disponible. Utilise par exemple relates to pour un ticket lié ou is blocked by si une action dépend de cet autre ticket. Lis la relation depuis le ticket courant pour vérifier son sens.",
+      "terme": "Link work item",
+      "leurres": [
+       "Add internal note",
+       "Reply to customer"
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian : Lier des tickets et choisir la relation · Sens des relations."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "connaissances",
+    "section": "connaissances",
+    "titre": "Articles et réponses types",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Si la base de connaissances est configurée, cherche un article depuis le ticket. Vérifie qu’il correspond au cas et regarde son indication de visibilité. Partage un article accessible au client dans la réponse externe. Cite un article interne en note d’équipe."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Une réponse type (canned response) insère un texte réutilisable dans l’éditeur. Atlassian documente des réponses personnelles et partagées ainsi que des champs qui peuvent être remplis automatiquement. Relis le texte inséré, précise l’action adaptée à cette demande, puis vérifie le canal avant de publier."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "jira-quotidien#connaissances:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Une réponse type (canned response) insère un texte réutilisable dans l’éditeur. Atlassian documente des réponses personnelles et partagées ainsi que des champs qui peuvent être remplis automatiquement. Relis le texte inséré, précise l’action adaptée à cette demande, puis vérifie le canal avant de publier.",
+      "terme": "réponse type",
+      "leurres": [
+       "note interne",
+       "file d'attente"
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian : Visibilité des articles · Répondre avec un article · Insérer une réponse type · Créer une réponse type."
+    ],
+    "umons": [],
+    "n": 5
+   },
+   {
+    "id": "automatisations",
+    "section": "automatisations",
+    "titre": "Lire une automatisation",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Lis dans l’ordre : **déclencheur** (événement), **condition** (test éventuel), **action** (conséquence). Exemple fictif : à la création d’un ticket, si son type est « Incident d’impression », la règle ajoute une étiquette de suivi. Un ticket portant sur un compte déclenche l’évaluation mais ne remplit pas la condition."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Si le résultat attendu manque, relève le ticket, l’heure et l’effet observé. Si tu as accès au **journal d’audit de l’automatisation**, lis l’exécution et ses étapes. Sinon, transmets ces éléments à la personne habilitée. L’exercice se limite à la lecture."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "jira-quotidien#automatisations:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Lis dans l’ordre : déclencheur (événement), condition (test éventuel), action (conséquence). Exemple fictif : à la création d’un ticket, si son type est « Incident d’impression », la règle ajoute une étiquette de suivi. Un ticket portant sur un compte déclenche l’évaluation mais ne remplit pas la condition.",
+      "terme": "condition",
+      "leurres": [
+       "file",
+       "priorité"
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian : Étapes d’une automatisation · Journal d’audit des automatisations."
+    ],
+    "umons": [],
+    "n": 6
+   }
+  ]
+ },
+ {
   "id": "ad-support",
   "page": "modules/ad-support.html",
   "titre": "Active Directory pour le support",

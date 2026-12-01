@@ -7,6 +7,100 @@
 // trou (phrase copiée de la carte, un terme masqué ; leurres choisis à la main, de même nature).
 export default [
   {
+    id: "materiel-pc", page: "modules/materiel-pc.html", titre: "Matériel et PC", quiz: "module-materiel-pc",
+    chapitres: [
+      { section: "identifier", titre: "Identifier un poste et ses pièces", cartes: ["p1", "t1", "c1"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "ligne", carte: "t1", colonnes: [0, 2] } ] },
+      { section: "compatibilite", titre: "Compatibilité des pièces", cartes: ["p1", "l1", "c1"],
+        exercices: [ { type: "notion", carte: "l1" }, { type: "trou", ref: "l1.2", terme: "SO-DIMM", leurres: ["M.2", "SATA"] } ] },
+      { section: "post", titre: "Avant Windows : POST, bips, LED", cartes: ["p1", "l1", "p2+o1", "c1"],
+        exercices: [
+          { type: "ordre", carte: "o1" },
+          { type: "trou", ref: "l1.2", terme: "CPU, DRAM, VGA, BOOT", leurres: ["USB, LAN, WIFI, BT", "HDD, SSD, NVMe, SATA"] },
+          { type: "trou", ref: "c1", terme: "clé de récupération", leurres: ["mot de passe du BIOS", "clé de licence"] }
+        ] },
+      { section: "stockage", titre: "Le stockage : SATA, NVMe, état du disque", cartes: ["t1", "p1", "c2", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 2] },
+          { type: "ligne", carte: "t1", colonnes: [0, 3] },
+          { type: "trou", ref: "c2", terme: "GPT", leurres: ["MBR", "NTFS"] }
+        ] },
+      { section: "alimentation", titre: "L'alimentation et la batterie", cartes: ["p1", "t1", "l1+p2", "c1", "c2"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "c1", terme: "condensateurs", leurres: ["fusibles", "ventilateurs"] },
+          { type: "trou", ref: "c2", terme: "gonflée", leurres: ["chaude", "déchargée"] }
+        ] },
+      { section: "refroidissement", titre: "Le refroidissement", cartes: ["p1", "l1", "c1"],
+        exercices: [
+          { type: "trou", ref: "p1", terme: "réduit sa fréquence", leurres: ["augmente sa fréquence", "coupe l'écran"] },
+          { type: "trou", ref: "c1", terme: "courtes rafales", leurres: ["jet continu au plus près", "chiffon humide"] }
+        ] },
+      { section: "connectique", titre: "Ports, câbles, stations et écrans", cartes: ["p1", "t1", "c1"],
+        exercices: [
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "p1", terme: "forme de prise", leurres: ["vitesse garantie", "norme vidéo"] }
+        ] },
+      { section: "diagnostic", titre: "Diagnostics constructeur et garantie", cartes: ["p1", "l1"],
+        exercices: [ { type: "trou", ref: "l1.2", terme: "le code d'échec", leurres: ["la couleur du boîtier", "l'heure de démarrage"] } ] }
+    ]
+  },
+  {
+    id: "depannage-distance", page: "modules/depannage-distance.html", titre: "Dépannage à distance", quiz: "module-depannage-distance",
+    chapitres: [
+      { section: "choisir", titre: "Choisir l'outil", cartes: ["p1+t1", "c1", "p2"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 2] },
+          { type: "trou", ref: "c1", terme: "sans son accord", leurres: ["avec son accord", "après un redémarrage"] }
+        ] },
+      { section: "assistance-rapide", titre: "Assistance rapide pas à pas", cartes: ["p1", "t1", "l1"],
+        exercices: [
+          { type: "trou", ref: "l1.1", terme: "mêmes droits que l'utilisateur", leurres: ["droits d'administrateur du domaine", "droits du service desk"] },
+          { type: "trou", ref: "l1.2", terme: "Aucun journal", leurres: ["Un journal complet", "Un enregistrement vidéo"] }
+        ] },
+      { section: "bureau-distance", titre: "Le Bureau à distance", cartes: ["l1", "t1", "p1"],
+        exercices: [
+          { type: "trou", ref: "l1.1", terme: "Famille", leurres: ["Pro", "Éducation"] },
+          { type: "trou", ref: "l1.3", terme: "port TCP 3389", leurres: ["port TCP 443", "port UDP 53"] },
+          { type: "paires", carte: "t1", colonnes: [0, 1], lignes: [1, 2, 3, 5] },
+          { type: "saisie", carte: "t1", colonnes: [0, 1], lignes: [2, 3, 5] }
+        ] },
+      { section: "powershell", titre: "PowerShell à distance", cartes: ["p1", "l1", "c1"],
+        exercices: [
+          { type: "trou", ref: "l1.2", terme: "Invoke-Command", leurres: ["Enter-PSSession", "Get-WinEvent"] },
+          { type: "trou", ref: "c1", terme: "lecture", leurres: ["écriture", "administration"] }
+        ] },
+      { section: "faux-support", titre: "Le faux support", cartes: ["p1", "o1", "p2", "c1"],
+        exercices: [
+          { type: "ordre", carte: "o1" },
+          { type: "trou", ref: "p2", terme: "si l'on a soi-même contacté le support", leurres: ["si l'appelant semble pressé", "si le code est court"] }
+        ] },
+      { section: "deroule", titre: "Une session de bout en bout", cartes: ["p1", "t1", "l1"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "ligne", carte: "t1", colonnes: [0, 1] } ] }
+    ]
+  },
+  {
+    id: "jira-quotidien", page: "modules/jira-quotidien.html", titre: "Jira Service Management au quotidien", quiz: "module-jira-quotidien",
+    chapitres: [
+      { section: "files-filtres", titre: "Files et filtres JQL", cartes: ["p1", "p2"],
+        exercices: [ { type: "trou", ref: "p2", terme: "JQL", leurres: ["SQL", "CSV"] } ] },
+      { section: "sla", titre: "Lire un compteur SLA", cartes: ["p1", "l1"],
+        exercices: [ { type: "notion", carte: "l1" } ] },
+      { section: "commentaires", titre: "Répondre au client et documenter", cartes: ["p1", "t1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "p1", terme: "Add internal note", leurres: ["Reply to customer", "Link work item"] }
+        ] },
+      { section: "liens-tickets", titre: "Lier sans perdre le suivi", cartes: ["p1", "p2"],
+        exercices: [ { type: "trou", ref: "p1", terme: "Link work item", leurres: ["Add internal note", "Reply to customer"] } ] },
+      { section: "connaissances", titre: "Articles et réponses types", cartes: ["p1", "p2"],
+        exercices: [ { type: "trou", ref: "p2", terme: "réponse type", leurres: ["note interne", "file d'attente"] } ] },
+      { section: "automatisations", titre: "Lire une automatisation", cartes: ["p1", "p2"],
+        exercices: [ { type: "trou", ref: "p1", terme: "condition", leurres: ["file", "priorité"] } ] }
+    ]
+  },
+  {
     id: "ad-support", page: "modules/ad-support.html", titre: "Active Directory pour le support", quiz: "module-ad-support",
     chapitres: [
       { section: "structure", titre: "La structure de l'annuaire", cartes: ["t1", "p1+l1", "c1"],
