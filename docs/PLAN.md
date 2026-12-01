@@ -707,4 +707,7 @@ Demande de Marvin (1/12) : « une partie type Duolingo pour tous les modules ».
 - [x] 53.2 Page `modules/pratique.html` et moteur `assets/pratique.js` : accueil (série, XP du jour sur 20, niveaux 0 à 5 par module, « Rejouer mes erreurs »), leçon de 8 exercices (question, notion de la fiche, traduction, paires à toucher), 3 vies, erreur rejouée une fois en fin de leçon, bilan. État `it.pratique` (pas d'unité de progression, pas de `it.quiz.*`), date locale forçable par `?date=`.
   Fait : retour en texte et en couleur (✓ / ✗), cibles ≥ 44 px, focus déplacé sur « Continuer » et sur le bilan, mouvement réduit respecté.
 - [x] 53.3 Entrées : bouton « Pratique express » dans l'en-tête et la suite de chaque module (`modules-ui.js`), bouton sur le catalogue ; composant dans `REFONTE.md` § 2.5.
-- [ ] 53.4 Test `parcours` (leçon complète, erreur rejouée, plus de vies, série sur deux jours), `npm run controles`, fusion.
+- [x] 53.4 Test `parcours` (leçon complète, erreur rejouée, plus de vies, série sur deux jours), `npm run controles`, fusion.
+  Fait : nouveau test réussi en serveur et en `file://` ; `npm run controles` : garde, audit (48 pages, serveur et `file://`), accessibilité et contrastes à 0. Justifié : `parcours` échoue par intermittence en `file://` sur des tests anciens (progression, minuteur, calendrier), un ou deux par passage, différents à chaque fois ; `main` sans ce lot a le même comportement (1 passage sur 3 en échec), donc instabilité de l'environnement, pas une régression.
+
+Reste : fiabiliser les tests `file://` de `parcours` (attente après rechargement) ; pratique express à étendre aux jours de la prépa si utile.
