@@ -1,6 +1,6 @@
 # Étude pédagogique de la prépa, jours 3 à 10 (lot 52, 1/12/2026)
 
-Demande de Marvin : étudier la pédagogie du site à partir du mardi 1/12 (jour 3) et l'améliorer pour l'usage réel, la semaine avant le stage puis pendant le stage. Méthode : lecture des pages `stage/j3.html` à `j10.html`, de leurs quiz (`assets/prepa.js`) et des entraînements transverses (`tickets.html`, `permanence.html`, `revision.html`, `plan-etude.html`).
+Demande de Marvin (1/12) : étudier la pédagogie à partir du mardi et l’améliorer au maximum ; précisée ensuite : la prépa recommence le mardi 1/12, sans labo physique, avec plus d’exercices et de tests. Le calendrier et la répartition sont dans `docs/PLAN.md` (lot 52).
 
 ## Grille
 
@@ -29,12 +29,11 @@ Demande de Marvin : étudier la pédagogie du site à partir du mardi 1/12 (jour
 
 ## Changements (lot 52)
 
-- En tête de chaque jour 3 à 9 : un encadré **« Objectifs du jour »** (ce que tu sais faire en fin de séance, production attendue), tiré du contenu déjà présent.
-- **Échauffement** de 3 questions sur les jours précédents (rappel espacé : J1, J2, J3 puis le jour d'avant), correction cachée, compté dans le premier bloc du plan.
-- Dans les mises en situation, un cas **« De l'appel au ticket »** en deux temps : *on fait ensemble* (questions guidées, indices cachés) puis *tu fais seul* (priorité, résumé, description, phrase de clôture), correction complète cachée. Il réemploie la matrice du J1, les six temps du J2 et le modèle du J3 sur le sujet du jour.
+- Calendrier recommencé le mardi 1/12 en six séances (voir `docs/PLAN.md`), plans resserrés pour les séances doubles.
+- **Plus de labo physique** : chaque labo devient « Exercices guidés » sur papier (lire un résultat déjà décrit dans les repères, conclure, dire la suite, rédiger). Les gestes sur un vrai PC restent dans un bloc replié, pour plus tard.
+- En tête de chaque jour : **« Objectifs du jour »** et une production attendue ; un **échauffement** de trois questions sur les jours précédents (rappel espacé), corrigé caché.
+- Dans les mises en situation, un cas **« De l'appel au ticket »** : *on fait ensemble* (étapes avec indice caché), puis *tu fais seul* (priorité, résumé, description, clôture) ; il réemploie la matrice du J1, les six temps du J2 et le modèle du J3.
 - Un renvoi **« Pour t'entraîner encore »** vers les tickets à qualifier et le dossier de permanence du sujet.
-- J4 : plan rééquilibré (35 min de pratique finale, même durée totale). Les plans modifiés changent de `data-version` (le minuteur repart au premier bloc).
-- J10 : tableau **« Où te réentraîner selon la mission »** dans la check-list.
-- J3 (jour en cours le 1/12) : plan et ordre du quiz inchangés ; objectifs, échauffement et cas ajoutés seulement.
+- J10 : examen blanc (quiz final), permanence, tableau **« Où te réentraîner selon la mission »**.
 
-Aucun fait nouveau : les corrections reprennent les faits et sources déjà présents sur les pages (Justifié : pas de relecture des sources nécessaire). Les données (noms, salles) sont fictives.
+Aucun fait nouveau : corrections et exercices reprennent les faits et sources déjà présents sur les pages. Les données (noms, salles) sont fictives.

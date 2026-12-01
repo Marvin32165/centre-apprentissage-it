@@ -18,12 +18,12 @@ for(const mode of ['serveur','file']){
   const courante=p.locator('[data-frise] [aria-current="date"]');
   const liens=()=>mission.locator('.mission-actions a').evaluateAll(els=>els.map(a=>a.getAttribute('href')));
   const ouvrir=date=>p.goto(base+'index.html?date='+date);
-  await ouvrir('2026-11-30');
+  await ouvrir('2026-12-01');
   assert.match(await mission.locator('h1').innerText(),/service desk et téléphone/i);
   assert.deepEqual(await liens(),['stage/j1.html','stage/j2.html']);
-  assert.equal(await cases.count(),8);
+  assert.equal(await cases.count(),7);
   assert.equal(await cases.last().locator('.case-n').innerText(),'Stage');
-  assert.deepEqual(await cases.locator('.case-n').allTextContents(),['J1 + J2','J3','J4','J5','J6','J7 + J8','J9 + J10','Stage']);
+  assert.deepEqual(await cases.locator('.case-n').allTextContents(),['J1 + J2','J3','J4 + J5','J6 + J7','J8 + J9','J10','Stage']);
   assert.equal(await courante.getAttribute('href'),'stage/j1.html');
   await p.evaluate(()=>localStorage.setItem('it.done.stage-j1','1'));
   await p.reload({waitUntil:'load'});await p.waitForTimeout(150);
@@ -41,7 +41,7 @@ for(const mode of ['serveur','file']){
    localStorage.removeItem('it.done.stage-j1');
    localStorage.removeItem('it.done.stage-j2');
   });
-  await ouvrir('2026-12-01');
+  await ouvrir('2026-12-02');
   assert.match(await mission.locator('.kicker').innerText(),/jour 1 à reprendre/i);
   assert.deepEqual(await liens(),['stage/j1.html','stage/j3.html']);
   await p.evaluate(()=>{
@@ -59,21 +59,21 @@ for(const mode of ['serveur','file']){
   await appel.first().locator('summary').click();
   assert.match(await appel.first().innerText(),/une autre imprimante/i);
   await p.evaluate(()=>{
-   for(let n=1;n<=6;n++)localStorage.setItem('it.done.stage-j'+n,'1');
+   for(let n=1;n<=7;n++)localStorage.setItem('it.done.stage-j'+n,'1');
    localStorage.removeItem('it.reprise');
   });
   await ouvrir('2026-12-05');
-  assert.match(await mission.locator('h1').innerText(),/Microsoft 365 et dépannage à distance/i);
-  assert.deepEqual(await liens(),['stage/j7.html','stage/j8.html']);
-  assert.equal(await courante.locator('.case-n').innerText(),'J7 + J8');
-  await p.evaluate(()=>{for(let n=7;n<=8;n++)localStorage.setItem('it.done.stage-j'+n,'1')});
+  assert.match(await mission.locator('h1').innerText(),/dépannage à distance et matériel/i);
+  assert.deepEqual(await liens(),['stage/j8.html','stage/j9.html']);
+  assert.equal(await courante.locator('.case-n').innerText(),'J8 + J9');
+  await p.evaluate(()=>{for(let n=8;n<=9;n++)localStorage.setItem('it.done.stage-j'+n,'1')});
   await ouvrir('2026-12-06');
-  assert.match(await mission.locator('h1').innerText(),/matériel et répétition générale/i);
-  assert.deepEqual(await liens(),['stage/j9.html','stage/j10.html']);
-  assert.equal(await courante.locator('.case-n').innerText(),'J9 + J10');
-  await p.evaluate(()=>{for(let n=1;n<=8;n++)localStorage.removeItem('it.done.stage-j'+n)});
+  assert.match(await mission.locator('.kicker').innerText(),/jour 10 sur 10/i);
+  assert.deepEqual(await liens(),['stage/j10.html','stage/j10.html#plan']);
+  assert.equal(await courante.locator('.case-n').innerText(),'J10');
+  await p.evaluate(()=>{for(let n=1;n<=9;n++)localStorage.removeItem('it.done.stage-j'+n)});
   await ouvrir('2026-11-27');
-  assert.match(await mission.locator('.kicker').innerText(),/commence le lundi 30 novembre/i);
+  assert.match(await mission.locator('.kicker').innerText(),/commence le mardi 1 décembre/i);
   assert.deepEqual(await liens(),['stage/j1.html','stage/index.html#programme']);
   assert.equal(await courante.count(),0);
   await ouvrir('2026-12-07');
@@ -107,16 +107,16 @@ for(const mode of ['serveur','file']){
  });
  await test(mode+' mouvement réduit : aucune animation du quiz ni apparition',async()=>{await p.emulateMedia({reducedMotion:'reduce'});await p.goto(base+'stage/j1.html');const qs=await p.evaluate(()=>window.IT_QUIZZES['stage-j1'].questions.map(q=>q.reponse));for(let i=0;i<qs.length;i++)await p.locator(`.quiz input[name=q${i}][value="${qs[i]}"]`).check();await p.locator('.quiz button[type=submit]').click();assert.equal(await p.locator('.quiz .opt.bon').first().evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await p.locator('.a-reveler').count(),0);assert.match(await p.locator('.score-grand').innerText(),new RegExp(qs.length+' / '+qs.length));await p.emulateMedia({reducedMotion:'reduce'})});
  await test(mode+' séance courte indépendante et lien du calendrier',async()=>{
-  await p.goto(base+'index.html?date=2026-11-30');
+  await p.goto(base+'index.html?date=2026-12-01');
   await p.getByRole('link',{name:'Séance de 30 minutes',exact:true}).click();
-  const seance=p.locator('#essentiel-lundi');
+  const seance=p.locator('#essentiel-mardi');
   assert.equal(await seance.getAttribute('open'),'');
   assert.equal(await seance.locator('.plan-etude-etapes li').count(),3);
   await seance.getByRole('checkbox').check();
   await p.reload();
   assert.equal(await seance.getByRole('checkbox').isChecked(),true);
   assert.match(await seance.locator('[data-fait]').innerText(),/terminé/);
-  assert.equal(await p.evaluate(()=>localStorage.getItem('it.done.essentiel-lundi')),'1');
+  assert.equal(await p.evaluate(()=>localStorage.getItem('it.done.essentiel-mardi')),'1');
   assert.equal(await p.evaluate(()=>localStorage.getItem('it.done.stage-j2')),null);
   await seance.getByRole('checkbox').uncheck();
  });

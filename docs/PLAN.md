@@ -674,11 +674,17 @@ Marvin commence le lundi 30 novembre. Le calendrier du lot 27 s’applique, avec
 
 Reste : vérifier sur place à l’UMONS les outils, les accès et les procédures propres au service.
 
-## Lot 52 — Pédagogie de la prépa, jours 3 à 10
-Demande de Marvin (1/12) : grosse étude de la pédagogie à partir du mardi (jour 3), améliorer l'usage et la pertinence. Travail sur la branche de session (pas de push permis sur `lot-52`). Aucun fait nouveau ; ne pas toucher au plan ni à l'ordre du quiz du J3 (jour en cours).
-- [x] 52.1 Audit en grille : `docs/relectures/pedagogie-j3-j10.md` (montre / ensemble / seul, part de pratique, missions, réemploi de l'appel et du ticket, quiz, liens).
-  Fait : sept constats (pas d'objectifs, aucun rappel, pas d'étape « ensemble », cas arrêtés au diagnostic, entraînements isolés, J4 sans temps de pratique, J10 sans bilan par mission).
-- [ ] 52.2 J4 à J6 : objectifs, échauffement, cas « De l'appel au ticket », renvois aux entraînements ; plan du J4 rééquilibré.
-- [ ] 52.3 J7 à J9 : même travail.
-- [ ] 52.4 J3 (sans toucher au plan ni au quiz) et J10 (où te réentraîner selon la mission).
-- [ ] 52.5 `npm run controles`, vérification visuelle, coche.
+## Lot 52 — Prépa recommencée le mardi 1/12 : calendrier, exercices sans matériel, tests
+Décision de Marvin (1/12) : la prépa commence **mardi 1/12** ; **pas de labo physique** (ni PC à manipuler, ni compte Jira) : les labos deviennent des exercices guidés sur papier ; plus d'exercices et de tests ; améliorer la pédagogie au maximum. Travail sur la branche de session (pas de push permis sur `lot-52`). Aucun fait nouveau.
+Choix par défaut (calendrier, six séances) : **mar. 1/12 J1 + J2** (≈ 3 h 30) · **mer. 2/12 J3** (≈ 3 h 30, le ticket est au cœur des missions) · **jeu. 3/12 J4 + J5** · **ven. 4/12 J6 + J7** · **sam. 5/12 J8 + J9** (≈ 1 h 45 par jour, plans resserrés) · **dim. 6/12 J10** (≈ 2 h : appels simulés, examen blanc, permanence, check-list). Les étapes sur un vrai PC restent dans un bloc replié « Plus tard, sur un PC », hors minuteur.
+- [x] 52.1 Audit en grille : `docs/relectures/pedagogie-j3-j10.md`.
+  Fait : sept constats (pas d'objectifs, aucun rappel, pas d'étape « ensemble », cas arrêtés au diagnostic, entraînements isolés, peu de temps de pratique, J10 sans bilan par mission).
+- [x] 52.2 Calendrier : `data.js`, `accueil.js`, en-têtes et encadrés des jours, `stage/index.html`, `plan-etude.html`, `REFONTE.md` § 2.1, tests `parcours`.
+  Fait : six séances du 1/12 au 6/12, frise de 7 cases, titres des quatre séances doubles, six séances courtes de 30 min, tests du calendrier repointés (0 échec). Les encadrés « séance double » sont repris jour par jour.
+- [ ] 52.3 J1 + J2 (mardi) : objectifs, test de départ, labos en exercices guidés.
+- [ ] 52.4 J3 (mercredi) : labo Jira remplacé par des exercices guidés ; objectifs, échauffement, cas « De l'appel au ticket ».
+- [ ] 52.5 J4 + J5 (jeudi) : plans de 1 h 45, exercices guidés à partir des repères, objectifs, échauffement, cas.
+- [ ] 52.6 J6 + J7 (vendredi) : même travail.
+- [ ] 52.7 J8 + J9 (samedi) : même travail.
+- [ ] 52.8 J10 (dimanche) : examen blanc, permanence, où te réentraîner selon la mission.
+- [ ] 52.9 `npm run controles`, vérification visuelle, coche.
