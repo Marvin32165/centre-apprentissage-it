@@ -25,18 +25,44 @@
 <p class="kicker">Prépa stage · Jour 8 · samedi 5 décembre</p>
 <h1>Dépannage à distance et <em>méthode</em></h1>
 <p class="lead">Prendre la main sur le poste d'un utilisateur est puissant, donc encadré : il faut son accord, une méthode et de la trace. Aujourd'hui, tu apprends les outils (Assistance rapide, Bureau à distance), le cadre du consentement, une méthode de diagnostic réutilisable, et la réaction à avoir face à un incident de sécurité.</p>
+<aside class="callout" data-titre="Objectifs du jour">
+<p>En fin de séance, tu sais :</p>
+<ul>
+  <li>choisir entre Assistance rapide et Bureau à distance, et savoir qui donne le code ;</li>
+  <li>demander l'accord, expliquer, ne pas fouiller, tracer la prise en main dans le ticket ;</li>
+  <li>appliquer la méthode en sept étapes et réagir à un incident de sécurité ou à un faux support.</li>
+</ul>
+<p><strong>Production attendue :</strong> le ticket d'une session de dépannage à distance, avec l'accord et les tests notés.</p>
+</aside>
 <h2 id="plan">Plan de la journée <span class="duree">≈ 1 h 45</span></h2>
-<aside class="callout astuce"><p><strong>Séance double du samedi 5 décembre.</strong> Priorité au consentement, au diagnostic et aux réflexes de sécurité. Garde le <a href="#labo">labo complet</a> pour plus tard.</p></aside>
-<ol class="plan-horaire" data-version="2">
-  <li><span class="h">15 min</span><a href="#outils">Distinguer les outils de dépannage à distance</a></li>
+<aside class="callout astuce"><p><strong>Séance double du samedi 5 décembre</strong>, avec le <a href="j9.html">jour 9</a> : ≈ 1 h 45 par jour. Priorité au consentement, à la méthode « un test à la fois » et aux réflexes de sécurité.</p></aside>
+<ol class="plan-horaire" data-version="3">
+  <li><span class="h">10 min</span><a href="#rappel">Échauffement, puis distinguer les outils de dépannage à distance</a></li>
   <li><span class="h">15 min</span><a href="#consentement">Demander l’accord et expliquer la prise en main</a></li>
-  <li><span class="h">25 min</span><a href="#methode">Choisir un test à la fois et noter le résultat</a></li>
-  <li><span class="h">15 min</span><a href="#securite">Reconnaître une situation à signaler</a></li>
-  <li><span class="h">15 min</span><a href="#cas">Résoudre les mises en situation</a></li>
-  <li><span class="h">20 min</span><a href="#quiz">Faire le quiz et relire la fiche mémo</a></li>
+  <li><span class="h">20 min</span><a href="#methode">Choisir un test à la fois et noter le résultat</a></li>
+  <li><span class="h">10 min</span><a href="#securite">Reconnaître une situation à signaler</a></li>
+  <li><span class="h">15 min</span><a href="#labo">Exercices guidés : prise en main et méthode</a></li>
+  <li><span class="h">20 min</span><a href="#cas">Résoudre les mises en situation et le cas de l'appel au ticket</a></li>
+  <li><span class="h">15 min</span><a href="#quiz">Faire le quiz et relire la fiche mémo</a></li>
 </ol>
 
 <aside class="callout umons"><p>Les outils de prise en main à distance réellement utilisés à l'UMONS, la manière de demander l'accord de l'utilisateur, ce qui est consigné dans le ticket et la procédure de sécurité : à demander à ton tuteur. Les outils décrits ici sont ceux de Windows ; ceux du service peuvent être différents.</p></aside>
+
+<div class="bloc rappel" id="rappel">
+<p><strong>Échauffement sur les jours 2, 6 et 7 (3 min).</strong> Réponds de mémoire, à voix haute ou sur ta feuille, puis vérifie.</p>
+<ol>
+  <li>« Et sur le web ? » : si la boîte marche sur le web, où cherches-tu d'abord ?</li>
+  <li>Un utilisateur reçoit des notifications MFA sans être en train de se connecter : que lui dis-tu ?</li>
+  <li>Les quatre leviers de l'ingénierie sociale vus au jour 2 ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>Sur le poste et le client (profil, cache, complément) : une orientation, pas une preuve. Voir <a href="j7.html#notions">jour 7</a>.</li>
+  <li>Ne jamais approuver ; changement de mot de passe et signalement immédiat à la sécurité. Voir <a href="j7.html#mfa">jour 7</a>.</li>
+  <li>L'autorité, l'urgence, la pitié et le faux prétexte. Voir <a href="j2.html#identite">jour 2</a>.</li>
+</ol>
+</details>
+</div>
 
 <h2 id="outils">1. Les outils</h2>
 <div class="table-wrap"><table>
@@ -149,8 +175,31 @@
 <aside class="callout source"><p>CISA : <a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf">#StopRansomware Guide</a> (isoler, conserver les traces, signaler) ; Microsoft Learn : <a href="https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account">Respond to a compromised email account</a> (signaux et réaction pour un compte de messagerie).</p></aside>
 <aside class="callout umons"><p>Qui est l'équipe sécurité de la DSI, comment la joindre, et quelle est la procédure officielle en cas de compromission ou d'hameçonnage : à demander à ton tuteur dès le premier jour.</p></aside>
 
-<h2 id="labo">Labo : ton PC, un proche et le dépannage guidé <span class="duree">1 h 10</span></h2>
-<p>Pas de machine virtuelle : le Bureau à distance s'observe depuis ton PC, et la vraie prise en main se fait avec <strong>Assistance rapide</strong> entre ton PC et celui d'un proche qui accepte (chacun sur son Windows, avec son accord explicite).</p>
+<h2 id="labo">Exercices guidés : prise en main et méthode <span class="duree">15 min</span></h2>
+<h3>1. Je montre : ouvrir une prise en main</h3>
+<p>Avec Assistance rapide, c'est <strong>toi</strong> (l'aidant) qui génères un code à 6 chiffres et le communiques ; l'utilisateur le saisit et accepte, puis autorise le contrôle. Avant : « Je vais prendre le contrôle de votre écran pour résoudre le problème. Êtes-vous d'accord ? » Pendant : tu expliques ce que tu fais et tu n'ouvres que ce qui est nécessaire. Après : tu fermes la session, tu vérifies avec lui, et tu notes dans le ticket l'accord, l'heure, l'outil, les actions et le résultat.</p>
+<h3>2. On fait ensemble : lire un test</h3>
+<ol class="guide">
+  <li><code>Test-NetConnection … -Port 3389</code> renvoie <code>TcpTestSucceeded : False</code> vers un poste dont le Bureau à distance n'est pas activé. Que conclus-tu ?
+    <details class="correction"><summary>Indice</summary><p>C'est le signe attendu quand le Bureau à distance n'est pas actif : on le reconnaît avant d'accuser <code>mstsc</code>. Si le Bureau à distance est actif, <code>False</code> oriente vers le pare-feu, le réseau ou le service désactivé.</p></details></li>
+  <li>Un utilisateur sous Windows Famille veut que tu te connectes à son PC avec <code>mstsc</code>. Possible ?
+    <details class="correction"><summary>Indice</summary><p><code>mstsc</code> (le client) s'ouvre partout, mais seuls les PC en Pro, Entreprise ou Éducation peuvent recevoir une connexion Bureau à distance.</p></details></li>
+</ol>
+<h3>3. Tu fais seul</h3>
+<ol>
+  <li>Un utilisateur te dit : « Un technicien m'a appelé et m'a demandé de lui donner un code pour qu'il prenne la main. » Que fais-tu ?</li>
+  <li>Pendant une prise en main, tu vois une fenêtre de messagerie personnelle ouverte. Que fais-tu ?</li>
+  <li>Écris les sept étapes de la méthode appliquées à « l'imprimante par défaut n'est plus la bonne ».</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>Appel non sollicité + code = arnaque au faux support probable : on arrête, on vérifie s'il existe un ticket ou on rappelle sur un numéro officiel, et on signale selon la procédure de sécurité.</li>
+  <li>Tu n'y touches pas et tu demandes à l'utilisateur de la fermer ou de la réduire : tu n'ouvres que ce qui est nécessaire au dépannage.</li>
+  <li>Symptôme (ce que voit l'utilisateur) → cadrage (depuis quand, quel poste, d'autres touchés ?) → reproduction (imprimer devant toi) → hypothèse (le réglage de l'imprimante par défaut a changé) → un test à la fois (choisir la bonne imprimante, réimprimer) → confirmation avec l'utilisateur → documentation dans le ticket.</li>
+</ol>
+</details>
+<details class="plus-tard"><summary>Plus tard, sur un PC : observer les outils avec un proche (facultatif)</summary>
+<p>Le Bureau à distance s'observe depuis ton PC, et la vraie prise en main se fait avec <strong>Assistance rapide</strong> entre ton PC et celui d'un proche qui accepte (chacun sur son Windows, avec son accord explicite).</p>
 <ol>
   <li><strong>Bureau à distance, côté client</strong> : lance <code>mstsc</code>, ouvre « Afficher les options » et repère les onglets (ordinateur, affichage, ressources locales) <strong>sans te connecter</strong>. Puis Paramètres → Système → <strong>Bureau à distance</strong> : ton édition permet-elle de l'activer (Pro, Entreprise, Éducation) ou non (Famille) ? Ne change rien.</li>
   <li><strong>Le port</strong> : <code>Test-NetConnection -ComputerName localhost -Port 3389</code>. Que vaut <code>TcpTestSucceeded</code> sur ton PC, où le Bureau à distance n'est pas activé ?</li>
@@ -166,8 +215,10 @@
   <li>Un bon ticket contient : symptôme, heure, poste et compte, accord à la prise en main, tests faits et résultats, solution ou escalade, confirmation de l'utilisateur.</li>
 </ul>
 </details>
+</details>
 
 <h2 id="cas">Mises en situation</h2>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. <strong>Si le temps manque</strong> : fais le cas « De l'appel au ticket » (le dernier) et le quiz, garde les autres cas pour le soir. Pour t'entraîner encore : le ticket <a href="tickets.html#ticket-t05">T05</a> (un lien suspect) et le <a href="permanence.html?cas=securite#dossier">dossier de permanence « Notifications inattendues »</a>.</p>
 <h3>1. L'accord « implicite »</h3>
 <p>Un professeur dit au téléphone : « Faites ce que vous voulez, je vais chercher un café. » Il s'éloigne de son poste, où sont ouverts ses courriels et un document d'examen.</p>
 <details class="correction"><summary>Voir la correction</summary>
@@ -187,6 +238,29 @@
 <p>Un utilisateur dit : « Quelqu'un du support m'a appelé pour que j'installe un logiciel et lui donne un code. C'était bien vous ? » Il est encore en ligne et a déjà l'application ouverte.</p>
 <details class="correction"><summary>Voir la correction</summary>
 <p>Il faut <strong>arrêter immédiatement</strong> : ne pas donner le code, fermer l'application, déconnecter le poste du réseau si la procédure le prévoit. On ouvre un incident de sécurité avec le numéro appelant, l'heure et ce qui a été fait. Avant toute prise en main, on vérifie l'appel : ticket existant, ou rappel sur un numéro officiel de l'organisation. Un appel non sollicité qui demande un code ou une installation est à traiter comme une tentative de fraude.</p>
+</details>
+
+<h3>De l'appel au ticket : une prise en main pour Excel</h3>
+<p>Appel fictif : une gestionnaire appelle : « Excel se ferme chaque fois que j'ouvre un fichier précis. Vous pouvez regarder sur mon écran ? »</p>
+<p><strong>On fait ensemble.</strong> Réponds à chaque étape avant d'ouvrir son indice.</p>
+<ol class="guide">
+  <li>Que dis-tu et vérifies-tu avant de prendre la main ?
+    <details class="correction"><summary>Indice</summary><p>Son accord explicite ; tu expliques ce que tu vas faire ; elle reste présente ; elle ferme ce qui est confidentiel et personnel.</p></details></li>
+  <li>Comment ouvres-tu la session avec Assistance rapide ?
+    <details class="correction"><summary>Indice</summary><p>Tu génères le code à 6 chiffres et tu le lui communiques ; elle le saisit, accepte, puis autorise le contrôle.</p></details></li>
+  <li>Quel est ton premier test, selon la méthode ?
+    <details class="correction"><summary>Indice</summary><p>Reproduire devant toi, puis un test à la fois : un autre fichier s'ouvre-t-il ? La réponse dit si la piste est le fichier ou Excel.</p></details></li>
+</ol>
+<p><strong>Tu fais seul.</strong> Rédige le ticket de la session (ce qui doit y être tracé) et ta phrase de clôture.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<ul>
+  <li><strong>Résumé</strong> : « Excel se ferme à l'ouverture d'un fichier précis – poste de Mme X (fictif) – autres fichiers OK ».</li>
+  <li><strong>Prise en main</strong> : accord obtenu à [heure], Assistance rapide, utilisatrice présente ; session fermée à [heure].</li>
+  <li><strong>Tests</strong> : reproduit devant l'utilisatrice (fermeture à l'ouverture du fichier) ; autre fichier : s'ouvre → piste du fichier lui-même.</li>
+  <li><strong>Impact</strong> : une personne ; urgence selon l'échéance liée au fichier.</li>
+  <li><strong>Action prévue</strong> : transmission au N2 selon la procédure, avec le nom du fichier et les tests faits.</li>
+  <li><strong>Clôture</strong> : « J'ai fermé la session. Les autres fichiers s'ouvrent, c'est ce fichier qui pose problème ; je transmets avec ce que nous avons testé. Ticket SD-…. Autre chose ? »</li>
+</ul>
 </details>
 
 <h2 id="quiz">Quiz</h2>

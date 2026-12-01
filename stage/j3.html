@@ -22,22 +22,48 @@
 <body data-root="../" data-nav="stage">
 <main id="contenu" class="wrap page">
 <div class="prose">
-<p class="kicker">Prépa stage · Jour 3 · mardi 1er décembre</p>
+<p class="kicker">Prépa stage · Jour 3 · mercredi 2 décembre</p>
 <h1><em>Jira</em> : le ticket, de l'ouverture à la clôture</h1>
 <p class="lead">Un ticket bien rédigé fait gagner du temps à tout le monde : à toi, à l'équipe suivante, et à l'utilisateur. Aujourd'hui, tu apprends à lire un ticket Jira Service Management, à en écrire de bons et à alimenter une base de connaissances.</p>
+<aside class="callout" data-titre="Objectifs du jour">
+<p>En fin de séance, tu sais :</p>
+<ul>
+  <li>lire un ticket Jira Service Management : champs, statuts, activité ;</li>
+  <li>rédiger un résumé et une description qu'un collègue peut reprendre sans t'appeler ;</li>
+  <li>choisir entre commentaire public et note interne, et éviter un doublon.</li>
+</ul>
+<p><strong>Production attendue :</strong> trois tickets réécrits, puis un commentaire public et une note interne sur le même dossier.</p>
+</aside>
 
 <h2 id="plan">Plan de la journée <span class="duree">≈ 3 h 30</span></h2>
-<ol class="plan-horaire">
-  <li><span class="h">25 min</span><a href="#jsm">Jira Service Management : portail, file d'attente, vue agent</a></li>
-  <li><span class="h">30 min</span><a href="#anatomie">Anatomie d'un ticket et statuts</a></li>
-  <li><span class="h">30 min</span><a href="#rediger">Bien rédiger : résumé, description, étapes déjà faites</a></li>
-  <li><span class="h">25 min</span><a href="#commentaires">Commentaires publics et notes internes</a></li>
+<aside class="callout astuce"><p><strong>Séance du mercredi 2 décembre.</strong> Le ticket est au cœur de tes missions : prends le temps de tout écrire. Aucun compte Jira n'est nécessaire, tout se fait sur papier ou dans un fichier texte.</p></aside>
+<ol class="plan-horaire" data-version="3">
+  <li><span class="h">20 min</span><a href="#rappel">Échauffement, puis Jira Service Management : portail, file d'attente, vue agent</a></li>
+  <li><span class="h">25 min</span><a href="#anatomie">Anatomie d'un ticket et statuts</a></li>
+  <li><span class="h">25 min</span><a href="#rediger">Bien rédiger : résumé, description, étapes déjà faites</a></li>
+  <li><span class="h">20 min</span><a href="#commentaires">Commentaires publics et notes internes</a></li>
   <li><span class="h">15 min</span><a href="#kb">La base de connaissances</a></li>
-  <li><span class="h">1 h 10</span><a href="#labo">Labo : un mini-service desk dans Jira Service Management</a></li>
-  <li><span class="h">15 min</span><a href="#cas">Mises en situation, quiz, fiche mémo</a></li>
+  <li><span class="h">1 h 10</span><a href="#labo">Exercices guidés : réécrire, commenter, suivre un ticket</a></li>
+  <li><span class="h">35 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
 
 <aside class="callout umons"><p>Ton stage utilise Jira, mais la configuration exacte (types de demande, champs obligatoires, statuts, SLA, noms des files) est propre à la DSI. Ce qui suit décrit Jira Service Management tel qu'on le trouve de façon courante ; confirme chaque point avec ton tuteur sur place.</p></aside>
+
+<div class="bloc rappel" id="rappel">
+<p><strong>Échauffement sur les jours 1 et 2 (5 min).</strong> Réponds de mémoire, à voix haute ou sur ta feuille, puis vérifie.</p>
+<ol>
+  <li>Un utilisateur demande l'installation d'un logiciel du catalogue : incident ou demande ?</li>
+  <li>Les trois façons de reformuler vues au jour 2 ?</li>
+  <li>Clôture d'un appel : que donnes-tu toujours à l'utilisateur avant de raccrocher ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>Une <strong>demande</strong> : un besoin standard, traité selon une procédure. Voir <a href="j1.html#types">jour 1</a>.</li>
+  <li>L'<strong>écho</strong>, le <strong>résumé</strong> et la <strong>vérification</strong>. Voir <a href="j2.html#reformuler">jour 2</a>.</li>
+  <li>Un récapitulatif, le <strong>numéro du ticket</strong> et un <strong>délai</strong>, puis « autre chose ? ». Voir <a href="j2.html#cloture">jour 2</a>.</li>
+</ol>
+</details>
+</div>
 
 <h2 id="jsm">1. Jira Service Management en bref</h2>
 <p>Jira Service Management (JSM) est l'outil de tickets d'Atlassian pour les services informatiques. Il présente <strong>deux faces</strong> :</p>
@@ -153,29 +179,16 @@ Action prévue : ce que tu fais ou à qui tu passes la main</code></pre>
 <aside class="callout source"><p>Consortium for Service Innovation, KCS v6 Practices Guide : <a href="https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide/201-Solve_Loop/Practice_4_Structure/Technique_4.1">structure d'un article</a> (problème, environnement, résolution ; la cause est facultative).</p></aside>
 <aside class="callout umons"><p>Où se trouve la base de connaissances de la DSI (Confluence ? autre ?), qui peut y écrire, et quel modèle d'article utiliser : à demander à ton tuteur.</p></aside>
 
-<h2 id="labo">Labo : un mini-service desk dans Jira Service Management <span class="duree">1 h 10</span></h2>
-<p>Toutes les données sont <strong>fictives</strong>. Si tu as un projet de test, fais le parcours Jira. Sur papier, <a href="#labo-papier">le parcours sans compte</a> permet de pratiquer le même travail de rédaction et de suivi.</p>
-<h3>Parcours Jira</h3>
-<ol>
-  <li><strong>Types de demande</strong> : dans les paramètres du projet, repère la liste des types de demande et ce qu'ils créent (incident, demande…). Ajoute-en un : « Problème d'impression ».</li>
-  <li><strong>Un ticket par le portail</strong> : crée-le comme un utilisateur, avec un résumé volontairement flou (« Ça marche pas »). Passe côté agent et note ce qui manque.</li>
-  <li><strong>Amélioration</strong> : réécris le résumé, complète la description avec le plan vu plus haut.</li>
-  <li><strong>Un commentaire public et une note interne</strong> sur ce ticket. Vérifie dans l'activité comment ils sont distingués.</li>
-  <li><strong>Statuts</strong> : fais passer le ticket par « En attente du client », puis « En cours », puis « Résolu ». Observe l'effet sur le compteur SLA si le projet en affiche un.</li>
-  <li><strong>Lien</strong> : crée un second ticket pour un même incident et relie-le au premier (type « Duplicate » ou « Relates », selon ce qui est proposé).</li>
-  <li><strong>Un article</strong> : si Confluence est disponible, crée un article de base de connaissances « Imprimante : pages blanches » avec le plan ci-dessus. Sinon, rédige-le dans un fichier texte.</li>
-</ol>
-<h3 id="labo-papier">Sur papier ou dans un fichier texte</h3>
-<ol>
-  <li>Prends le troisième ticket de l’exercice ci-dessous. Écris deux questions que tu poserais avant de reformuler le ticket. Indique « à confirmer » pour les informations manquantes.</li>
-  <li>Réécris le ticket avec le <a href="outils.html#ticket">modèle de la boîte à outils</a>. Rédige un message public qui demande une précision, puis une note interne qui propose un test et indique le résultat attendu.</li>
-  <li>Note « En attente du client », puis choisis le statut qui suit si l’utilisateur rappelle avec la précision demandée. Si un collègue signale la même panne, indique quel ticket tu relierais et pourquoi.</li>
-  <li>Transforme les étapes vérifiées en brouillon d’article de base de connaissances. Relis ta copie face à la correction de l’exercice.</li>
-</ol>
-<h3>Exercice de réécriture</h3>
-<p>Voici trois tickets mal rédigés. Réécris le résumé et la description de chacun, <em>avant</em> d'ouvrir la correction.</p>
-<ol>
-  <li>Résumé : « Urgent !!! » — Description : « mon pc ne marche pas, venez vite ».</li>
+<h2 id="labo">Exercices guidés : réécrire, commenter, suivre un ticket <span class="duree">1 h 10</span></h2>
+<p>Toutes les données sont <strong>fictives</strong>. Prends une feuille ou un fichier texte et garde le <a href="outils.html#ticket">modèle de la boîte à outils</a> à côté.</p>
+<h3>1. Je montre : un ticket réécrit (10 min)</h3>
+<p>Ticket d'origine : résumé « Ça marche pas », description « l'imprimante fait des pages blanches ». Voici ce que devient le résumé une fois les questions posées (réponses fictives) : « Imprimante du 2e étage, bâtiment A : pages blanches pour deux personnes depuis ce matin ». Lis-le à voix haute : on sait <em>quoi</em>, <em>où</em>, <em>quel symptôme</em> et <em>combien de personnes</em>. La description suit le plan : symptôme, contexte, impact, déjà essayé, contact, action prévue.</p>
+<h3>2. Exercice de réécriture : on fait ensemble, puis seul (25 min)</h3>
+<p>Voici trois tickets mal rédigés. Pour le premier, ouvre les indices un par un ; pour les deux autres, fais seul. Réécris le résumé et la description de chacun, <em>avant</em> d'ouvrir la correction.</p>
+<ol class="guide">
+  <li>Résumé : « Urgent !!! » — Description : « mon pc ne marche pas, venez vite ».
+    <details class="correction"><summary>Indice 1 : ce qu'il faut demander</summary><p>Quoi exactement (écran noir ? message ?), depuis quand, ce qui a déjà été essayé, et s'il y a une échéance : c'est l'échéance qui justifie l'urgence, pas les points d'exclamation.</p></details>
+    <details class="correction"><summary>Indice 2 : la forme du résumé</summary><p>Quoi, où, quel symptôme : « PC portable de … (bâtiment, bureau) ne démarre plus depuis … ».</p></details></li>
   <li>Résumé : « Problème de connexion » — Description : « Ça a planté hier. »</li>
   <li>Résumé : « Imprimante » — Description : « Elle ne veut pas imprimer. Le technicien d'avant avait dit que c'était à cause du serveur. »</li>
 </ol>
@@ -187,8 +200,36 @@ Action prévue : ce que tu fais ou à qui tu passes la main</code></pre>
   <li><strong>Résumé</strong> : « Impression impossible depuis le poste de M. Z sur l'imprimante du 2e étage ». <strong>Description</strong> : message affiché, depuis quand, autres utilisateurs ? Le commentaire « le technicien d'avant avait dit… » est une hypothèse non vérifiée : on la met en note interne comme piste, pas en fait, et on la cite avec sa source si elle est utile.</li>
 </ol>
 </details>
+<h3 id="labo-papier">3. Tu fais seul : suivre le ticket jusqu'à la base de connaissances (35 min)</h3>
+<ol>
+  <li>Reprends le troisième ticket de l'exercice. Écris deux questions que tu poserais avant de le reformuler. Indique « à confirmer » pour les informations manquantes.</li>
+  <li>Rédige un <strong>message public</strong> qui demande une précision, puis une <strong>note interne</strong> qui propose un test et indique le résultat attendu.</li>
+  <li>Note « En attente du client », puis choisis le statut qui suit si l'utilisateur rappelle avec la précision demandée. Si un collègue signale la même panne, indique quel ticket tu relierais et pourquoi.</li>
+  <li>Transforme les étapes vérifiées en brouillon d'article de base de connaissances : titre au mot de l'utilisateur, étapes numérotées, quand escalader, mots-clés.</li>
+</ol>
+<details class="correction"><summary>Voir des repères pour contrôler ta copie</summary>
+<ul>
+  <li><strong>Questions</strong> : quel message affiche l'imprimante ou le poste ? D'autres personnes impriment-elles sur cet appareil ?</li>
+  <li><strong>Public</strong> : remerciement, ce qui est fait, ce qu'on attend de l'utilisateur et l'échéance, sans jargon ni reproche (voir le <a href="#commentaires">§ 4</a>).</li>
+  <li><strong>Interne</strong> : ce qui a été testé, ce qu'on en déduit, la piste « serveur » notée comme hypothèse et non comme fait.</li>
+  <li><strong>Statuts</strong> : quand l'utilisateur répond, le ticket repasse à « En cours » dans le flux d'exemple (le flux réel est à vérifier sur place). La panne signalée par le collègue : on relie son ticket au ticket principal au lieu de traiter deux fois le même sujet.</li>
+  <li><strong>Article</strong> : titre = symptôme (« Mon imprimante sort des pages blanches »), cause seulement si elle est établie, une action par étape, quand escalader, date et auteur (voir le <a href="#kb">§ 5</a>).</li>
+</ul>
+</details>
+<details class="plus-tard"><summary>Plus tard, sur un PC : le même travail dans un projet Jira de test (facultatif)</summary>
+<ol>
+  <li><strong>Types de demande</strong> : dans les paramètres du projet, repère la liste des types de demande et ce qu'ils créent (incident, demande…). Ajoute-en un : « Problème d'impression ».</li>
+  <li><strong>Un ticket par le portail</strong> : crée-le comme un utilisateur, avec un résumé volontairement flou (« Ça marche pas »). Passe côté agent et note ce qui manque.</li>
+  <li><strong>Amélioration</strong> : réécris le résumé, complète la description avec le plan vu plus haut.</li>
+  <li><strong>Un commentaire public et une note interne</strong> sur ce ticket. Vérifie dans l'activité comment ils sont distingués.</li>
+  <li><strong>Statuts</strong> : fais passer le ticket par « En attente du client », puis « En cours », puis « Résolu ». Observe l'effet sur le compteur SLA si le projet en affiche un.</li>
+  <li><strong>Lien</strong> : crée un second ticket pour un même incident et relie-le au premier (type « Duplicate » ou « Relates », selon ce qui est proposé).</li>
+  <li><strong>Un article</strong> : si Confluence est disponible, crée un article de base de connaissances « Imprimante : pages blanches » avec le plan ci-dessus.</li>
+</ol>
+</details>
 
 <h2 id="cas">Mises en situation</h2>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. Pour t'entraîner encore : le ticket <a href="tickets.html#ticket-t09">T09</a> (un problème récurrent) et le <a href="permanence.html?cas=impression#dossier">dossier de permanence « Imprimante partagée »</a>.</p>
 <h3>1. Le commentaire envoyé au mauvais endroit</h3>
 <p>Tu viens d'écrire : « Le client ne sait visiblement pas se servir de son PC, on va devoir tout lui réexpliquer. » Tu t'aperçois que c'était un commentaire <em>public</em>.</p>
 <details class="correction"><summary>Voir la correction</summary>
@@ -203,6 +244,27 @@ Action prévue : ce que tu fais ou à qui tu passes la main</code></pre>
 <p>Le N2 te renvoie un ticket avec le commentaire : « Manque d'informations, merci de compléter. » Ton ticket tenait en une ligne.</p>
 <details class="correction"><summary>Voir la correction</summary>
 <p>Tu complètes le ticket avec le plan de description (symptôme, contexte, impact, déjà essayé, contact), au besoin en rappelant l'utilisateur, puis tu le renvoies avec une note interne claire. Tu en retiens que l'escalade n'est utile que si le ticket est exploitable sans nouvel appel.</p>
+</details>
+
+<h3>De l'appel au ticket : le rappel d'un utilisateur</h3>
+<p>Appel fictif : M. Z rappelle à 11 h au sujet de son ticket SD-123 ouvert hier (imprimante du 2e étage : pages blanches). « Toujours rien, et maintenant ma collègue a le même problème. »</p>
+<p><strong>On fait ensemble.</strong> Réponds à chaque étape avant d'ouvrir son indice.</p>
+<ol class="guide">
+  <li>Nouveau ticket ou ticket existant ?
+    <details class="correction"><summary>Indice</summary><p>On retrouve SD-123 et on y ajoute un commentaire (heure de l'appel, ce que l'utilisateur dit) : un doublon séparerait l'historique.</p></details></li>
+  <li>Que change la collègue touchée ?
+    <details class="correction"><summary>Indice</summary><p>Plus de personnes touchées : l'impact augmente, on revoit la priorité. Si la collègue a ouvert son propre ticket, on le relie au ticket principal.</p></details></li>
+  <li>Qu'est-ce qui va dans le commentaire public, et dans la note interne ?
+    <details class="correction"><summary>Indice</summary><p>Public : ce que l'utilisateur doit savoir (appel noté, suite, échéance). Interne : le fait nouveau et ce qu'on en déduit pour l'équipe.</p></details></li>
+</ol>
+<p><strong>Tu fais seul.</strong> Écris le commentaire public, la note interne et le statut du ticket après ton action. Termine par ta phrase de clôture au téléphone.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<ul>
+  <li><strong>Public</strong> : « Bonjour, merci pour votre appel de 11 h. Nous avons noté que le problème continue et touche aussi une collègue. Nous transmettons le dossier à l'équipe concernée et revenons vers vous d'ici [délai prévu par la procédure]. »</li>
+  <li><strong>Interne</strong> : « 11 h : appel de M. Z, pages blanches toujours présentes. Deuxième utilisatrice touchée sur la même imprimante → piste du poste moins probable, piste imprimante ou serveur d'impression. Ticket de la collègue relié. Impact revu. »</li>
+  <li><strong>Statut</strong> : le ticket reste ouvert (en cours, ou transmis à l'équipe qui gère l'imprimante, selon le flux de la DSI, à vérifier sur place). Ni résolu ni fermé : rien n'est réparé.</li>
+  <li><strong>Clôture</strong> : « Je récapitule : votre collègue et vous avez toujours des pages blanches. Je l'ai ajouté au ticket SD-123 et l'équipe est prévenue. Je vous tiens au courant. Y a-t-il autre chose ? »</li>
+</ul>
 </details>
 
 <h2 id="quiz">Quiz</h2>

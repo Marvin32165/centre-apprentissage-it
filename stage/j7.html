@@ -22,21 +22,47 @@
 <body data-root="../" data-nav="stage">
 <main id="contenu" class="wrap page">
 <div class="prose">
-<p class="kicker">Prépa stage · Jour 7 · samedi 5 décembre</p>
+<p class="kicker">Prépa stage · Jour 7 · vendredi 4 décembre</p>
 <h1>Messagerie et <em>Microsoft 365</em></h1>
 <p class="lead">Outlook qui ne s'ouvre plus, Teams sans son, OneDrive qui ne synchronise pas, double authentification perdue avec un téléphone : ce sont des appels quotidiens. Aujourd'hui, tu apprends à distinguer un problème du poste, du compte ou du service, et à utiliser la version web comme outil de test.</p>
+<aside class="callout" data-titre="Objectifs du jour">
+<p>En fin de séance, tu sais :</p>
+<ul>
+  <li>utiliser « et sur le web ? » pour orienter vers le poste, le compte ou le service ;</li>
+  <li>dérouler les réflexes Outlook (mode sans échec, nouveau profil) sans détruire de données ;</li>
+  <li>réagir à une demande MFA sans jamais la contourner.</li>
+</ul>
+<p><strong>Production attendue :</strong> un arbre de décision « Outlook ne marche pas » et le ticket d'un fichier OneDrive non synchronisé.</p>
+</aside>
 <h2 id="plan">Plan de la journée <span class="duree">≈ 1 h 45</span></h2>
-<aside class="callout astuce"><p><strong>Séance double du samedi 5 décembre.</strong> Priorité à la comparaison web/poste et à la MFA. Garde le <a href="#labo">labo complet</a> pour plus tard.</p></aside>
-<ol class="plan-horaire" data-version="2">
-  <li><span class="h">15 min</span><a href="#notions">Distinguer un problème du poste, du compte ou du service</a></li>
+<aside class="callout astuce"><p><strong>Séance double du vendredi 4 décembre</strong>, après le <a href="j6.html">jour 6</a>. Priorité à la comparaison web/poste et à la MFA. Aucun compte n'est nécessaire.</p></aside>
+<ol class="plan-horaire" data-version="3">
+  <li><span class="h">15 min</span><a href="#rappel">Échauffement, puis distinguer un problème du poste, du compte ou du service</a></li>
   <li><span class="h">20 min</span><a href="#outlook">Diagnostiquer Outlook et les boîtes partagées</a></li>
   <li><span class="h">10 min</span><a href="#teams-onedrive">Vérifier Teams et OneDrive</a></li>
-  <li><span class="h">15 min</span><a href="#mfa">Réagir à une demande MFA</a></li>
-  <li><span class="h">25 min</span><a href="#cas">Résoudre les mises en situation</a></li>
-  <li><span class="h">20 min</span><a href="#quiz">Faire le quiz et relire la fiche mémo</a></li>
+  <li><span class="h">10 min</span><a href="#mfa">Réagir à une demande MFA</a></li>
+  <li><span class="h">15 min</span><a href="#labo">Exercices guidés : l'arbre de décision Outlook</a></li>
+  <li><span class="h">20 min</span><a href="#cas">Résoudre les mises en situation et le cas de l'appel au ticket</a></li>
+  <li><span class="h">15 min</span><a href="#quiz">Faire le quiz et relire la fiche mémo</a></li>
 </ol>
 
 <aside class="callout umons"><p>L'UMONS utilise-t-elle Microsoft 365 ou un autre système de messagerie, avec quelles applications, quelle méthode de MFA, quelles boîtes partagées et quelles règles de conservation ? Tout cela est à vérifier sur place. Ce jour décrit les principes de Microsoft 365 ; adapte-les à ce que ton tuteur te montrera.</p></aside>
+
+<div class="bloc rappel" id="rappel">
+<p><strong>Échauffement sur les jours 3, 5 et 6 (3 min).</strong> Réponds de mémoire, à voix haute ou sur ta feuille, puis vérifie.</p>
+<ol>
+  <li>Un compte se reverrouille vingt minutes après son déverrouillage : que cherches-tu ?</li>
+  <li>On vient d'ajouter un utilisateur à un groupe, il n'a toujours pas accès : que lui demandes-tu ?</li>
+  <li>Plusieurs personnes ont le même problème : un ticket chacune, sans lien ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>L'appareil, la session ou la tâche qui envoie encore l'ancien mot de passe. Voir <a href="j6.html#actes">jour 6</a>.</li>
+  <li>De fermer puis rouvrir sa session, connecté au réseau de l'université. Voir <a href="j6.html#actes">jour 6</a>.</li>
+  <li>Non : on relie les tickets au ticket principal, et plusieurs personnes touchées = escalade immédiate. Voir <a href="j1.html#types">jour 1</a> et <a href="j5.html#memo">jour 5</a>.</li>
+</ol>
+</details>
+</div>
 
 <h2 id="notions">1. Les notions utiles</h2>
 <div class="table-wrap"><table>
@@ -107,7 +133,32 @@
 <aside class="callout attention"><p>N'accepte <strong>jamais</strong> de contourner ou désactiver la MFA « parce que c'est urgent » : c'est précisément ce que cherche un attaquant qui se fait passer pour l'utilisateur.</p></aside>
 <aside class="callout umons"><p>Méthodes de MFA acceptées à l'UMONS, procédure en cas de perte du téléphone, personnes habilitées à réinitialiser une méthode : à vérifier sur place.</p></aside>
 
-<h2 id="labo">Labo : profils, mode sans échec, version web, MFA <span class="duree">1 h 15</span></h2>
+<h2 id="labo">Exercices guidés : l'arbre de décision Outlook <span class="duree">15 min</span></h2>
+<h3>1. Je montre : la première question</h3>
+<p>« Outlook ne marche pas » → « Et sur le web ? ». Si la boîte s'ouvre sur le web, le compte et le service répondent : on cherche d'abord sur le poste et le client. Si elle ne s'ouvre pas non plus sur le web, on cherche d'abord du côté du compte ou du service, sans oublier le navigateur et le réseau. C'est une orientation, pas une preuve.</p>
+<h3>2. On fait ensemble : la branche « poste »</h3>
+<ol class="guide">
+  <li>Le web marche. Quel est ton premier test sur Outlook classique ?
+    <details class="correction"><summary>Indice</summary><p>Le mode sans échec : <code>outlook.exe /safe</code> depuis Exécuter.</p></details></li>
+  <li>En mode sans échec, Outlook marche. Conclusion ?
+    <details class="correction"><summary>Indice</summary><p>Les compléments ne sont pas chargés : un complément est suspect ; on le confirme en les réactivant un par un.</p></details></li>
+  <li>En mode sans échec, ça ne marche toujours pas. Suite ?
+    <details class="correction"><summary>Indice</summary><p>Un nouveau profil (il recrée un fichier OST propre, l'ancien profil n'est pas touché), puis mise à jour, réparation d'Office, escalade.</p></details></li>
+</ol>
+<h3>3. Tu fais seul</h3>
+<ol>
+  <li>Écris l'arbre complet, de « Outlook ne marche pas » jusqu'à une action ou une escalade.</li>
+  <li>Un utilisateur veut supprimer son fichier .pst « pour faire de la place ». Que réponds-tu ?</li>
+  <li>Un fichier nommé <code>rapport:final.docx</code> ne peut pas être enregistré dans OneDrive. Pourquoi ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>(1) Web OK ? non → d'abord le compte (mot de passe, licence, MFA, panne), sans oublier navigateur et réseau ; oui → d'abord le poste. (2) Poste : sans échec OK ? oui → compléments ; non → nouveau profil, mise à jour, réparation d'Office, escalade.</li>
+  <li>Pas sans accord ni vérification : un .pst est un fichier local qui peut contenir des messages que le serveur n'a plus. On vérifie d'abord où sont ses archives.</li>
+  <li>Sous Windows, les caractères <code>\ / : * ? " &lt; &gt; |</code> sont interdits dans un nom de fichier : Windows refuse le nom avant que OneDrive ne le voie.</li>
+</ol>
+</details>
+<details class="plus-tard"><summary>Plus tard, sur un PC : les manipulations avec un compte de test (facultatif)</summary>
 <p>Tu n'as pas besoin d'un abonnement d'entreprise : un <strong>compte Microsoft personnel gratuit</strong> (ou, si tu y as accès, un compte de test) suffit pour la plupart des manipulations. N'utilise aucun compte qui contient des données sensibles et ne reproduis jamais ici un compte réel de l'UMONS.</p>
 <ol>
   <li>Ouvre ta boîte dans le <strong>navigateur</strong> (outlook.com), repère les différences avec l'application Outlook de bureau si tu en disposes.</li>
@@ -125,8 +176,10 @@
   <li>Arbre type : (1) web OK ? non → d'abord le compte (mot de passe, licence, MFA, panne), sans oublier navigateur et réseau ; oui → d'abord le poste. (2) Poste : sans échec OK ? oui → compléments ; non → nouveau profil, mise à jour, réparation d'Office, escalade.</li>
 </ul>
 </details>
+</details>
 
 <h2 id="cas">Mises en situation</h2>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. <strong>Si le temps manque</strong> : fais le cas « De l'appel au ticket » (le dernier) et le quiz, garde les autres cas pour le soir. Pour t'entraîner encore : le ticket <a href="tickets.html#ticket-t01">T01</a> et le <a href="permanence.html?cas=messagerie#dossier">dossier de permanence « Outlook au démarrage »</a>.</p>
 <h3>1. Outlook demande le mot de passe en boucle</h3>
 <p>Un technicien administratif a changé son mot de passe ce matin. Depuis, Outlook réclame le mot de passe toutes les minutes. Sur le téléphone, la messagerie marche.</p>
 <details class="correction"><summary>Voir la correction</summary>
@@ -146,6 +199,29 @@
 <p>Une étudiante dit : « Je reçois sans arrêt des demandes d'approbation sur mon téléphone, je n'ai rien fait. »</p>
 <details class="correction"><summary>Voir la correction</summary>
 <p>C'est le signe d'une tentative de connexion à son compte, peut-être avec son mot de passe : on ne sait pas encore comment. Elle ne doit <strong>rien approuver</strong>. On l'aide à changer son mot de passe et on escalade au plus vite à la sécurité (compte potentiellement exposé), en notant les heures des notifications.</p>
+</details>
+
+<h3>De l'appel au ticket : le fichier que le collègue ne voit pas</h3>
+<p>Appel fictif : une assistante appelle : « J'ai modifié ce matin un tableau dans mon dossier OneDrive partagé, mais mon collègue voit encore l'ancienne version. »</p>
+<p><strong>On fait ensemble.</strong> Réponds à chaque étape avant d'ouvrir son indice.</p>
+<ol class="guide">
+  <li>Quel test « témoin » lui proposes-tu ?
+    <details class="correction"><summary>Indice</summary><p>Ouvrir OneDrive sur le web : ce qui y est est bien sur le serveur. Si l'ancienne version y est encore, la modification n'a pas quitté son poste.</p></details></li>
+  <li>Que lui fais-tu regarder sur son poste ?
+    <details class="correction"><summary>Indice</summary><p>L'icône nuage de la zone de notification : à jour, synchronisation en cours, en pause, erreur ; un clic donne le message. Causes fréquentes : espace plein, nom de fichier invalide, fichier ouvert par une autre application, compte déconnecté.</p></details></li>
+  <li>Que ne fais-tu surtout pas ?
+    <details class="correction"><summary>Indice</summary><p>Supprimer ou réinitialiser quoi que ce soit avant d'avoir vérifié : une modification pas encore synchronisée n'existe que sur son poste.</p></details></li>
+</ol>
+<p><strong>Tu fais seul.</strong> Rédige le résumé, la description et ta phrase de clôture. Indique la priorité.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<ul>
+  <li><strong>Résumé</strong> : « OneDrive : modification d'un fichier partagé non synchronisée – poste de Mme X (fictif) – le collègue voit l'ancienne version ».</li>
+  <li><strong>Symptôme</strong> : version web = ancienne version ; icône OneDrive : [état et message lus].</li>
+  <li><strong>Impact</strong> : deux personnes, travail possible → P4 dans la matrice d'exemple (à revoir s'il y a une échéance).</li>
+  <li><strong>Déjà essayé</strong> : comparaison avec le web ; lecture de l'état de l'icône ; vérification du nom du fichier et du fichier encore ouvert.</li>
+  <li><strong>Action prévue</strong> : corriger la cause lue (fermer le fichier, renommer, libérer de l'espace, se reconnecter) ; aucune réinitialisation hors procédure.</li>
+  <li><strong>Clôture</strong> : « Votre modification était restée sur votre poste ; elle est maintenant envoyée, votre collègue peut vérifier. Ticket SD-…. Autre chose ? »</li>
+</ul>
 </details>
 
 <h2 id="quiz">Quiz</h2>

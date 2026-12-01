@@ -673,3 +673,27 @@ Marvin commence le lundi 30 novembre. Le calendrier du lot 27 s’applique, avec
   Fait : `npm run controles` réussi sur 47 pages, quatre largeurs et deux thèmes, sur serveur et en `file://`. Aucun problème, avertissement, échec de parcours ou contraste sous le seuil. Le transfert entre profils PC et mobile a aussi été testé dans les deux sens avec un brouillon de quiz.
 
 Reste : vérifier sur place à l’UMONS les outils, les accès et les procédures propres au service.
+
+## Lot 52 — Prépa recommencée le mardi 1/12 : calendrier, exercices sans matériel, tests
+Décision de Marvin (1/12) : la prépa commence **mardi 1/12** ; **pas de labo physique** (ni PC à manipuler, ni compte Jira) : les labos deviennent des exercices guidés sur papier ; plus d'exercices et de tests ; améliorer la pédagogie au maximum. Travail sur la branche de session (pas de push permis sur `lot-52`). Aucun fait nouveau.
+Choix par défaut (calendrier, six séances) : **mar. 1/12 J1 + J2** (≈ 3 h 30) · **mer. 2/12 J3** (≈ 3 h 30, le ticket est au cœur des missions) · **jeu. 3/12 J4 + J5** · **ven. 4/12 J6 + J7** · **sam. 5/12 J8 + J9** (≈ 1 h 45 par jour, plans resserrés) · **dim. 6/12 J10** (≈ 2 h : appels simulés, examen blanc, permanence, check-list). Les étapes sur un vrai PC restent dans un bloc replié « Plus tard, sur un PC », hors minuteur.
+- [x] 52.1 Audit en grille : `docs/relectures/pedagogie-j3-j10.md`.
+  Fait : sept constats (pas d'objectifs, aucun rappel, pas d'étape « ensemble », cas arrêtés au diagnostic, entraînements isolés, peu de temps de pratique, J10 sans bilan par mission).
+- [x] 52.2 Calendrier : `data.js`, `accueil.js`, en-têtes et encadrés des jours, `stage/index.html`, `plan-etude.html`, `REFONTE.md` § 2.1, tests `parcours`.
+  Fait : six séances du 1/12 au 6/12, frise de 7 cases, titres des quatre séances doubles, six séances courtes de 30 min, tests du calendrier repointés (0 échec). Les encadrés « séance double » sont repris jour par jour.
+- [x] 52.3 J1 + J2 (mardi) : objectifs, test de départ, labos en exercices guidés.
+  Fait : objectifs et production attendue, test de départ (J1) et échauffement sur le J1 (J2), tri de 20 demandes avec un exemple montré, partie Jira repliée « Plus tard, sur un PC », renvois aux entraînements ; styles `details.plus-tard`, `.rappel`, `ol.guide`.
+- [x] 52.4 J3 (mercredi) : labo Jira remplacé par des exercices guidés ; objectifs, échauffement, cas « De l'appel au ticket ».
+  Fait : réécriture montrée puis guidée par indices, suivi seul jusqu'à l'article avec repères, Jira replié ; cas du rappel d'un utilisateur ; plan en version 2 (même durée).
+- [x] 52.5 J4 + J5 (jeudi) : plans de 1 h 45, exercices guidés à partir des repères, objectifs, échauffement, cas.
+  Fait : exercices « je montre / ensemble / seul » tirés des repères et des sections (poste lent, outil par symptôme, quatre lectures ; quatre pannes réseau), relevés sur PC repliés ; cas de la mise à jour en échec et de plusieurs postes sans réseau.
+- [x] 52.6 J6 + J7 (vendredi) : même travail.
+  Fait : annuaire sur papier avec le verrouillage montré, relevés du poste repliés ; arbre de décision Outlook guidé ; cas du mot de passe oublié et du fichier OneDrive non synchronisé. Plan du J7 en 7 blocs (`blocs` à jour).
+- [x] 52.7 J8 + J9 (samedi) : même travail.
+  Fait : prise en main montrée, lecture de tests guidée, faux support et méthode seul ; état UEFI/TPM montré, BitLocker guidé, inventaire et clé de récupération seul ; cas Excel à distance et PC du nouvel arrivant ; renvois vers les missions de l'atelier. Plan du J8 en 7 blocs.
+- [x] 52.8 J10 (dimanche) : examen blanc, permanence, où te réentraîner selon la mission.
+  Fait : plan de 2 h en 5 blocs (révision ciblée, quatre appels, examen blanc, permanence, check-list), objectifs, consigne d'examen blanc, tableau des sept missions de la convention. Tests : deux questions d'application ajoutées en fin des quiz J3 à J9 (bonnes réponses à des positions variées, brouillons existants préservés).
+- [x] 52.9 `npm run controles`, vérification visuelle, coche.
+  Fait : `npm run controles` réussi (47 pages, 4 largeurs, 2 thèmes, serveur et `file://` : 0 problème, 0 avertissement, 0 échec, aucun contraste sous le seuil) ; vérification visuelle à 390 px (objectifs, échauffement, cas guidé, clair et sombre).
+
+Reste : fusion dans `main` à confirmer par Marvin (le site en ligne garde l'ancien calendrier d'ici là) ; test en situation d'une séance double (`test-chef`) ; les minuteurs déjà lancés repartent au premier bloc (plans en nouvelle version).

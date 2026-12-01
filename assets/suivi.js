@@ -15,7 +15,7 @@
     bouton.textContent = reprise ? "Reprendre J" + reprise.jour + " " + reprise.titre
       : prochain ? "Commencer J" + prochain.n + " · " + prochain.court : "Ouvrir la révision express";
 
-    var seances = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+    var seances = ["mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
     var faites = seances.filter(function (jour) { return IT.isDone("essentiel-" + jour); }).length;
     document.querySelector("[data-suivi-court]").textContent = faites + " / " + seances.length + " séances";
     var dossiers = permanence.filter(function (cas) {

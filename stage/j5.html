@@ -25,16 +25,42 @@
 <p class="kicker">Prépa stage · Jour 5 · jeudi 3 décembre</p>
 <h1>Le <em>réseau</em> côté utilisateur</h1>
 <p class="lead">« Je n'ai plus Internet » est un appel très courant. Aujourd'hui, tu apprends à diagnostiquer couche par couche : le poste, l'adresse IP, la passerelle, la résolution de noms, puis les cas particuliers du Wi-Fi d'université, des lecteurs réseau et des imprimantes.</p>
+<aside class="callout" data-titre="Objectifs du jour">
+<p>En fin de séance, tu sais :</p>
+<ul>
+  <li>lire une configuration réseau : adresse, masque, passerelle, DNS, et reconnaître 169.254.x.x ;</li>
+  <li>appliquer la méthode du plus proche au plus lointain et distinguer une panne de nom (DNS) d'une panne de réseau ;</li>
+  <li>repérer une panne de masse et l'escalader tout de suite.</li>
+</ul>
+<p><strong>Production attendue :</strong> le ticket d'une panne qui touche plusieurs personnes, transmis à la bonne équipe.</p>
+</aside>
 
-<h2 id="plan">Plan de la journée <span class="duree">≈ 3 h 30</span></h2>
-<ol class="plan-horaire">
-  <li><span class="h">25 min</span><a href="#notions">Les notions utiles : IP, masque, passerelle, DHCP, DNS</a></li>
-  <li><span class="h">30 min</span><a href="#methode">ipconfig, ping, tracert, nslookup : la méthode</a></li>
-  <li><span class="h">20 min</span><a href="#eduroam">eduroam et le Wi-Fi d'organisation</a></li>
-  <li><span class="h">20 min</span><a href="#lecteurs">Lecteurs réseau et imprimantes</a></li>
-  <li><span class="h">1 h 20</span><a href="#labo">Labo : ton réseau à la maison, sans rien casser</a></li>
-  <li><span class="h">35 min</span><a href="#cas">Mises en situation, quiz, fiche mémo</a></li>
+<h2 id="plan">Plan de la journée <span class="duree">≈ 1 h 45</span></h2>
+<aside class="callout astuce"><p><strong>Séance double du jeudi 3 décembre</strong>, après le <a href="j4.html">jour 4</a> : ≈ 1 h 45. Le plus utile au téléphone : la méthode « du plus proche au plus lointain » et la question « d'autres personnes sont-elles touchées ? ».</p></aside>
+<ol class="plan-horaire" data-version="3">
+  <li><span class="h">15 min</span><a href="#rappel">Échauffement, puis les notions utiles : IP, masque, passerelle, DHCP, DNS</a></li>
+  <li><span class="h">15 min</span><a href="#methode">ipconfig, ping, tracert, nslookup : la méthode</a></li>
+  <li><span class="h">10 min</span><a href="#eduroam">eduroam et le Wi-Fi d'organisation</a></li>
+  <li><span class="h">10 min</span><a href="#lecteurs">Lecteurs réseau et imprimantes</a></li>
+  <li><span class="h">25 min</span><a href="#labo">Exercices guidés : quatre pannes à lire</a></li>
+  <li><span class="h">30 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
+
+<div class="bloc rappel" id="rappel">
+<p><strong>Échauffement sur les jours 2 à 4 (3 min).</strong> Réponds de mémoire, à voix haute ou sur ta feuille, puis vérifie.</p>
+<ol>
+  <li>Quel outil montre un pilote en erreur ?</li>
+  <li>« Pilote réinstallé, sans effet » : commentaire public ou note interne ?</li>
+  <li>Un utilisateur veut te dicter son mot de passe « pour aller plus vite » : que réponds-tu ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>Le Gestionnaire de périphériques (devmgmt.msc), point d'exclamation jaune. Voir <a href="j4.html#outils">jour 4</a>.</li>
+  <li>Note interne : c'est un échange technique pour l'équipe. Voir <a href="j3.html#commentaires">jour 3</a>.</li>
+  <li>Tu refuses poliment : on ne demande ni n'accepte jamais de mot de passe. Voir <a href="j2.html#identite">jour 2</a>.</li>
+</ol>
+</details>
+</div>
 
 <h2 id="notions">1. Les notions utiles</h2>
 <div class="table-wrap"><table>
@@ -208,8 +234,36 @@ net start spooler</code></pre>
 <aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer">accès impossible à un dossier partagé</a> ; Microsoft Support : <a href="https://support.microsoft.com/en-us/windows/hardware/printer/fix-print-job-stuck-in-queue-errors-in-windows">travaux d'impression bloqués dans la file</a>.</p></aside>
 <aside class="callout umons"><p>La façon dont les imprimantes sont déployées à l'UMONS (serveur d'impression, impression « sécurisée » par badge, nommage des files) et ce que le service desk peut faire seul : à demander à ton tuteur.</p></aside>
 
-<h2 id="labo">Labo : ton réseau à la maison, sans rien casser <span class="duree">1 h 20</span></h2>
-<p>Pas de machine virtuelle : tu observes le réseau de ton PC et de ta box. Ouvre le <strong>Terminal</strong> (clic droit sur Démarrer → Terminal) : c'est PowerShell, nécessaire pour <code>Resolve-DnsName</code> et <code>Test-NetConnection</code>, qui ne marchent pas dans l'ancienne invite de commandes. Rien n'est modifié, sauf deux coupures de quelques secondes (le renouvellement de l'adresse et la liaison coupée) : pas pendant un appel vidéo. Les noms <code>example.org</code> et <code>.invalid</code> sont réservés aux exemples et aux tests (RFC 2606).</p>
+<h2 id="labo">Exercices guidés : quatre pannes à lire <span class="duree">25 min</span></h2>
+<p>Pas de PC à manipuler : pour chaque panne, tu dis ce que montrerait <code>ipconfig /all</code>, ton premier test et ta phrase à l'utilisateur. Les noms example.org et .invalid sont réservés aux exemples et aux tests (RFC 2606).</p>
+<h3>1. Je montre : le serveur DHCP ne répond plus</h3>
+<p><strong>Ce qu'on voit</strong> : un poste en DHCP finit en 169.254.x.x, masque 255.255.0.0, sans passerelle. <strong>Ce qu'on en conclut</strong> : le poste n'a pas joint de serveur DHCP. <strong>Premier test</strong> : un voisin a-t-il le même problème ? <strong>À l'utilisateur</strong> : « Votre poste n'obtient pas d'adresse du réseau ; je vérifie si d'autres personnes sont touchées et je transmets à l'équipe réseau si c'est le cas. »</p>
+<h3>2. On fait ensemble : la passerelle configurée n'existe pas</h3>
+<ol class="guide">
+  <li>Que montre ipconfig /all ?
+    <details class="correction"><summary>Indice</summary><p>Une adresse valide, mais une passerelle différente de celle des postes qui marchent.</p></details></li>
+  <li>Quel test confirme ?
+    <details class="correction"><summary>Indice</summary><p>Le ping de la passerelle échoue ; le réseau local répond, rien au-delà.</p></details></li>
+  <li>Que dis-tu à l'utilisateur ?
+    <details class="correction"><summary>Indice</summary><p>« Le réseau local fonctionne mais pas la sortie ; je compare votre réglage avec un poste qui marche. »</p></details></li>
+</ol>
+<h3>3. Tu fais seul</h3>
+<ol>
+  <li>Le serveur DNS configuré est faux.</li>
+  <li>Le câble est débranché.</li>
+  <li>Resolve-DnsName test.invalid répond « nom DNS inexistant », alors que example.org se résout. Panne ou pas ?</li>
+  <li>Dans tracert, un saut affiche des astérisques (*) mais la destination est atteinte. Panne ou pas ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>ipconfig /all montre un serveur DNS différent de celui des postes qui marchent. Premier test : nslookup d'un nom (échec), puis ping d'une adresse IP (succès). À l'utilisateur : « Le réseau fonctionne, mais votre poste ne traduit plus les noms ; je corrige ou je transmets selon la procédure. »</li>
+  <li>« Média déconnecté » pour la carte concernée. On vérifie le câble, la prise, le port du commutateur et la carte. À l'utilisateur : « Pouvez-vous vérifier que le câble est bien branché des deux côtés, ou essayer une autre prise ? »</li>
+  <li>Pas une panne : le serveur DNS répond, mais ce nom n'existe pas. Avec un serveur DNS faux, au contraire, aucun nom ne se résoudrait.</li>
+  <li>Pas forcément une panne : un saut en * n'empêche pas d'atteindre la destination.</li>
+</ol>
+</details>
+<details class="plus-tard"><summary>Plus tard, sur un PC : observer ton propre réseau (facultatif)</summary>
+<p>Dans le Terminal (PowerShell). Rien n'est modifié, sauf deux coupures de quelques secondes (renouvellement de l'adresse, liaison coupée) : pas pendant un appel vidéo.</p>
 <h3>Lire sa configuration</h3>
 <ol>
   <li><code>ipconfig /all</code> : note l'adresse, le masque, la passerelle, le ou les serveurs DNS, « DHCP activé », le serveur DHCP et les dates du bail. Qui distribue les adresses chez toi ?</li>
@@ -240,8 +294,10 @@ net start spooler</code></pre>
 <p>Sources : <a href="https://www.rfc-editor.org/rfc/rfc2606.html">RFC 2606</a> (noms réservés) et les encadrés des sections précédentes.</p>
 </details>
 <aside class="callout umons"><p>Installer un serveur DHCP et DNS de test (<a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server">procédure Microsoft</a>) : sur un poste de test au stage, si ton tuteur le permet (à vérifier sur place).</p></aside>
+</details>
 
 <h2 id="cas">Mises en situation</h2>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. <strong>Si le temps manque</strong> : fais le cas « De l'appel au ticket » (le dernier) et le quiz, garde les autres cas pour le soir. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t04">T04</a> et <a href="tickets.html#ticket-t02">T02</a>, et le <a href="permanence.html?cas=reseau#dossier">dossier de permanence « Site inaccessible »</a>.</p>
 <h3>1. « Je n'ai plus Internet »</h3>
 <p>Un utilisateur sur poste fixe filaire appelle : « Plus d'Internet ». Il voit un petit triangle jaune sur l'icône réseau. À la demande de <code>ipconfig</code>, il lit une adresse <code>169.254.12.7</code>.</p>
 <details class="correction"><summary>Voir la correction</summary>
@@ -261,6 +317,30 @@ net start spooler</code></pre>
 <p>Imprimante réseau, plusieurs utilisateurs l'utilisaient ce matin ; l'un d'eux imprime maintenant, mais seules des pages blanches sortent. Il y a aussi une file de documents en attente depuis hier.</p>
 <details class="correction"><summary>Voir la correction</summary>
 <p>On demande si d'autres utilisateurs sont touchés, on regarde la file d'impression (travaux bloqués), on imprime d'abord une page de test depuis le panneau de l'imprimante elle-même (si elle sort blanche, c'est matériel : toner, tambour → N2 (circuit d'escalade à vérifier sur place) ; si elle est correcte, on cherche du côté de Windows, du pilote ou de la file). Si le problème se limite à un poste, on redémarre le spouleur après avoir prévenu l'utilisateur. Si toute la file est bloquée sur un serveur d'impression, on escalade à l'équipe qui le gère.</p>
+</details>
+
+<h3>De l'appel au ticket : plusieurs postes sans réseau</h3>
+<p>Appel fictif : à 13 h 50, un enseignant appelle : « Plus de réseau sur mon PC fixe, et ma collègue du bureau d'à côté non plus. J'ai cours à 14 h avec une vidéo en ligne. »</p>
+<p><strong>On fait ensemble.</strong> Réponds à chaque étape avant d'ouvrir son indice.</p>
+<ol class="guide">
+  <li>Quelle question mesure l'impact ?
+    <details class="correction"><summary>Indice</summary><p>Combien de personnes sont touchées, dans quels bureaux ou à quel étage ? C'est elle qui décide de la suite.</p></details></li>
+  <li>Que lui fais-tu lire ?
+    <details class="correction"><summary>Indice</summary><p>ipconfig : l'adresse. Il lit 169.254.x.x, sa collègue aussi : aucun des deux postes n'a joint de serveur DHCP.</p></details></li>
+  <li>Quelle priorité, et que fais-tu ?
+    <details class="correction"><summary>Indice</summary><p>Plusieurs personnes touchées = escalade immédiate à l'équipe réseau (panne de masse). Au moins impact moyen × urgence élevée (cours à 14 h) → P2 dans la matrice d'exemple, à revoir selon le périmètre.</p></details></li>
+</ol>
+<p><strong>Tu fais seul.</strong> Rédige le résumé et la description du ticket transmis, puis ce que tu dis à l'enseignant avant de raccrocher.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<ul>
+  <li><strong>Résumé</strong> : « Plusieurs postes filaires sans réseau (169.254.x.x) – bât. C, 2e étage (fictif) – depuis 13 h 45 – cours à 14 h ».</li>
+  <li><strong>Symptôme</strong> : plus de réseau ; ipconfig affiche 169.254.x.x sur deux postes.</li>
+  <li><strong>Contexte</strong> : bureaux voisins, postes fixes filaires, depuis 13 h 45 environ.</li>
+  <li><strong>Impact</strong> : au moins deux personnes, périmètre à confirmer ; cours à 14 h.</li>
+  <li><strong>Déjà essayé</strong> : lecture d'ipconfig sur les deux postes ; câbles vérifiés par l'utilisateur.</li>
+  <li><strong>Action prévue</strong> : escalade immédiate à l'équipe réseau (circuit à vérifier sur place) avec le bâtiment, l'étage et les postes touchés ; tickets des collègues reliés à celui-ci.</li>
+  <li><strong>À l'enseignant</strong> : « Votre poste et celui de votre collègue n'obtiennent pas d'adresse du réseau. J'ai transmis tout de suite à l'équipe réseau, ticket SD-… Je ne peux pas vous promettre que ce sera réglé pour 14 h ; je vous rappelle dès que j'ai un retour. Autre chose ? »</li>
+</ul>
 </details>
 
 <h2 id="quiz">Quiz</h2>

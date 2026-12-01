@@ -1,5 +1,5 @@
 /* Accueil = tableau de mission : jour du jour, reprise, décompte, frise, compteurs.
-   La date du jour peut être forcée pour tester : index.html?date=2026-11-30 */
+   La date du jour peut être forcée pour tester : index.html?date=2026-12-01 */
 (function () {
   "use strict";
   var IT = window.IT, DATA = window.IT_DATA, S = DATA.stage;
@@ -44,7 +44,7 @@
       if (today < debutPrepa) {
         kicker = "La prépa commence le " + jourLong(debutPrepa).toLowerCase();
         h1 = "Prépare ton <em>stage au service desk</em>.";
-        chapeau = "Commence par le service desk et le téléphone. Compte 3 h 30 pour la première séance, exercices et quiz compris.";
+        chapeau = "Commence par le service desk et le téléphone. Compte 3 h 30 pour la première séance, exercices et quiz compris. Aucun matériel n’est nécessaire : une feuille et un stylo suffisent.";
         actions = [actionJour(J[0], true), ["Voir le programme", "stage/index.html#programme"]];
       } else if (today >= debutStage) {
         kicker = jourLong(today) + (today <= finStage ? " · Stage en cours" : " · Stage terminé");
@@ -69,8 +69,9 @@
         kicker = jourLong(today) + " · Séance double";
         var titresDoubles = {
           1: "<em>Service desk</em> et téléphone",
-          7: "<em>Microsoft 365</em> et dépannage à distance",
-          9: "<em>Matériel</em> et répétition générale"
+          4: "<em>Windows</em> et réseau côté poste",
+          6: "<em>Active Directory</em> et Microsoft 365",
+          8: "<em>Dépannage à distance</em> et matériel"
         };
         h1 = (titresDoubles[joursDuJour[0].n] || "Aujourd’hui, <em>jours " + numeros + "</em>") + ".";
         chapeau = joursDuJour[0].n === 1
