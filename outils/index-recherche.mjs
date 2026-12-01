@@ -48,6 +48,9 @@ for (const cas of W.IT_PERMANENCE) {
 }
 sections("stage/tickets.html", "Prépa · entraînement aux tickets", "page");
 sections("stage/glossaire.html", "Prépa · glossaire", "page");
+sections("modules/pratique.html", "Modules · pratique express", "page");
+ajoute("Notions", "exercice", "Pratique express : leçons de 5 minutes (style Duolingo)", "Modules · pratique express", "modules/pratique.html", "duolingo leçon entraînement série XP vies exercices quotidien");
+for (const m of W.IT_MODULES.modules) ajoute("Notions", "exercice", `Pratique express : ${m.titre.split(" : ")[0]}`, "Modules · pratique express", `modules/pratique.html?m=${m.id}`, "duolingo leçon entraînement exercices " + m.titre);
 M.modules.forEach((mo) => sections(`modules/${mo.id}.html`, `Module · ${mo.titre.split(" : ")[0]}`, "module"));
 
 // Commandes de la boîte à outils (chaque ligne des blocs de code de la section « Commandes »)

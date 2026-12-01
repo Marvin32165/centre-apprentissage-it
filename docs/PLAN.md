@@ -710,4 +710,6 @@ Demande de Marvin (1/12) : « une partie type Duolingo pour tous les modules ».
 - [x] 53.4 Test `parcours` (leçon complète, erreur rejouée, plus de vies, série sur deux jours), `npm run controles`, fusion.
   Fait : nouveau test réussi en serveur et en `file://` ; `npm run controles` : garde, audit (48 pages, serveur et `file://`), accessibilité et contrastes à 0. Justifié : `parcours` échoue par intermittence en `file://` sur des tests anciens (progression, minuteur, calendrier), un ou deux par passage, différents à chaque fois ; `main` sans ce lot a le même comportement (1 passage sur 3 en échec), donc instabilité de l'environnement, pas une régression.
 
+Ajout du 1/12 (Marvin ne trouvait pas la page) : accès depuis l'accueil (« Pratique express (5 min) »), le pied de page, la page Prépa et la recherche (« duolingo », « pratique », chaque module).
+
 Reste : fiabiliser les tests `file://` de `parcours` (attente après rechargement) ; pratique express à étendre aux jours de la prépa si utile.
