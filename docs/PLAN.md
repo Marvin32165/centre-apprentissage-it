@@ -751,3 +751,14 @@ Décision de Marvin (1/12) : « oui » à l'entrée du parcours dans le menu pri
   Fait : passage scripté animations actives (erreur, réponse juste, bilan, coffre : aucune erreur console, 390 px sans débordement) ; `test-chef` (voir 56.5) ; `npm run controles` : 0 problème, 0 avertissement, 0 échec, contrastes à 0.
 
 Reste : mises en situation « mini-appel » par chapitre (à bâtir à partir des dossiers de permanence existants, sans fait nouveau) ; relecture des leurres par un autre agent ; le son reste coupé par défaut (bouton « Son »).
+
+## Lot 57 — Pédagogie, mises en situation et tests rejouables dans Jouer
+
+- [x] 57.1 Étudier le rappel actif, la variation des exemples et le retour pédagogique. Écrire des situations fictives reliées à chaque cours.
+  Fait : synthèse sourcée dans `docs/recherche-jeu.md` et 92 dossiers fictifs de deux décisions, couvrant les 23 cours avec leurs sections de référence.
+- [x] 57.2 Élargir les pools et renouveler les tirages des contrôles, examens et tests de positionnement. Ajouter des missions guidées et un corrigé exploitable.
+  Fait : tirages conservés par épreuve, trois premières versions sans question commune pour chaque épreuve, dossiers en deux décisions et corrigé replié à la fin de l’évaluation. Vérification automatique des pools dans les garde-fous.
+- [x] 57.3 Revoir le parcours et l’écran de leçon à 390 et 1280 px, vérifier les tirages, la progression et les contrôles du dépôt.
+  Fait : prochaine étape et dossier en haut du parcours, contexte et décisions séparés dans la leçon. Essais à 320, 390 et 1280 px, examen final jusqu’au certificat et transfert de l’historique PC vers mobile. L’audit GitHub Actions n° 66 a réussi les parcours, l’impression, le clavier, les contrastes et les audits serveur et fichiers locaux.
+
+Reste : rien pour ce lot.

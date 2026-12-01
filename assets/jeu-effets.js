@@ -21,7 +21,8 @@
     try { st = JSON.parse(store.get("pratique") || "null"); } catch (e) { st = null; }
     if (!st || typeof st !== "object") st = {};
     st.xp = +st.xp || 0;
-    ["jours", "mods", "erreurs", "chap", "vu", "controle", "erreursCours", "unites", "gels", "defis", "badges", "stats"].forEach(function (k) { if (!st[k] || typeof st[k] !== "object") st[k] = {}; });
+    ["jours", "mods", "erreurs", "chap", "vu", "controle", "erreursCours", "unites", "gels", "defis", "badges", "stats", "tirages"].forEach(function (k) { if (!st[k] || typeof st[k] !== "object") st[k] = {}; });
+    if (Array.isArray(st.tirages)) st.tirages = {};
     st.jokers = +st.jokers || 0;
     return st;
   }

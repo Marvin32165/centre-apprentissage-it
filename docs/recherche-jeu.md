@@ -26,3 +26,11 @@ Demande de Marvin : « gros retravail, quelque chose d'interactif, un jeu avec a
 - GameAnalytics, « Squeezing more juice out of your game design » : https://www.gameanalytics.com/blog/squeezing-more-juice-out-of-your-game-design
 - UX Planet, « Analyzing Duolingo from Product Design Perspective » : https://uxplanet.org/analyzing-duolingo-from-product-design-perspective-after-400-days-of-non-stop-practice-c4d4809bdb37
 - ATD, « What 1,000 Days of Duolingo Taught Me About Microlearning and Gamification » : https://www.td.org/content/atd-blog/what-1-000-days-of-duolingo-taught-me-about-microlearning-and-gamification
+
+## Lot 57 — Faire travailler la même compétence dans des situations différentes
+
+- Les expériences de Butler et ses collègues (2017) comparent la récupération répétée sur un même exemple et sur plusieurs applications d’un concept. Les nouveaux cas sollicitent la même compétence dans des contextes différents. Déplacer les options à l’écran complète le tirage sans compter comme une nouvelle question. [Article](https://doi.org/10.1037/xap0000142)
+- La revue de Roediger et Butler (2011) montre l’importance du rappel suivi d’une correction explicite. L’entraînement donne le résultat et l’indice décisif après réponse. Les contrôles et les examens gardent le corrigé pour la fin, afin qu’une réponse ne souffle pas une autre décision. [Revue](https://doi.org/10.1016/j.tics.2010.09.003)
+- Shute (2008) synthétise les formes de retour formatif, dont l’indice, l’explication et l’exemple guidé. Les dossiers ont deux décisions, un indice à la demande en entraînement et un lien vers la section source. Une erreur peut être reprise au bilan et lors d’une nouvelle séance. [Revue](https://eric.ed.gov/?id=EJ787077)
+- Duolingo décrit des séances courtes centrées sur l’action, une progression visible et des retours immédiats. Le jeu IT applique ces principes à des tickets fictifs, avec la palette et les repères visuels du Poste de garde. [Méthode](https://blog.duolingo.com/duolingo-teaching-method/)
+- Le retour sur la refonte du parcours de Duolingo décrit une étape suivante visible et des révisions intégrées au chemin. Dans Jouer, la prochaine action précède les compteurs sur petit écran. Le dossier et le chemin restent accessibles au même endroit. [Refonte du parcours](https://blog.duolingo.com/new-duolingo-home-screen-design/)

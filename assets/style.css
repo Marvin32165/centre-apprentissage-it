@@ -1936,3 +1936,73 @@ button.pratique-quitter { min-height: 44px; background: transparent; border: 0; 
 .az-noeud-titre { hyphens: none; }
 @media (prefers-reduced-motion: reduce) { .jeu-coffre-dessin .couvercle { transition: none; } }
 .jeu-bilan { overflow: hidden; padding-bottom: var(--s2); }
+
+/* ===== Lot 57 — Écran de leçon, dossiers et carte du parcours ===== */
+.jeu-focus [data-pratique] { max-width: 46rem; margin-inline: auto; }
+.jeu-focus [data-pratique-regles] { display: none; }
+.jeu-tete-lecon { padding-top: max(var(--s2), env(safe-area-inset-top)); }
+.jeu-session { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--s3); padding: var(--s2) 0; }
+.jeu-session h1 { margin: 0; font-family: var(--font-ui); font-size: clamp(1.05rem, 3vw, 1.45rem); line-height: 1.25; }
+.jeu-session .jeu-compteur { margin: 0; color: var(--ink-soft); font: 0.8rem var(--font-code); white-space: nowrap; }
+.jeu-question, .jeu-carte { box-shadow: 0 4px 0 var(--line); }
+.jeu-question .pratique-enonce { margin: var(--s2) 0 var(--s4); font-family: var(--font-ui); font-size: clamp(1.15rem, 4vw, 1.55rem); line-height: 1.3; }
+.jeu-question .pratique-option { min-height: 54px; text-wrap: pretty; }
+.jeu-question .pratique-option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.jeu-question .pratique-option.juste { border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--surface)); }
+.jeu-question .pratique-option.faux { border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--surface)); }
+.jeu-dossier { margin: 0 0 var(--s4); padding: var(--s3) var(--s4); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-m); background: var(--paper); overflow-wrap: anywhere; }
+.jeu-dossier p { margin: 0; }
+.jeu-dossier .jeu-dossier-titre { display: flex; align-items: center; gap: var(--s2); margin: 0 0 4px; font: 700 1rem var(--font-ui); }
+.jeu-dossier-titre svg { flex: none; color: var(--accent); }
+.jeu-dossier .jeu-dossier-meta { margin: 0 0 var(--s2); color: var(--ink-soft); font: 0.75rem var(--font-code); }
+.jeu-question:has(.jeu-dossier) .fx-tampon { top: auto; bottom: 18px; right: 24px; }
+.jeu-commandes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s2); justify-content: flex-end; margin-top: var(--s3); }
+.jeu-commandes .pratique-verifier { margin: 0; }
+.jeu-indice { flex: 1 1 14rem; }
+.jeu-indice summary, .jeu-corrige summary, .az-defis > summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--accent); font-family: var(--font-ui); font-weight: 600; }
+.jeu-indice p { margin: var(--s2) 0; color: var(--ink-soft); }
+body.jeu-focus.verdict-ouvert main.page { padding-bottom: min(57dvh, 26rem); }
+.jeu-verdict { max-height: min(57dvh, 26rem); overflow-y: auto; overscroll-behavior: contain; }
+.jeu-verdict .pratique-suite { align-items: center; }
+.jeu-verdict .pratique-suite a { min-height: 44px; display: inline-flex; align-items: center; }
+.jeu-corrige { text-align: left; }
+.jeu-corrige li { margin-bottom: var(--s4); }
+.jeu-corrige li p { margin: 0 0 var(--s1); }
+.jeu-corrige .jeu-corrige-question { font-weight: 700; }
+.jeu-corrige li a { display: inline-flex; min-height: 44px; align-items: center; }
+
+.az-prochaine { padding: clamp(16px, 4vw, 30px); border-width: 1px; border-top-width: 4px; box-shadow: 0 4px 0 var(--line); }
+.az-prochaine .az-prochaine-titre { font-size: clamp(1.2rem, 4vw, 1.65rem); line-height: 1.25; }
+.az-mission { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s3); min-height: 60px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-m); color: var(--ink); background: var(--paper); font-family: var(--font-ui); text-decoration: none; }
+.az-mission:hover { border-color: var(--accent); }
+.az-mission svg { color: var(--accent); }
+.az-mission small { display: block; color: var(--ink-soft); line-height: 1.3; }
+.az-defis { margin: var(--s4) 0; }
+.az-defis .jeu-defis { margin: 0; }
+.az-carte { width: min(100%, 340px); }
+.az-noeud { width: min(42%, 134px); margin-left: 0; transform: translate(-50%, -34px); }
+.az-noeud-titre { max-width: 100%; }
+@media (max-width: 30rem) {
+  .jeu-question { padding: var(--s3); }
+  .jeu-commandes .pratique-verifier { width: 100%; }
+  .jeu-question .pratique-consigne { padding-right: 0; }
+  .jeu-question > .fx-tampon { top: auto; bottom: 9px; right: 12px; }
+}
+.az { max-width: 70rem; }
+.az > h1 { font-size: clamp(2.2rem, 5vw, 3.75rem); }
+.az > .lead { max-width: 42rem; }
+.az-tableau { display: grid; gap: var(--s3); margin: var(--s4) 0; }
+.az-tableau .az-prochaine { margin: 0; }
+.az-resume { padding: clamp(16px, 3vw, 24px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); }
+.az-resume h2 { margin: 0 0 var(--s3); font-size: 1.3rem; }
+.az-resume .az-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 var(--s3); }
+.az-resume .pratique-aide { margin: var(--s2) 0 0; }
+.az > [data-parcours-az] .az-unite { max-width: 62rem; margin-inline: auto; }
+.jeu-dossier p:last-child { font: 1rem/1.5 var(--font-ui); }
+.jeu-question .pratique-option { font: 1rem/1.4 var(--font-ui); }
+@media (min-width: 56rem) {
+  .az-tableau { grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); align-items: start; }
+}
+@media print {
+  .az-tableau, .az-defis, .az-unites-nav, .az > [data-parcours-az] .jeu-badges { display: none; }
+}
