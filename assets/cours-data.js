@@ -1,6 +1,1450 @@
 /* Parcours d'apprentissage — fichier GÉNÉRÉ par outils/cours.mjs depuis les pages et outils/cours-manifeste.mjs (ne pas modifier à la main). */
 window.IT_COURS = [
  {
+  "id": "linux-support",
+  "page": "modules/linux-support.html",
+  "titre": "Bases de Linux pour le support",
+  "quiz": "module-linux-support",
+  "chapitres": [
+   {
+    "id": "ssh",
+    "section": "ssh",
+    "titre": "Se connecter en SSH depuis Windows",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Windows 10 (à partir de la version 1809) et Windows 11 proposent un client **OpenSSH**, un outil de connexion à distance qui chiffre tout le trafic entre le client et le serveur. C'est une fonctionnalité facultative de Windows : selon le poste, il est déjà installé ou non. Pour vérifier qu'il est là, sans rien installer :"
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "La commande affiche le numéro de version et s'arrête. (Microsoft montre aussi la vérification en PowerShell administrateur : `Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'`.) Pour se connecter :"
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "À la **première connexion**, le client affiche l'empreinte (fingerprint) de la clé du serveur et demande s'il faut continuer. Répondre `yes` ajoute ce serveur à la liste des hôtes connus de ton poste ; le mot de passe est ensuite demandé, et ses caractères ne s'affichent pas pendant la saisie. Compare l'empreinte avec celle que t'indique l'équipe qui gère le serveur avant de répondre : si elle change plus tard sans raison, on prévient au lieu de forcer."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "linux-support#ssh:1",
+      "type": "trou",
+      "carte": 2,
+      "t": "À la première connexion, le client affiche l'empreinte (fingerprint) de la clé du serveur et demande s'il faut continuer. Répondre yes ajoute ce serveur à la liste des hôtes connus de ton poste ; le mot de passe est ensuite demandé, et ses caractères ne s'affichent pas pendant la saisie. Compare l'empreinte avec celle que t'indique l'équipe qui gère le serveur avant de répondre : si elle change plus tard sans raison, on prévient au lieu de forcer.",
+      "terme": "empreinte",
+      "leurres": [
+       "adresse IP",
+       "mot de passe"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : OpenSSH for Windows overview (fonctionnalité à la demande depuis Windows 10 version 1809, pas toujours installée), Get started with OpenSSH for Windows (Windows 10 et 11, vérification, première connexion, empreinte, mot de passe masqué) ; Debian : ssh(1) (`-V` ; vérification de l'empreinte, avertissement si la clé change)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "reperer",
+    "section": "reperer",
+    "titre": "Se repérer",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Une fois connecté (§1), toutes les commandes de ce module se tapent **sur le serveur**, dans la fenêtre de la session SSH, et non dans PowerShell : sur ton PC Windows, elles donneraient « commande inconnue »."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Commande",
+         "Ce qu'elle fait"
+        ],
+        "lignes": [
+         [
+          "`pwd`",
+          "Affiche le chemin complet du répertoire courant (« où suis-je ? »)."
+         ],
+         [
+          "`ls`, `ls -l`, `ls -a`",
+          "Liste le contenu d'un répertoire ; `-l` en format long (droits, propriétaire, taille, date) ; `-a` montre aussi les fichiers cachés, dont le nom commence par un point."
+         ],
+         [
+          "`cd /var/log`, `cd`",
+          "Change de répertoire ; sans argument, ramène au répertoire personnel."
+         ],
+         [
+          "`cat fichier`",
+          "Affiche le contenu d'un fichier d'un coup (bien pour un fichier court)."
+         ],
+         [
+          "`less fichier`",
+          "Affiche un fichier page par page ; q pour quitter."
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "linux-support#reperer:1",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "Commande",
+       "Ce qu'elle fait"
+      ],
+      "lignes": [
+       [
+        "`pwd`",
+        "Affiche le chemin complet du répertoire courant (« où suis-je ? »)."
+       ],
+       [
+        "`ls`, `ls -l`, `ls -a`",
+        "Liste le contenu d'un répertoire ; `-l` en format long (droits, propriétaire, taille, date) ; `-a` montre aussi les fichiers cachés, dont le nom commence par un point."
+       ],
+       [
+        "`cd /var/log`, `cd`",
+        "Change de répertoire ; sans argument, ramène au répertoire personnel."
+       ],
+       [
+        "`cat fichier`",
+        "Affiche le contenu d'un fichier d'un coup (bien pour un fichier court)."
+       ],
+       [
+        "`less fichier`",
+        "Affiche un fichier page par page ; q pour quitter."
+       ]
+      ]
+     },
+     {
+      "k": "linux-support#reperer:2",
+      "type": "saisie",
+      "carte": 1,
+      "entetes": [
+       "Commande",
+       "Ce qu'elle fait"
+      ],
+      "lignes": [
+       [
+        "`pwd`",
+        "Affiche le chemin complet du répertoire courant (« où suis-je ? »)."
+       ],
+       [
+        "`cat fichier`",
+        "Affiche le contenu d'un fichier d'un coup (bien pour un fichier court)."
+       ],
+       [
+        "`less fichier`",
+        "Affiche un fichier page par page ; q pour quitter."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Pages de manuel Debian (trixie) : pwd(1), ls(1), bash(1) (commande interne `cd`), cat(1), less(1) (q : quitter)."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "journaux",
+    "section": "journaux",
+    "titre": "Lire les journaux avec journalctl",
+    "cartes": [
+     {
+      "k": "p1+t1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Sur un système qui utilise systemd (c'est le cas de Debian), `journalctl` affiche les entrées du journal. Les options utiles au support :"
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Option",
+         "Effet"
+        ],
+        "lignes": [
+         [
+          "`-u nom.service`",
+          "Seulement les messages d'un service (une « unité »)."
+         ],
+         [
+          "`-b`",
+          "Seulement les messages du démarrage en cours."
+         ],
+         [
+          "`-p err`",
+          "Seulement les messages de priorité « err » ou plus grave (niveaux de 0 « emerg » à 7 « debug »)."
+         ],
+         [
+          "`-n 50`",
+          "Les 50 entrées les plus récentes (10 si on ne précise pas le nombre)."
+         ],
+         [
+          "`-e`",
+          "Va directement à la fin du journal dans le pager."
+         ],
+         [
+          "`-f`",
+          "Suit le journal en direct (Ctrl+C pour arrêter)."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Par défaut, chacun lit son propre journal ; le **journal du système** n'est lisible que par root et par les membres de quelques groupes (`systemd-journal`, `adm`, `wheel`). Si tu ne vois rien, c'est peut-être une question de droits, pas une absence d'erreurs."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "linux-support#journaux:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Option",
+       "Effet"
+      ],
+      "lignes": [
+       [
+        "`-u nom.service`",
+        "Seulement les messages d'un service (une « unité »)."
+       ],
+       [
+        "`-b`",
+        "Seulement les messages du démarrage en cours."
+       ],
+       [
+        "`-p err`",
+        "Seulement les messages de priorité « err » ou plus grave (niveaux de 0 « emerg » à 7 « debug »)."
+       ],
+       [
+        "`-n 50`",
+        "Les 50 entrées les plus récentes (10 si on ne précise pas le nombre)."
+       ],
+       [
+        "`-e`",
+        "Va directement à la fin du journal dans le pager."
+       ],
+       [
+        "`-f`",
+        "Suit le journal en direct (Ctrl+C pour arrêter)."
+       ]
+      ]
+     },
+     {
+      "k": "linux-support#journaux:2",
+      "type": "saisie",
+      "carte": 0,
+      "entetes": [
+       "Option",
+       "Effet"
+      ],
+      "lignes": [
+       [
+        "`-b`",
+        "Seulement les messages du démarrage en cours."
+       ],
+       [
+        "`-p err`",
+        "Seulement les messages de priorité « err » ou plus grave (niveaux de 0 « emerg » à 7 « debug »)."
+       ],
+       [
+        "`-n 50`",
+        "Les 50 entrées les plus récentes (10 si on ne précise pas le nombre)."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Debian : journalctl(1) (options `-u`, `-b`, `-p`, `-n`, `-e`, `-f` ; accès au journal du système) ; systemd (système d'initialisation par défaut depuis Debian 8) ; openssh-server (unité `ssh.service`)."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "services",
+    "section": "services",
+    "titre": "L'état d'un service",
+    "cartes": [
+     {
+      "k": "p1+l1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "`systemctl status nom.service` affiche l'état d'exécution d'un service, suivi de ses dernières lignes de journal. Les lignes à lire :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Loaded** : le service est connu, et s'il démarre avec le système (`enabled`) ;",
+         "**Active** : `active (running)` depuis telle date, ou un état d'arrêt ou d'échec ;",
+         "les **dernières lignes du journal**, souvent l'explication d'une panne."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Démarrer, arrêter ou redémarrer un service (`systemctl start`, `stop`, `restart`) change l'état du serveur pour tous ses utilisateurs : au service desk, on lit l'état et on transmet aux experts."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "linux-support#services:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Loaded : le service est connu, et s'il démarre avec le système (enabled) ;",
+      "terme": "Loaded",
+      "leurres": [
+       "Active",
+       "Running"
+      ]
+     },
+     {
+      "k": "linux-support#services:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Démarrer, arrêter ou redémarrer un service (systemctl start, stop, restart) change l'état du serveur pour tous ses utilisateurs : au service desk, on lit l'état et on transmet aux experts.",
+      "terme": "pour tous",
+      "leurres": [
+       "pour toi seul",
+       "pour une minute"
+      ]
+     }
+    ],
+    "source": [
+     "Debian : systemctl(1) (commande `status` et exemple de sortie : Loaded, Active, journal)."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "disque-reseau",
+    "section": "disque-reseau",
+    "titre": "Espace disque et réseau",
+    "cartes": [
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "`df -h` : l'espace utilisé et libre de chaque système de fichiers, en tailles lisibles (puissances de 1024 : `1023M`, `4,0G`). Un système de fichiers plein explique bien des pannes.",
+         "`ip a` (abréviation de `ip address`) : les interfaces réseau et leurs adresses IP.",
+         "`ping -c 4 serveur.example.org` : envoie quatre demandes d'écho ICMP puis s'arrête. Sans `-c`, `ping` continue jusqu'à Ctrl+C (sous Windows, il s'arrête seul après quatre)."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "linux-support#disque-reseau:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "df -h : l'espace utilisé et libre de chaque système de fichiers, en tailles lisibles (puissances de 1024 : 1023M, 4,0G). Un système de fichiers plein explique bien des pannes.",
+      "terme": "df -h",
+      "leurres": [
+       "ip a",
+       "ls -l"
+      ]
+     },
+     {
+      "k": "linux-support#disque-reseau:2",
+      "type": "trou",
+      "carte": 0,
+      "t": "ip a (abréviation de ip address) : les interfaces réseau et leurs adresses IP.",
+      "terme": "interfaces réseau",
+      "leurres": [
+       "fichiers ouverts",
+       "utilisateurs connectés"
+      ]
+     }
+    ],
+    "source": [
+     "Debian : df(1) (`-h`), ip(8) (objet `address`, abrégé `a`), ping(8) (`-c`) ; Microsoft Learn : ping (quatre demandes par défaut sous Windows)."
+    ],
+    "umons": [],
+    "n": 5
+   },
+   {
+    "id": "droits",
+    "section": "droits",
+    "titre": "Les droits et sudo",
+    "cartes": [
+     {
+      "k": "p1+l1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "En format long, `ls -l` commence chaque ligne par dix caractères, par exemple `-rw-r-----` (un onzième caractère, comme `+`, peut suivre quand le fichier a une autre méthode de contrôle d'accès) :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "le **premier** donne le type : `-` fichier ordinaire, `d` répertoire, `l` lien symbolique ;",
+         "puis trois groupes de trois : droits du **propriétaire** (u), du **groupe** du fichier (g), des **autres** (o) ;",
+         "dans chaque groupe : `r` lecture, `w` écriture, `x` exécution (ou, pour un répertoire, droit de le traverser), `-` si le droit manque."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Dans l'exemple, le propriétaire lit et écrit, le groupe lit, les autres n'ont rien : un utilisateur qui « n'arrive pas à ouvrir le fichier » n'est peut-être simplement ni le propriétaire ni dans le groupe."
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "`sudo` permet à un utilisateur autorisé d'exécuter une commande en tant que superutilisateur (root) ou autre utilisateur, selon la politique de sécurité du serveur. Avec `sudo`, une erreur touche tout le système : on ne l'utilise jamais sans procédure ni demande explicite d'un expert."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "linux-support#droits:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "puis trois groupes de trois : droits du propriétaire (u), du groupe du fichier (g), des autres (o) ;",
+      "terme": "propriétaire",
+      "leurres": [
+       "serveur",
+       "administrateur"
+      ]
+     },
+     {
+      "k": "linux-support#droits:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "sudo permet à un utilisateur autorisé d'exécuter une commande en tant que superutilisateur (root) ou autre utilisateur, selon la politique de sécurité du serveur. Avec sudo, une erreur touche tout le système : on ne l'utilise jamais sans procédure ni demande explicite d'un expert.",
+      "terme": "sudo",
+      "leurres": [
+       "ssh",
+       "less"
+      ]
+     }
+    ],
+    "source": [
+     "POSIX (The Open Group) : ls (type de fichier et trois classes de droits en format long) ; Debian : chmod(1) (propriétaire u, groupe g, autres o ; `r`, `w`, `x`), sudo(8)."
+    ],
+    "umons": [],
+    "n": 6
+   }
+  ]
+ },
+ {
+  "id": "imprimantes-peripheriques",
+  "page": "modules/imprimantes-peripheriques.html",
+  "titre": "Imprimantes et périphériques",
+  "quiz": "module-imprimantes-peripheriques",
+  "chapitres": [
+   {
+    "id": "methode-impression",
+    "section": "methode-impression",
+    "titre": "L'imprimante, dans l'ordre",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "**D'abord, une question** : « vos collègues impriment-ils sur cette imprimante ? » Une seule personne touchée : tu suis les étapes ci-dessous sur son poste. Plusieurs : tu regardes l'imprimante elle-même (écran, papier, voyants) et tu escalades (encadré ci-dessous et cas 2)."
+       }
+      ]
+     },
+     {
+      "k": "p2+o1",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Microsoft propose ensuite l'utilitaire automatique de l'application Obtenir de l'aide (`aka.ms/PrinterConnection`), puis cet ordre de vérifications :"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Redémarrer l'imprimante** : éteindre, débrancher, attendre 30 secondes, rebrancher, rallumer.",
+         "**La connexion** : câble USB bien branché ; ou, en sans-fil, option sans fil activée, test de connectivité de l'imprimante, même réseau que le PC.",
+         "**Supprimer puis réinstaller l'imprimante** : Paramètres → Bluetooth et appareils → Imprimantes et scanners (Windows 11) ; Paramètres → Appareils → Imprimantes et scanners (Windows 10).",
+         "**Installer le dernier pilote** de l'imprimante.",
+         "**Vider et redémarrer le spouleur** (jour 5) : arrêter le service, vider `%WINDIR%\\system32\\spool\\PRINTERS`, remettre le service en démarrage automatique.",
+         "**Remettre l'imprimante « en ligne »** si Windows l'affiche hors ligne."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Si l'état indique une **erreur**, regarde d'abord l'imprimante elle-même : papier, encre ou toner, capot ouvert, bourrage."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Sur une imprimante partagée par un serveur d'impression, les étapes 3 à 5 se font sur ton poste seulement : on ne touche pas au serveur, et si plusieurs personnes sont touchées, on escalade (jour 5)."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "imprimantes-peripheriques#methode-impression:1",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "**Redémarrer l'imprimante** : éteindre, débrancher, attendre 30 secondes, rebrancher, rallumer.",
+       "**La connexion** : câble USB bien branché ; ou, en sans-fil, option sans fil activée, test de connectivité de l'imprimante, même réseau que le PC.",
+       "**Supprimer puis réinstaller l'imprimante** : Paramètres → Bluetooth et appareils → Imprimantes et scanners (Windows 11) ; Paramètres → Appareils → Imprimantes et scanners (Windows 10).",
+       "**Installer le dernier pilote** de l'imprimante.",
+       "**Vider et redémarrer le spouleur** (jour 5) : arrêter le service, vider `%WINDIR%\\system32\\spool\\PRINTERS`, remettre le service en démarrage automatique.",
+       "**Remettre l'imprimante « en ligne »** si Windows l'affiche hors ligne."
+      ]
+     },
+     {
+      "k": "imprimantes-peripheriques#methode-impression:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Redémarrer l'imprimante : éteindre, débrancher, attendre 30 secondes, rebrancher, rallumer.",
+      "terme": "30 secondes",
+      "leurres": [
+       "5 minutes",
+       "une heure"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Fix printer connection and printing problems in Windows."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "pilotes",
+    "section": "pilotes",
+    "titre": "Pilotes et règle Point and Print",
+    "cartes": [
+     {
+      "k": "p1+l1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Depuis les mises à jour Windows du 10 août 2021 (faille CVE-2021-34481), installer ou mettre à jour un pilote d'imprimante par **Point and Print** (depuis un serveur d'impression) demande par défaut des **droits d'administrateur**. Un utilisateur standard qui ajoute une imprimante réseau voit donc une demande d'identifiants d'administrateur."
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Les solutions prévues par Microsoft : un administrateur fournit ses identifiants, ou les pilotes sont déjà inclus dans l'image du poste, ou l'organisation change le réglage (valeur `RestrictDriverInstallationToAdministrators`, que l'on peut aussi définir par stratégie de groupe).",
+         "Au service desk, tu ne donnes jamais d'identifiants d'administrateur à un utilisateur et tu ne changes pas ce réglage toi-même : c'est une mesure de sécurité, la procédure de la DSI décide."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "l2",
+      "parts": [
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "En temps normal, Windows Update installe les pilotes, y compris ceux des imprimantes : Microsoft le présente comme la meilleure voie.",
+         "**Gestionnaire de périphériques** → clic droit sur le périphérique → Mettre à jour le pilote → recherche automatique. Pour un pilote téléchargé chez le fabricant : Parcourir mon ordinateur.",
+         "**Revenir au pilote précédent** : Propriétés du périphérique → onglet Pilote → Restaurer le pilote (Roll Back Driver), droits d'administrateur requis. Microsoft note que si le souci est apparu après une mise à jour, réinstaller le pilote précédent le règle souvent.",
+         "On évite les sites tiers de pilotes : fabricant ou Windows Update seulement."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "imprimantes-peripheriques#pilotes:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "On évite les sites tiers de pilotes : fabricant ou Windows Update seulement.",
+      "terme": "sites tiers",
+      "leurres": [
+       "sites du fabricant",
+       "mises à jour Windows"
+      ]
+     },
+     {
+      "k": "imprimantes-peripheriques#pilotes:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Revenir au pilote précédent : Propriétés du périphérique → onglet Pilote → Restaurer le pilote (Roll Back Driver), droits d'administrateur requis. Microsoft note que si le souci est apparu après une mise à jour, réinstaller le pilote précédent le règle souvent.",
+      "terme": "Restaurer le pilote",
+      "leurres": [
+       "Désinstaller l'appareil",
+       "Analyser les modifications"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : KB5005652, Point and Print ; Update drivers through Device Manager in Windows."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "commandes",
+    "section": "commandes",
+    "titre": "En ligne de commande",
+    "cartes": [
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "`Get-Printer` (PowerShell) liste les imprimantes installées, sans droits d'administrateur ; avec `-ComputerName`, celles d'un autre ordinateur, par exemple un serveur d'impression.",
+         "`printui.dll,PrintUIEntry` (à taper dans l'invite de commandes `cmd`) automatise la configuration des imprimantes : `/in` connecte une imprimante réseau, `/n` donne son nom, `/y` la met par défaut, `/dl` supprime une imprimante locale, `/p` affiche ses propriétés. Attention, `PrintUIEntry` respecte les majuscules."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "imprimantes-peripheriques#commandes:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Get-Printer (PowerShell) liste les imprimantes installées, sans droits d'administrateur ; avec -ComputerName, celles d'un autre ordinateur, par exemple un serveur d'impression.",
+      "terme": "Get-Printer",
+      "leurres": [
+       "Get-Service",
+       "Get-WinEvent"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Get-Printer ; rundll32 printui.dll,PrintUIEntry."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "camera",
+    "section": "camera",
+    "titre": "La caméra refusée",
+    "cartes": [
+     {
+      "k": "p1+t1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Trois niveaux d'autorisation, dans **Paramètres → Confidentialité et sécurité → Caméra** (Windows 11 ; sous Windows 10 : Paramètres → Confidentialité → Caméra) :"
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Réglage",
+         "Effet"
+        ],
+        "lignes": [
+         [
+          "Accès à la caméra (l'appareil)",
+          "Autorise ou non les applications à utiliser la caméra sur ce poste. **Grisé** : seul un administrateur du poste peut le changer."
+         ],
+         [
+          "Autoriser les applications à accéder à la caméra",
+          "Pour les applications du Microsoft Store, puis application par application."
+         ],
+         [
+          "Autoriser les applications de bureau à accéder à la caméra",
+          "Pour **toutes** les applications de bureau à la fois (Teams, Edge…), sans réglage individuel."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Avant les réglages, trois vérifications rapides que donne Microsoft : un **cache ou un interrupteur** de caméra sur le portable (certains coupent la caméra au point que Windows ne la voit plus) ; une **autre application** qui utilise déjà la caméra (la fermer) ; pour une caméra externe, le **câble USB** bien branché."
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Windows Hello (connexion par visage) fonctionne même si l'accès à la caméra est coupé : « Windows Hello marche, mais pas Teams » fait donc d'abord penser à ces réglages. C'est une hypothèse, pas une preuve : Windows Hello et Teams peuvent passer par des voies, voire des caméras, différentes. Vérifie aussi la caméra choisie dans les paramètres de Teams, l'autorisation du site si Teams est ouvert dans le navigateur, et teste l'application Caméra de Windows."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "imprimantes-peripheriques#camera:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Réglage",
+       "Effet"
+      ],
+      "lignes": [
+       [
+        "Accès à la caméra (l'appareil)",
+        "Autorise ou non les applications à utiliser la caméra sur ce poste. **Grisé** : seul un administrateur du poste peut le changer."
+       ],
+       [
+        "Autoriser les applications à accéder à la caméra",
+        "Pour les applications du Microsoft Store, puis application par application."
+       ],
+       [
+        "Autoriser les applications de bureau à accéder à la caméra",
+        "Pour **toutes** les applications de bureau à la fois (Teams, Edge…), sans réglage individuel."
+       ]
+      ]
+     },
+     {
+      "k": "imprimantes-peripheriques#camera:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "Windows Hello (connexion par visage) fonctionne même si l'accès à la caméra est coupé : « Windows Hello marche, mais pas Teams » fait donc d'abord penser à ces réglages. C'est une hypothèse, pas une preuve : Windows Hello et Teams peuvent passer par des voies, voire des caméras, différentes. Vérifie aussi la caméra choisie dans les paramètres de Teams, l'autorisation du site si Teams est ouvert dans le navigateur, et teste l'application Caméra de Windows.",
+      "terme": "Windows Hello",
+      "leurres": [
+       "Teams",
+       "Assistance rapide"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Manage app permissions for a camera in Windows ; Camera doesn't work in Windows (autres vérifications)."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "bluetooth",
+    "section": "bluetooth",
+    "titre": "Appairer un périphérique Bluetooth",
+    "cartes": [
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Le PC doit avoir le Bluetooth (sinon, un adaptateur USB) et il doit être activé (Paramètres → Bluetooth et appareils).",
+         "Avec Swift Pair, une notification propose de se connecter quand l'appareil est proche et en mode appairage.",
+         "Appareil absent de la liste : le réglage de découverte des appareils Bluetooth peut devoir passer en mode Avancé.",
+         "Une imprimante ou un scanner Bluetooth s'ajoute par Imprimantes et scanners → Ajouter un appareil."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "o1",
+      "parts": [
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "Allume le périphérique et mets-le en mode appairage (voir sa notice).",
+         "Clique sur l'icône Réseau, Son ou Batterie près de l'heure, puis sur la flèche Gérer les appareils Bluetooth de la vignette Bluetooth.",
+         "Choisis l'appareil sous Nouveaux appareils, suis les instructions, puis Terminé."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "imprimantes-peripheriques#bluetooth:1",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "Allume le périphérique et mets-le en mode appairage (voir sa notice).",
+       "Clique sur l'icône Réseau, Son ou Batterie près de l'heure, puis sur la flèche Gérer les appareils Bluetooth de la vignette Bluetooth.",
+       "Choisis l'appareil sous Nouveaux appareils, suis les instructions, puis Terminé."
+      ]
+     },
+     {
+      "k": "imprimantes-peripheriques#bluetooth:2",
+      "type": "trou",
+      "carte": 0,
+      "t": "Appareil absent de la liste : le réglage de découverte des appareils Bluetooth peut devoir passer en mode Avancé.",
+      "terme": "mode Avancé",
+      "leurres": [
+       "mode Avion",
+       "mode sans échec"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Pair a Bluetooth device in Windows. Les libellés français de l'interface peuvent différer légèrement de ceux traduits ici."
+    ],
+    "umons": [],
+    "n": 5
+   }
+  ]
+ },
+ {
+  "id": "sous-reseaux",
+  "page": "modules/sous-reseaux.html",
+  "titre": "Sous-réseaux et plan d'adressage",
+  "quiz": "module-sous-reseaux",
+  "chapitres": [
+   {
+    "id": "masque",
+    "section": "masque",
+    "titre": "Adresse, masque et préfixe",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Une adresse IPv4 est un nombre de 32 bits, écrit en quatre octets décimaux. Exemple de Microsoft : `192.168.123.132` s'écrit en binaire `11000000.10101000.01111011.10000100`. Le **masque** sépare la partie **réseau** de la partie **hôte** : avec `255.255.255.0` (24 bits à 1, puis 8 bits à 0), le réseau est `192.168.123.0` et l'hôte `0.0.0.132`."
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Notation par préfixe** (CIDR) : l'adresse, une barre oblique, puis le nombre de bits du réseau, de 0 à 32. `255.255.255.0` = `/24` ; `255.255.0.0` = `/16`.",
+         "Les bits à 1 d'un masque sont toujours **contigus**, à gauche : `255.255.255.192` existe, `255.255.0.255` non.",
+         "Les anciennes **classes** A, B, C (masques par défaut /8, /16, /24 selon le premier octet) ont été abandonnées au profit des préfixes : un réseau en 10.x peut très bien être un /24. Ne déduis jamais le masque du premier octet."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Préfixe",
+         "Masque",
+         "Pas (dans l'octet coupé)",
+         "Adresses du bloc",
+         "Hôtes utilisables"
+        ],
+        "lignes": [
+         [
+          "/20",
+          "255.255.240.0",
+          "16 dans le 3e octet",
+          "4 096",
+          "4 094"
+         ],
+         [
+          "/22",
+          "255.255.252.0",
+          "4 dans le 3e octet",
+          "1 024",
+          "1 022"
+         ],
+         [
+          "/23",
+          "255.255.254.0",
+          "2 dans le 3e octet",
+          "512",
+          "510"
+         ],
+         [
+          "/24",
+          "255.255.255.0",
+          "1 dans le 3e octet",
+          "256",
+          "254"
+         ],
+         [
+          "/25",
+          "255.255.255.128",
+          "128 dans le 4e octet",
+          "128",
+          "126"
+         ],
+         [
+          "/26",
+          "255.255.255.192",
+          "64 dans le 4e octet",
+          "64",
+          "62"
+         ],
+         [
+          "/27",
+          "255.255.255.224",
+          "32 dans le 4e octet",
+          "32",
+          "30"
+         ],
+         [
+          "/28",
+          "255.255.255.240",
+          "16 dans le 4e octet",
+          "16",
+          "14"
+         ],
+         [
+          "/29",
+          "255.255.255.248",
+          "8 dans le 4e octet",
+          "8",
+          "6"
+         ],
+         [
+          "/30",
+          "255.255.255.252",
+          "4 dans le 4e octet",
+          "4",
+          "2"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Pourquoi « − 2 » ? Dans chaque réseau, l'adresse dont la partie hôte est tout à 0 désigne le **réseau**, et celle dont la partie hôte est tout à 1 la **diffusion** : ni l'une ni l'autre ne s'attribue à une machine. Exception : sur une liaison point à point, un **/31** est permis et ses deux adresses servent d'adresses d'hôtes."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "sous-reseaux#masque:1",
+      "type": "ligne",
+      "carte": 2,
+      "entetes": [
+       "Préfixe",
+       "Masque"
+      ],
+      "lignes": [
+       [
+        "/24",
+        "255.255.255.0"
+       ],
+       [
+        "/25",
+        "255.255.255.128"
+       ],
+       [
+        "/26",
+        "255.255.255.192"
+       ],
+       [
+        "/27",
+        "255.255.255.224"
+       ],
+       [
+        "/28",
+        "255.255.255.240"
+       ]
+      ]
+     },
+     {
+      "k": "sous-reseaux#masque:2",
+      "type": "paires",
+      "carte": 2,
+      "entetes": [
+       "Préfixe",
+       "Hôtes utilisables"
+      ],
+      "lignes": [
+       [
+        "/25",
+        "126"
+       ],
+       [
+        "/26",
+        "62"
+       ],
+       [
+        "/27",
+        "30"
+       ],
+       [
+        "/28",
+        "14"
+       ]
+      ]
+     },
+     {
+      "k": "sous-reseaux#masque:3",
+      "type": "saisie",
+      "carte": 2,
+      "entetes": [
+       "Masque",
+       "Préfixe"
+      ],
+      "lignes": [
+       [
+        "255.255.255.0",
+        "/24"
+       ],
+       [
+        "255.255.255.192",
+        "/26"
+       ],
+       [
+        "255.255.255.224",
+        "/27"
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : TCP/IP addressing and subnetting (adresse, masque, classes, adresses réservées) ; IETF : RFC 4632 (notation par préfixe, abandon des classes, masques contigus), RFC 3021 (préfixes /31 sur les liaisons point à point). Le tableau découle de ces règles : nombre d'adresses du bloc = 2 puissance le nombre de bits d'hôte (octets de droite compris) ; le **pas** est l'écart entre deux réseaux dans l'octet où le masque est coupé (256 moins la valeur du masque dans cet octet)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "local-distant",
+    "section": "local-distant",
+    "titre": "Local ou distant",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Cas simple, celui de la plupart des postes : une seule carte réseau, et la route par défaut comme seul chemin vers l'extérieur. Avant d'envoyer un paquet, le poste compare, avec son masque, l'adresse de destination et sa propre adresse. Si elles tombent dans le même réseau, il envoie directement sur le réseau local ; sinon, il envoie à sa **passerelle par défaut**."
+       }
+      ]
+     },
+     {
+      "k": "p3+l1",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "L'exemple de Microsoft : les postes `192.168.123.71` et `192.168.123.133`."
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Avec `255.255.255.0` : tous deux dans `192.168.123.0`, ils se parlent directement.",
+         "Avec `255.255.255.192` : le premier est dans `192.168.123.64`, le second dans `192.168.123.128` : chacun passe par sa passerelle pour joindre l'autre."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "Le même couple d'adresses peut être « local » ou « distant » selon le masque. Une erreur de masque change donc qui le poste croit pouvoir joindre directement."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Hors de ce cas simple (plusieurs cartes, VPN, routes ajoutées), une route plus précise passe avant la route par défaut : `route print` affiche la table de routage du poste."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "sous-reseaux#local-distant:1",
+      "type": "trou",
+      "carte": 2,
+      "t": "Le même couple d'adresses peut être « local » ou « distant » selon le masque. Une erreur de masque change donc qui le poste croit pouvoir joindre directement.",
+      "terme": "masque",
+      "leurres": [
+       "câble",
+       "nom du poste"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : TCP/IP addressing and subnetting, route ; IETF : RFC 1122 (choix entre remise directe et passerelle), RFC 4632 (la route la plus précise l'emporte)."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "calcul",
+    "section": "calcul",
+    "titre": "Calculer quand le masque coupe le 3e octet",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "La méthode du pas marche pour tout masque coupé à l'intérieur d'un octet : on repère l'**octet où le masque n'est ni 255 ni 0**, on calcule le pas (256 moins la valeur du masque dans cet octet), et on cherche dans cet octet le multiple du pas juste inférieur ou égal. Les octets de droite valent 0 pour le réseau et 255 pour la diffusion."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Pour /8, /16 et /24, aucun octet n'est coupé : on recopie les octets à 255 du masque, puis on met les autres à 0 (réseau) ou à 255 (diffusion). Un **/31** n'a pas d'adresse de réseau ni de diffusion : ses deux adresses sont des hôtes (liaison point à point) ; un **/32** désigne une seule adresse."
+       }
+      ]
+     },
+     {
+      "k": "p3+l1",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Exemple : `172.16.5.200/20`. Masque `255.255.240.0` : l'octet coupé est le 3e (240), pas de 256 − 240 = 16. Les réseaux commencent à 0, 16, 32… dans le 3e octet ; 5 tombe dans 0–15."
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "réseau : `172.16.0.0` ; diffusion : 0 + 16 − 1 = 15 dans le 3e octet, 255 dans le 4e, soit `172.16.15.255` ;",
+         "hôtes : `172.16.0.1` à `172.16.15.254`, soit 2^12 − 2 = 4 094."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "En cas de doute, refais le calcul en binaire sur l'octet concerné seulement : les octets à 255 se recopient, ceux à 0 deviennent 0. Le calcul mental vient avec l'entraînement : fais les exercices sans calculatrice."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "sous-reseaux#calcul:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "La méthode du pas marche pour tout masque coupé à l'intérieur d'un octet : on repère l'octet où le masque n'est ni 255 ni 0, on calcule le pas (256 moins la valeur du masque dans cet octet), et on cherche dans cet octet le multiple du pas juste inférieur ou égal. Les octets de droite valent 0 pour le réseau et 255 pour la diffusion.",
+      "terme": "ni 255 ni 0",
+      "leurres": [
+       "égal à 255",
+       "égal à 0"
+      ]
+     }
+    ],
+    "source": [
+     "IETF : RFC 4632 (préfixes et masques), RFC 3021 (/31) ; Microsoft Learn : TCP/IP addressing and subnetting (réseau et diffusion). La méthode du pas est une méthode de calcul ; les exemples de cette page ont été vérifiés par script."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "plan-adressage",
+    "section": "plan-adressage",
+    "titre": "Découper un réseau",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "L'exemple de Microsoft : un réseau `192.168.123.0/24` à répartir en trois réseaux de 50 hôtes. Le masque `255.255.255.192` (/26) donne quatre sous-réseaux de 62 hôtes : `.0`, `.64`, `.128` et `.192`, avec les plages `.1–.62`, `.65–.126`, `.129–.190` et `.193–.254`."
+       }
+      ]
+     },
+     {
+      "k": "p2+o1",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Quand les besoins diffèrent, on choisit pour chacun le plus petit bloc suffisant, en commençant par le plus grand besoin (pour que chaque bloc commence sur un multiple de sa taille) :"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "lister les besoins en hôtes, du plus grand au plus petit ;",
+         "pour chacun, prendre le plus petit préfixe dont le nombre d'hôtes utilisables suffit ;",
+         "placer les blocs à la suite, sans chevauchement, et garder de la marge pour la croissance."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Plage",
+         "Usage"
+        ],
+        "lignes": [
+         [
+          "`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`",
+          "Adresses privées : à utiliser pour un réseau interne ; elles ne sont pas routées sur Internet."
+         ],
+         [
+          "`169.254.0.0/16`",
+          "Lien local (APIPA) ; les 256 premières et 256 dernières adresses sont réservées, une adresse automatique est donc tirée entre `169.254.1.0` et `169.254.254.255`."
+         ],
+         [
+          "`127.0.0.0/8`",
+          "Boucle locale (la machine elle-même)."
+         ],
+         [
+          "`100.64.0.0/10`",
+          "« Espace d'adresses partagé », réservé à un usage particulier : ce n'est pas une plage privée ordinaire."
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "sous-reseaux#plan-adressage:1",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "lister les besoins en hôtes, du plus grand au plus petit ;",
+       "pour chacun, prendre le plus petit préfixe dont le nombre d'hôtes utilisables suffit ;",
+       "placer les blocs à la suite, sans chevauchement, et garder de la marge pour la croissance."
+      ]
+     },
+     {
+      "k": "sous-reseaux#plan-adressage:2",
+      "type": "paires",
+      "carte": 2,
+      "entetes": [
+       "Plage",
+       "Usage"
+      ],
+      "lignes": [
+       [
+        "`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`",
+        "Adresses privées : à utiliser pour un réseau interne ; elles ne sont pas routées sur Internet."
+       ],
+       [
+        "`169.254.0.0/16`",
+        "Lien local (APIPA) ; les 256 premières et 256 dernières adresses sont réservées, une adresse automatique est donc tirée entre `169.254.1.0` et `169.254.254.255`."
+       ],
+       [
+        "`127.0.0.0/8`",
+        "Boucle locale (la machine elle-même)."
+       ],
+       [
+        "`100.64.0.0/10`",
+        "« Espace d'adresses partagé », réservé à un usage particulier : ce n'est pas une plage privée ordinaire."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : TCP/IP addressing and subnetting (exemple de découpage) ; IETF : RFC 1918 (adresses privées), RFC 3927 (lien local), RFC 6890 (registre des plages spéciales). La méthode de découpage « du plus grand au plus petit » est une méthode de calcul, pas une norme."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "depanner",
+    "section": "depanner",
+    "titre": "Dépanner un mauvais réglage",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Au service desk : compare le masque et la passerelle du poste avec ceux d'un poste voisin qui fonctionne (`ipconfig /all`). Une configuration distribuée par DHCP qui serait fausse pour tout un bâtiment se signale à l'équipe réseau, on ne la corrige pas poste par poste."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Erreur",
+         "Symptôme décrit par Microsoft"
+        ],
+        "lignes": [
+         [
+          "**Masque** incorrect",
+          "Le poste joint le réseau local et la plupart des réseaux distants, mais échoue vers certains réseaux « voisins », qu'il croit à tort locaux."
+         ],
+         [
+          "**Adresse** incorrecte",
+          "Des machines sur le même segment mais dans des sous-réseaux IP différents ne se joignent pas directement. Sans routeur prévu entre ces sous-réseaux (comme dans le labo ci-dessous), on met donc toutes les machines du segment dans le même sous-réseau ; avec un routage adapté, plusieurs sous-réseaux peuvent cohabiter sur un segment."
+         ],
+         [
+          "**Passerelle** incorrecte",
+          "Tout marche en local, mais pas vers certains ou tous les réseaux distants. Cas typique : plusieurs routeurs sur le segment, et le poste pointe vers le mauvais."
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "sous-reseaux#depanner:1",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "Erreur",
+       "Symptôme décrit par Microsoft"
+      ],
+      "lignes": [
+       [
+        "**Masque** incorrect",
+        "Le poste joint le réseau local et la plupart des réseaux distants, mais échoue vers certains réseaux « voisins », qu'il croit à tort locaux."
+       ],
+       [
+        "**Adresse** incorrecte",
+        "Des machines sur le même segment mais dans des sous-réseaux IP différents ne se joignent pas directement. Sans routeur prévu entre ces sous-réseaux (comme dans le labo ci-dessous), on met donc toutes les machines du segment dans le même sous-réseau ; avec un routage adapté, plusieurs sous-réseaux peuvent cohabiter sur un segment."
+       ],
+       [
+        "**Passerelle** incorrecte",
+        "Tout marche en local, mais pas vers certains ou tous les réseaux distants. Cas typique : plusieurs routeurs sur le segment, et le poste pointe vers le mauvais."
+       ]
+      ]
+     },
+     {
+      "k": "sous-reseaux#depanner:2",
+      "type": "ligne",
+      "carte": 1,
+      "entetes": [
+       "Erreur",
+       "Symptôme décrit par Microsoft"
+      ],
+      "lignes": [
+       [
+        "**Masque** incorrect",
+        "Le poste joint le réseau local et la plupart des réseaux distants, mais échoue vers certains réseaux « voisins », qu'il croit à tort locaux."
+       ],
+       [
+        "**Adresse** incorrecte",
+        "Des machines sur le même segment mais dans des sous-réseaux IP différents ne se joignent pas directement. Sans routeur prévu entre ces sous-réseaux (comme dans le labo ci-dessous), on met donc toutes les machines du segment dans le même sous-réseau ; avec un routage adapté, plusieurs sous-réseaux peuvent cohabiter sur un segment."
+       ],
+       [
+        "**Passerelle** incorrecte",
+        "Tout marche en local, mais pas vers certains ou tous les réseaux distants. Cas typique : plusieurs routeurs sur le segment, et le poste pointe vers le mauvais."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : TCP/IP addressing and subnetting (section dépannage)."
+    ],
+    "umons": [],
+    "n": 5
+   }
+  ]
+ },
+ {
   "id": "sauvegarde-restauration",
   "page": "modules/sauvegarde-restauration.html",
   "titre": "Sauvegarde et restauration",
@@ -1027,25 +2471,13 @@ window.IT_COURS = [
     "exercices": [
      {
       "k": "deploiement-postes#jonction:1",
-      "type": "ligne",
-      "carte": 1,
-      "entetes": [
-       "État du poste",
-       "AzureAdJoined"
-      ],
-      "lignes": [
-       [
-        "Joint à Microsoft Entra",
-        "YES"
-       ],
-       [
-        "Joint au domaine",
-        "NO"
-       ],
-       [
-        "Joint hybride (domaine et Microsoft Entra)",
-        "YES"
-       ]
+      "type": "trou",
+      "carte": 2,
+      "t": "L'état inscrit à Microsoft Entra (Workplace Joined), celui d'un compte professionnel ajouté sur un appareil, apparaît dans la section User State (WorkplaceJoined : YES).",
+      "terme": "User State",
+      "leurres": [
+       "Device State",
+       "SSO State"
       ]
      }
     ],

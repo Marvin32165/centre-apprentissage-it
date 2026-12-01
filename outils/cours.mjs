@@ -120,7 +120,8 @@ async function construire() {
         if (e.type === "trou") {
           // Phrase copiée de la carte : un terme est masqué ; les leurres sont choisis à la main parmi des termes de même nature.
           const t = typeof src === "string" ? src : src.t;
-          if (!brut(t).includes(e.terme)) throw Error(`${ou} : exercice ${ie + 1}, « ${e.terme} » absent de la phrase`);
+          const motif = new RegExp("(^|[^\\p{L}\\d])" + e.terme.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\d])", "u");
+          if (!motif.test(brut(t))) throw Error(`${ou} : exercice ${ie + 1}, « ${e.terme} » absent de la phrase (mot entier)`);
           if (!e.leurres || e.leurres.length < 2) throw Error(`${ou} : exercice ${ie + 1}, leurres manquants`);
           return { k, type: "trou", carte: e.carte, t: brut(t), terme: e.terme, leurres: e.leurres };
         }

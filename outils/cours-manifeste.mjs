@@ -7,6 +7,69 @@
 // trou (phrase copiée de la carte, un terme masqué ; leurres choisis à la main, de même nature).
 export default [
   {
+    id: "linux-support", page: "modules/linux-support.html", titre: "Bases de Linux pour le support", quiz: "module-linux-support",
+    chapitres: [
+      { section: "ssh", titre: "Se connecter en SSH depuis Windows", cartes: ["p1", "p2", "p3"],
+        exercices: [ { type: "trou", ref: "p3", terme: "empreinte", leurres: ["adresse IP", "mot de passe"] } ] },
+      { section: "reperer", titre: "Se repérer", cartes: ["p1", "t1"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "saisie", carte: "t1", colonnes: [0, 1], lignes: [1, 4, 5] } ] },
+      { section: "journaux", titre: "Lire les journaux avec journalctl", cartes: ["p1+t1", "p2"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "saisie", carte: "t1", colonnes: [0, 1], lignes: [2, 3, 4] } ] },
+      { section: "services", titre: "L'état d'un service", cartes: ["p1+l1", "c1"],
+        exercices: [
+          { type: "trou", ref: "l1.1", terme: "Loaded", leurres: ["Active", "Running"] },
+          { type: "trou", ref: "c1", terme: "pour tous", leurres: ["pour toi seul", "pour une minute"] }
+        ] },
+      { section: "disque-reseau", titre: "Espace disque et réseau", cartes: ["l1"],
+        exercices: [
+          { type: "trou", ref: "l1.1", terme: "df -h", leurres: ["ip a", "ls -l"] },
+          { type: "trou", ref: "l1.2", terme: "interfaces réseau", leurres: ["fichiers ouverts", "utilisateurs connectés"] }
+        ] },
+      { section: "droits", titre: "Les droits et sudo", cartes: ["p1+l1", "p2", "p3"],
+        exercices: [
+          { type: "trou", ref: "l1.2", terme: "propriétaire", leurres: ["serveur", "administrateur"] },
+          { type: "trou", ref: "p3", terme: "sudo", leurres: ["ssh", "less"] }
+        ] }
+    ]
+  },
+  {
+    id: "imprimantes-peripheriques", page: "modules/imprimantes-peripheriques.html", titre: "Imprimantes et périphériques", quiz: "module-imprimantes-peripheriques",
+    chapitres: [
+      { section: "methode-impression", titre: "L'imprimante, dans l'ordre", cartes: ["p1", "p2+o1", "p3", "c1"],
+        exercices: [ { type: "ordre", carte: "o1" }, { type: "trou", ref: "o1.1", terme: "30 secondes", leurres: ["5 minutes", "une heure"] } ] },
+      { section: "pilotes", titre: "Pilotes et règle Point and Print", cartes: ["p1+l1", "l2"],
+        exercices: [
+          { type: "trou", ref: "l2.4", terme: "sites tiers", leurres: ["sites du fabricant", "mises à jour Windows"] },
+          { type: "trou", ref: "l2.3", terme: "Restaurer le pilote", leurres: ["Désinstaller l'appareil", "Analyser les modifications"] }
+        ] },
+      { section: "commandes", titre: "En ligne de commande", cartes: ["l1"],
+        exercices: [ { type: "trou", ref: "l1.1", terme: "Get-Printer", leurres: ["Get-Service", "Get-WinEvent"] } ] },
+      { section: "camera", titre: "La caméra refusée", cartes: ["p1+t1", "p2", "p3"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "trou", ref: "p3", terme: "Windows Hello", leurres: ["Teams", "Assistance rapide"] } ] },
+      { section: "bluetooth", titre: "Appairer un périphérique Bluetooth", cartes: ["l1", "o1"],
+        exercices: [ { type: "ordre", carte: "o1" }, { type: "trou", ref: "l1.3", terme: "mode Avancé", leurres: ["mode Avion", "mode sans échec"] } ] }
+    ]
+  },
+  {
+    id: "sous-reseaux", page: "modules/sous-reseaux.html", titre: "Sous-réseaux et plan d'adressage", quiz: "module-sous-reseaux",
+    chapitres: [
+      { section: "masque", titre: "Adresse, masque et préfixe", cartes: ["p1", "l1", "t1", "p2"],
+        exercices: [
+          { type: "ligne", carte: "t1", colonnes: [0, 1], lignes: [4, 5, 6, 7, 8] },
+          { type: "paires", carte: "t1", colonnes: [0, 4], lignes: [5, 6, 7, 8] },
+          { type: "saisie", carte: "t1", colonnes: [1, 0], lignes: [4, 6, 7] }
+        ] },
+      { section: "local-distant", titre: "Local ou distant", cartes: ["p1", "p3+l1", "c1", "p2"],
+        exercices: [ { type: "trou", ref: "c1", terme: "masque", leurres: ["câble", "nom du poste"] } ] },
+      { section: "calcul", titre: "Calculer quand le masque coupe le 3e octet", cartes: ["p1", "p2", "p3+l1", "c1"],
+        exercices: [ { type: "trou", ref: "p1", terme: "ni 255 ni 0", leurres: ["égal à 255", "égal à 0"] } ] },
+      { section: "plan-adressage", titre: "Découper un réseau", cartes: ["p1", "p2+o1", "t1"],
+        exercices: [ { type: "ordre", carte: "o1" }, { type: "paires", carte: "t1", colonnes: [0, 1] } ] },
+      { section: "depanner", titre: "Dépanner un mauvais réglage", cartes: ["p1", "t1"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "ligne", carte: "t1", colonnes: [0, 1] } ] }
+    ]
+  },
+  {
     id: "sauvegarde-restauration", page: "modules/sauvegarde-restauration.html", titre: "Sauvegarde et restauration", quiz: "module-sauvegarde-restauration",
     chapitres: [
       { section: "emplacements", titre: "Retrouver où sont les données", cartes: ["p1", "t1"],
@@ -65,7 +128,7 @@ export default [
       { section: "autopilot-intune", titre: "Windows Autopilot et Microsoft Intune", cartes: ["l1", "c1"],
         exercices: [ { type: "notion", carte: "l1" } ] },
       { section: "jonction", titre: "Joint à quoi ? `dsregcmd /status`", cartes: ["p1", "t1", "p2", "p3"],
-        exercices: [ { type: "ligne", carte: "t1", colonnes: [3, 0], lignes: [1, 2, 3] } ] },
+        exercices: [ { type: "trou", ref: "p2", terme: "User State", leurres: ["Device State", "SSO State"] } ] },
       { section: "inventaire", titre: "Nommer et inventorier", cartes: ["p1", "p2"],
         exercices: [ { type: "trou", ref: "p1", terme: "numéro de série", leurres: ["mot de passe", "adresse IP"] } ] },
       { section: "retrait", titre: "Retrait et effacement", cartes: ["p1+o1", "p2"],
