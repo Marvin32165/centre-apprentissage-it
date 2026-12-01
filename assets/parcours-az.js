@@ -65,25 +65,38 @@
     var fin = st.unites.final || {};
     box.textContent = "";
 
+    var tableau = el("div", { "class": "az-tableau" });
+    var resume = el("section", { "class": "az-resume", "aria-labelledby": "az-resume-titre" });
+    resume.appendChild(el("h2", { id: "az-resume-titre" }, "Ton avancement"));
     var stats = el("div", { "class": "pratique-stats az-stats" });
     [["Progression", Math.round(acquis / nbCh.length * 100) + " %"], ["Unités validées", unitesOk + " / " + AZ.unites.length], ["Série", serie(st) + (serie(st) > 1 ? " jours" : " jour")], ["Aujourd’hui", (st.jours[auj] || 0) + " XP"]].forEach(function (s) {
       var d = el("div", { "class": "pratique-stat" }); d.appendChild(el("span", { "class": "label" }, s[0])); d.appendChild(el("strong", null, s[1])); stats.appendChild(d);
     });
-    box.appendChild(stats);
+    resume.appendChild(stats);
     var j = el("div", { "class": "pratique-jauge", role: "progressbar", "aria-label": "Chapitres acquis sur tout le parcours", "aria-valuemin": "0", "aria-valuemax": String(nbCh.length), "aria-valuenow": String(acquis) });
-    var r = el("span"); r.style.width = Math.round(acquis / nbCh.length * 100) + "%"; j.appendChild(r); box.appendChild(j);
-    box.appendChild(el("p", { "class": "pratique-aide" }, acquis + (acquis > 1 ? " chapitres acquis" : " chapitre acquis") + " sur " + nbCh.length + " · " + AZ.unites.length + " unités · " + C.length + " cours."));
+    var r = el("span"); r.style.width = Math.round(acquis / nbCh.length * 100) + "%"; j.appendChild(r); resume.appendChild(j);
+    resume.appendChild(el("p", { "class": "pratique-aide" }, acquis + (acquis > 1 ? " chapitres acquis" : " chapitre acquis") + " sur " + nbCh.length + " · " + AZ.unites.length + " unités · " + C.length + " cours."));
 
     // Prochaine étape et révisions du jour
     var next = el("section", { "class": "az-prochaine", "aria-labelledby": "az-prochaine-titre" });
     next.appendChild(el("h2", { id: "az-prochaine-titre" }, "Ta prochaine étape"));
     if (prochaine) {
-      next.appendChild(el("p", { "class": "kicker" }, "Unité " + (prochaine.iu + 1) + " · " + prochaine.u.titre + (prochaine.c ? " · " + court(prochaine.c.titre) : "")));
+      next.appendChild(el("p", { "class": "kicker" }, "Unité " + (prochaine.iu + 1) + " · " + prochaine.u.titre));
       next.appendChild(el("p", { "class": "az-prochaine-titre" }, prochaine.titre));
       var pn = el("p", { "class": "pratique-mod-actions" });
       pn.appendChild(el("a", { "class": "btn", href: prochaine.href }, prochaine.genre === "chapitre" ? "Apprendre ce chapitre" : prochaine.genre === "controle" ? "Passer le contrôle" : prochaine.genre === "revision" ? "Réviser l’unité" : "Passer l’examen d’unité"));
       pn.appendChild(el("a", { href: "#" + prochaine.id }, "Voir dans le parcours"));
       next.appendChild(pn);
+
+      var pratique = prochaine.c || cours(prochaine.u.cours[0]);
+      var dossier = el("a", { "class": "az-mission", href: P + "c=" + pratique.id + "&ch=mission" + suffixe });
+      dossier.appendChild(IT.icon("ticket"));
+      var nom = el("span");
+      nom.appendChild(el("strong", null, "Jouer une mise en situation"));
+      nom.appendChild(el("small", null, "Un dossier fictif · deux décisions à prendre"));
+      dossier.appendChild(nom);
+      dossier.appendChild(IT.icon("arrow"));
+      next.appendChild(dossier);
     } else if (!(fin.examen >= SEUIL)) {
       next.appendChild(el("p", null, "Toutes les unités sont validées : il reste l’examen final."));
       next.appendChild(el("p", { "class": "pratique-mod-actions" })).appendChild(el("a", { "class": "btn", href: P + "u=final&ch=examen" + suffixe }, "Passer l’examen final"));
@@ -101,10 +114,17 @@
       next.appendChild(ul);
       next.appendChild(el("p", { "class": "pratique-aide" }, "Un chapitre revient après 1, 3 puis 7 jours : réviser au bon moment fixe la mémoire."));
     }
-    box.appendChild(next);
+    tableau.appendChild(next);
+    tableau.appendChild(resume);
+    box.appendChild(tableau);
 
     // Défis du jour (méta : docs/recherche-jeu.md)
-    if (J.recompenses) box.appendChild(J.recompenses.panneauDefis(st));
+    if (J.recompenses) {
+      var defis = el("details", { "class": "az-defis" });
+      defis.appendChild(el("summary", null, "Voir les défis du jour"));
+      defis.appendChild(J.recompenses.panneauDefis(st));
+      box.appendChild(defis);
+    }
 
     // Sélecteur d'unités (pastilles) : saute à une unité
     var sel = el("nav", { "class": "az-unites-nav", "aria-label": "Unités du parcours" });
@@ -184,23 +204,23 @@
     verrou: '<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
     fait: '<path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
   };
-  var DECALAGE = [0, 1, 2, 1, 0, -1, -2, -1], PAS = 122, LARGE = 300;
+  var DECALAGE = [0, 1, 2, 1, 0, -1, -2, -1], PAS = 118, LARGE = 300;
   function chemin(EU, prochaine) {
     var w = el("div", { "class": "az-carte" });
-    var h = EU.length * PAS + 30, cx = function (i) { return LARGE / 2 + DECALAGE[i % 8] * 52; }, cy = function (i) { return i * PAS + 50; };
+    var h = EU.length * PAS + 30, cx = function (i) { return LARGE / 2 + DECALAGE[i % 8] * 42; }, cy = function (i) { return i * PAS + 50; };
     var d = "", dFait = "";
     EU.forEach(function (e, i) {
       if (!i) return;
       var seg = "M" + cx(i - 1) + " " + cy(i - 1) + " C" + cx(i - 1) + " " + (cy(i - 1) + PAS / 2) + " " + cx(i) + " " + (cy(i) - PAS / 2) + " " + cx(i) + " " + cy(i) + " ";
       if (EU[i - 1].fait && e.fait) dFait += seg; else d += seg;
     });
-    w.innerHTML = '<svg class="az-trace" viewBox="0 0 ' + LARGE + " " + h + '" width="' + LARGE + '" height="' + h + '" aria-hidden="true" focusable="false"><path d="' + d + '" class="az-trace-reste"/><path d="' + dFait + '" class="az-trace-fait"/></svg>';
+    w.innerHTML = '<svg class="az-trace" viewBox="0 0 ' + LARGE + " " + h + '" width="100%" height="' + h + '" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' + d + '" class="az-trace-reste"/><path d="' + dFait + '" class="az-trace-fait"/></svg>';
     var ol = el("ol", { "class": "jeu-chemin az-noeuds" });
     ol.style.height = h + "px";
     EU.forEach(function (e, i) {
       var etat = e.fait ? "acquis" : e.ouvert ? "ouvert" : "ferme", courant = prochaine === e;
       var li = el("li", { "class": "jeu-etape az-noeud " + etat + " az-" + e.genre + (courant ? " courant" : ""), id: e.id });
-      li.style.left = cx(i) + "px"; li.style.top = cy(i) + "px";
+      li.style.left = cx(i) / LARGE * 100 + "%"; li.style.top = cy(i) + "px";
       var nom = (e.genre === "chapitre" ? "Chapitre : " : "") + e.titre;
       var etatTxt = e.fait ? (e.genre === "chapitre" ? "acquis, niveau " + Math.max(1, e.niveau) + " sur 3" : e.score != null ? "fait, " + Math.round(e.score * 100) + " %" : "fait") : e.ouvert ? "à faire" : "verrouillé";
       var rond = e.ouvert ? el("a", { "class": "az-rond", href: e.href, "aria-label": nom + " (" + etatTxt + ")" }) : el("span", { "class": "az-rond", role: "img", "aria-label": nom + " (" + etatTxt + ")" });

@@ -51,6 +51,7 @@ function verifier(groupes, taille, titre) {
   for (let passage = 0; passage < 4; passage++) {
     const questions = banque.tirage(groupes, taille, vus, inverse);
     assert.equal(new Set(questions.map(q => q.k)).size, taille, "Répétition après rotation : " + titre);
+    if (passage === 0) assert.equal(questions.filter(q => vus.includes(q.k)).length, 0, "Même question au deuxième rejeu : " + titre);
     vus = banque.clefsVues(vus, questions);
   }
 }
@@ -60,4 +61,4 @@ for (const u of az.unites) verifier(u.cours.map(id => [parId.get(id)]), u.cours.
 const final = az.unites.map(u => u.cours.map(id => parId.get(id)));
 final.push([{ id: "final", quiz: az.final.quiz, page: "stage/j10.html" }]);
 verifier(final, 22, "final");
-console.log(decisions + " décisions fictives dans " + cours.length + " cours ; premier rejeu distinct pour chaque épreuve.");
+console.log(decisions + " décisions fictives dans " + cours.length + " cours ; trois premiers tirages distincts pour chaque épreuve.");

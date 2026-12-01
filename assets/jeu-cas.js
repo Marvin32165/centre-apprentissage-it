@@ -35,7 +35,15 @@
           "Les liens entre tickets rendent l’impact visible et conservent les observations.", "L’équipe a besoin de voir la répétition."),
         decision("Que mets-tu dans l’escalade ?", "Les lieux, le symptôme, l’heure, les tests et la raison du transfert.",
           ["Une cause supposée sur laquelle l’équipe devra se baser.", "Le dernier appel uniquement.", "Une liste de contacts sans expliquer le blocage."],
-          "Un transfert documenté indique ce qui est connu et ce qui reste à diagnostiquer.", "Écris pour quelqu’un qui n’a entendu aucun appel."))
+          "Un transfert documenté indique ce qui est connu et ce qui reste à diagnostiquer.", "Écris pour quelqu’un qui n’a entendu aucun appel.")),
+      cas("niveau-escalade", "escalade", "Un délai approche",
+        "Un agent a fait les vérifications N1 autorisées et doit transférer un dossier. Le compteur de réponse convenu approche de sa limite.",
+        decision("Quel geste de suivi est prioritaire ?", "Appliquer l’escalade prévue et informer le demandeur de la suite.",
+          ["Modifier le SLA pour disposer de plus de temps.", "Transférer le ticket sans laisser de note.", "Clôturer et laisser le demandeur réouvrir."],
+          "L’escalade protège le suivi quand l’autorité, les compétences ou le délai dépassent le périmètre N1.", "Rends le transfert et l’engagement envers le demandeur visibles."),
+        decision("Quelle information permet au destinataire d’agir immédiatement ?", "Le blocage restant, les essais passés, leurs résultats et le délai.",
+          ["Le numéro de la file sans résultat de test.", "L’estimation d’une cause présentée comme définitive.", "Le statut ancien du ticket sans priorité."],
+          "Le destinataire doit savoir à la fois quoi reprendre et quand agir.", "Écris pour un collègue qui découvre le dossier."))
     ],
 
     "prepa-j2": [
@@ -62,7 +70,15 @@
           "La personne sait comment rejoindre la réunion et comment sera suivi le problème restant.", "La fin de l’appel doit préciser ce qui se passe ensuite."),
         decision("Quel engagement peux-tu tenir sans connaître la cause ?", "Donner une heure de prochain contact que l’équipe peut respecter.",
           ["Annoncer le remplacement définitif de la caméra avant la réunion.", "Garantir qu’un technicien appellera dans une minute.", "Dire que le constructeur a déjà pris le dossier."],
-          "Précise un délai de suivi réaliste. Le délai de réparation dépend du diagnostic.", "Distingue mise à jour et réparation."))
+          "Précise un délai de suivi réaliste. Le délai de réparation dépend du diagnostic.", "Distingue mise à jour et réparation.")),
+      cas("appel-contrarie", "difficile", "Le demandeur élève la voix",
+        "Une personne a déjà appelé deux fois. Elle doit rendre un document et commence par dire que personne ne l’écoute.",
+        decision("Quelle réponse aide à reprendre l’appel ?", "Reconnaître le blocage, puis demander ce qu’elle observe maintenant.",
+          ["Défendre l’équipe avant de demander le symptôme.", "Lui demander de se calmer avant de répondre.", "Promettre la résolution pour arrêter la discussion."],
+          "Reconnaître le blocage laisse ensuite la place à une question concrète et au diagnostic.", "Commence par reconnaître le besoin exprimé."),
+        decision("Le ticket existe et les essais sont notés. Comment éviter de lui faire tout répéter ?", "Reformuler les faits connus, puis demander ce qui a changé.",
+          ["Lui refaire décrire tout le dossier depuis le départ.", "Créer un nouveau dossier avant d’écouter.", "Lui lire toute la note interne d’un collègue."],
+          "La reformulation montre que l’historique a été pris en compte et laisse vérifier les faits actuels.", "Ne redemande que ce qui manque."))
     ],
 
     "prepa-j3": [
@@ -89,7 +105,15 @@
           "Le ticket existant conserve l’historique de l’intervention.", "Garde les tests déjà faits au même endroit."),
         decision("L’appel révèle qu’une deuxième salle est touchée. Que réévalues-tu ?", "L’impact et la priorité selon la matrice du service.",
           ["Le titre du demandeur.", "La catégorie de matériel avant de vérifier la salle.", "L’heure d’ouverture du premier ticket."],
-          "L’étendue du problème change. La priorité peut évoluer avec l’impact ou l’urgence.", "Compare les faits d’hier et d’aujourd’hui."))
+          "L’étendue du problème change. La priorité peut évoluer avec l’impact ou l’urgence.", "Compare les faits d’hier et d’aujourd’hui.")),
+      cas("article-recherche", "kb", "Créer ou enrichir une fiche",
+        "Plusieurs tickets décrivent le même symptôme. Un article de la base de connaissances explique déjà un contournement vérifié, mais il est difficile à trouver.",
+        decision("Que fais-tu avant de créer un nouvel article ?", "Chercher et relire la fiche existante pour compléter ce qui manque.",
+          ["Publier une seconde fiche avec exactement les mêmes étapes.", "Copier le ticket et ses identifiants dans le titre.", "Publier une hypothèse sans avoir testé le contournement."],
+          "Réutiliser la fiche évite de disperser les procédures et permet d’améliorer son repérage.", "Cherche le symptôme avec les mots du demandeur."),
+        decision("Quel titre aide le mieux la recherche ?", "Outlook se ferme à l’ouverture sur Windows.",
+          ["Guide informatique n° 14.", "Procédure générale de la messagerie.", "Incident assez fréquent à surveiller."],
+          "Le titre mentionne l’application, le symptôme et le contexte.", "Le lecteur doit reconnaître son problème dès le titre."))
     ],
 
     "prepa-j4": [
@@ -116,7 +140,15 @@
           "sfc /verifyonly vérifie les fichiers système sans tenter de les réparer.", "Cherche le mode de vérification seul."),
         decision("Que fais-tu si la vérification signale des anomalies ?", "Noter le résultat et vérifier la suite autorisée.",
           ["Effacer le journal.", "Enregistrer que Windows a été réparé.", "Lancer une réinitialisation d’emblée."],
-          "Le résultat fournit un indice. Une réparation relève de la procédure convenue.", "Une anomalie signalée ne dit pas qu’une action a été appliquée."))
+          "Le résultat fournit un indice. Une réparation relève de la procédure convenue.", "Une anomalie signalée ne dit pas qu’une action a été appliquée.")),
+      cas("windows-winre", "winre", "Une réparation au démarrage",
+        "Le poste de test redémarre dans l’environnement de récupération après un échec au démarrage. Des données importantes sont présentes.",
+        decision("Que vérifies-tu avant de choisir une réinitialisation ?", "La sauvegarde, l’autorisation et les options moins invasives.",
+          ["La disponibilité du réseau uniquement.", "La possibilité de réinstaller sans prévenir le demandeur.", "La date du dernier redémarrage uniquement."],
+          "La réinitialisation est une action importante. Les données et la procédure doivent être vérifiées.", "Fais l’inventaire des conséquences avant d’agir."),
+        decision("Quel élément transmet une observation exacte ?", "Le message, l’étape atteinte et les options déjà essayées.",
+          ["Une réinstallation déclarée terminée avant de la lancer.", "La mention « Windows cassé » seule.", "La clé de récupération dans la description du ticket."],
+          "Le prochain agent doit savoir ce qui est arrivé et quelle action a réellement été faite.", "Transmets le symptôme, pas une cause inventée."))
     ],
 
     "prepa-j5": [
@@ -143,7 +175,15 @@
           "La configuration publiée permet de vérifier les paramètres attendus et de préserver la validation du serveur.", "Un avertissement de certificat mérite une vérification avant de continuer."),
         decision("Quelle précision renforce ton ticket ?", "Le réseau visé, le profil utilisé et le texte de l’avertissement.",
           ["Le mot de passe choisi pour tester.", "Une promesse de remplacement de l’équipement.", "L’adresse e-mail de toutes les personnes dans la salle."],
-          "Le contexte et l’erreur exacte aident l’équipe à reprendre. La procédure locale reste à vérifier sur place.", "Cherche ce qui situe l’apparition de l’avertissement."))
+          "Le contexte et l’erreur exacte aident l’équipe à reprendre. La procédure locale reste à vérifier sur place.", "Cherche ce qui situe l’apparition de l’avertissement.")),
+      cas("reseau-panne-etendue", "methode", "Deux postes, puis une salle",
+        "Deux personnes perdent l’accès au même partage. Elles accèdent toujours à leur site de cours. Dans une autre salle, une personne ouvre le partage normalement.",
+        decision("Quel test resserre le périmètre ?", "Comparer le même partage et le même chemin depuis d’autres postes de la salle.",
+          ["Vérifier uniquement un autre site Internet.", "Changer la configuration IP globale.", "Demander à quelqu’un de refaire le test sur un autre partage."],
+          "Garder la ressource et le chemin identiques aide à mesurer la portée du symptôme.", "Réduis les différences entre les essais."),
+        decision("Quel bilan décris-tu à l’équipe ?", "Le site fonctionne, le partage échoue sur deux postes de la salle, ailleurs il s’ouvre.",
+          ["Réseau du bâtiment entièrement coupé.", "Partage définitivement hors service.", "Appels sans lien car les postes sont différents."],
+          "La comparaison donne à l’équipe une hypothèse de périmètre appuyée sur des observations.", "Garde les tests positifs et négatifs."))
     ],
 
     "prepa-j6": [
@@ -170,7 +210,15 @@
           "gpresult montre les stratégies appliquées.", "Cherche un outil de lecture des stratégies de groupe."),
         decision("Comment transmets-tu le résultat ?", "Joindre le relevé utile et le symptôme à l’équipe habilitée.",
           ["Désactiver la politique pour vérifier si l’option revient.", "Modifier le poste personnel pour reproduire une GPO.", "Clôturer en indiquant que tous les postes sont touchés."],
-          "L’équipe habilitée a besoin du relevé pour décider de la suite.", "Reste dans le rôle de diagnostic du support."))
+          "L’équipe habilitée a besoin du relevé pour décider de la suite.", "Reste dans le rôle de diagnostic du support.")),
+      cas("annuaire-reserve", "notions", "Un groupe réduit le travail de suivi",
+        "Quatre nouvelles personnes doivent obtenir l’accès à une ressource d’équipe. Un groupe d’accès dédié existe déjà.",
+        decision("Après validation, quelle attribution suit le modèle du cours ?", "Utiliser le groupe prévu pour attribuer l’accès.",
+          ["Ajouter chaque personne à un groupe d’administration.", "Créer un compte partagé pour les quatre personnes.", "Changer l’organisation de l’annuaire pour éviter le groupe."],
+          "Un groupe d’accès permet de gérer les membres sans redéfinir la permission pour chaque personne.", "Identifie l’entité qui porte déjà le droit."),
+        decision("Le besoin d’une personne prend fin. Que revois-tu ?", "Son appartenance au groupe selon le circuit d’accès.",
+          ["Les droits de toutes les personnes en même temps.", "Le mot de passe de l’ensemble du groupe.", "La suppression du dossier partagé."],
+          "Faire évoluer l’appartenance au groupe permet d’ajuster le droit de la personne concernée.", "Le droit du reste de l’équipe reste nécessaire."))
     ],
     "prepa-j7": [
       cas("outlook-web", "outlook", "La boîte fonctionne en ligne",
@@ -190,7 +238,15 @@
         decision("Quelle action lui conseilles-tu ?", "Refuser la demande et signaler l’événement selon la procédure.", ["Approuver une fois puis attendre.", "Ignorer toutes les futures notifications.", "Dicter le nombre au premier correspondant."],
           "Une demande inattendue doit être refusée et signalée puisqu’elle peut correspondre à une tentative d’accès.", "La demande est-elle liée à une connexion lancée par la personne ?"),
         decision("Que notes-tu dans le ticket ?", "L’heure, l’application affichée et le fait que la demande a été refusée.", ["Le code MFA actif pour reproduire.", "Le mot de passe de la personne.", "Le numéro complet de chaque contact."],
-          "Les circonstances sont utiles au traitement. Les secrets MFA restent confidentiels.", "Relève la chronologie et les faits observables."))
+          "Les circonstances sont utiles au traitement. Les secrets MFA restent confidentiels.", "Relève la chronologie et les faits observables.")),
+      cas("teams-audio", "teams-onedrive", "Casque inaudible en réunion",
+        "Une personne écoute un fichier local avec son casque. Dans Teams, elle entend les réunions sur les haut-parleurs du portable.",
+        decision("Que vérifies-tu d’abord ?", "La sortie audio sélectionnée dans Teams.",
+          ["Laisser Teams utiliser n’importe quelle sortie.", "Réinitialiser OneDrive.", "Changer tout le profil Windows."],
+          "Le casque fonctionne dans un autre usage. L’application peut sélectionner une sortie différente.", "Compare les réglages de l’application et du poste."),
+        decision("Quel test valide le besoin annoncé ?", "Entendre l’essai audio Teams dans le casque attendu.",
+          ["Voir le casque dans une liste Windows.", "Tester seulement un fichier local.", "Obtenir une image dans l’aperçu caméra."],
+          "Le test doit reproduire l’usage bloqué dans l’application.", "Valide le son là où il manquait."))
     ],
 
     "prepa-j8": [
@@ -211,7 +267,15 @@
         decision("Quelle action immédiate convient ?", "Faire vérifier la demande auprès du canal officiel et la signaler.", ["Rappeler le numéro affiché.", "Demander un code puis ouvrir l’outil.", "Attendre que l’appelant contacte de nouveau."],
           "Un canal connu permet de vérifier l’identité hors de l’échange suspect.", "Choisis un contact que l’appelant ne contrôle pas."),
         decision("Quel fait permet à l’équipe de mesurer le risque ?", "La personne précise ce qui a été fait avant la fin de l’appel.", ["L’appelant disait avoir un dossier urgent.", "Le numéro du poste de l’agent qui rédige.", "Le nom du futur outil envisagé."],
-          "L’équipe a besoin de savoir si une prise en main ou une saisie a eu lieu.", "Reconstitue les actions réellement effectuées."))
+          "L’équipe a besoin de savoir si une prise en main ou une saisie a eu lieu.", "Reconstitue les actions réellement effectuées.")),
+      cas("distance-connexion", "outils", "La personne doit garder sa session",
+        "Une personne est sur son poste pour montrer un symptôme. Il faut coopérer avec elle pendant la manipulation.",
+        decision("Quel type d’assistance répond au besoin ?", "Le partage ou la prise en main autorisée de la session en cours.",
+          ["Une connexion qui ouvre une autre session à son insu.", "Un échange de son mot de passe pour te connecter.", "La modification d’un réglage d’accès permanent."],
+          "Le choix de l’outil dépend du besoin de collaborer dans la session de la personne.", "Le geste doit rester visible pour elle."),
+        decision("Que précises-tu avant l’intervention ?", "Ce qui sera visible ou contrôlé, l’action prévue et comment arrêter.",
+          ["Le délai de résolution certain avant de voir la panne.", "Que le contrôle commence dès l’ouverture du ticket.", "Que l’accès restera ouvert même après le test."],
+          "Une explication concrète permet un accord éclairé et limite le périmètre de l’intervention.", "Définis le niveau et la durée de l’accès."))
     ],
 
     "prepa-j9": [
@@ -232,7 +296,15 @@
         decision("Quel test faut-il ajouter avant de valider ?", "Un essai avec un profil représentatif et le logiciel demandé.", ["Un second démarrage sous le compte technicien.", "La comparaison de deux étiquettes du châssis.", "La lecture du numéro de série du pilote."],
           "Démarrer ne vérifie pas l’accès ni le logiciel tel qu’utilisé dans la salle.", "Teste le geste attendu d’un étudiant."),
         decision("Qu’est-ce qui aide à poursuivre le déploiement ?", "Une fiche avec le poste pilote, les contrôles passés et les écarts.", ["Une confirmation orale sans périmètre.", "Une copie des identifiants de test.", "La liste des postes sans résultat d’essai."],
-          "Les résultats écrits rendent reproductible la validation des autres postes.", "Conserve ce que l’équipe devra reproduire."))
+          "Les résultats écrits rendent reproductible la validation des autres postes.", "Conserve ce que l’équipe devra reproduire.")),
+      cas("pc-ventilation", "composants", "Arrêt du poste après le début du TP",
+        "Le poste démarre à froid. Il s’éteint quelques minutes après le lancement d’un logiciel exigeant et son ventilateur est très bruyant.",
+        decision("Quelle hypothèse vérifies-tu avec les observations ?", "Une piste de refroidissement liée à la charge.",
+          ["Un mot de passe de compte expiré.", "Une erreur d’impression qui éteint le poste.", "Une cause matérielle précise déjà certaine."],
+          "L’arrêt après un délai en charge et le bruit du ventilateur rendent la piste thermique plausible.", "Repère ce qui change entre repos et charge."),
+        decision("Quel relevé aide la prise en charge ?", "L’activité en cours, le délai avant arrêt, le bruit et le modèle.",
+          ["Le temps prévu du cours uniquement.", "Le numéro de ticket d’un autre poste.", "La conclusion « alimentation cassée » sans observation."],
+          "Ces faits aident l’équipe à tester la piste sans conclure prématurément.", "Donne une chronologie courte de l’arrêt."))
     ],
 
     "itil": [
@@ -253,7 +325,15 @@
         decision("Que faut-il évaluer avant de la planifier ?", "L’impact, le risque, le créneau et le retour arrière.", ["La popularité de la version uniquement.", "Le nombre de tickets fermés hier.", "Le taux de réponse au téléphone seul."],
           "La facilitation des changements permet d’évaluer et d’autoriser l’intervention avant exécution.", "Le calendrier d’usage fait partie du risque."),
         decision("À quoi sert le plan de retour arrière ?", "Définir comment rétablir l’état précédent si la validation échoue.", ["Remplacer l’évaluation de l’impact.", "Reporter l’annonce à après le changement.", "Supprimer les événements de la maintenance."],
-          "Le retour arrière prépare une action si le changement n’a pas l’effet attendu.", "Envisage le cas où le test après intervention échoue."))
+          "Le retour arrière prépare une action si le changement n’a pas l’effet attendu.", "Envisage le cas où le test après intervention échoue.")),
+      cas("itil-taux", "indicateurs", "Un tableau de bord trop flatteur",
+        "Une file clôture très rapidement ses tickets. De nombreux demandeurs rappellent pour le même symptôme.",
+        decision("Quelle comparaison vérifier ?", "Le délai affiché et les réouvertures ou rappels pour le même problème.",
+          ["Le délai de clôture seul comme preuve de résolution.", "Le nombre de techniciens sans regarder les dossiers.", "La taille de l’équipe à la première heure du jour."],
+          "Un indicateur de rapidité doit être lu avec un indicateur de qualité ou de récurrence.", "Vérifie si la résolution tient pour le demandeur."),
+        decision("Quel choix améliore la mesure ?", "Définir clairement ce que signifie résolu et conserver la trace des retours.",
+          ["Créer systématiquement un nouveau ticket pour chaque rappel.", "Fermer encore plus tôt pour baisser la moyenne.", "Compter les accusés de réception comme réparations."],
+          "La définition et la trace des retours évitent de compter une clôture administrative comme résolution durable.", "La mesure doit correspondre au résultat recherché."))
     ],
 
     "jira-quotidien": [
@@ -274,7 +354,15 @@
         decision("Quelle structure préserve le contexte ?", "Relier les signalements au dossier principal et garder les faits propres à chacun.", ["Copier les mesures dans un nouveau ticket indépendant.", "Fusionner les titres en effaçant les historiques.", "Marquer les tickets comme résolus sans rétablissement."],
           "Les relations rendent visible l’interruption commune tout en gardant la trace de chaque signalement.", "L’équipe doit pouvoir remonter au dossier de référence."),
         decision("Quel fait peut faire revoir la priorité ?", "Le deuxième signalement confirme un périmètre plus large.", ["Le dossier principal contient trois pièces jointes.", "Le premier agent utilise un autre filtre.", "Le titre est maintenant plus court."],
-          "Un périmètre plus large peut augmenter l’impact et modifier la priorité.", "Relie la priorité à l’étendue réellement observée."))
+          "Un périmètre plus large peut augmenter l’impact et modifier la priorité.", "Relie la priorité à l’étendue réellement observée.")),
+      cas("jira-commentaire", "commentaires", "Une réponse de suivi à envoyer",
+        "La collecte a identifié une piste technique que l’équipe doit tester. Le demandeur souhaite savoir s’il peut travailler en attendant.",
+        decision("Que lui adresses-tu publiquement ?", "Un contournement vérifié, la suite et l’engagement de suivi.",
+          ["La piste interne présentée comme cause confirmée.", "Le relevé intégral des échanges entre agents.", "La seule mention du nom de la file d’escalade."],
+          "Le message public traduit le diagnostic en actions et attentes utiles pour la personne.", "Le destinataire doit savoir quoi faire maintenant."),
+        decision("Où places-tu l’essai technique prévu ?", "Dans la note interne, avec son objectif et les observations qui le motivent.",
+          ["Dans le titre en remplaçant le symptôme.", "Dans le commentaire public en affirmant le résultat à venir.", "Hors du dossier, sans lien avec le ticket."],
+          "La note interne prépare le travail de l’équipe en conservant le lien avec le ticket.", "Le collègue doit comprendre pourquoi l’essai est proposé."))
     ],
 
     "support-windows": [
@@ -295,7 +383,15 @@
         decision("Quelle piste est la mieux étayée ?", "Les données ou réglages propres au premier profil.", ["Tous les binaires installés sont forcément corrompus.", "Le poste ne démarre plus.", "Une panne générale du service est confirmée."],
           "La différence entre comptes resserre la recherche sur ce qui varie entre leurs sessions.", "Qu’est-ce qui change sur le même poste ?"),
         decision("Quelle précaution précède une intervention sur le profil ?", "Identifier les données à préserver et suivre la procédure applicable.", ["Supprimer le profil parce que l’autre fonctionne.", "Réinstaller immédiatement tout le poste.", "Copier les identifiants du compte de test."],
-          "Les données du profil doivent être prises en compte avant une action qui les touche.", "Distingue établir une piste et agir sur les données."))
+          "Les données du profil doivent être prises en compte avant une action qui les touche.", "Distingue établir une piste et agir sur les données.")),
+      cas("support-stop", "ecran-bleu", "Le même écran bleu revient",
+        "Le poste a redémarré après un écran bleu pendant l’ouverture d’un logiciel. L’utilisateur a une photo de son code d’arrêt.",
+        decision("Que vérifies-tu avant de renouveler le test ?", "Le code exact et les circonstances, avec les journaux liés à l’heure.",
+          ["La couleur du thème Windows.", "Le nom du premier pilote trouvé comme cause certaine.", "La date de fabrication du moniteur."],
+          "Le code et la chronologie permettent d’établir une piste plutôt que d’attribuer l’échec sans trace.", "Commence par documenter le signal réellement affiché."),
+        decision("Que notes-tu si une mise à jour précède l’arrêt ?", "La mise à jour est une piste à rapprocher des événements.",
+          ["La mise à jour est la cause démontrée.", "Le disque est certainement sain.", "L’événement n’est plus utile car le poste a redémarré."],
+          "Une succession d’événements permet une hypothèse. Il reste à vérifier le lien.", "La chronologie n’établit pas à elle seule une causalité."))
     ],
     "reseau-base": [
       cas("base-passerelle", "adresses", "Accès local seulement",
@@ -315,7 +411,15 @@
         decision("Pourquoi les résultats peuvent-ils différer ?", "Les services écoutent sur des ports différents.", ["Une adresse IP ne peut héberger qu’un seul service.", "Les deux services utilisent forcément le même port.", "HTTPS rend SSH automatiquement disponible."],
           "L’adresse situe l’hôte et le port aide à distinguer ses services.", "Distingue l’adresse du serveur de l’entrée de chaque service."),
         decision("Que vérifies-tu dans l’essai de connexion ?", "L’utilisation du port configuré pour SSH.", ["Le port HTTPS du site uniquement.", "Le modèle du moniteur utilisé.", "Le type de fichier actuellement ouvert."],
-          "Le port effectif du service fait partie des paramètres à vérifier.", "Appuie le test sur la configuration effectivement prévue."))
+          "Le port effectif du service fait partie des paramètres à vérifier.", "Appuie le test sur la configuration effectivement prévue.")),
+      cas("base-localisation", "couches", "Le voyant réseau est éteint",
+        "Le câble Ethernet a été déplacé. Le poste indique une interface déconnectée. Les collègues ont accès au service.",
+        decision("Quelle couche vérifies-tu d’abord ?", "La liaison physique du poste, dont câble et port.",
+          ["La résolution DNS du serveur en premier.", "Le compte applicatif de l’utilisateur.", "Les droits d’accès du dossier distant."],
+          "Le poste signale d’abord une absence de lien. Il faut établir le lien avant les tests de service.", "Suis le diagnostic du plus proche au plus lointain."),
+        decision("Quel essai permet d’isoler le câble ?", "Comparer avec un câble connu bon en gardant les deux mêmes ports.",
+          ["Changer câble, port et poste à la fois.", "Tester un autre service sans comparer le lien.", "Attribuer une autre adresse sans toucher au câble."],
+          "En changeant un seul élément, le résultat est interprétable.", "Garde les autres paramètres stables."))
     ],
 
     "sous-reseaux": [
@@ -336,7 +440,15 @@
         decision("Comment le poste interprète-t-il .140 avec son masque actuel ?", "Il la considère comme locale.", ["Il l’envoie toujours à la route par défaut.", "Il la considère comme l’adresse de diffusion.", "Il la considère comme son adresse propre."],
           "Avec /24, .20 et .140 appartiennent à 203.0.113.0/24. Avec /25, ils appartiennent à deux blocs.", "Applique le masque configuré, puis compare au plan."),
         decision("Quelle action permet un essai fiable ?", "Vérifier les paramètres avec le plan avant de rétablir le masque prévu.", ["Mettre tous les autres postes en /24.", "Définir .140 comme nouvelle passerelle sans contrôle.", "Changer de serveur DNS uniquement."],
-          "L’essai doit garder le plan prévu pour les autres postes et corriger l’écart confirmé.", "Cherche le paramètre qui diffère du plan."))
+          "L’essai doit garder le plan prévu pour les autres postes et corriger l’écart confirmé.", "Cherche le paramètre qui diffère du plan.")),
+      cas("cidr-taille", "calcul", "Deux blocs à comparer",
+        "Un poste de test a l’adresse 192.0.2.130/26. Tu dois retrouver les bornes du bloc avant de vérifier le plan.",
+        decision("Quelle est l’adresse du réseau ?", "192.0.2.128.",
+          ["192.0.2.130.", "192.0.2.64.", "192.0.2.192."],
+          "Les blocs /26 commencent tous les 64 numéros dans le dernier octet. .130 appartient à celui qui commence à .128.", "Cherche le plus grand multiple de 64 qui ne dépasse pas 130."),
+        decision("Combien d’adresses d’hôte sont utilisables dans ce /26 classique ?", "62.",
+          ["64.", "63.", "126."],
+          "Il y a 64 adresses dans le bloc, dont une adresse de réseau et une de diffusion.", "Compte les adresses disponibles entre les deux bornes."))
     ],
 
     "ad-support": [
@@ -357,7 +469,15 @@
         decision("Quelle action respecte la délégation ?", "Transmettre à l’équipe habilitée avec les vérifications faites.", ["Emprunter une session administrateur ouverte.", "Demander le mot de passe d’un collègue.", "Déplacer le compte dans une autre unité pour agir."],
           "La délégation fixe le périmètre autorisé. L’équipe habilitée peut poursuivre.", "Distingue besoin validé et droit technique d’agir."),
         decision("Que doit contenir la transmission ?", "Le besoin, l’identité vérifiée selon la procédure et le refus observé.", ["Les identifiants d’un administrateur.", "Une demande de droits permanents sans justification.", "Une confirmation que l’opération a déjà réussi."],
-          "Le dossier doit permettre à l’équipe de reprendre sans reposer toutes les questions.", "Le ticket doit refléter l’état réel de l’action."))
+          "Le dossier doit permettre à l’équipe de reprendre sans reposer toutes les questions.", "Le ticket doit refléter l’état réel de l’action.")),
+      cas("ad-replication", "replication", "Deux contrôleurs, deux observations",
+        "Une modification autorisée vient d’être faite. Un outil pointe vers un contrôleur de domaine qui indique encore l’ancien état.",
+        decision("Quelle piste vérifies-tu avant de refaire la modification ?", "Le contrôleur interrogé et l’état de réplication.",
+          ["Une suppression automatique de tout le domaine.", "La défaillance certaine de la carte réseau du poste.", "Une stratégie de mot de passe inconnue appliquée partout."],
+          "Les contrôleurs peuvent ne pas encore présenter le même état après une modification récente.", "Vérifie d’où provient chaque observation."),
+        decision("Que notes-tu dans le dossier ?", "L’heure, les contrôleurs consultés et leurs résultats respectifs.",
+          ["La seule valeur que tu voulais obtenir.", "Le mot de passe de la personne pour comparer.", "Un nouvel état que tu déduis sans relevé."],
+          "Le relevé daté et situé permet à l’équipe d’enquêter sur l’écart.", "Donne les deux points de vue de façon comparable."))
     ],
 
     "m365-messagerie": [
@@ -378,7 +498,15 @@
         decision("Quelle piste devient pertinente ?", "Un complément ou un réglage chargé en mode normal.", ["Une panne générale de la messagerie est confirmée.", "Le disque a certainement été effacé.", "Tous les messages du compte sont en quarantaine."],
           "Le mode sans échec change ce que le client charge au démarrage. Il donne une piste, à confirmer.", "Qu’est-ce qui varie entre les deux lancements ?"),
         decision("Que fais-tu avant de désactiver quelque chose ?", "Noter les résultats et suivre les vérifications autorisées pour isoler l’élément.", ["Supprimer la boîte partagée.", "Réinitialiser intégralement le poste.", "Changer plusieurs réglages à la fois."],
-          "Une piste devient plus solide quand les essais isolent un élément et que leurs résultats sont consignés.", "Quel essai permettra d’attribuer le résultat à une action ?"))
+          "Une piste devient plus solide quand les essais isolent un élément et que leurs résultats sont consignés.", "Quel essai permettra d’attribuer le résultat à une action ?")),
+      cas("m365-mfa-telephone", "mfa", "Téléphone changé",
+        "Une personne n’a plus accès à l’ancien téléphone utilisé pour son authentification. Elle contacte le support via le canal prévu.",
+        decision("Qu’est-ce qui précède toute modification de méthode MFA ?", "La vérification d’identité et l’application de la procédure locale.",
+          ["La désactivation immédiate de MFA.", "Le prêt d’un compte de collègue.", "L’utilisation du dernier code de récupération arrivé par e-mail."],
+          "Modifier une méthode MFA demande une validation, car elle protège l’accès au compte.", "Le téléphone perdu ne prouve pas l’identité de l’appelant."),
+        decision("Quel résultat vérifies-tu ensuite avec elle ?", "Une connexion normale avec la méthode autorisée.",
+          ["Le seul fait que le numéro de téléphone existe.", "Une connexion effectuée seul avec son mot de passe.", "L’accès à un compte différent."],
+          "La personne doit pouvoir achever sa propre authentification après l’intervention.", "Valide la connexion depuis son contexte."))
     ],
 
     "sauvegarde-restauration": [
@@ -399,7 +527,15 @@
         decision("Quelle méthode protège la version actuelle ?", "Restaurer la version de mardi dans un emplacement distinct.", ["Remplacer l’original et demander de comparer ensuite.", "Effacer l’original avant de consulter l’historique.", "Changer la date système du poste."],
           "Restaurer dans un autre emplacement permet d’ouvrir les deux versions côte à côte.", "Le besoin initial est la comparaison."),
         decision("Quel test permet de valider la récupération ?", "Ouvrir la copie et faire confirmer le bon contenu.", ["Comparer seulement les noms.", "Vérifier que le fichier figure dans une liste.", "Regarder uniquement la taille du dossier."],
-          "La récupération est utile si la copie s’ouvre et contient les informations cherchées.", "Teste la donnée que la personne voulait retrouver."))
+          "La récupération est utile si la copie s’ouvre et contient les informations cherchées.", "Teste la donnée que la personne voulait retrouver.")),
+      cas("sauve-copie", "avant-intervention", "Sauvegarde annoncée avant intervention",
+        "Un poste doit être réinitialisé. Le dossier de travail a été copié sur un support désigné par l’équipe. Le transfert s’est terminé sans message.",
+        decision("Quel contrôle vient avant l’effacement ?", "Ouvrir des fichiers importants depuis la copie et vérifier le périmètre copié.",
+          ["Déduire que tout est récupérable à partir de la seule barre de progression.", "Ouvrir un fichier depuis la source uniquement.", "Comparer les dates sans vérifier le contenu."],
+          "Une copie visible doit être vérifiée pour avoir une preuve qu’elle est utilisable.", "Le test porte sur le fichier de destination."),
+        decision("Une partie manque. Quelle suite convient ?", "Préserver le poste et résoudre l’écart de sauvegarde avant de poursuivre.",
+          ["Réinitialiser et récupérer ce qui manque plus tard.", "Retirer les fichiers manquants de la liste de contrôle.", "Écraser la copie avec les dossiers vides de destination."],
+          "Un écart de sauvegarde non traité peut rendre la récupération impossible après l’intervention.", "Tant que le poste existe, on peut encore vérifier la source."))
     ],
 
     "depannage-distance": [
@@ -420,7 +556,15 @@
         decision("Que dis-tu à la personne ?", "Résumer le test et son échec, convenir de la suite et terminer la session.", ["Annoncer que la panne est réglée.", "Promettre une réparation avant son départ.", "Laisser le contrôle actif pendant son absence."],
           "Il faut un résultat honnête et une suite que la personne comprend.", "Respecte son départ et ce que le test a réellement établi."),
         decision("Qu’est-ce qui prépare le mieux l’escalade ?", "Le symptôme, le test avant/après, le résultat et la prochaine piste.", ["Le seul nom de l’outil distant utilisé.", "La liste de commandes sans résultats.", "Une hypothèse écrite comme une certitude."],
-          "Le dossier conserve assez de contexte pour poursuivre sans recommencer les mêmes essais.", "Écris pour le collègue qui reprendra."))
+          "Le dossier conserve assez de contexte pour poursuivre sans recommencer les mêmes essais.", "Écris pour le collègue qui reprendra.")),
+      cas("tele-alerte", "faux-support", "Un chat imite l’assistance",
+        "Une fenêtre demande un code d’assistance et annonce que le support veut se connecter. La personne n’a pas ouvert de demande.",
+        decision("Comment vérifies-tu l’origine ?", "Passer par le canal officiel déjà connu, indépendamment de la fenêtre.",
+          ["Suivre le lien de la fenêtre pour confirmer.", "Donner le code pour voir qui répond.", "Demander uniquement le nom affiché au correspondant."],
+          "Un canal indépendant permet de vérifier la demande sans faire confiance à l’interface suspecte.", "Le moyen de vérification ne doit pas venir du message."),
+        decision("Quelle précision demande l’équipe de sécurité ?", "Si la personne a donné un code, autorisé un accès ou fermé la fenêtre.",
+          ["Le mot de passe utilisé le plus souvent.", "Le numéro de téléphone personnel de tous les collègues.", "Le nom du dossier de téléchargement seul."],
+          "Les actions déjà effectuées déterminent les suites possibles du signalement.", "Sépare l’affichage du message et ce que la personne a autorisé."))
     ],
     "securite-poste": [
       cas("secu-phishing", "hameconnage", "Fausse alerte de quota",
@@ -440,7 +584,15 @@
         decision("Quelle est la prochaine action appropriée ?", "Suivre la procédure de remise ou de signalement sans brancher la clé.", ["Brancher la clé sur un poste inutilisé.", "Ouvrir uniquement les documents sans extension inconnue.", "Brancher la clé après avoir coupé le réseau."],
           "Une clé inconnue peut présenter un risque dès son branchement. Le traitement relève de la procédure prévue.", "Réfléchis à ce qui se produit avant même l’ouverture d’un fichier."),
         decision("Qu’est-ce qui aide à traiter la trouvaille ?", "Le lieu, l’heure et le fait que la clé n’a pas été branchée.", ["Une liste des fichiers copiés sur le poste.", "Le nom d’un propriétaire deviné.", "Le numéro de licence de l’antivirus installé."],
-          "Les informations factuelles situent l’objet et indiquent si une exposition a eu lieu.", "Documente l’origine connue et les gestes déjà faits."))
+          "Les informations factuelles situent l’objet et indiquent si une exposition a eu lieu.", "Documente l’origine connue et les gestes déjà faits.")),
+      cas("secu-verrou", "verrouillage", "Absence dans une salle partagée",
+        "Un agent quitte son poste quelques minutes dans une salle utilisée par plusieurs équipes. Sa session contient des tickets.",
+        decision("Quelle action protège la session pendant l’absence ?", "Verrouiller la session avant de partir.",
+          ["Éteindre uniquement l’écran.", "Laisser la session ouverte avec les tickets réduits.", "Fermer une fenêtre et laisser les autres ouvertes."],
+          "Le verrouillage prévient l’accès à une session encore ouverte.", "L’action doit protéger l’accès, pas seulement la visibilité."),
+        decision("Quel fait explique le risque du contexte ?", "D’autres personnes peuvent physiquement atteindre le poste.",
+          ["Le moniteur est trop lumineux.", "Le poste n’a pas été redémarré ce matin.", "Le bureau contient de nombreux raccourcis."],
+          "L’accès physique rend possible l’usage d’une session laissée ouverte.", "Regarde qui peut atteindre clavier et souris."))
     ],
 
     "materiel-pc": [
@@ -461,7 +613,15 @@
         decision("Quel essai peu coûteux fais-tu d’abord ?", "Vérifier l’entrée sélectionnée, le câble et les branchements.", ["Remplacer la batterie du portable.", "Commander une carte mère d’emblée.", "Réinstaller le système."],
           "Une entrée ou une liaison incorrecte peut expliquer l’absence de signal. Commencer par ces vérifications limite les interventions.", "Commence par le trajet du signal, depuis le poste vers l’écran."),
         decision("Quel échange isole au mieux le câble ?", "Essayer un câble compatible connu bon en gardant port et écran identiques.", ["Changer câble, écran et port simultanément.", "Changer de compte utilisateur en laissant l’installation identique.", "Modifier la résolution et la source en même temps."],
-          "Garder les autres éléments fixes permet de comparer le résultat en changeant le câble seul.", "Une seule variable facilite l’interprétation du test."))
+          "Garder les autres éléments fixes permet de comparer le résultat en changeant le câble seul.", "Une seule variable facilite l’interprétation du test.")),
+      cas("materiel-m2", "stockage", "Un SSD au bon format apparent",
+        "Un SSD M.2 a la longueur prévue par le support du poste. La fiche du poste indique que le connecteur n’accepte que le type de liaison prévu par le constructeur.",
+        decision("Que reste-t-il à vérifier avant achat ?", "La liaison et le protocole compatibles selon le manuel.",
+          ["La longueur seulement, puisque le format M.2 suffit.", "La marque du moniteur.", "La vitesse de transfert de l’adaptateur réseau."],
+          "M.2 désigne notamment le format. La compatibilité exige aussi de vérifier la liaison prise en charge.", "La taille ne renseigne pas sur tous les signaux du connecteur."),
+        decision("Quelle référence évite de confondre deux modèles proches ?", "La référence exacte du poste et le manuel de ce modèle.",
+          ["Le nom commercial de toute la gamme.", "Une photo d’un poste similaire.", "La date d’installation de Windows."],
+          "Deux variantes de gamme peuvent utiliser des configurations différentes.", "Identifie le matériel précis avant de lire les caractéristiques."))
     ],
 
     "imprimantes-peripheriques": [
@@ -482,7 +642,15 @@
         decision("Quel état vérifies-tu en premier ?", "Bluetooth actif sur le poste et casque placé en mode appairage.", ["Le compte OneDrive du poste.", "La résolution vidéo du moniteur.", "L’état du serveur DHCP de l’imprimante."],
           "Un appareil allumé n’est pas forcément découvrable. L’appairage est un mode à vérifier.", "Distingue alimenté et détectable lors d’une recherche."),
         decision("Après l’appairage, comment vérifies-tu l’usage audio ?", "Sélectionner le casque dans le son et faire un essai d’écoute.", ["Considérer le statut appairé suffisant.", "Couper le Bluetooth pour tester la sortie.", "Regarder seulement la quantité de batterie."],
-          "Le lien Bluetooth et la sortie audio choisie sont deux états distincts.", "Teste le résultat à l’oreille dans l’usage prévu."))
+          "Le lien Bluetooth et la sortie audio choisie sont deux états distincts.", "Teste le résultat à l’oreille dans l’usage prévu.")),
+      cas("peri-pilote", "pilotes", "Installation bloquée par la politique du poste",
+        "Un poste géré affiche une demande de droits lors de l’ajout d’une imprimante. Le même périphérique fonctionne sur d’autres postes.",
+        decision("Quel geste suit les contraintes du poste ?", "Faire vérifier le déploiement autorisé du pilote par l’équipe habilitée.",
+          ["Télécharger le premier pilote trouvé sur un forum.", "Désactiver les exigences de sécurité du poste.", "Demander le mot de passe d’un compte administrateur."],
+          "Les restrictions de pilote imposent de passer par la procédure du parc.", "Le fonctionnement ailleurs ne permet pas de contourner le contrôle."),
+        decision("Quel relevé est utile pour la transmission ?", "Le modèle, le nom de la file, la version de Windows et le message exact.",
+          ["Une demande de droits permanents sans préciser le périphérique.", "Le contenu d’un document qui ne s’imprime pas.", "Une preuve que le pilote a été installé alors qu’il a été refusé."],
+          "Ces informations aident à identifier le pilote et le circuit de déploiement applicables.", "Transmets ce que le poste a réellement demandé."))
     ],
 
     "deploiement-postes": [
@@ -503,7 +671,15 @@
         decision("Quelle décision précède la remise ?", "Vérifier la conservation requise et la procédure d’effacement autorisée.", ["Remettre le poste dès qu’il démarre.", "Supprimer seulement les raccourcis du bureau.", "Transférer le disque sans tracer l’opération."],
           "Le retrait inclut la gestion des données et la traçabilité avant le transfert du matériel.", "Sépare la disponibilité du poste de l’autorisation de le remettre."),
         decision("Quel résultat garde-t-on au registre ?", "Le poste concerné, l’opération autorisée, sa validation et la destination.", ["Le contenu détaillé des dossiers personnels.", "La clé de récupération dans la fiche publique.", "Une note qui indique seulement « parti »."],
-          "Le suivi de parc documente l’opération et le transfert sans stocker de données sensibles.", "Conserve la preuve du traitement et du mouvement."))
+          "Le suivi de parc documente l’opération et le transfert sans stocker de données sensibles.", "Conserve la preuve du traitement et du mouvement.")),
+      cas("parc-jonction", "jonction", "Deux postes portent le même nom d’usage",
+        "Une personne signale que le poste n’apparaît pas comme prévu dans l’inventaire de gestion. Tu dois lire l’état de jonction du poste de test.",
+        decision("Quel relevé aide à distinguer les états de jonction ?", "La section Device State de dsregcmd /status.",
+          ["Le contenu du dossier Téléchargements.", "Le détail d’une file d’impression.", "L’aide de l’outil sfc."],
+          "La sortie de dsregcmd /status affiche les indicateurs de jonction du poste.", "Cherche un état du périphérique, pas un mouvement de fichiers."),
+        decision("Que peux-tu conclure avant la vérification des autres outils ?", "Le résultat décrit l’état de jonction relevé sur ce poste.",
+          ["L’inventaire d’ensemble contient nécessairement ce poste.", "Toutes les politiques du parc ont réussi.", "La personne a perdu l’accès à ses e-mails."],
+          "La lecture d’un état local fournit une observation à rapprocher de l’inventaire et de l’outil de gestion.", "Reste dans le périmètre du relevé."))
     ],
 
     "linux-support": [
@@ -524,7 +700,15 @@
         decision("Quel prochain geste reste dans le rôle prévu ?", "Relever les permissions et transmettre la demande de modification autorisée.", ["Appliquer des droits d’écriture à tout le monde.", "Éditer avec un autre compte emprunté.", "Remplacer le propriétaire sans accord."],
           "Les permissions rendent possible la lecture tout en contrôlant qui peut écrire.", "Le refus correspond-il au rôle prévu du compte ?"),
         decision("Quel relevé transmet-on ?", "Le chemin, le compte ou groupe concerné, les permissions et le message exact.", ["Le mot de passe administrateur.", "Une liste de fichiers sans rapport.", "La conclusion que le fichier est corrompu."],
-          "Le relevé permet de distinguer erreur de droits, mauvais chemin et autre cause.", "Rapporte à la fois le besoin et l’observation."))
+          "Le relevé permet de distinguer erreur de droits, mauvais chemin et autre cause.", "Rapporte à la fois le besoin et l’observation.")),
+      cas("linux-etat", "services", "Service inactif en période de garde",
+        "Un outil attend une réponse du service de test inventaire.service. Tu as seulement l’autorisation de lire son état.",
+        decision("Quelle commande correspond ?", "systemctl status inventaire.service.",
+          ["systemctl restart inventaire.service.", "journalctl --rotate.", "rm inventaire.service."],
+          "systemctl status permet de consulter l’état d’un service sous systemd.", "Le besoin est une lecture, pas un redémarrage."),
+        decision("Quelle conclusion tient si l’état est inactive ?", "L’unité est inactive au moment du relevé.",
+          ["La cause de l’arrêt est déjà connue.", "L’application de test a été désinstallée.", "Une nouvelle version du service est déjà en cours."],
+          "L’état n’explique pas seul la cause. Il faut rapprocher les messages des journaux.", "Distingue état constaté et cause."))
     ]
   };
 })();

@@ -135,9 +135,7 @@
         });
       }
       if (ex.type === "trou") {
-        // Toutes les occurrences du terme (mot entier) sont masquées, pour ne pas donner la réponse plus loin dans la phrase.
-        var motif = new RegExp("(^|[^\\p{L}\\d])" + ex.terme.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\d])", "gu");
-        return [q({ type: "choix", consigne: "Complète la phrase" + (intertitre ? " · " + intertitre : " · " + ch.titre), enonce: ex.t.replace(motif, "$1_____"), options: [ex.terme].concat(ex.leurres), rep: ex.terme, expl: ex.t })];
+        return [q({ type: "choix", consigne: "Complète la phrase" + (intertitre ? " · " + intertitre : " · " + ch.titre), enonce: B.masquerTerme(ex), options: [ex.terme].concat(ex.leurres), rep: ex.terme, expl: ex.t })];
       }
       if (ex.type === "ligne") {
         var col = ex.lignes.map(function (l) { return l[0]; });
