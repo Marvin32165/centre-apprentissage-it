@@ -25,19 +25,45 @@
 <p class="kicker">Prépa stage · Jour 4 · jeudi 3 décembre</p>
 <h1><em>Windows</em> 10 et 11 côté poste</h1>
 <p class="lead">Parmi les appels courants : un poste Windows qui ralentit, refuse de se mettre à jour ou ne démarre plus. Aujourd'hui, tu apprends les outils de diagnostic, la logique des profils et des mises à jour, et les réparations qu'on peut tenter sans tout réinstaller.</p>
+<aside class="callout" data-titre="Objectifs du jour">
+<p>En fin de séance, tu sais :</p>
+<ul>
+  <li>choisir l'outil intégré qui répond à un symptôme : lenteur, périphérique absent, erreur ;</li>
+  <li>reconnaître un profil temporaire et une mise à jour en échec sans rien détruire ;</li>
+  <li>ordonner une réparation : DISM puis sfc, WinRE ensuite, sauvegarde avant toute action destructive.</li>
+</ul>
+<p><strong>Production attendue :</strong> le ticket d'une mise à jour en échec, rédigé avec le modèle du jour 3.</p>
+</aside>
 
 <h2 id="plan">Plan de la journée <span class="duree">≈ 3 h 30</span></h2>
-<ol class="plan-horaire">
-  <li><span class="h">30 min</span><a href="#outils">Les outils de diagnostic intégrés</a></li>
-  <li><span class="h">25 min</span><a href="#profils">Profils utilisateur</a></li>
-  <li><span class="h">25 min</span><a href="#maj">Mises à jour Windows</a></li>
-  <li><span class="h">30 min</span><a href="#reparer">Réparer : sfc, DISM, chkdsk</a></li>
-  <li><span class="h">20 min</span><a href="#winre">WinRE : l'environnement de récupération</a></li>
-  <li><span class="h">1 h 05</span><a href="#labo">Labo : ton propre PC, sans rien casser</a></li>
-  <li><span class="h">15 min</span><a href="#cas">Mises en situation, quiz, fiche mémo</a></li>
+<aside class="callout astuce"><p><strong>Séance double du jeudi 3 décembre</strong>, avec le <a href="j5.html">jour 5</a> : ≈ 1 h 45 par jour. Lis les tableaux de commandes une fois, sans les apprendre : ils sont dans la <a href="outils.html">boîte à outils</a>. Retiens surtout l'ordre : regarder, vérifier, puis réparer.</p></aside>
+<ol class="plan-horaire" data-version="2">
+  <li><span class="h">15 min</span><a href="#rappel">Échauffement, puis les outils de diagnostic intégrés</a></li>
+  <li><span class="h">15 min</span><a href="#profils">Profils utilisateur</a></li>
+  <li><span class="h">15 min</span><a href="#maj">Mises à jour Windows</a></li>
+  <li><span class="h">15 min</span><a href="#reparer">Réparer : sfc, DISM, chkdsk</a></li>
+  <li><span class="h">10 min</span><a href="#winre">WinRE : l'environnement de récupération</a></li>
+  <li><span class="h">20 min</span><a href="#labo">Exercices guidés : lire un poste sans le toucher</a></li>
+  <li><span class="h">15 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
 <aside class="callout attention"><p>Windows 10 version 22H2 (éditions Famille, Professionnel, Entreprise, Éducation) n'est plus pris en charge depuis le 14 octobre 2025, sauf programme de mises à jour de sécurité étendues (ESU) ; certaines éditions LTSC ont leur propre calendrier (Windows 10 Entreprise LTSC 2021 : janvier 2027). Sources : <a href="https://learn.microsoft.com/en-us/lifecycle/announcements/windows-10-end-of-support">fin de support de Windows 10</a>, <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-ltsc-2021">cycle de vie de LTSC 2021</a>. Dans une organisation, tu verras sans doute les deux versions : demande à ton tuteur quel parc tu auras en charge.</p></aside>
 <aside class="callout umons"><p>Les droits dont dispose le service desk sur les postes (administrateur local ou non), les outils de gestion de parc et les procédures de réinstallation de l'UMONS : à demander à ton tuteur. Ce que tu pratiques ici se fait sur <strong>ton propre PC</strong>, en lecture seulement.</p></aside>
+
+<div class="bloc rappel" id="rappel">
+<p><strong>Échauffement sur les jours 1 à 3 (3 min).</strong> Réponds de mémoire, à voix haute ou sur ta feuille, puis vérifie.</p>
+<ol>
+  <li>Une seule personne est touchée et elle peut travailler sur un autre poste : quelle priorité dans la matrice d'exemple ?</li>
+  <li>Les six temps d'un appel, dans l'ordre ?</li>
+  <li>Les six rubriques de la description d'un ticket ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>Impact faible × urgence faible → <strong>P4</strong>. Voir <a href="j1.html#priorite">jour 1</a>.</li>
+  <li>Accueil, écoute, questionnement, reformulation, action, clôture. Voir <a href="j2.html#structure">jour 2</a>.</li>
+  <li>Symptôme, contexte, impact, déjà essayé, contact, action prévue. Voir <a href="j3.html#rediger">jour 3</a>.</li>
+</ol>
+</details>
+</div>
 
 <h2 id="outils">1. Les outils de diagnostic intégrés</h2>
 <p>Avant de chercher la cause, <strong>regarde ce que Windows te dit déjà</strong>. Tous ces outils sont installés d'origine. Ouvre-les avec <kbd>Windows</kbd> + <kbd>R</kbd> (Exécuter) en tapant la commande.</p>
@@ -152,9 +178,38 @@ sfc /scannow</code></pre>
 <aside class="callout attention"><p>Avant « Réinitialiser ce PC » ou toute réinstallation, vérifie qu'il y a une sauvegarde et que la procédure de la maison l'autorise. Sur un poste d'organisation, le master ou l'outil de déploiement fait normalement ce travail (jour 9).</p></aside>
 <aside class="callout source"><p>Microsoft Learn : « Windows Recovery Environment (Windows RE) » et « Options de démarrage avancées » (documentation Windows 10 et 11).</p></aside>
 
-<h2 id="labo">Labo : ton propre PC, sans rien casser <span class="duree">1 h 05</span></h2>
-<p>Pas de machine virtuelle : tout se fait sur <strong>ton PC</strong>, avec des gestes qui ne modifient rien (lecture, vérification). Les pannes « provoquées » sont décrites dans les repères : tu les verras en vrai sur un poste de test au stage, si ton tuteur le permet (à vérifier sur place). Certaines commandes demandent une console <strong>administrateur</strong>.</p>
-<h3>Exercices</h3>
+<h2 id="labo">Exercices guidés : lire un poste sans le toucher <span class="duree">20 min</span></h2>
+<p>Pas de PC à manipuler : on te décrit ce que montre l'écran, tu conclus, tu dis la suite et ce que tu dis à l'utilisateur. Les observations reprennent les sections 1 à 5.</p>
+<h3>1. Je montre : un poste lent</h3>
+<p>L'utilisatrice ouvre le Gestionnaire des tâches à ta demande (Ctrl + Maj + Échap), onglet Performances : le disque est à 100 % en permanence. Raisonnement : on regarde dans l'ordre le disque, la mémoire, le processeur, puis les programmes au démarrage ; ici le disque est le premier suspect. Avant de conclure, on cherche une cause évidente (une mise à jour en cours, un antivirus qui analyse). Si le disque semble en cause (erreurs, lenteur constante), <strong>priorité à la sauvegarde</strong>, puis escalade au N2 pour un diagnostic matériel. À l'utilisatrice : « Votre disque travaille en continu ; je vérifie s'il s'agit d'une tâche en cours avant de transmettre à l'équipe matériel. »</p>
+<h3>2. On fait ensemble : quel outil pour quel symptôme ?</h3>
+<ol class="guide">
+  <li>Une souris USB neuve ne fonctionne pas.
+    <details class="correction"><summary>Indice</summary><p>Le Gestionnaire de périphériques (devmgmt.msc) montre les pilotes manquants ou en erreur (point d'exclamation jaune).</p></details></li>
+  <li>L'utilisateur parle d'« erreurs » au démarrage, sans pouvoir les lire.
+    <details class="correction"><summary>Indice</summary><p>L'Observateur d'événements (eventvwr), journal « Système » : erreurs et avertissements avec leur heure.</p></details></li>
+  <li>Tu dois noter la version exacte de Windows dans le ticket.
+    <details class="correction"><summary>Indice</summary><p>winver (version et build), ou msinfo32 pour un résumé plus complet.</p></details></li>
+  <li>Une mise à jour échoue et tu soupçonnes un manque de place.
+    <details class="correction"><summary>Indice</summary><p>La Gestion des disques (diskmgmt.msc) ou l'Explorateur : espace libre ; puis l'historique de Windows Update pour le code d'erreur.</p></details></li>
+</ol>
+<h3>3. Tu fais seul : que conclus-tu, que fais-tu ?</h3>
+<ol>
+  <li>Dans services.msc, le service « Windows Update » est en démarrage <em>désactivé</em> sur un poste dont les mises à jour échouent.</li>
+  <li>DISM /Online /Cleanup-Image /CheckHealth indique qu'aucune corruption n'est détectée, et sfc /verifyonly ne trouve aucune violation d'intégrité.</li>
+  <li>À la connexion, le message « Vous êtes connecté avec un profil temporaire » s'affiche.</li>
+  <li>Après plusieurs démarrages interrompus, le poste affiche « Préparation de la réparation automatique ».</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>Un service désactivé ne redémarre pas seul : c'est une piste sérieuse pour l'échec. On note l'état et le type de démarrage dans le ticket, avec l'historique et l'espace disque ; dans un parc géré, on ne change rien sans l'accord de l'équipe qui gère les postes.</li>
+  <li>L'image et les fichiers système semblent sains : la réparation DISM puis sfc n'est pas la piste prioritaire ; on cherche ailleurs (historique des mises à jour, espace disque, journal Système).</li>
+  <li>L'ancien profil n'est pas effacé. On note le message exact, le nom du poste et du compte, on demande de ne rien enregistrer sur ce profil, on ne supprime rien et on escalade.</li>
+  <li>C'est l'entrée vers l'écran de récupération (WinRE). Selon la procédure : Réparation du démarrage, puis Désinstaller les mises à jour, puis Restauration du système si un point existe. Réinitialiser reste le dernier recours, après sauvegarde.</li>
+</ol>
+</details>
+<details class="plus-tard"><summary>Plus tard, sur un PC : les relevés en lecture seule (facultatif)</summary>
+<p>Des gestes qui ne modifient rien (lecture, vérification) ; certaines commandes demandent une console administrateur. Sur un poste de test au stage, seulement si ton tuteur le permet (à vérifier sur place).</p>
 <ol>
   <li><strong>Visite guidée</strong> : ouvre chaque outil du tableau de la section 1, trouve la version exacte de Windows (<code>winver</code>), l'espace disque libre, le dernier événement d'erreur du journal Système.</li>
   <li><strong>Profil</strong> : ouvre <code>C:\Users</code> et ton dossier de profil (<code>echo %USERPROFILE%</code> dans l'invite de commandes). Quels dossiers contient-il ? Quels autres profils existent sur ton PC ?</li>
@@ -173,8 +228,10 @@ sfc /scannow</code></pre>
 </ul>
 <p>Sources : <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc">sfc</a> (<code>/verifyonly</code>) et les encadrés des sections 1 à 5.</p>
 </details>
+</details>
 
 <h2 id="cas">Mises en situation</h2>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t12">T12</a> (un PC lent après une mise à jour) et <a href="tickets.html#ticket-t07">T07</a> (un écran sans image).</p>
 <h3>1. « Mon PC est super lent depuis ce matin »</h3>
 <p>Une utilisatrice appelle : son PC met dix minutes à démarrer et les applications se figent. Que demandes-tu, que regardes-tu, dans quel ordre ?</p>
 <details class="correction"><summary>Voir la correction</summary>
@@ -189,6 +246,31 @@ sfc /scannow</code></pre>
 <p>Un PC affiche en boucle « Préparation de la réparation automatique » après une mise à jour. L'utilisateur est en panique et pense qu'il faut tout réinstaller.</p>
 <details class="correction"><summary>Voir la correction</summary>
 <p>Pas de réinstallation d'emblée. Selon la procédure et les droits, on tente dans WinRE : Réparation du démarrage, puis « Désinstaller les mises à jour » (dernière mise à jour de qualité), puis Restauration du système si un point existe ; l'invite de commandes permet <code>sfc /scannow /offbootdir=C:\ /offwindir=C:\Windows</code> adapté aux lettres vues dans WinRE. En cas d'échec : escalade au N2 pour une réinstallation, en sauvegardant d'abord les données si c'est possible. Tu préviens l'utilisateur du délai.</p>
+</details>
+
+<h3>De l'appel au ticket : la mise à jour qui échoue</h3>
+<p>Appel fictif : une secrétaire appelle : « Depuis trois jours, Windows m'affiche qu'une mise à jour a échoué. Le PC marche, mais ça m'inquiète. »</p>
+<p><strong>On fait ensemble.</strong> Réponds à chaque étape avant d'ouvrir son indice.</p>
+<ol class="guide">
+  <li>Quelles questions poses-tu d'abord ?
+    <details class="correction"><summary>Indice</summary><p>Depuis quand, quel message exactement, ce qui a changé (nouveau logiciel ?), si le poste a été redémarré. Une question à la fois, puis tu reformules.</p></details></li>
+  <li>Que lui fais-tu regarder, une action à la fois ?
+    <details class="correction"><summary>Indice</summary><p>Paramètres → Windows Update → Historique des mises à jour : le code d'erreur de l'échec ; puis l'espace disque libre, et l'heure du poste.</p></details></li>
+  <li>Quelle priorité ?
+    <details class="correction"><summary>Indice</summary><p>Une personne, elle travaille normalement : impact faible, urgence faible → P4 dans la matrice d'exemple.</p></details></li>
+</ol>
+<p><strong>Tu fais seul.</strong> Rédige le résumé et la description du ticket avec le <a href="j3.html#rediger">modèle du jour 3</a>, puis ta phrase de clôture (<a href="j2.html#cloture">jour 2</a>).</p>
+<details class="correction"><summary>Voir la correction</summary>
+<ul>
+  <li><strong>Résumé</strong> : « Mise à jour Windows en échec depuis 3 jours – poste de Mme X, secrétariat (fictif) – poste utilisable ».</li>
+  <li><strong>Symptôme</strong> : message d'échec de mise à jour ; code relevé dans l'historique : [code lu par l'utilisatrice].</li>
+  <li><strong>Contexte</strong> : poste fixe, depuis trois jours, rien installé selon l'utilisatrice.</li>
+  <li><strong>Impact</strong> : une personne, travail possible → P4.</li>
+  <li><strong>Déjà essayé</strong> : redémarrage, puis nouvelle recherche de mises à jour (même échec) ; espace disque libre : [valeur].</li>
+  <li><strong>Contact</strong> : numéro et plages de disponibilité.</li>
+  <li><strong>Action prévue</strong> : utilitaire de résolution des problèmes de Windows Update ; si l'échec persiste, transmission avec le code d'erreur et ce qui a été tenté. Dans un parc géré, aucune mise à jour forcée sans l'équipe qui gère les postes.</li>
+  <li><strong>Clôture</strong> : « Je récapitule : une mise à jour échoue depuis trois jours, votre poste reste utilisable. Ticket SD-… ; je reviens vers vous après le test, ou l'équipe des postes vous contactera. Autre chose ? »</li>
+</ul>
 </details>
 
 <h2 id="quiz">Quiz</h2>

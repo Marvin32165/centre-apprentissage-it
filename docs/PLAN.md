@@ -683,8 +683,10 @@ Choix par défaut (calendrier, six séances) : **mar. 1/12 J1 + J2** (≈ 3 h 30
   Fait : six séances du 1/12 au 6/12, frise de 7 cases, titres des quatre séances doubles, six séances courtes de 30 min, tests du calendrier repointés (0 échec). Les encadrés « séance double » sont repris jour par jour.
 - [x] 52.3 J1 + J2 (mardi) : objectifs, test de départ, labos en exercices guidés.
   Fait : objectifs et production attendue, test de départ (J1) et échauffement sur le J1 (J2), tri de 20 demandes avec un exemple montré, partie Jira repliée « Plus tard, sur un PC », renvois aux entraînements ; styles `details.plus-tard`, `.rappel`, `ol.guide`.
-- [ ] 52.4 J3 (mercredi) : labo Jira remplacé par des exercices guidés ; objectifs, échauffement, cas « De l'appel au ticket ».
-- [ ] 52.5 J4 + J5 (jeudi) : plans de 1 h 45, exercices guidés à partir des repères, objectifs, échauffement, cas.
+- [x] 52.4 J3 (mercredi) : labo Jira remplacé par des exercices guidés ; objectifs, échauffement, cas « De l'appel au ticket ».
+  Fait : réécriture montrée puis guidée par indices, suivi seul jusqu'à l'article avec repères, Jira replié ; cas du rappel d'un utilisateur ; plan en version 2 (même durée).
+- [x] 52.5 J4 + J5 (jeudi) : plans de 1 h 45, exercices guidés à partir des repères, objectifs, échauffement, cas.
+  Fait : exercices « je montre / ensemble / seul » tirés des repères et des sections (poste lent, outil par symptôme, quatre lectures ; quatre pannes réseau), relevés sur PC repliés ; cas de la mise à jour en échec et de plusieurs postes sans réseau.
 - [ ] 52.6 J6 + J7 (vendredi) : même travail.
 - [ ] 52.7 J8 + J9 (samedi) : même travail.
 - [ ] 52.8 J10 (dimanche) : examen blanc, permanence, où te réentraîner selon la mission.
