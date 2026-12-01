@@ -25,17 +25,42 @@
 <p class="kicker">Prépa stage · Jour 1 · mardi 1er décembre</p>
 <h1>Le métier de <em>service desk</em></h1>
 <p class="lead">Avant les outils, le cadre : à quoi sert un service desk, comment on trie les demandes, qui fait quoi et quand on passe la main. C'est le vocabulaire que ton équipe utilisera dès le premier jour.</p>
+<aside class="callout" data-titre="Objectifs du jour">
+<p>En fin de séance, tu sais :</p>
+<ul>
+  <li>dire à quoi sert le service desk et ce que font les niveaux N1 à N4 ;</li>
+  <li>classer une demande : incident, demande de service, problème, changement, ou sécurité ;</li>
+  <li>déduire une priorité de l'impact et de l'urgence, et dire quand passer la main.</li>
+</ul>
+<p><strong>Production attendue :</strong> le tri de cinq demandes, avec ta décision expliquée à voix haute.</p>
+</aside>
 
 <h2 id="plan">Plan de la journée <span class="duree">≈ 1 h 45</span></h2>
-<aside class="callout astuce"><p><strong>Séance double du lundi 30 novembre.</strong> À la fin, tu dois pouvoir qualifier une demande et expliquer ta décision à voix haute. Le labo de tri complet est à <a href="#labo">reprendre plus tard</a>.</p></aside>
-<ol class="plan-horaire" data-version="2">
-  <li><span class="h">15 min</span><a href="#role">Rôle et niveaux de support</a></li>
+<aside class="callout astuce"><p><strong>Séance double du mardi 1er décembre.</strong> À la fin, tu dois pouvoir qualifier une demande et expliquer ta décision à voix haute. Aucun matériel : une feuille et un stylo. Les <a href="#labo">exercices de tri</a> se reprennent ce soir ou pendant le stage.</p></aside>
+<ol class="plan-horaire" data-version="3">
+  <li><span class="h">15 min</span><a href="#rappel">Test de départ, puis rôle et niveaux de support</a></li>
   <li><span class="h">25 min</span><a href="#types">Distinguer incident, demande, problème et changement</a></li>
   <li><span class="h">25 min</span><a href="#priorite">Choisir une priorité et suivre le cycle du ticket</a></li>
   <li><span class="h">10 min</span><a href="#escalade">Décider quand passer la main</a></li>
   <li><span class="h">15 min</span><a href="#cas">Traiter les trois mises en situation</a></li>
   <li><span class="h">15 min</span><a href="#quiz">Faire le quiz et relire la fiche mémo</a></li>
 </ol>
+
+<div class="bloc rappel" id="rappel">
+<p><strong>Test de départ (3 min).</strong> Réponds sans rien lire : ce n'est pas noté, c'est pour voir ce que tu sais déjà. La correction renvoie à la section qui explique.</p>
+<ol>
+  <li>Une imprimante qui ne marche plus et une demande d'installation de logiciel : qu'est-ce qui les distingue ?</li>
+  <li>Qui passe en premier : un responsable qui exige d'être servi tout de suite, ou une salle bloquée avant un examen ?</li>
+  <li>Que fait le premier niveau de support (N1) ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>La première est un <strong>incident</strong> (ça marchait, ça ne marche plus : on rétablit vite) ; la seconde est une <strong>demande</strong> (un besoin standard, traité selon une procédure). Voir <a href="#types">§ 2</a>.</li>
+  <li>La priorité vient de l'<strong>impact</strong> et de l'<strong>urgence</strong>, pas de la fonction de l'appelant ni de l'ordre d'arrivée. Voir <a href="#priorite">§ 3</a>.</li>
+  <li>Il enregistre chaque demande, résout ce qui peut l'être au premier contact et oriente le reste avec un ticket complet. Voir <a href="#role">§ 1</a>.</li>
+</ol>
+</details>
+</div>
 
 <h2 id="role">1. Le rôle du service desk</h2>
 <p>Le service desk est le <strong>point de contact unique</strong> entre les utilisateurs et le service informatique. Toute demande y entre, qu'elle arrive par téléphone, par courriel, par un portail ou au guichet. L'utilisateur n'a pas besoin de savoir qui gère le Wi-Fi ou les imprimantes : il appelle le service desk, qui oriente.</p>
@@ -194,9 +219,10 @@
 
 <aside class="callout source"><p>Atlassian : <a href="https://www.atlassian.com/incident-management/on-call/escalation-policies">politiques d'escalade</a> et <a href="https://www.atlassian.com/incident-management/incident-response/support-levels">niveaux de support</a> ; <a href="https://support.atlassian.com/jira-software-cloud/docs/link-issues/">relier des tickets</a>.</p></aside>
 
-<h2 id="labo">Labo : trier 20 demandes <span class="duree">55 min</span></h2>
-<h3>Partie A — sur papier (30 min)</h3>
+<h2 id="labo">Exercices guidés : trier 20 demandes <span class="duree">55 min</span></h2>
+<h3>Partie A — trier (30 min)</h3>
 <p>Prends une feuille ou un tableur à cinq colonnes : <strong>Type</strong> (incident, demande, problème possible, sécurité), <strong>Impact</strong>, <strong>Urgence</strong>, <strong>Priorité</strong>, et <strong>Je résous au N1 ou j'escalade, vers qui ?</strong> Remplis chaque ligne <em>avant</em> d'ouvrir la correction.</p>
+<p><strong>Je montre</strong>, avec la demande 1 : c'est une <em>demande</em> (mot de passe oublié) ; une seule personne est touchée (impact faible), mais elle a une échéance ce soir (urgence haute) : P3 dans la matrice d'exemple ; elle se traite au N1, après la vérification d'identité du jour 2. <strong>À toi</strong> les 19 autres : dis à voix haute le critère qui décide.</p>
 <ol>
   <li>Un étudiant a oublié son mot de passe et doit rendre un travail ce soir.</li>
   <li>Une secrétaire voudrait remplacer son imprimante personnelle par un modèle couleur.</li>
@@ -245,8 +271,9 @@
 </ol>
 </details>
 
-<h3>Partie B — dans Jira Service Management (25 min)</h3>
-<p>Si tu as un site de test, fais la partie B dans Jira Service Management. Sinon, reprends les demandes 1, 3, 7, 9 et 16 sur papier avec le <a href="outils.html#ticket">modèle de ticket</a>. Vérifie que chacun contient un symptôme ou un besoin précis, un impact et une suite à donner.</p>
+<h3>Partie B — rédiger cinq tickets sur papier (25 min)</h3>
+<p>Reprends les demandes 1, 3, 7, 9 et 16 et rédige pour chacune un ticket avec le <a href="outils.html#ticket">modèle de ticket</a>. Vérifie que chacun contient un symptôme ou un besoin précis, un impact, une priorité justifiée et une suite à donner. Compare ensuite tes priorités avec la correction de la partie A.</p>
+<details class="plus-tard"><summary>Plus tard, sur un PC : le même exercice dans Jira (facultatif)</summary>
 <ol>
   <li>Crée un site Atlassian gratuit, puis un projet Jira Service Management avec le modèle « Gestion des services informatiques » (ITSM).</li>
   <li>Ouvre le portail du projet et regarde les types de demande proposés. Note ceux qui correspondent à « incident » et à « demande de service ».</li>
@@ -254,9 +281,10 @@
   <li>Passe côté agent, ouvre la file d'attente et cherche : où voit-on la priorité ? les compteurs SLA ? comment change-t-on le statut ?</li>
   <li>Change la priorité de deux tickets selon ta matrice et fais-les passer par « en cours » puis « résolu ».</li>
 </ol>
-<aside class="callout astuce"><p>Garde ce projet de test pour le jour 3 : tu y travailleras les commentaires et la base de connaissances.</p></aside>
+</details>
 
 <h2 id="cas">Mises en situation</h2>
+<p>Écris ta réponse en trois lignes avant d'ouvrir chaque résolution. Pour t'entraîner encore : les <a href="tickets.html">douze appels à qualifier</a>, à faire après le jour 2.</p>
 <h3>1. « C'est urgent, je suis directeur de département ! »</h3>
 <p>Un directeur appelle : son deuxième écran ne s'allume plus et il veut quelqu'un tout de suite. Il peut travailler sur l'écran de son portable. Que fais-tu ?</p>
 <details class="correction"><summary>Voir la correction</summary>

@@ -681,7 +681,8 @@ Choix par défaut (calendrier, six séances) : **mar. 1/12 J1 + J2** (≈ 3 h 30
   Fait : sept constats (pas d'objectifs, aucun rappel, pas d'étape « ensemble », cas arrêtés au diagnostic, entraînements isolés, peu de temps de pratique, J10 sans bilan par mission).
 - [x] 52.2 Calendrier : `data.js`, `accueil.js`, en-têtes et encadrés des jours, `stage/index.html`, `plan-etude.html`, `REFONTE.md` § 2.1, tests `parcours`.
   Fait : six séances du 1/12 au 6/12, frise de 7 cases, titres des quatre séances doubles, six séances courtes de 30 min, tests du calendrier repointés (0 échec). Les encadrés « séance double » sont repris jour par jour.
-- [ ] 52.3 J1 + J2 (mardi) : objectifs, test de départ, labos en exercices guidés.
+- [x] 52.3 J1 + J2 (mardi) : objectifs, test de départ, labos en exercices guidés.
+  Fait : objectifs et production attendue, test de départ (J1) et échauffement sur le J1 (J2), tri de 20 demandes avec un exemple montré, partie Jira repliée « Plus tard, sur un PC », renvois aux entraînements ; styles `details.plus-tard`, `.rappel`, `ol.guide`.
 - [ ] 52.4 J3 (mercredi) : labo Jira remplacé par des exercices guidés ; objectifs, échauffement, cas « De l'appel au ticket ».
 - [ ] 52.5 J4 + J5 (jeudi) : plans de 1 h 45, exercices guidés à partir des repères, objectifs, échauffement, cas.
 - [ ] 52.6 J6 + J7 (vendredi) : même travail.

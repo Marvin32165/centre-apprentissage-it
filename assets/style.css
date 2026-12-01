@@ -251,6 +251,17 @@ details.correction > :not(summary) { margin-left: var(--s4); margin-right: var(-
 details.correction > summary + * { margin-top: var(--s4); }
 details.correction > :last-child { margin-bottom: var(--s4); }
 details.correction .table-wrap, details.correction .code-block { margin-top: var(--s3); }
+/* Lot 52 : gestes sur un vrai PC repliés, hors minuteur ; échauffement ; étapes guidées */
+details.plus-tard { margin: var(--s4) 0; border: 1px dashed var(--line); border-radius: var(--r-m); }
+details.plus-tard > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 var(--s4); cursor: pointer; font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 600; color: var(--ink-soft); }
+details.plus-tard > summary:hover { color: var(--ink); }
+details.plus-tard > :not(summary) { margin-left: var(--s4); margin-right: var(--s4); }
+details.plus-tard > :last-child { margin-bottom: var(--s4); }
+.rappel > :first-child { margin-top: 0; }
+.rappel details.correction { margin-bottom: 0; }
+ol.guide > li { margin-bottom: var(--s3); }
+ol.guide details.correction { margin: var(--s2) 0 0; }
+ol.guide details.correction > summary { min-height: 44px; font-size: 0.875rem; }
 
 /* ---------- Cases « fait » ---------- */
 .done { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 var(--s3) 0 var(--s1); font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 500; color: var(--ink-soft); cursor: pointer; border-radius: var(--r-m); }
