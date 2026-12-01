@@ -308,3 +308,9 @@ Chaque lot : 390 px sombre et 1280 px clair, sans erreur console, clavier comple
 - L’accès à un dossier fictif est visible à côté de la prochaine étape. L’écran de jeu affiche la progression et le titre de la séance, un ticket de contexte puis les réponses. Les deux décisions d’un dossier autonome sont numérotées. Le parcours et les leçons partagent la palette du Poste de garde.
 - Un premier passage guidé présente les cartes et leurs exercices. Un dossier de la même section peut terminer le chapitre. Les erreurs sont rejouées et une erreur persistante garde le chapitre à reprendre. Une mise en situation autonome propose un indice replié à la demande et une explication après la décision.
 - Les contrôles, examens et tests de positionnement mélangent rappels et cas d’application. Le contrôle fait six questions, l’examen d’unité six ou douze selon le nombre de cours et la finale en fait vingt-deux. Les tirages sont conservés par épreuve dans la sauvegarde du jeu. Les variantes inédites passent en premier, puis les plus anciennes reviennent. Le corrigé replié au bilan montre la réponse donnée, la réponse attendue et la section à revoir.
+
+## 10. Reprise et révision des erreurs dans Jouer (lot 58)
+
+- Un encadré rassemble les séances enregistrées et les erreurs à retravailler. Jouer propose les trois plus récentes et Suivi présente la liste complète, avec les chapitres acquis et les contrôles réussis.
+- Le tirage, les cartes lues et les réponses validées sont conservés dans le fichier de progression. La reprise repart de l’étape suivante. Une sélection ou une saisie en cours reste à valider. Jusqu’à douze séances peuvent être conservées simultanément.
+- Une erreur corrigée lors d’un rejeu immédiat revient le lendemain. Une réponse retrouvée du premier coup au rappel retire l’erreur de la liste. Une séance peut mélanger jusqu’à dix erreurs en alternant les cours concernés.

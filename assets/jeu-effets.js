@@ -21,12 +21,13 @@
     try { st = JSON.parse(store.get("pratique") || "null"); } catch (e) { st = null; }
     if (!st || typeof st !== "object") st = {};
     st.xp = +st.xp || 0;
-    ["jours", "mods", "erreurs", "chap", "vu", "controle", "erreursCours", "unites", "gels", "defis", "badges", "stats", "tirages"].forEach(function (k) { if (!st[k] || typeof st[k] !== "object") st[k] = {}; });
+    ["jours", "mods", "erreurs", "chap", "vu", "controle", "erreursCours", "unites", "gels", "defis", "badges", "stats", "tirages", "seances"].forEach(function (k) { if (!st[k] || typeof st[k] !== "object") st[k] = {}; });
     if (Array.isArray(st.tirages)) st.tirages = {};
+    if (Array.isArray(st.seances)) st.seances = {};
     st.jokers = +st.jokers || 0;
     return st;
   }
-  function ecrire(st) { store.set("pratique", JSON.stringify(st)); }
+  function ecrire(st) { return store.set("pratique", JSON.stringify(st)); }
   function actif(st, d) { return st.jours[d] > 0 || !!st.gels[d]; }
   function serie(st) { var d = st.jours[auj] > 0 ? auj : veille(auj), n = 0; while (actif(st, d)) { n++; d = veille(d); } return n; }
   // Joker de série : protège automatiquement un jour manqué (hier), si la série tenait avant-hier.

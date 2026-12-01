@@ -2006,3 +2006,13 @@ body.jeu-focus.verdict-ouvert main.page { padding-bottom: min(57dvh, 26rem); }
 @media print {
   .az-tableau, .az-defis, .az-unites-nav, .az > [data-parcours-az] .jeu-badges { display: none; }
 }
+
+/* ===== Lot 58 — Reprise et révision des erreurs ===== */
+.jeu-reprise { margin: var(--s4) 0; padding: clamp(16px, 3vw, 24px); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-l); }
+.jeu-reprise h2 { margin: 0 0 var(--s2); font-size: 1.4rem; }
+.jeu-reprise h3 { margin: var(--s3) 0 0; font: 700 1rem var(--font-ui); }
+.jeu-reprise-liste { margin: var(--s2) 0; padding: 0; list-style: none; }
+.jeu-reprise-liste li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s3); padding: 0 var(--s2); border-top: 1px solid var(--line); font-family: var(--font-ui); }
+.jeu-reprise-liste a { display: inline-flex; align-items: center; min-height: 44px; }
+.jeu-reprise-liste span { margin-bottom: var(--s2); color: var(--ink-soft); font: 0.8rem var(--font-code); }
+@media print { .jeu-reprise { display: none; } }

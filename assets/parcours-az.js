@@ -59,11 +59,13 @@
   function rendre() {
     var st = lire(), E = etapes(st), prochaine = null;
     for (var i = 0; i < E.length; i++) if (!E[i].fait) { prochaine = E[i]; break; }
-    var nbCh = E.filter(function (e) { return e.genre === "chapitre"; }), acquis = nbCh.filter(function (e) { return e.fait; }).length;
+    var nbCh = E.filter(function (e) { return e.genre === "chapitre"; }), acquis = nbCh.filter(function (e) { return e.niveau > 0; }).length;
     function ok(u) { var x = st.unites[u.id] || {}; return x.examen >= SEUIL || !!x.saute; }
     var unitesOk = AZ.unites.filter(ok).length;
     var fin = st.unites.final || {};
     box.textContent = "";
+    var suiviJeu = window.IT_JEU_SUIVI.panneau(st, C, auj, false);
+    if (suiviJeu) box.appendChild(suiviJeu);
 
     var tableau = el("div", { "class": "az-tableau" });
     var resume = el("section", { "class": "az-resume", "aria-labelledby": "az-resume-titre" });
