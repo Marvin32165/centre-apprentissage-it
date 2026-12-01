@@ -11,25 +11,8 @@
   var el = IT.el, store = IT.store;
   var OBJECTIF = 20, VIES = 3, NIVEAUX = 5, TAILLE = 8;
 
-  /* ---------- Date locale (forçable) et état ---------- */
-  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  var params = {};
-  (location.search || "").replace(/^\?/, "").split("&").forEach(function (p) { if (p) { var kv = p.split("="); params[kv[0]] = decodeURIComponent(kv[1] || ""); } });
-  var auj = /^\d{4}-\d{2}-\d{2}$/.test(params.date || "") ? params.date : iso(new Date());
-  function veille(d) { var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() - 1); return iso(x); }
-  function lire() {
-    var st = null;
-    try { st = JSON.parse(store.get("pratique") || "null"); } catch (e) { st = null; }
-    if (!st || typeof st !== "object") st = {};
-    st.xp = +st.xp || 0; st.jours = st.jours || {}; st.mods = st.mods || {}; st.erreurs = st.erreurs || {};
-    return st;
-  }
-  function ecrire(st) { store.set("pratique", JSON.stringify(st)); }
-  function serie(st) {
-    var d = st.jours[auj] ? auj : veille(auj), n = 0;
-    while (st.jours[d] > 0) { n++; d = veille(d); }
-    return n;
-  }
+  /* ---------- Date locale (forçable) et état : module commun assets/jeu-effets.js ---------- */
+  var E = window.IT_JEUX.etat, params = E.params, auj = E.auj, lire = E.lire, ecrire = E.ecrire, serie = E.serie;
   function niveau(st, id) { return Math.min(NIVEAUX, (st.mods[id] && st.mods[id].lecons) || 0); }
 
   /* ---------- Outils ---------- */

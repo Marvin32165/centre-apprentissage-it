@@ -736,3 +736,13 @@ Demande de Marvin (1/12) : « pas juste de la pratique express : tout un parcour
   Fait : test « parcours de A à Z » (prochaine étape, révision due le lendemain, test de positionnement qui valide l'unité et les précédentes, retour à l'unité, épreuve cochée) ; liens des épreuves portés à 44 px ; `npm run controles` : 0 problème, 0 avertissement, 0 échec (49 pages, serveur et `file://`), contrastes à 0.
 
 Reste : test en situation (`test-chef`) d'une unité complète ; relecture des leurres par un autre agent ; question pour Marvin : entrée « Parcours A à Z » dans le menu principal (cinq rubriques maximum selon `AGENTS.md`) ?
+
+## Lot 56 — Le parcours devient un vrai jeu (animations, retours, récompenses)
+Décision de Marvin (1/12) : « oui » à l'entrée du parcours dans le menu principal ; « gros retravail, quelque chose d'interactif, un jeu avec animations ; renseigne-toi d'abord ». Recherche et décisions : `docs/recherche-jeu.md`. Mécaniques empruntées seulement (ni nom, ni personnage, ni dessin d'une autre application) ; idiome du site : tickets et tampons.
+- [x] 56.1 Recherche (deux sources lues en entier, compléments) et note `docs/recherche-jeu.md` ; entrée « Jouer » dans le menu (`data.js`), `AGENTS.md` et `REFONTE.md` à jour.
+- [x] 56.2 Module commun d'état (`it.pratique`, date, série) et d'effets (`assets/jeu-effets.js` : son synthétisé coupé par défaut, confettis, tampons, secousse, vibration, compteurs animés), mouvement réduit respecté.
+- [x] 56.3 Écran de leçon en mode focus : énoncés courts (phrase du terme seulement), bandeau de verdict, tampon « JUSTE », combo, cœurs animés, raccourcis clavier, bilan animé avec coffre.
+  Fait : `assets/jeu-effets.js` (état commun repris par `pratique.js` et `parcours-az.js`, série avec joker, son synthétisé coupé par défaut et bouton « Son » retenu dans `it.son`, tampon, secousse, confettis, compteur, toasts, défis du jour, badges, coffre) ; leçon en mode focus (en-tête et pied masqués), bandeau de verdict fixe en bas, tampon « Juste », série de bonnes réponses, cœurs, touches 1 à 9 et Entrée, cartes longues par paquets de 5, phrases à trous réduites à la phrase du terme (médiane 131 caractères) ; passage avec animations actives : captures erreur, réponse juste, bilan, aucune erreur console.
+- [ ] 56.4 Carte du parcours : chemin sinueux de pastilles, unité en cours seulement, étape suivante qui pulse, bulles d'étape.
+- [ ] 56.5 Méta : défis du jour, badges, joker de série.
+- [ ] 56.6 Passage avec animations actives (captures, console), `test-chef` « jouer un chapitre sur téléphone, animations actives », `npm run controles`, fusion.

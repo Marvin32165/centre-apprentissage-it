@@ -22,6 +22,7 @@ window.IT_DATA = {
   },
   rubriques: [
     { id: "accueil", titre: "Accueil", menu: "Aujourd'hui", href: "index.html" },
+    { id: "jeu", titre: "Parcours A à Z", menu: "Jouer", href: "parcours.html", units: [] },
     { id: "stage", titre: "Prépa stage", href: "stage/index.html",
       desc: "Dix jours pour arriver prêt au service desk : théorie, labos, mises en situation.",
       units: ["stage-j1", "stage-j2", "stage-j3", "stage-j4", "stage-j5", "stage-j6", "stage-j7", "stage-j8", "stage-j9", "stage-j10"] },

@@ -11,19 +11,9 @@
   if (!IT || !AZ || !box) return;
   var el = IT.el, SEUIL = 0.8, INTERVALLE = [0, 1, 3, 7];
 
-  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  var force = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search);
-  var auj = force ? force[1] : iso(new Date()), suffixe = force ? "&date=" + force[1] : "";
+  // État, date et série : module commun (assets/jeu-effets.js).
+  var J = window.IT_JEUX, E = J.etat, auj = E.auj, suffixe = E.params.date ? "&date=" + E.params.date : "", lire = E.lire;
   function jours(a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); }
-  function veille(d) { var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() - 1); return iso(x); }
-  function lire() {
-    var st = null;
-    try { st = JSON.parse(IT.store.get("pratique") || "null"); } catch (e) { st = null; }
-    st = st && typeof st === "object" ? st : {};
-    ["chap", "vu", "controle", "unites", "jours"].forEach(function (k) { st[k] = st[k] || {}; });
-    st.xp = +st.xp || 0;
-    return st;
-  }
   function cours(id) { for (var i = 0; i < C.length; i++) if (C[i].id === id) return C[i]; return null; }
   function court(t) { return String(t).split(" : ")[0]; }
   var P = "modules/pratique.html?";
@@ -63,7 +53,7 @@
     }); });
     return liste.sort(function (a, b) { return b.retard - a.retard; });
   }
-  function serie(st) { var d = st.jours[auj] ? auj : veille(auj), n = 0; while (st.jours[d] > 0) { n++; d = veille(d); } return n; }
+  var serie = E.serie;
 
   /* ---------- Rendu ---------- */
   function rendre() {

@@ -47,7 +47,7 @@ window.IT_COURS = [
       "k": "linux-support#ssh:1",
       "type": "trou",
       "carte": 2,
-      "t": "À la première connexion, le client affiche l'empreinte (fingerprint) de la clé du serveur et demande s'il faut continuer. Répondre yes ajoute ce serveur à la liste des hôtes connus de ton poste ; le mot de passe est ensuite demandé, et ses caractères ne s'affichent pas pendant la saisie. Compare l'empreinte avec celle que t'indique l'équipe qui gère le serveur avant de répondre : si elle change plus tard sans raison, on prévient au lieu de forcer.",
+      "t": "À la première connexion, le client affiche l'empreinte (fingerprint) de la clé du serveur et demande s'il faut continuer.",
       "terme": "empreinte",
       "leurres": [
        "adresse IP",
@@ -391,7 +391,7 @@ window.IT_COURS = [
       "k": "linux-support#disque-reseau:1",
       "type": "trou",
       "carte": 0,
-      "t": "df -h : l'espace utilisé et libre de chaque système de fichiers, en tailles lisibles (puissances de 1024 : 1023M, 4,0G). Un système de fichiers plein explique bien des pannes.",
+      "t": "df -h : l'espace utilisé et libre de chaque système de fichiers, en tailles lisibles (puissances de 1024 : 1023M, 4,0G).",
       "terme": "df -h",
       "leurres": [
        "ip a",
@@ -477,7 +477,7 @@ window.IT_COURS = [
       "k": "linux-support#droits:2",
       "type": "trou",
       "carte": 2,
-      "t": "sudo permet à un utilisateur autorisé d'exécuter une commande en tant que superutilisateur (root) ou autre utilisateur, selon la politique de sécurité du serveur. Avec sudo, une erreur touche tout le système : on ne l'utilise jamais sans procédure ni demande explicite d'un expert.",
+      "t": "sudo permet à un utilisateur autorisé d'exécuter une commande en tant que superutilisateur (root) ou autre utilisateur, selon la politique de sécurité du serveur.",
       "terme": "sudo",
       "leurres": [
        "ssh",
@@ -645,7 +645,7 @@ window.IT_COURS = [
       "k": "imprimantes-peripheriques#pilotes:2",
       "type": "trou",
       "carte": 1,
-      "t": "Revenir au pilote précédent : Propriétés du périphérique → onglet Pilote → Restaurer le pilote (Roll Back Driver), droits d'administrateur requis. Microsoft note que si le souci est apparu après une mise à jour, réinstaller le pilote précédent le règle souvent.",
+      "t": "Revenir au pilote précédent : Propriétés du périphérique → onglet Pilote → Restaurer le pilote (Roll Back Driver), droits d'administrateur requis.",
       "terme": "Restaurer le pilote",
       "leurres": [
        "Désinstaller l'appareil",
@@ -783,7 +783,7 @@ window.IT_COURS = [
       "k": "imprimantes-peripheriques#camera:2",
       "type": "trou",
       "carte": 2,
-      "t": "Windows Hello (connexion par visage) fonctionne même si l'accès à la caméra est coupé : « Windows Hello marche, mais pas Teams » fait donc d'abord penser à ces réglages. C'est une hypothèse, pas une preuve : Windows Hello et Teams peuvent passer par des voies, voire des caméras, différentes. Vérifie aussi la caméra choisie dans les paramètres de Teams, l'autorisation du site si Teams est ouvert dans le navigateur, et teste l'application Caméra de Windows.",
+      "t": "Windows Hello (connexion par visage) fonctionne même si l'accès à la caméra est coupé : « Windows Hello marche, mais pas Teams » fait donc d'abord penser à ces réglages.",
       "terme": "Windows Hello",
       "leurres": [
        "Teams",
@@ -1146,7 +1146,7 @@ window.IT_COURS = [
       "k": "sous-reseaux#local-distant:1",
       "type": "trou",
       "carte": 2,
-      "t": "Le même couple d'adresses peut être « local » ou « distant » selon le masque. Une erreur de masque change donc qui le poste croit pouvoir joindre directement.",
+      "t": "Le même couple d'adresses peut être « local » ou « distant » selon le masque.",
       "terme": "masque",
       "leurres": [
        "câble",
@@ -1220,7 +1220,7 @@ window.IT_COURS = [
       "k": "sous-reseaux#calcul:1",
       "type": "trou",
       "carte": 0,
-      "t": "La méthode du pas marche pour tout masque coupé à l'intérieur d'un octet : on repère l'octet où le masque n'est ni 255 ni 0, on calcule le pas (256 moins la valeur du masque dans cet octet), et on cherche dans cet octet le multiple du pas juste inférieur ou égal. Les octets de droite valent 0 pour le réseau et 255 pour la diffusion.",
+      "t": "La méthode du pas marche pour tout masque coupé à l'intérieur d'un octet : on repère l'octet où le masque n'est ni 255 ni 0, on calcule le pas (256 moins la valeur du masque dans cet octet), et on cherche dans cet octet le multiple du pas juste inférieur ou égal.",
       "terme": "ni 255 ni 0",
       "leurres": [
        "égal à 255",
@@ -1580,7 +1580,7 @@ window.IT_COURS = [
       "k": "sauvegarde-restauration#onedrive:2",
       "type": "trou",
       "carte": 0,
-      "t": "Si l’élément se trouvait dans OneDrive, ouvre sa Corbeille sur le web, retrouve l’élément puis choisis Restaurer. Un fichier en ligne uniquement supprimé depuis le cloud peut être absent de la corbeille de Windows. Si c’est un fichier partagé par quelqu’un d’autre, identifie son emplacement et son propriétaire avant d’escalader.",
+      "t": "Si l’élément se trouvait dans OneDrive, ouvre sa Corbeille sur le web, retrouve l’élément puis choisis Restaurer.",
       "terme": "Corbeille",
       "leurres": [
        "Historique des versions",
@@ -1635,7 +1635,7 @@ window.IT_COURS = [
       "k": "sauvegarde-restauration#historique-fichiers:1",
       "type": "trou",
       "carte": 1,
-      "t": "Dans l’Explorateur, remonte au dossier d’origine. Pour un fichier supprimé, sélectionne son dossier parent, puis ouvre Restaurer les versions précédentes. Choisis une version qui précède l’incident. Pour contrôler le contenu, développe Ouvrir puis choisis Ouvrir dans l’historique des fichiers. Pour préserver l’état actuel, développe Restaurer et choisis Restaurer sur… : Restaurer seul remplace définitivement la version actuelle. Si l’interface du poste affiche un autre libellé, c’est à vérifier sur place.",
+      "t": "Pour un fichier supprimé, sélectionne son dossier parent, puis ouvre Restaurer les versions précédentes.",
       "terme": "dossier parent",
       "leurres": [
        "disque système",
@@ -1695,7 +1695,7 @@ window.IT_COURS = [
       "k": "sauvegarde-restauration#avant-intervention:2",
       "type": "trou",
       "carte": 1,
-      "t": "Comme repère de stratégie, Microsoft documente la stratégie 3-2-1-1-0 : trois copies au total (la production et au moins deux sauvegardes), des sauvegardes réparties sur deux types de stockage, au moins une sauvegarde hors site, au moins une isolée ou immuable, et zéro erreur de restauration grâce à des tests réguliers. En support, vérifie surtout quel point de restauration est récupérable et qui peut l’utiliser.",
+      "t": "Comme repère de stratégie, Microsoft documente la stratégie 3-2-1-1-0 : trois copies au total (la production et au moins deux sauvegardes), des sauvegardes réparties sur deux types de stockage, au moins une sauvegarde hors site, au moins une isolée ou immuable, et zéro erreur de restauration grâce à des tests réguliers.",
       "terme": "3-2-1-1-0",
       "leurres": [
        "1-1-1",
@@ -1772,7 +1772,7 @@ window.IT_COURS = [
       "k": "securite-poste#hameconnage:1",
       "type": "trou",
       "carte": 1,
-      "t": "Le bon réflexe, en cas de doute : vérifier par un canal connu (le numéro habituel, pas celui du message) et signaler. Microsoft demande aux organisations d'apprendre aux employés à signaler la menace tout de suite à l'équipe de sécurité. Au service desk, si l'utilisateur a déjà cliqué ou saisi son mot de passe, ce n'est plus un simple message douteux : c'est un incident de sécurité (§4).",
+      "t": "Le bon réflexe, en cas de doute : vérifier par un canal connu (le numéro habituel, pas celui du message) et signaler.",
       "terme": "vérifier par un canal connu",
       "leurres": [
        "répondre au message",
@@ -1887,7 +1887,7 @@ window.IT_COURS = [
       "k": "securite-poste#defender:1",
       "type": "trou",
       "carte": 1,
-      "t": "Historique de la protection : les actions de Defender (menaces bloquées, mises en quarantaine, applications indésirables retirées, services importants désactivés). Il ne garde les événements que deux semaines.",
+      "t": "Historique de la protection : les actions de Defender (menaces bloquées, mises en quarantaine, applications indésirables retirées, services importants désactivés).",
       "terme": "Historique de la protection",
       "leurres": [
        "Pare-feu et protection du réseau",
@@ -1925,7 +1925,7 @@ window.IT_COURS = [
       "k": "securite-poste#defender:3",
       "type": "trou",
       "carte": 2,
-      "t": "Un élément mis en quarantaine est bloqué mais pas encore supprimé ; il ne devrait plus présenter de risque. Deux actions sont possibles : Supprimer, ou Restaurer (le fichier revient, Defender le détecte de nouveau et crée un nouvel élément « Menace trouvée - action nécessaire »). Pour une menace qui attend une décision, Autoriser sur l'appareil laisse passer le fichier : Microsoft prévient que, s'il s'agissait bien d'une menace, les données et l'appareil sont alors exposés, et que dans le doute, il vaut mieux la quarantaine.",
+      "t": "Un élément mis en quarantaine est bloqué mais pas encore supprimé ; il ne devrait plus présenter de risque.",
       "terme": "mis en quarantaine",
       "leurres": [
        "supprimé définitivement",
@@ -1981,7 +1981,7 @@ window.IT_COURS = [
       "k": "securite-poste#mises-a-jour:1",
       "type": "trou",
       "carte": 1,
-      "t": "Windows 10 n'est plus pris en charge depuis le 14 octobre 2025 : Microsoft ne fournit plus de mises à jour gratuites par Windows Update. Un poste encore sous Windows 10 se signale selon la procédure (remplacement, mise à niveau ou programme de mises à jour étendues : à vérifier sur place).",
+      "t": "Windows 10 n'est plus pris en charge depuis le 14 octobre 2025 : Microsoft ne fournit plus de mises à jour gratuites par Windows Update.",
       "terme": "14 octobre 2025",
       "leurres": [
        "1er janvier 2024",
@@ -2158,7 +2158,7 @@ window.IT_COURS = [
       "k": "securite-poste#verrouillage:1",
       "type": "trou",
       "carte": 0,
-      "t": "Un poste ouvert sans surveillance donne accès à la messagerie, aux partages et aux applications de son utilisateur. Le raccourci Windows + L verrouille le PC immédiatement. Au service desk, montre l'exemple : verrouille ton poste dès que tu le quittes, et ne laisse pas ouvert celui d'un utilisateur après une intervention sur place.",
+      "t": "Un poste ouvert sans surveillance donne accès à la messagerie, aux partages et aux applications de son utilisateur.",
       "terme": "sans surveillance",
       "leurres": [
        "éteint",
@@ -2518,7 +2518,7 @@ window.IT_COURS = [
       "k": "deploiement-postes#inventaire:1",
       "type": "trou",
       "carte": 0,
-      "t": "Un inventaire n'est utile que s'il est juste. Pour chaque poste : numéro d'inventaire, numéro de série, fabricant et modèle, nom du poste, lieu, utilisateur, état (en stock, en service, en réparation, retiré). Le numéro de série et le modèle se lisent sur le poste lui-même, sans ouvrir le boîtier :",
+      "t": "Pour chaque poste : numéro d'inventaire, numéro de série, fabricant et modèle, nom du poste, lieu, utilisateur, état (en stock, en service, en réparation, retiré).",
       "terme": "numéro de série",
       "leurres": [
        "mot de passe",
@@ -3045,7 +3045,7 @@ window.IT_COURS = [
       "k": "materiel-pc#stockage:3",
       "type": "trou",
       "carte": 2,
-      "t": "Pour démarrer Windows en mode UEFI, le disque système doit être partitionné en GPT (l'ancien schéma MBR va avec le mode Legacy/CSM). Un disque cloné ou déplacé d'un vieux poste peut ne pas démarrer pour cette seule raison ; l'outil mbr2gpt de Microsoft convertit un disque système, après sauvegarde.",
+      "t": "Pour démarrer Windows en mode UEFI, le disque système doit être partitionné en GPT (l'ancien schéma MBR va avec le mode Legacy/CSM).",
       "terme": "GPT",
       "leurres": [
        "MBR",
@@ -3178,7 +3178,7 @@ window.IT_COURS = [
       "k": "materiel-pc#alimentation:2",
       "type": "trou",
       "carte": 3,
-      "t": "On n'ouvre jamais un bloc d'alimentation : des condensateurs y gardent une charge dangereuse même débranché. Un bloc suspect se remplace en entier. Un connecteur 16 broches de carte graphique doit être enfoncé à fond : mal inséré, il peut chauffer.",
+      "t": "On n'ouvre jamais un bloc d'alimentation : des condensateurs y gardent une charge dangereuse même débranché.",
       "terme": "condensateurs",
       "leurres": [
        "fusibles",
@@ -3250,7 +3250,7 @@ window.IT_COURS = [
       "k": "materiel-pc#refroidissement:1",
       "type": "trou",
       "carte": 0,
-      "t": "Un processeur trop chaud réduit sa fréquence pour se protéger (on dit qu'il « bride ») : le poste devient lent sous charge. S'il chauffe encore, il coupe la machine net, sans écran bleu. Indices :",
+      "t": "Un processeur trop chaud réduit sa fréquence pour se protéger (on dit qu'il « bride ») : le poste devient lent sous charge.",
       "terme": "réduit sa fréquence",
       "leurres": [
        "augmente sa fréquence",
@@ -3261,7 +3261,7 @@ window.IT_COURS = [
       "k": "materiel-pc#refroidissement:2",
       "type": "trou",
       "carte": 2,
-      "t": "Nettoyage des aérations accessibles : machine éteinte et débranchée, air sec en courtes rafales, comme l'indiquent les constructeurs. L'accès au ventilateur, le remplacement de la pâte thermique ou le démontage d'un portable suivent le manuel de maintenance du modèle, la procédure et la garantie : à vérifier avant.",
+      "t": "Nettoyage des aérations accessibles : machine éteinte et débranchée, air sec en courtes rafales, comme l'indiquent les constructeurs.",
       "terme": "courtes rafales",
       "leurres": [
        "jet continu au plus près",
@@ -3365,7 +3365,7 @@ window.IT_COURS = [
       "k": "materiel-pc#connectique:2",
       "type": "trou",
       "carte": 0,
-      "t": "USB-C est une forme de prise, pas une vitesse. Derrière le même connecteur, un port peut offrir de l'USB 2.0 ou de l'USB4, de la vidéo (DisplayPort en mode alternatif), du Thunderbolt et la charge, ou seulement une partie de tout cela. Les logos à côté du port et la fiche du modèle le disent. Il en va de même pour les câbles : un câble de charge bon marché peut ne transporter ni la vidéo ni le haut débit.",
+      "t": "USB-C est une forme de prise, pas une vitesse.",
       "terme": "forme de prise",
       "leurres": [
        "vitesse garantie",
@@ -3552,7 +3552,7 @@ window.IT_COURS = [
       "k": "depannage-distance#choisir:3",
       "type": "trou",
       "carte": 1,
-      "t": "La commande mstsc a une option /noConsentPrompt qui permet d'observer la session d'un utilisateur sans son accord. Qu'elle existe ne veut pas dire qu'on peut s'en servir : au service desk, on obtient toujours le consentement de l'utilisateur avant de voir son écran, sauf procédure écrite contraire.",
+      "t": "La commande mstsc a une option /noConsentPrompt qui permet d'observer la session d'un utilisateur sans son accord.",
       "terme": "sans son accord",
       "leurres": [
        "avec son accord",
@@ -3640,7 +3640,7 @@ window.IT_COURS = [
       "k": "depannage-distance#assistance-rapide:1",
       "type": "trou",
       "carte": 2,
-      "t": "Avec le contrôle, tu as les mêmes droits que l'utilisateur, pas plus. Certaines invites (contrôle de compte d'utilisateur, UAC) demandent que l'utilisateur réponde lui-même.",
+      "t": "Avec le contrôle, tu as les mêmes droits que l'utilisateur, pas plus.",
       "terme": "mêmes droits que l'utilisateur",
       "leurres": [
        "droits d'administrateur du domaine",
@@ -3651,7 +3651,7 @@ window.IT_COURS = [
       "k": "depannage-distance#assistance-rapide:2",
       "type": "trou",
       "carte": 2,
-      "t": "Aucun journal n'est créé sur ton poste ni sur celui de l'utilisateur. Microsoft garde seulement des données minimales (heures, erreurs, fonctions utilisées), au plus trois jours. La trace de la session, c'est donc ton ticket.",
+      "t": "Aucun journal n'est créé sur ton poste ni sur celui de l'utilisateur.",
       "terme": "Aucun journal",
       "leurres": [
        "Un journal complet",
@@ -3739,7 +3739,7 @@ window.IT_COURS = [
       "k": "depannage-distance#bureau-distance:1",
       "type": "trou",
       "carte": 0,
-      "t": "Il doit être en édition Pro, Entreprise ou Éducation (ou un Windows Server) : une édition Famille ne peut pas recevoir de connexion. Le poste depuis lequel tu te connectes, lui, peut être de n'importe quelle édition, voire un autre système.",
+      "t": "Il doit être en édition Pro, Entreprise ou Éducation (ou un Windows Server) : une édition Famille ne peut pas recevoir de connexion.",
       "terme": "Famille",
       "leurres": [
        "Pro",
@@ -3750,7 +3750,7 @@ window.IT_COURS = [
       "k": "depannage-distance#bureau-distance:2",
       "type": "trou",
       "carte": 0,
-      "t": "Le service écoute par défaut sur le port TCP 3389 (valeur PortNumber sous HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp). Dans une organisation, on ne change pas ce réglage soi-même.",
+      "t": "Le service écoute par défaut sur le port TCP 3389 (valeur PortNumber sous HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp).",
       "terme": "port TCP 3389",
       "leurres": [
        "port TCP 443",
@@ -3952,7 +3952,7 @@ window.IT_COURS = [
       "k": "depannage-distance#faux-support:2",
       "type": "trou",
       "carte": 2,
-      "t": "Ce que Microsoft conseille aux utilisateurs : n'autoriser un aidant que si l'on a soi-même contacté le support, ne pas céder à quelqu'un qui invoque l'urgence, se déconnecter et signaler en cas de doute. Aux organisations : retirer Assistance rapide s'il n'est pas utilisé et former les utilisateurs.",
+      "t": "Ce que Microsoft conseille aux utilisateurs : n'autoriser un aidant que si l'on a soi-même contacté le support, ne pas céder à quelqu'un qui invoque l'urgence, se déconnecter et signaler en cas de doute.",
       "terme": "si l'on a soi-même contacté le support",
       "leurres": [
        "si l'appelant semble pressé",
@@ -4117,7 +4117,7 @@ window.IT_COURS = [
       "k": "jira-quotidien#files-filtres:1",
       "type": "trou",
       "carte": 1,
-      "t": "JQL (Jira Query Language) exprime le filtre. Cet exemple de lecture affiche les demandes sans personne assignée dont la catégorie de statut n’est pas terminée. Il place les demandes créées le plus tôt en haut. Utilise-le dans le périmètre de l’espace de test ou ajoute son filtre de projet dans une recherche plus large.",
+      "t": "JQL (Jira Query Language) exprime le filtre.",
       "terme": "JQL",
       "leurres": [
        "SQL",
@@ -4259,7 +4259,7 @@ window.IT_COURS = [
       "k": "jira-quotidien#commentaires:2",
       "type": "trou",
       "carte": 0,
-      "t": "Reply to customer publie une réponse destinée au client. Add internal note ajoute une note que le client ne voit pas. Vérifie le canal et les pièces jointes avant d’envoyer.",
+      "t": "Add internal note ajoute une note que le client ne voit pas.",
       "terme": "Add internal note",
       "leurres": [
        "Reply to customer",
@@ -4304,7 +4304,7 @@ window.IT_COURS = [
       "k": "jira-quotidien#liens-tickets:1",
       "type": "trou",
       "carte": 0,
-      "t": "Depuis un ticket, Link work item permet de rechercher un autre élément et de choisir le type de relation disponible. Utilise par exemple relates to pour un ticket lié ou is blocked by si une action dépend de cet autre ticket. Lis la relation depuis le ticket courant pour vérifier son sens.",
+      "t": "Depuis un ticket, Link work item permet de rechercher un autre élément et de choisir le type de relation disponible.",
       "terme": "Link work item",
       "leurres": [
        "Add internal note",
@@ -4349,7 +4349,7 @@ window.IT_COURS = [
       "k": "jira-quotidien#connaissances:1",
       "type": "trou",
       "carte": 1,
-      "t": "Une réponse type (canned response) insère un texte réutilisable dans l’éditeur. Atlassian documente des réponses personnelles et partagées ainsi que des champs qui peuvent être remplis automatiquement. Relis le texte inséré, précise l’action adaptée à cette demande, puis vérifie le canal avant de publier.",
+      "t": "Une réponse type (canned response) insère un texte réutilisable dans l’éditeur.",
       "terme": "réponse type",
       "leurres": [
        "note interne",
@@ -4394,7 +4394,7 @@ window.IT_COURS = [
       "k": "jira-quotidien#automatisations:1",
       "type": "trou",
       "carte": 0,
-      "t": "Lis dans l’ordre : déclencheur (événement), condition (test éventuel), action (conséquence). Exemple fictif : à la création d’un ticket, si son type est « Incident d’impression », la règle ajoute une étiquette de suivi. Un ticket portant sur un compte déclenche l’évaluation mais ne remplit pas la condition.",
+      "t": "Lis dans l’ordre : déclencheur (événement), condition (test éventuel), action (conséquence).",
       "terme": "condition",
       "leurres": [
        "file",
@@ -4610,7 +4610,7 @@ window.IT_COURS = [
       "k": "ad-support#dns-dc:1",
       "type": "trou",
       "carte": 0,
-      "t": "Un poste ne « connaît » pas ses contrôleurs de domaine : il les trouve par le DNS grâce à des enregistrements de service (SRV), par exemple _ldap._tcp.dc._msdcs.lab.local. Le DNS du poste doit donc être celui du domaine (et non un serveur public). Microsoft recommande de vérifier le DNS en premier quand « le poste ne trouve pas le domaine » (module Réseau de base).",
+      "t": "Un poste ne « connaît » pas ses contrôleurs de domaine : il les trouve par le DNS grâce à des enregistrements de service (SRV), par exemple _ldap._tcp.dc._msdcs.lab.local.",
       "terme": "par le DNS",
       "leurres": [
        "par le DHCP",
@@ -4621,7 +4621,7 @@ window.IT_COURS = [
       "k": "ad-support#dns-dc:2",
       "type": "trou",
       "carte": 0,
-      "t": "Un poste ne « connaît » pas ses contrôleurs de domaine : il les trouve par le DNS grâce à des enregistrements de service (SRV), par exemple _ldap._tcp.dc._msdcs.lab.local. Le DNS du poste doit donc être celui du domaine (et non un serveur public). Microsoft recommande de vérifier le DNS en premier quand « le poste ne trouve pas le domaine » (module Réseau de base).",
+      "t": "Un poste ne « connaît » pas ses contrôleurs de domaine : il les trouve par le DNS grâce à des enregistrements de service (SRV), par exemple _ldap._tcp.dc._msdcs.lab.local.",
       "terme": "SRV",
       "leurres": [
        "MX",
@@ -4726,7 +4726,7 @@ window.IT_COURS = [
       "k": "ad-support#kerberos:3",
       "type": "trou",
       "carte": 1,
-      "t": "L'heure compte. Kerberos tolère par défaut un écart d'au plus 5 minutes entre le poste et le DC. Au-delà, l'authentification échoue avec des messages trompeurs. Les postes du domaine se synchronisent sur le DC (service Windows Time) ; un poste dont l'horloge dérive est un suspect à vérifier.",
+      "t": "Kerberos tolère par défaut un écart d'au plus 5 minutes entre le poste et le DC.",
       "terme": "5 minutes",
       "leurres": [
        "30 secondes",
@@ -4888,7 +4888,7 @@ window.IT_COURS = [
       "k": "ad-support#comptes:3",
       "type": "trou",
       "carte": 2,
-      "t": "Si l'audit est activé, les journaux de sécurité racontent l'histoire d'un compte : 4625 (échec d'ouverture de session, noté sur la machine où la tentative a eu lieu), 4740 (compte verrouillé, noté sur le DC ; son champ Caller Computer Name est un indice de la machine d'origine, qui peut manquer ou désigner un intermédiaire), 4771 (échec de pré-authentification Kerberos), 4724 (tentative de réinitialisation de mot de passe), 4767 (compte déverrouillé). Le support n'y a pas toujours accès : donne à l'équipe qui les consulte le compte et les heures.",
+      "t": "Si l'audit est activé, les journaux de sécurité racontent l'histoire d'un compte : 4625 (échec d'ouverture de session, noté sur la machine où la tentative a eu lieu), 4740 (compte verrouillé, noté sur le DC ; son champ Caller Computer Name est un indice de la machine d'origine, qui peut manquer ou désigner un intermédiaire), 4771 (échec de pré-authentification Kerberos), 4724 (tentative de réinitialisation de mot de passe), 4767 (compte déverrouillé).",
       "terme": "4625",
       "leurres": [
        "1001",
@@ -4973,7 +4973,7 @@ window.IT_COURS = [
       "k": "ad-support#groupes:2",
       "type": "trou",
       "carte": 2,
-      "t": "Les groupes peuvent être imbriqués : être membre d'un groupe, c'est aussi hériter de ses groupes parents. D'où l'intérêt de lire les groupes effectifs et pas seulement les groupes directs :",
+      "t": "Les groupes peuvent être imbriqués : être membre d'un groupe, c'est aussi hériter de ses groupes parents.",
       "terme": "imbriqués",
       "leurres": [
        "supprimés",
@@ -5089,7 +5089,7 @@ window.IT_COURS = [
       "k": "ad-support#delegation:1",
       "type": "trou",
       "carte": 2,
-      "t": "Vérifier → agir dans ce qui t'est délégué → tracer. Rien en dehors de la délégation, même si une faille technique le permettrait.",
+      "t": "Vérifier → agir dans ce qui t'est délégué → tracer.",
       "terme": "tracer",
       "leurres": [
        "improviser",
@@ -5147,7 +5147,7 @@ window.IT_COURS = [
       "k": "m365-messagerie#deux-outlook:1",
       "type": "trou",
       "carte": 0,
-      "t": "Il existe aujourd'hui l'Outlook classique (outlook.exe) et le nouvel Outlook (olk.exe), au design simplifié. Première question au téléphone : « Avez-vous un bouton Nouvel Outlook en haut à droite, et est-il activé ? »",
+      "t": "Il existe aujourd'hui l'Outlook classique (outlook.exe) et le nouvel Outlook (olk.exe), au design simplifié.",
       "terme": "olk.exe",
       "leurres": [
        "teams.exe",
@@ -5490,7 +5490,7 @@ window.IT_COURS = [
       "k": "m365-messagerie#teams:1",
       "type": "trou",
       "carte": 0,
-      "t": "Microsoft déconseille de vider le cache pour des messages manquants, un historique qui ne se charge pas, un canal absent ou des compteurs de notifications faux : le cache contient les journaux de diagnostic dont l'équipe aura besoin. Dans ces cas, on escalade sans rien effacer.",
+      "t": "Microsoft déconseille de vider le cache pour des messages manquants, un historique qui ne se charge pas, un canal absent ou des compteurs de notifications faux : le cache contient les journaux de diagnostic dont l'équipe aura besoin.",
       "terme": "messages manquants",
       "leurres": [
        "mots de passe oubliés",
@@ -5588,7 +5588,7 @@ window.IT_COURS = [
       "k": "m365-messagerie#onedrive:2",
       "type": "trou",
       "carte": 1,
-      "t": "Libérer de l'espace (clic droit) repasse un fichier en ligne seulement : il reste dans OneDrive. C'est la bonne réponse à « mon disque est plein ».",
+      "t": "Libérer de l'espace (clic droit) repasse un fichier en ligne seulement : il reste dans OneDrive.",
       "terme": "Libérer de l'espace",
       "leurres": [
        "Supprimer",
@@ -5599,7 +5599,7 @@ window.IT_COURS = [
       "k": "m365-messagerie#onedrive:3",
       "type": "trou",
       "carte": 1,
-      "t": "Supprimer un fichier, même en ligne seulement, le supprime de OneDrive partout. Il reste récupérable dans la corbeille OneDrive pendant un temps limité : jusqu'à 30 jours pour un compte personnel ; 93 jours pour un compte professionnel ou scolaire, sauf si l'administrateur a changé ce réglage (à vérifier sur place).",
+      "t": "Supprimer un fichier, même en ligne seulement, le supprime de OneDrive partout.",
       "terme": "partout",
       "leurres": [
        "seulement sur ce poste",
@@ -5659,7 +5659,7 @@ window.IT_COURS = [
       "k": "m365-messagerie#mfa:1",
       "type": "trou",
       "carte": 0,
-      "t": "Avec la correspondance de nombres, la page de connexion affiche un nombre que l'utilisateur doit saisir dans Microsoft Authenticator pour approuver. Elle est active pour toutes les notifications d'Authenticator et l'utilisateur ne peut pas la désactiver. Exception : si Teams ou Outlook tournent sur le même appareil qu'Authenticator, il peut parfois simplement approuver ou refuser ; depuis un navigateur, la saisie du nombre est toujours demandée.",
+      "t": "Avec la correspondance de nombres, la page de connexion affiche un nombre que l'utilisateur doit saisir dans Microsoft Authenticator pour approuver.",
       "terme": "correspondance de nombres",
       "leurres": [
        "vérification par SMS",
@@ -5809,7 +5809,7 @@ window.IT_COURS = [
       "k": "support-windows#axes:3",
       "type": "trou",
       "carte": 1,
-      "t": "Changer une seule chose à la fois, puis vérifier. Si tu changes trois réglages et que « ça marche », tu ne sais plus ce qui a réparé, ni quoi noter dans le ticket.",
+      "t": "Changer une seule chose à la fois, puis vérifier.",
       "terme": "une seule chose à la fois",
       "leurres": [
        "tous les réglages d'un coup",
@@ -5963,7 +5963,7 @@ window.IT_COURS = [
       "k": "support-windows#demarrage:3",
       "type": "trou",
       "carte": 2,
-      "t": "BitLocker. Sur un poste chiffré, un changement de matériel ou de réglage du firmware peut faire demander la clé de récupération au démarrage. Ne désactive pas le démarrage sécurisé ni le TPM « pour essayer » : suis la procédure et demande la clé au bon endroit (jour 9).",
+      "t": "Sur un poste chiffré, un changement de matériel ou de réglage du firmware peut faire demander la clé de récupération au démarrage.",
       "terme": "clé de récupération",
       "leurres": [
        "mot de passe administrateur",
@@ -6099,7 +6099,7 @@ window.IT_COURS = [
       "k": "support-windows#journaux:3",
       "type": "trou",
       "carte": 1,
-      "t": "Un événement isolé n'est pas une preuve : cherche la répétition et la coïncidence avec l'heure du problème. Le Moniteur de fiabilité (perfmon /rel) montre sur une frise les plantages, mises à jour et installations enregistrés : pratique pour dire « ça a commencé après telle mise à jour » (sur un poste neuf, la frise est encore presque vide).",
+      "t": "Un événement isolé n'est pas une preuve : cherche la répétition et la coïncidence avec l'heure du problème.",
       "terme": "répétition",
       "leurres": [
        "gravité",
@@ -6345,7 +6345,7 @@ window.IT_COURS = [
       "k": "support-windows#lenteur:3",
       "type": "trou",
       "carte": 2,
-      "t": "Ne termine jamais un processus que tu ne reconnais pas sans avoir cherché ce qu'il est : certains sont des composants de Windows ou de sécurité. Dans le doute, note son nom et escalade.",
+      "t": "Dans le doute, note son nom et escalade.",
       "terme": "escalade",
       "leurres": [
        "termine-le",
@@ -6551,7 +6551,7 @@ window.IT_COURS = [
       "k": "reseau-base#couches:3",
       "type": "trou",
       "carte": 1,
-      "t": "La logique de dépannage en découle : du bas vers le haut (le câble branché, l'adresse correcte, la passerelle joignable, un nom qui se résout, un port ouvert), en s'arrêtant à la première étape qui échoue. C'est la méthode « du plus proche au plus lointain » du jour 5.",
+      "t": "La logique de dépannage en découle : du bas vers le haut (le câble branché, l'adresse correcte, la passerelle joignable, un nom qui se résout, un port ouvert), en s'arrêtant à la première étape qui échoue.",
       "terme": "du bas vers le haut",
       "leurres": [
        "du haut vers le bas",
@@ -6657,7 +6657,7 @@ window.IT_COURS = [
       "k": "reseau-base#adresses:1",
       "type": "trou",
       "carte": 3,
-      "t": "« J'ai une adresse en 169.254.x.x » (poste en DHCP) = « je n'ai pas obtenu de bail DHCP », sans dire pourquoi. « J'ai une adresse valide mais pas d'accès hors du réseau local » = pense passerelle (absente, mauvaise, ou hors du réseau de la machine).",
+      "t": "« J'ai une adresse valide mais pas d'accès hors du réseau local » = pense passerelle (absente, mauvaise, ou hors du réseau de la machine).",
       "terme": "passerelle",
       "leurres": [
        "DNS",
@@ -6845,7 +6845,7 @@ window.IT_COURS = [
       "k": "reseau-base#dns:3",
       "type": "trou",
       "carte": 2,
-      "t": "Chaque réponse porte une durée de vie (TTL) : pendant ce temps, les caches la gardent. Après un changement côté serveur, un poste peut donc encore utiliser l'ancienne réponse ; ipconfig /flushdns vide le cache du poste.",
+      "t": "Après un changement côté serveur, un poste peut donc encore utiliser l'ancienne réponse ; ipconfig /flushdns vide le cache du poste.",
       "terme": "ipconfig /flushdns",
       "leurres": [
        "ipconfig /renew",
@@ -6856,7 +6856,7 @@ window.IT_COURS = [
       "k": "reseau-base#dns:4",
       "type": "trou",
       "carte": 3,
-      "t": "Le test qui sépare DNS et réseau : si ping d'une adresse répond mais que le nom donne « hôte introuvable », le réseau marche et la résolution échoue : vérifie le serveur DNS du poste et le suffixe. Si le nom se résout mais que le ping expire, compare l'adresse obtenue (IPv4 ou IPv6 ?) avec celle qui répond, et pense au filtrage de l'ICMP. Interroge alors un autre serveur DNS pour comparer : nslookup example.org adresse-du-serveur.",
+      "t": "Le test qui sépare DNS et réseau : si ping d'une adresse répond mais que le nom donne « hôte introuvable », le réseau marche et la résolution échoue : vérifie le serveur DNS du poste et le suffixe.",
       "terme": "la résolution échoue",
       "leurres": [
        "le câble est débranché",
@@ -6927,7 +6927,7 @@ window.IT_COURS = [
       "k": "reseau-base#dhcp:2",
       "type": "trou",
       "carte": 1,
-      "t": "La première demande (Discover) est une diffusion : elle ne franchit pas un routeur sans relais DHCP, donc un réseau sans relais ni serveur local ne donne pas d'adresse. Le renouvellement d'un bail, lui, se fait normalement en direct avec le serveur.",
+      "t": "La première demande (Discover) est une diffusion : elle ne franchit pas un routeur sans relais DHCP, donc un réseau sans relais ni serveur local ne donne pas d'adresse.",
       "terme": "relais DHCP",
       "leurres": [
        "serveur DNS",
@@ -6938,7 +6938,7 @@ window.IT_COURS = [
       "k": "reseau-base#dhcp:3",
       "type": "trou",
       "carte": 2,
-      "t": "Deux appareils qui reçoivent la même adresse (conflit d'adresses) : cela arrive quand quelqu'un fixe une adresse à la main dans la plage distribuée par le DHCP. Windows prévient d'un conflit ; l'issue est de chercher l'appareil qui l'utilise, pas de changer au hasard.",
+      "t": "Deux appareils qui reçoivent la même adresse (conflit d'adresses) : cela arrive quand quelqu'un fixe une adresse à la main dans la plage distribuée par le DHCP.",
       "terme": "conflit d'adresses",
       "leurres": [
        "bail expiré",
@@ -7093,7 +7093,7 @@ window.IT_COURS = [
       "k": "reseau-base#ports:3",
       "type": "trou",
       "carte": 2,
-      "t": "Un ping qui ne répond pas ne prouve pas qu'une machine est éteinte : un pare-feu peut bloquer l'ICMP tout en laissant passer le service. Et un ping qui répond ne prouve pas que le service fonctionne : teste le port.",
+      "t": "Un ping qui ne répond pas ne prouve pas qu'une machine est éteinte : un pare-feu peut bloquer l'ICMP tout en laissant passer le service.",
       "terme": "ICMP",
       "leurres": [
        "TCP",
@@ -7132,7 +7132,7 @@ window.IT_COURS = [
       "k": "reseau-base#local:1",
       "type": "trou",
       "carte": 0,
-      "t": "Un VLAN découpe un commutateur en plusieurs réseaux logiques séparés (norme IEEE 802.1Q) : un poste dans le mauvais VLAN obtient une mauvaise adresse ou n'accède pas aux ressources. C'est l'équipe réseau qui gère les VLAN ; toi, tu repères le symptôme (« adresse d'un autre réseau que celle des voisins »).",
+      "t": "Un VLAN découpe un commutateur en plusieurs réseaux logiques séparés (norme IEEE 802.1Q) : un poste dans le mauvais VLAN obtient une mauvaise adresse ou n'accède pas aux ressources.",
       "terme": "VLAN",
       "leurres": [
        "bail DHCP",
@@ -7403,7 +7403,7 @@ window.IT_COURS = [
       "k": "itil#svs-chaine:3",
       "type": "trou",
       "carte": 1,
-      "t": "Le service desk vit surtout dans deux activités : Impliquer (la relation avec l'utilisateur) et Fournir et soutenir (le fonctionnement au quotidien). Les pratiques ci-dessous sont des outils que ces activités mobilisent.",
+      "t": "Le service desk vit surtout dans deux activités : Impliquer (la relation avec l'utilisateur) et Fournir et soutenir (le fonctionnement au quotidien).",
       "terme": "Fournir et soutenir",
       "leurres": [
        "Concevoir et faire la transition",
@@ -7493,7 +7493,7 @@ window.IT_COURS = [
       "k": "itil#incident:3",
       "type": "trou",
       "carte": 1,
-      "t": "Un incident majeur est un incident à impact très élevé, qui sort du circuit ordinaire : il a sa procédure dédiée, une équipe mobilisée, une personne qui coordonne et une communication régulière vers les utilisateurs. Les critères exacts (nombre d'utilisateurs, service critique, durée) sont définis par chaque organisation.",
+      "t": "Un incident majeur est un incident à impact très élevé, qui sort du circuit ordinaire : il a sa procédure dédiée, une équipe mobilisée, une personne qui coordonne et une communication régulière vers les utilisateurs.",
       "terme": "procédure dédiée",
       "leurres": [
        "file d'attente ordinaire",
@@ -7504,7 +7504,7 @@ window.IT_COURS = [
       "k": "itil#incident:4",
       "type": "trou",
       "carte": 2,
-      "t": "Pendant un incident majeur, le rôle du N1 change : on vérifie que l'appel présente bien le même symptôme, puis on ne refait pas le diagnostic. Le signalement est tracé et relié à l'incident en cours selon la procédure (ticket lié ou commentaire, selon l'outil), l'information donnée est celle de la communication officielle, et on ne promet pas d'heure de rétablissement qu'on ne connaît pas.",
+      "t": "Pendant un incident majeur, le rôle du N1 change : on vérifie que l'appel présente bien le même symptôme, puis on ne refait pas le diagnostic.",
       "terme": "même symptôme",
       "leurres": [
        "même bâtiment",
@@ -7578,7 +7578,7 @@ window.IT_COURS = [
       "k": "itil#probleme:1",
       "type": "trou",
       "carte": 0,
-      "t": "Un problème est la cause, réelle ou potentielle, d'un ou plusieurs incidents (jour 1). La gestion des problèmes travaille à l'inverse de la gestion des incidents : elle accepte de prendre du temps pour comprendre la cause, réduire la probabilité et l'impact des incidents, et gérer contournements et erreurs connues.",
+      "t": "La gestion des problèmes travaille à l'inverse de la gestion des incidents : elle accepte de prendre du temps pour comprendre la cause, réduire la probabilité et l'impact des incidents, et gérer contournements et erreurs connues.",
       "terme": "comprendre la cause",
       "leurres": [
        "rétablir le service",
@@ -7600,7 +7600,7 @@ window.IT_COURS = [
       "k": "itil#probleme:3",
       "type": "trou",
       "carte": 1,
-      "t": "Erreur connue (known error) : un problème analysé mais pas encore résolu. Si un contournement existe ou si une correction est prévue, on les y note. On la documente dans la base de connaissances : le N1 pourra ainsi proposer le contournement dès l'appel suivant.",
+      "t": "Erreur connue (known error) : un problème analysé mais pas encore résolu.",
       "terme": "Erreur connue",
       "leurres": [
        "Contournement",
@@ -7611,7 +7611,7 @@ window.IT_COURS = [
       "k": "itil#probleme:4",
       "type": "trou",
       "carte": 3,
-      "t": "Le rôle du service desk : repérer et signaler (lier les tickets, noter les points communs : lieu, heure, version), puis appliquer le contournement publié. Il n'ouvre pas une enquête de fond à lui seul.",
+      "t": "Le rôle du service desk : repérer et signaler (lier les tickets, noter les points communs : lieu, heure, version), puis appliquer le contournement publié.",
       "terme": "repérer et signaler",
       "leurres": [
        "corriger la cause",
@@ -7744,7 +7744,7 @@ window.IT_COURS = [
       "k": "itil#changement:3",
       "type": "trou",
       "carte": 3,
-      "t": "« Je fais vite, je note après » est la source de nombreux incidents causés par des changements. Si ce que tu t'apprêtes à faire dépasse l'utilisateur qui appelle, tu t'arrêtes et tu demandes.",
+      "t": "Si ce que tu t'apprêtes à faire dépasse l'utilisateur qui appelle, tu t'arrêtes et tu demandes.",
       "terme": "tu t'arrêtes et tu demandes",
       "leurres": [
        "tu notes après coup",
@@ -7934,7 +7934,7 @@ window.IT_COURS = [
       "k": "itil#indicateurs:3",
       "type": "trou",
       "carte": 0,
-      "t": "Quand un indicateur devient un objectif, il cesse d'être un bon indicateur (formule courante, dite « loi de Goodhart »). Un chiffre ne dit jamais « on travaille bien » ; il pose une question à creuser : pourquoi ce motif revient-il autant ? pourquoi ces tickets sont-ils rouverts ?",
+      "t": "Quand un indicateur devient un objectif, il cesse d'être un bon indicateur (formule courante, dite « loi de Goodhart »).",
       "terme": "objectif",
       "leurres": [
        "tableau de bord",
@@ -8265,7 +8265,7 @@ window.IT_COURS = [
       "k": "prepa-j1#role:4",
       "type": "trou",
       "carte": 4,
-      "t": "Un indicateur courant est le FCR (First Contact Resolution) : la part des demandes résolues pendant le premier échange, sans transfert ni rappel. Trois habitudes peuvent l'aider : connaître les procédures, savoir questionner, documenter ce qu'on apprend (ce sont des pistes de travail, pas une règle mesurée).",
+      "t": "Un indicateur courant est le FCR (First Contact Resolution) : la part des demandes résolues pendant le premier échange, sans transfert ni rappel.",
       "terme": "FCR",
       "leurres": [
        "SLA",
@@ -8423,7 +8423,7 @@ window.IT_COURS = [
       "k": "prepa-j1#types:1",
       "type": "trou",
       "carte": 1,
-      "t": "Objectif : rétablir le service le plus vite possible, quitte à contourner. Si redémarrer le service d'impression remet l'imprimante en route, l'incident est résolu, même si l'on ne sait pas encore pourquoi elle s'était bloquée.",
+      "t": "Objectif : rétablir le service le plus vite possible, quitte à contourner.",
       "terme": "rétablir le service le plus vite possible",
       "leurres": [
        "trouver la cause profonde",
@@ -8434,7 +8434,7 @@ window.IT_COURS = [
       "k": "prepa-j1#types:2",
       "type": "trou",
       "carte": 3,
-      "t": "Ce n'est pas toi qui le résous au N1, mais tu as un rôle clé : repérer la répétition. Trois appels identiques en une heure, c'est le moment de prévenir ton responsable ou le N2 et de relier les tickets entre eux.",
+      "t": "Ce n'est pas toi qui le résous au N1, mais tu as un rôle clé : repérer la répétition.",
       "terme": "repérer la répétition",
       "leurres": [
        "corriger la cause",
@@ -8622,7 +8622,7 @@ window.IT_COURS = [
       "k": "prepa-j1#priorite:1",
       "type": "trou",
       "carte": 0,
-      "t": "Impact : combien de personnes, ou quel service important, sont touchés ? Une personne, un service, un bâtiment, toute l'université.",
+      "t": "Impact : combien de personnes, ou quel service important, sont touchés ?",
       "terme": "Impact",
       "leurres": [
        "Urgence",
@@ -8633,7 +8633,7 @@ window.IT_COURS = [
       "k": "prepa-j1#priorite:2",
       "type": "trou",
       "carte": 0,
-      "t": "Urgence : à quelle vitesse cela devient-il grave ? Peut-il travailler autrement ? Y a-t-il une échéance (examen, cours, paie, défense) ?",
+      "t": "Urgence : à quelle vitesse cela devient-il grave ?",
       "terme": "Urgence",
       "leurres": [
        "Impact",
@@ -8644,7 +8644,7 @@ window.IT_COURS = [
       "k": "prepa-j1#priorite:3",
       "type": "trou",
       "carte": 4,
-      "t": "Un SLA (Service Level Agreement, accord de niveau de service) fixe des délais selon la priorité. Jira Service Management les affiche sous forme de compteurs dans le ticket. Deux délais sont très souvent suivis :",
+      "t": "Un SLA (Service Level Agreement, accord de niveau de service) fixe des délais selon la priorité.",
       "terme": "SLA",
       "leurres": [
        "FCR",
@@ -8770,7 +8770,7 @@ window.IT_COURS = [
       "k": "prepa-j1#escalade:1",
       "type": "trou",
       "carte": 1,
-      "t": "Fonctionnelle : vers une équipe plus compétente sur le sujet (N2, réseau, système). C'est celle que tu feras le plus souvent au N1.",
+      "t": "Fonctionnelle : vers une équipe plus compétente sur le sujet (N2, réseau, système).",
       "terme": "Fonctionnelle",
       "leurres": [
        "Hiérarchique",
@@ -8945,7 +8945,7 @@ window.IT_COURS = [
       "k": "prepa-j2#structure:1",
       "type": "trou",
       "carte": 4,
-      "t": "Commence par des questions ouvertes (« Que se passe-t-il quand vous cliquez ? »), puis resserre avec des questions fermées (« Le message est-il rouge ? Oui ou non ? »). Les questions ouvertes font sortir l'information, les fermées la précisent.",
+      "t": "Commence par des questions ouvertes (« Que se passe-t-il quand vous cliquez ? »), puis resserre avec des questions fermées (« Le message est-il rouge ?",
       "terme": "questions ouvertes",
       "leurres": [
        "questions pièges",
@@ -9114,7 +9114,7 @@ window.IT_COURS = [
       "k": "prepa-j2#reformuler:2",
       "type": "trou",
       "carte": 1,
-      "t": "Une seule action à la fois, puis attends la confirmation : « Appuyez sur la touche Windows de votre clavier (le logo à quatre carreaux). Dites-moi quand c'est fait. » (Sous Windows 11, le bouton Démarrer est centré par défaut, mais sa place peut être changée : un repère au clavier est plus sûr.)",
+      "t": "Une seule action à la fois, puis attends la confirmation : « Appuyez sur la touche Windows de votre clavier (le logo à quatre carreaux).",
       "terme": "Une seule action à la fois",
       "leurres": [
        "Trois actions d'un coup",
@@ -9498,7 +9498,7 @@ window.IT_COURS = [
       "k": "prepa-j3#jsm:1",
       "type": "trou",
       "carte": 0,
-      "t": "La vue agent : ce que voit le service desk. Les tickets arrivent dans des files d'attente (queues) ; l'agent les ouvre, change le statut, commente, assigne, relie.",
+      "t": "Les tickets arrivent dans des files d'attente (queues) ; l'agent les ouvre, change le statut, commente, assigne, relie.",
       "terme": "files d'attente",
       "leurres": [
        "types de demande",
@@ -10037,7 +10037,7 @@ window.IT_COURS = [
       "k": "prepa-j3#commentaires:1",
       "type": "trou",
       "carte": 0,
-      "t": "Public (« Répondre au client ») : l'utilisateur le voit et reçoit en général une notification. C'est la réponse officielle.",
+      "t": "Public (« Répondre au client ») : l'utilisateur le voit et reçoit en général une notification.",
       "terme": "Public",
       "leurres": [
        "Interne",
@@ -10048,7 +10048,7 @@ window.IT_COURS = [
       "k": "prepa-j3#commentaires:2",
       "type": "trou",
       "carte": 0,
-      "t": "Interne (« Ajouter une note interne ») : le demandeur ne la voit pas sur le portail ; les agents la voient, ainsi que les collaborateurs du projet autorisés, selon les permissions. C'est l'endroit des échanges techniques, des pistes testées, des consignes pour l'équipe suivante.",
+      "t": "Interne (« Ajouter une note interne ») : le demandeur ne la voit pas sur le portail ; les agents la voient, ainsi que les collaborateurs du projet autorisés, selon les permissions.",
       "terme": "Interne",
       "leurres": [
        "Public",
@@ -10164,7 +10164,7 @@ window.IT_COURS = [
       "k": "prepa-j3#kb:2",
       "type": "trou",
       "carte": 3,
-      "t": "Avant d'écrire, cherche : ne crée pas un doublon. Après avoir résolu un ticket, relie l'article au ticket pour mesurer ce qui est réellement utile.",
+      "t": "Avant d'écrire, cherche : ne crée pas un doublon.",
       "terme": "cherche",
       "leurres": [
        "écris",
@@ -10354,7 +10354,7 @@ window.IT_COURS = [
       "k": "prepa-j4#outils:3",
       "type": "trou",
       "carte": 1,
-      "t": "Un poste lent : regarde dans l'ordre le disque (utilisation à 100 % ?), la mémoire, le processeur, puis les programmes au démarrage. Une cause évidente (une mise à jour en cours, un antivirus qui analyse) évite bien des recherches.",
+      "t": "Un poste lent : regarde dans l'ordre le disque (utilisation à 100 % ?), la mémoire, le processeur, puis les programmes au démarrage.",
       "terme": "le disque",
       "leurres": [
        "l'écran",
@@ -10457,7 +10457,7 @@ window.IT_COURS = [
       "k": "prepa-j4#profils:2",
       "type": "trou",
       "carte": 3,
-      "t": "Un profil temporaire n'efface pas l'ancien profil : les données s'y trouvent en général encore, mais on ne peut pas le garantir avant vérification. Ne supprime donc rien et ne promets pas de « tout retrouver » : escalade selon la procédure, en précisant le message exact et le compte concerné.",
+      "t": "Un profil temporaire n'efface pas l'ancien profil : les données s'y trouvent en général encore, mais on ne peut pas le garantir avant vérification.",
       "terme": "n'efface pas l'ancien profil",
       "leurres": [
        "supprime l'ancien profil",
@@ -11663,7 +11663,7 @@ window.IT_COURS = [
       "k": "prepa-j6#notions:3",
       "type": "trou",
       "carte": 1,
-      "t": "Droits = groupes. Paramètres = GPO. Rangement = OU. Si quelqu'un « n'a pas accès », on regarde d'abord ses groupes (c'est une piste, pas une certitude). Si un poste « n'a pas le bon réglage », on regarde les GPO qui s'y appliquent.",
+      "t": "Droits = groupes.",
       "terme": "Droits = groupes",
       "leurres": [
        "Droits = GPO",
@@ -11779,7 +11779,7 @@ window.IT_COURS = [
       "k": "prepa-j6#actes:2",
       "type": "trou",
       "carte": 2,
-      "t": "Sur un contrôleur de domaine, l'événement de sécurité 4740 (« compte verrouillé ») indique le nom de l'ordinateur à l'origine du verrouillage. Si tu n'y as pas accès, donne l'heure et le nom du compte à l'équipe qui l'a.",
+      "t": "Sur un contrôleur de domaine, l'événement de sécurité 4740 (« compte verrouillé ») indique le nom de l'ordinateur à l'origine du verrouillage.",
       "terme": "4740",
       "leurres": [
        "4625",
@@ -11969,7 +11969,7 @@ window.IT_COURS = [
       "k": "prepa-j6#powershell:1",
       "type": "trou",
       "carte": 3,
-      "t": "nltest /dsgetdc: teste la localisation d'un contrôleur de domaine et affiche celui qui est trouvé (le résultat peut venir du cache). Un échec oriente vers la découverte du domaine ou la connectivité (réseau, DNS, VPN), sans désigner seul la cause.",
+      "t": "nltest /dsgetdc: teste la localisation d'un contrôleur de domaine et affiche celui qui est trouvé (le résultat peut venir du cache).",
       "terme": "nltest /dsgetdc:",
       "leurres": [
        "gpupdate /force",
@@ -12092,7 +12092,7 @@ window.IT_COURS = [
       "k": "prepa-j7#notions:2",
       "type": "trou",
       "carte": 1,
-      "t": "Ça marche sur le web, pas dans Outlook → cherche d'abord sur le poste et le client : profil, cache, module complémentaire, mise à jour. Un réglage propre au client ou un incident partiel reste possible.",
+      "t": "Ça marche sur le web, pas dans Outlook → cherche d'abord sur le poste et le client : profil, cache, module complémentaire, mise à jour.",
       "terme": "poste",
       "leurres": [
        "compte",
@@ -12236,7 +12236,7 @@ window.IT_COURS = [
       "k": "prepa-j7#outlook:2",
       "type": "trou",
       "carte": 2,
-      "t": "Un fichier .pst est différent : c'est un fichier local qui sert à stocker, archiver ou exporter des éléments ; il peut contenir des messages que le serveur n'a plus, ou des copies. Faute de savoir lesquels, ne supprime jamais un .pst sans accord, et avant toute intervention, vérifie où se trouvent les archives de l'utilisateur.",
+      "t": "Un fichier .pst est différent : c'est un fichier local qui sert à stocker, archiver ou exporter des éléments ; il peut contenir des messages que le serveur n'a plus, ou des copies.",
       "terme": ".pst",
       "leurres": [
        ".ost",
@@ -12311,7 +12311,7 @@ window.IT_COURS = [
       "k": "prepa-j7#teams-onedrive:1",
       "type": "trou",
       "carte": 1,
-      "t": "L'icône nuage de la zone de notification indique l'état : à jour, synchronisation en cours, en pause, erreur. Cliquer dessus donne le message.",
+      "t": "L'icône nuage de la zone de notification indique l'état : à jour, synchronisation en cours, en pause, erreur.",
       "terme": "icône nuage",
       "leurres": [
        "barre des tâches",
@@ -12322,7 +12322,7 @@ window.IT_COURS = [
       "k": "prepa-j7#teams-onedrive:2",
       "type": "trou",
       "carte": 2,
-      "t": "Pour OneDrive comme pour Outlook, l'accès web (office.com) est ton témoin : ce qui est là-bas est bien sur le serveur. Mais une modification faite sur le poste et pas encore synchronisée n'y est pas encore : ne supprime ni ne réinitialise rien avant d'avoir vérifié.",
+      "t": "Pour OneDrive comme pour Outlook, l'accès web (office.com) est ton témoin : ce qui est là-bas est bien sur le serveur.",
       "terme": "l'accès web",
       "leurres": [
        "le cache local",
@@ -12567,7 +12567,7 @@ window.IT_COURS = [
       "k": "prepa-j8#consentement:2",
       "type": "trou",
       "carte": 2,
-      "t": "Méfie-toi d'un appel non sollicité qui te demande de donner un code ou d'installer un outil « pour que le support t'aide » : c'est le scénario habituel d'une arnaque au faux support. Le sens du code dépend de l'outil (avec Assistance rapide, c'est l'aidant qui donne le code et l'utilisateur qui le saisit) ; dans tous les cas, avant de donner ou saisir un code, on vérifie le ticket ou on rappelle sur un numéro officiel de l'organisation.",
+      "t": "Méfie-toi d'un appel non sollicité qui te demande de donner un code ou d'installer un outil « pour que le support t'aide » : c'est le scénario habituel d'une arnaque au faux support.",
       "terme": "non sollicité",
       "leurres": [
        "attendu",
@@ -12703,7 +12703,7 @@ window.IT_COURS = [
       "k": "prepa-j8#methode:3",
       "type": "trou",
       "carte": 0,
-      "t": "Tester une seule chose à la fois, et noter chaque résultat. Si tu changes trois choses et que ça marche, tu ne sais pas laquelle compte.",
+      "t": "Tester une seule chose à la fois, et noter chaque résultat.",
       "terme": "une seule chose à la fois",
       "leurres": [
        "tout en même temps",
@@ -12982,7 +12982,7 @@ window.IT_COURS = [
       "k": "prepa-j9#composants:3",
       "type": "trou",
       "carte": 2,
-      "t": "Pour une panne matérielle, le remplacement par une pièce témoin qui fonctionne est un bon réflexe : si le problème disparaît, la pièce d'origine est en cause. Fais-le un composant à la fois.",
+      "t": "Pour une panne matérielle, le remplacement par une pièce témoin qui fonctionne est un bon réflexe : si le problème disparaît, la pièce d'origine est en cause.",
       "terme": "pièce témoin",
       "leurres": [
        "pièce neuve",
@@ -13084,7 +13084,7 @@ window.IT_COURS = [
       "k": "prepa-j9#demarrage:1",
       "type": "trou",
       "carte": 1,
-      "t": "Secure Boot vérifie, au démarrage, que le chargeur de démarrage est signé par une autorité reconnue : il bloque des logiciels malveillants qui s'installeraient avant Windows. Il fonctionne avec le mode UEFI (pas avec l'ancien mode « Legacy / CSM »). Une installation d'un autre système ou un vieux média de démarrage peut ne pas passer avec Secure Boot actif.",
+      "t": "Secure Boot vérifie, au démarrage, que le chargeur de démarrage est signé par une autorité reconnue : il bloque des logiciels malveillants qui s'installeraient avant Windows.",
       "terme": "Secure Boot",
       "leurres": [
        "BitLocker",
@@ -13095,7 +13095,7 @@ window.IT_COURS = [
       "k": "prepa-j9#demarrage:2",
       "type": "trou",
       "carte": 3,
-      "t": "BitLocker chiffre le disque : sans la clé, les données sont illisibles, même si l'on retire le disque. Il s'appuie en général sur le TPM. En cas de changement jugé suspect (modification du BIOS, changement de carte mère, certains changements de démarrage), Windows demande une clé de récupération de 48 chiffres.",
+      "t": "BitLocker chiffre le disque : sans la clé, les données sont illisibles, même si l'on retire le disque.",
       "terme": "BitLocker",
       "leurres": [
        "Secure Boot",
@@ -13270,7 +13270,7 @@ window.IT_COURS = [
       "k": "prepa-j9#salles:2",
       "type": "trou",
       "carte": 3,
-      "t": "Un appareil retiré ou renvoyé doit être effacé de façon sûre selon la procédure de l'organisation avant de quitter l'organisation ou d'être jeté : n'improvise pas. Un disque chiffré ne suffit pas tant que ses clés existent encore : un effacement par destruction des clés a ses propres conditions.",
+      "t": "Un appareil retiré ou renvoyé doit être effacé de façon sûre selon la procédure de l'organisation avant de quitter l'organisation ou d'être jeté : n'improvise pas.",
       "terme": "effacé de façon sûre",
       "leurres": [
        "simplement éteint",
