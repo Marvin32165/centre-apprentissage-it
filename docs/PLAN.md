@@ -722,4 +722,7 @@ Demande de Marvin (1/12) : « bien plus poussé, un vrai jeu type Duolingo, des 
   Fait : 14 modules, 85 chapitres ; phrases à trous : toutes les occurrences du terme masquées (mot entier), leurres choisis à la main ; un exercice de tableau à valeurs répétées remplacé (jonction).
 - [x] 54.3 Parcours des jours 1 à 9 de la prépa.
   Fait : 9 cours `prepa-jN` (39 chapitres, contrôle = quiz du jour), intertitres h3 repris dans les cartes, bouton « Apprendre ce jour en mode jeu » sous les objectifs de chaque jour, section « Prépa stage en chapitres » sur la page de pratique. Total : 23 cours, 124 chapitres, 268 exercices.
-- [ ] 54.4 Test `parcours` du jeu, `npm run controles`, fusion.
+- [x] 54.4 Test `parcours` du jeu, `npm run controles`, fusion.
+  Fait : test « parcours d'apprentissage » (chapitre complet avec cartes, erreur rejouée, déblocage du chapitre suivant, contrôle verrouillé puis validé, compteur sur l'accueil de la pratique) ; `npm run controles` : 0 problème, 0 avertissement, 0 échec (serveur et `file://`), contrastes à 0.
+
+Reste : test en situation (`test-chef`) d'un chapitre « sans avoir lu la page » ; relecture des leurres par un autre agent ; question pour Marvin : faut-il une entrée « Jeu » dans le menu principal (limité à cinq rubriques par `AGENTS.md`) ?
