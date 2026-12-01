@@ -693,4 +693,7 @@ Choix par défaut (calendrier, six séances) : **mar. 1/12 J1 + J2** (≈ 3 h 30
   Fait : prise en main montrée, lecture de tests guidée, faux support et méthode seul ; état UEFI/TPM montré, BitLocker guidé, inventaire et clé de récupération seul ; cas Excel à distance et PC du nouvel arrivant ; renvois vers les missions de l'atelier. Plan du J8 en 7 blocs.
 - [x] 52.8 J10 (dimanche) : examen blanc, permanence, où te réentraîner selon la mission.
   Fait : plan de 2 h en 5 blocs (révision ciblée, quatre appels, examen blanc, permanence, check-list), objectifs, consigne d'examen blanc, tableau des sept missions de la convention. Tests : deux questions d'application ajoutées en fin des quiz J3 à J9 (bonnes réponses à des positions variées, brouillons existants préservés).
-- [ ] 52.9 `npm run controles`, vérification visuelle, coche.
+- [x] 52.9 `npm run controles`, vérification visuelle, coche.
+  Fait : `npm run controles` réussi (47 pages, 4 largeurs, 2 thèmes, serveur et `file://` : 0 problème, 0 avertissement, 0 échec, aucun contraste sous le seuil) ; vérification visuelle à 390 px (objectifs, échauffement, cas guidé, clair et sombre).
+
+Reste : fusion dans `main` à confirmer par Marvin (le site en ligne garde l'ancien calendrier d'ici là) ; test en situation d'une séance double (`test-chef`) ; les minuteurs déjà lancés repartent au premier bloc (plans en nouvelle version).
