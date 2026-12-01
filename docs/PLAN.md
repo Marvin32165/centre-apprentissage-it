@@ -713,3 +713,11 @@ Demande de Marvin (1/12) : « une partie type Duolingo pour tous les modules ».
 Ajout du 1/12 (Marvin ne trouvait pas la page) : accès depuis l'accueil (« Pratique express (5 min) »), le pied de page, la page Prépa et la recherche (« duolingo », « pratique », chaque module).
 
 Reste : fiabiliser les tests `file://` de `parcours` (attente après rechargement) ; pratique express à étendre aux jours de la prépa si utile.
+
+## Lot 54 — Parcours d'apprentissage par chapitres (jeu)
+Demande de Marvin (1/12) : « bien plus poussé, un vrai jeu type Duolingo, des chapitres entiers pour apprendre ». Choix par défaut : modules d'abord, prépa J1 à J9 ensuite. Un chapitre = une section de page : cartes « je montre » copiées de la page, puis exercices qui ne portent que sur la carte lue (règle vérifiée par le générateur) ; révisions jusqu'au niveau 3 ; contrôle final = quiz du module (80 %). Contenu choisi à la main dans `outils/cours-manifeste.mjs` (opt-in) parmi les éléments proposés par `node outils/cours.mjs --candidats <page>` ; encadrés source et UMONS de la section affichés au bilan.
+- [x] 54.1 Générateur `outils/cours.mjs` → `assets/cours-data.js` (dans `npm run index`, vérifié par `garde`), moteur `assets/cours.js` (carte du parcours en tickets reliés, tampons, cartes, choix, phrase à trous, paires, remise en ordre, saisie, vies, erreurs rejouées, contrôle), aiguillage dans `pratique.js` (`?c=` ; `?m=` ouvre le parcours s'il existe ; `?r=` = révision rapide).
+  Fait : cours ITIL complet (8 chapitres, 23 exercices), vérifié à 390 px.
+- [ ] 54.2 Parcours des 13 autres modules.
+- [ ] 54.3 Parcours des jours 1 à 9 de la prépa.
+- [ ] 54.4 Test `parcours` du jeu, `npm run controles`, fusion.

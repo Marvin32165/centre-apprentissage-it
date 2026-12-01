@@ -1,0 +1,375 @@
+/* Parcours d'apprentissage (modules/pratique.html?c=<cours>, ou ?m=<module> quand le module a un parcours).
+   Un cours = des chapitres (sections de la page). Premier passage d'un chapitre : « je montre » (cartes copiées de la page),
+   puis les exercices qui portent sur la carte qu'on vient de lire. Passages suivants : révision (niveaux 1 à 3).
+   Contrôle final : le quiz du module (au moins 80 %). Données : assets/cours-data.js (généré par outils/cours.mjs).
+   État dans it.pratique (champs chap, controle, erreursCours), partagé avec la pratique express (xp, jours). */
+(function () {
+  "use strict";
+  var C = window.IT_COURS || [];
+  window.IT_JEU = { cours: function (id) { for (var i = 0; i < C.length; i++) if (C[i].id === id) return C[i]; return null; }, lancer: lancer };
+  var NIV_MAX = 3, SEUIL = 0.8;
+
+  function lancer(api) {
+    var IT = window.IT, el = IT.el, box = api.box, params = api.params;
+    var cours = window.IT_JEU.cours(params.c || params.m);
+    if (!cours) return false;
+    var suffixe = params.date ? "&date=" + params.date : "";
+    var urlCours = "pratique.html?c=" + cours.id + suffixe;
+
+    function etat() { var st = api.lire(); st.chap = st.chap || {}; st.controle = st.controle || {}; st.erreursCours = st.erreursCours || {}; return st; }
+    function niv(st, ch) { return st.chap[cours.id + "#" + ch.id] || 0; }
+    function ouvert(st, i) { return i === 0 || niv(st, cours.chapitres[i - 1]) > 0; }
+    function quizOk(st) { return cours.chapitres.every(function (ch) { return niv(st, ch) > 0; }); }
+    function riche(node, s) {
+      // `code` et **gras** ; le reste en texte (jamais d'innerHTML).
+      String(s).split("`").forEach(function (part, i) {
+        if (!part) return;
+        if (i % 2) { node.appendChild(el("code", null, part)); return; }
+        part.split("**").forEach(function (q, j) { if (q) node.appendChild(j % 2 ? el("strong", null, q) : document.createTextNode(q)); });
+      });
+      return node;
+    }
+    function nu(s) { return String(s).replace(/\*\*/g, "").replace(/`/g, ""); }
+    var melange = api.melange;
+
+    /* ---------- Carte du parcours ---------- */
+    function carte() {
+      var st = etat();
+      box.textContent = "";
+      var faits = cours.chapitres.filter(function (ch) { return niv(st, ch) > 0; }).length;
+      var tete = el("div", { "class": "jeu-tete" });
+      tete.appendChild(el("p", { "class": "kicker" }, "Parcours d’apprentissage"));
+      tete.appendChild(el("h2", { id: "parcours", "class": "jeu-titre" }, cours.titre));
+      var j = el("div", { "class": "pratique-jauge", role: "progressbar", "aria-label": "Chapitres acquis", "aria-valuemin": "0", "aria-valuemax": String(cours.chapitres.length), "aria-valuenow": String(faits) });
+      var r = el("span"); r.style.width = Math.round(faits / cours.chapitres.length * 100) + "%"; j.appendChild(r);
+      tete.appendChild(j);
+      tete.appendChild(el("p", { "class": "pratique-aide" }, faits + " chapitre" + (faits > 1 ? "s" : "") + " acquis sur " + cours.chapitres.length + ". Chaque chapitre te montre la notion, puis te la fait pratiquer tout de suite."));
+      box.appendChild(tete);
+      var ol = el("ol", { "class": "jeu-chemin" });
+      cours.chapitres.forEach(function (ch, i) {
+        var n = niv(st, ch), ok = ouvert(st, i);
+        var li = el("li", { "class": "jeu-etape" + (n ? " acquis" : ok ? " ouvert" : " ferme"), id: "chapitre-" + ch.id });
+        var t = el("div", { "class": "jeu-ticket" });
+        var h = el("header");
+        h.appendChild(el("span", { "class": "cas-id" }, "CH-" + (i < 9 ? "0" : "") + (i + 1)));
+        h.appendChild(el("span", { "class": "jeu-etat" }, n ? "Acquis · niveau " + n + "/" + NIV_MAX : ok ? "À apprendre" : "Verrouillé"));
+        t.appendChild(h);
+        t.appendChild(el("p", { "class": "jeu-ch-titre" }, ch.titre));
+        t.appendChild(el("p", { "class": "pratique-aide" }, ch.cartes.length + " carte" + (ch.cartes.length > 1 ? "s" : "") + " · " + ch.exercices.length + " exercice" + (ch.exercices.length > 1 ? "s" : "")));
+        if (ok) {
+          var p = el("p", { "class": "pratique-mod-actions" });
+          p.appendChild(el("a", { "class": "btn" + (n ? " ghost" : ""), href: urlCours + "&ch=" + ch.id }, n ? (n >= NIV_MAX ? "Revoir" : "Réviser (niveau " + (n + 1) + ")") : "Apprendre"));
+          if (n) p.appendChild(el("a", { href: urlCours + "&ch=" + ch.id + "&relire=1" }, "Relire les cartes"));
+          t.appendChild(p);
+        }
+        if (n) t.appendChild(el("span", { "class": "jeu-tampon", "aria-hidden": "true" }, "Acquis"));
+        li.appendChild(t); ol.appendChild(li);
+      });
+      var best = st.controle[cours.id];
+      var lq = el("li", { "class": "jeu-etape controle" + (best != null && best >= SEUIL ? " acquis" : quizOk(st) ? " ouvert" : " ferme"), id: "chapitre-controle" });
+      var tq = el("div", { "class": "jeu-ticket" });
+      var hq = el("header"); hq.appendChild(el("span", { "class": "cas-id" }, "CONTRÔLE"));
+      hq.appendChild(el("span", { "class": "jeu-etat" }, best != null ? "Meilleur score : " + Math.round(best * 100) + " %" : quizOk(st) ? "Ouvert" : "Après tous les chapitres"));
+      tq.appendChild(hq);
+      tq.appendChild(el("p", { "class": "jeu-ch-titre" }, "Contrôle du module : le quiz, sans aide (80 % pour valider)"));
+      if (quizOk(st)) { var pq = el("p", { "class": "pratique-mod-actions" }); pq.appendChild(el("a", { "class": "btn", href: urlCours + "&ch=controle" }, best != null ? "Repasser le contrôle" : "Passer le contrôle")); tq.appendChild(pq); }
+      if (best != null && best >= SEUIL) tq.appendChild(el("span", { "class": "jeu-tampon", "aria-hidden": "true" }, "Validé"));
+      lq.appendChild(tq); ol.appendChild(lq);
+      box.appendChild(ol);
+      var bas = el("p", { "class": "pratique-mod-actions" });
+      var nbErr = Object.keys(st.erreursCours).filter(function (k) { return k.indexOf(cours.id + "#") === 0 && trouver(k); }).length;
+      if (nbErr) bas.appendChild(el("a", { "class": "btn", href: urlCours + "&ch=erreurs" }, "Rejouer mes erreurs (" + nbErr + ")"));
+      bas.appendChild(el("a", { "class": "btn ghost", href: "pratique.html?r=" + cours.id + suffixe }, "Révision rapide (mélange)"));
+      bas.appendChild(el("a", { href: "../" + cours.page }, "Lire le module"));
+      bas.appendChild(el("a", { href: "pratique.html" + (params.date ? "?date=" + params.date : "") }, "Tous les modules"));
+      box.appendChild(bas);
+    }
+    function trouver(k) {
+      for (var i = 0; i < cours.chapitres.length; i++) for (var j = 0; j < cours.chapitres[i].exercices.length; j++) if (cours.chapitres[i].exercices[j].k === k) return { ch: cours.chapitres[i], ex: cours.chapitres[i].exercices[j] };
+      return null;
+    }
+
+    /* ---------- Exercices : chaque exercice du manifeste devient une ou plusieurs questions ---------- */
+    function questions(ex, ch) {
+      var lien = "../" + cours.page + "#" + ch.section;
+      function q(o) { o.k = ex.k; o.lien = lien; o.carte = ex.carte; return o; }
+      if (ex.type === "notion") {
+        var termes = ex.items.map(function (x) { return x[0]; });
+        return melange(ex.items).slice(0, 2).map(function (it) {
+          return q({ type: "choix", consigne: "Quelle notion correspond à cette description ?", enonce: it[1], options: [it[0]].concat(melange(termes.filter(function (t) { return t !== it[0]; })).slice(0, 3)), rep: it[0], expl: "**" + nu(it[0]) + "** : " + it[1] });
+        });
+      }
+      if (ex.type === "trou") {
+        var i = ex.t.indexOf(ex.terme), avant = ex.t.slice(0, i), apres = ex.t.slice(i + ex.terme.length);
+        return [q({ type: "choix", consigne: "Complète la phrase.", enonce: avant + "_____" + apres, options: [ex.terme].concat(ex.leurres), rep: ex.terme, expl: ex.t })];
+      }
+      if (ex.type === "ligne") {
+        var col = ex.lignes.map(function (l) { return l[0]; });
+        return melange(ex.lignes).slice(0, 2).map(function (l) {
+          return q({ type: "choix", consigne: ex.entetes[1] + " : à quel élément (« " + nu(ex.entetes[0]).toLowerCase() + " ») cela correspond-il ?", enonce: l[1], options: [l[0]].concat(melange(col.filter(function (c) { return c !== l[0]; })).slice(0, 3)), rep: l[0], expl: "**" + nu(l[0]) + "** : " + l[1] });
+        });
+      }
+      if (ex.type === "saisie") {
+        return melange(ex.lignes).slice(0, 2).map(function (l) {
+          return q({ type: "saisie", consigne: "Écris la réponse (" + nu(ex.entetes[0]).toLowerCase() + ").", enonce: l[1], rep: nu(l[0]), expl: "**" + nu(l[0]) + "** : " + l[1] });
+        });
+      }
+      if (ex.type === "paires") return [q({ type: "paires", consigne: ex.consigne || "Associe chaque « " + nu(ex.entetes[0]).toLowerCase() + " » à « " + nu(ex.entetes[1]).toLowerCase() + " ».", lignes: melange(ex.lignes).slice(0, 4) })];
+      if (ex.type === "ordre") return [q({ type: "ordre", consigne: "Remets les étapes dans l’ordre.", items: ex.items })];
+      return [];
+    }
+
+    /* ---------- Rendu d'une carte « je montre » ---------- */
+    function rendreCarte(ch, c, zone) {
+      var d = el("article", { "class": "jeu-carte" });
+      d.appendChild(el("p", { "class": "kicker" }, "Je montre · " + ch.titre));
+      c.parts.forEach(function (p) {
+        if (p.genre === "texte") d.appendChild(riche(el("p"), p.t));
+        else if (p.genre === "encadre") d.appendChild(riche(el("aside", { "class": "callout " + p.nature }), p.t));
+        else if (p.genre === "liste" || p.genre === "etapes") {
+          var l = el(p.genre === "liste" ? "ul" : "ol");
+          p.items.forEach(function (x) { l.appendChild(riche(el("li"), x)); }); d.appendChild(l);
+        } else if (p.genre === "tableau") {
+          var w = el("div", { "class": "table-wrap" }), t = el("table"), th = el("thead"), tr = el("tr");
+          p.entetes.forEach(function (h) { tr.appendChild(riche(el("th"), h)); }); th.appendChild(tr); t.appendChild(th);
+          var tb = el("tbody");
+          p.lignes.forEach(function (lg) { var r = el("tr"); lg.forEach(function (x) { r.appendChild(riche(el("td"), x)); }); tb.appendChild(r); });
+          t.appendChild(tb); w.appendChild(t); d.appendChild(w);
+        }
+      });
+      zone.appendChild(d);
+      return d;
+    }
+
+    /* ---------- Une séance (apprentissage, révision, erreurs, contrôle) ---------- */
+    function seance(etapes, opts) {
+      // etapes : [{ carte }, { q }] ; opts : { titre, vies, gain, fin(st, bilan) }
+      var st = etat(), file = etapes.map(function (e) { return { e: e, rejoue: false }; });
+      var nbQ = etapes.filter(function (e) { return e.q; }).length, vies = opts.vies, justes = 0, erreurs = 0, faits = 0;
+      box.textContent = "";
+      var tete = el("div", { "class": "pratique-tete" });
+      tete.appendChild(el("a", { "class": "pratique-quitter", href: urlCours, "aria-label": "Quitter et revenir au parcours" }, "✕ Quitter"));
+      var barre = el("div", { "class": "pratique-jauge", role: "progressbar", "aria-label": "Avancement", "aria-valuemin": "0", "aria-valuemax": String(etapes.length), "aria-valuenow": "0" });
+      var rempli = el("span"); barre.appendChild(rempli); tete.appendChild(barre);
+      var vie = el("span", { "class": "pratique-vies" }); if (vies < 99) tete.appendChild(vie);
+      box.appendChild(tete);
+      box.appendChild(el("p", { "class": "kicker" }, opts.titre));
+      var zone = el("div", { "class": "pratique-zone" }); box.appendChild(zone);
+      var fb = el("div", { "class": "pratique-retour", role: "status", "aria-live": "polite" }); box.appendChild(fb);
+      function maj() {
+        rempli.style.width = Math.round(faits / etapes.length * 100) + "%"; barre.setAttribute("aria-valuenow", String(faits));
+        vie.textContent = "♥ " + vies; vie.setAttribute("aria-label", vies + (vies > 1 ? " vies restantes" : " vie restante"));
+      }
+      function retour(ok, cur, bonne, expl, lien) {
+        var x = cur.e.q;
+        if (ok) { if (!cur.rejoue) justes++; delete st.erreursCours[x.k]; faits++; }
+        else {
+          erreurs++; if (vies < 99) vies--; st.erreursCours[x.k] = 1;
+          if (!cur.rejoue && !opts.sansRejeu) file.push({ e: cur.e, rejoue: true }); else faits++;
+        }
+        api.ecrire(st); maj();
+        fb.textContent = ""; fb.className = "pratique-retour " + (ok ? "ok" : "ko");
+        fb.appendChild(el("p", { "class": "pratique-verdict" }, ok ? "✓ Correct" : "✗ Pas tout à fait" + (cur.rejoue || opts.sansRejeu ? "" : " : cette question reviendra plus loin.")));
+        if (!ok && bonne) fb.appendChild(riche(el("p"), "Bonne réponse : " + bonne));
+        if (expl) fb.appendChild(riche(el("p", { "class": "pratique-expl" }), expl));
+        var pl = el("p", { "class": "pratique-suite" });
+        var b = el("button", { type: "button", "class": "btn" }, vies <= 0 ? "Voir le bilan" : "Continuer");
+        b.addEventListener("click", function () { fb.textContent = ""; fb.className = "pratique-retour"; suivant(); });
+        pl.appendChild(b);
+        if (lien) pl.appendChild(el("a", { href: lien }, "Revoir dans le cours"));
+        fb.appendChild(pl); b.focus();
+      }
+      function choix(cur) {
+        var x = cur.e.q, sel = null, opts2 = melange(x.options);
+        zone.appendChild(el("p", { "class": "pratique-consigne" }, x.consigne));
+        zone.appendChild(riche(el("p", { "class": "pratique-enonce" }), x.enonce));
+        var g = el("div", { "class": "pratique-options", role: "group", "aria-label": "Réponses", "data-k": x.k });
+        var verif = el("button", { type: "button", "class": "btn pratique-verifier", disabled: "" }, "Vérifier");
+        var bs = opts2.map(function (o) {
+          var b = riche(el("button", { type: "button", "class": "pratique-option", "aria-pressed": "false", "data-v": nu(o) }), o);
+          b.addEventListener("click", function () { bs.forEach(function (y) { y.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); sel = o; verif.removeAttribute("disabled"); });
+          g.appendChild(b); return b;
+        });
+        zone.appendChild(g);
+        verif.addEventListener("click", function () {
+          if (sel == null) return;
+          bs.forEach(function (b, i) { b.setAttribute("disabled", ""); if (opts2[i] === x.rep) b.classList.add("juste"); else if (opts2[i] === sel) b.classList.add("faux"); });
+          verif.remove(); retour(sel === x.rep, cur, x.rep, x.expl, x.lien);
+        });
+        zone.appendChild(verif);
+      }
+      function saisie(cur) {
+        var x = cur.e.q;
+        zone.appendChild(el("p", { "class": "pratique-consigne" }, x.consigne));
+        zone.appendChild(riche(el("p", { "class": "pratique-enonce" }), x.enonce));
+        var f = el("form", { "class": "jeu-saisie", "data-k": x.k });
+        var champ = el("input", { type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Ta réponse" });
+        f.appendChild(champ);
+        f.appendChild(el("button", { type: "submit", "class": "btn" }, "Vérifier"));
+        var passe = el("button", { type: "button", "class": "btn ghost" }, "Je ne sais pas");
+        f.appendChild(passe);
+        zone.appendChild(f);
+        function norm(s) { return String(s).toLowerCase().replace(/\s+/g, " ").trim(); }
+        function fin(ok) { champ.setAttribute("disabled", ""); Array.prototype.forEach.call(f.querySelectorAll("button"), function (b) { b.remove(); }); retour(ok, cur, x.rep, x.expl, x.lien); }
+        f.addEventListener("submit", function (e) { e.preventDefault(); if (champ.value.trim()) fin(norm(champ.value) === norm(x.rep)); });
+        passe.addEventListener("click", function () { fin(false); });
+      }
+      function paires(cur) {
+        var x = cur.e.q, lignes = x.lignes, fautes = 0, reste = lignes.length, actif = null;
+        zone.appendChild(el("p", { "class": "pratique-consigne" }, x.consigne));
+        zone.appendChild(el("p", { "class": "pratique-aide" }, "Touche un élément à gauche, puis sa correspondance à droite."));
+        var gr = el("div", { "class": "pratique-paires", "data-k": x.k });
+        var cg = el("div", { role: "group", "aria-label": "Colonne de gauche" }), cd = el("div", { role: "group", "aria-label": "Colonne de droite" });
+        var gauche = lignes.map(function (l, i) {
+          var b = riche(el("button", { type: "button", "class": "pratique-option", "aria-pressed": "false", "data-i": String(i) }), l[0]);
+          b.addEventListener("click", function () { gauche.forEach(function (y) { y.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); actif = i; });
+          cg.appendChild(b); return b;
+        });
+        melange(lignes.map(function (l, i) { return i; })).forEach(function (i) {
+          var b = riche(el("button", { type: "button", "class": "pratique-option", "data-i": String(i) }), lignes[i][1]);
+          b.addEventListener("click", function () {
+            if (actif == null) { fb.className = "pratique-retour"; fb.textContent = "Choisis d’abord un élément à gauche."; return; }
+            if (actif === i) {
+              [gauche[i], b].forEach(function (y) { y.setAttribute("disabled", ""); y.classList.add("juste"); y.setAttribute("aria-pressed", "false"); });
+              actif = null; reste--; fb.className = "pratique-retour"; fb.textContent = "✓ Paire trouvée.";
+              if (!reste) { fb.textContent = ""; retour(fautes === 0, cur, null, fautes ? fautes + (fautes > 1 ? " associations fausses" : " association fausse") + " avant de tout trouver." : "Toutes les paires du premier coup.", x.lien); }
+            } else { fautes++; fb.className = "pratique-retour ko"; fb.textContent = "✗ Ce n’est pas la bonne paire, essaie encore."; }
+          });
+          cd.appendChild(b);
+        });
+        gr.appendChild(cg); gr.appendChild(cd); zone.appendChild(gr);
+      }
+      function ordre(cur) {
+        var x = cur.e.q, choisi = [];
+        zone.appendChild(el("p", { "class": "pratique-consigne" }, x.consigne));
+        zone.appendChild(el("p", { "class": "pratique-aide" }, "Touche les étapes dans l’ordre ; touche une étape déjà placée pour la retirer."));
+        var rep = el("ol", { "class": "jeu-ordre-rep", "aria-label": "Ton ordre" });
+        var res = el("div", { "class": "pratique-options", role: "group", "aria-label": "Étapes à placer", "data-k": x.k });
+        var verif = el("button", { type: "button", "class": "btn pratique-verifier", disabled: "" }, "Vérifier");
+        function dessiner() {
+          rep.textContent = ""; res.textContent = "";
+          choisi.forEach(function (i, pos) {
+            var li = el("li"), b = riche(el("button", { type: "button", "class": "pratique-option", "data-i": String(i) }), x.items[i]);
+            b.addEventListener("click", function () { choisi.splice(pos, 1); dessiner(); });
+            li.appendChild(b); rep.appendChild(li);
+          });
+          melangeOrdre.forEach(function (i) {
+            if (choisi.indexOf(i) >= 0) return;
+            var b = riche(el("button", { type: "button", "class": "pratique-option", "data-i": String(i) }), x.items[i]);
+            b.addEventListener("click", function () { choisi.push(i); dessiner(); });
+            res.appendChild(b);
+          });
+          if (choisi.length === x.items.length) verif.removeAttribute("disabled"); else verif.setAttribute("disabled", "");
+        }
+        var melangeOrdre = melange(x.items.map(function (s, i) { return i; }));
+        zone.appendChild(rep); zone.appendChild(res); zone.appendChild(verif);
+        dessiner();
+        verif.addEventListener("click", function () {
+          var ok = choisi.every(function (i, pos) { return i === pos; });
+          Array.prototype.forEach.call(zone.querySelectorAll("button"), function (b) { b.setAttribute("disabled", ""); });
+          verif.remove();
+          retour(ok, cur, null, ok ? "" : "L’ordre attendu : " + x.items.map(function (s, i) { return (i + 1) + ". " + nu(s).split(" : ")[0]; }).join(" · "), x.lien);
+        });
+      }
+      function suivant() {
+        zone.textContent = "";
+        if (vies <= 0 || !file.length) return bilan();
+        var cur = file.shift();
+        if (cur.e.carte) {
+          var d = rendreCarte(cur.e.ch, cur.e.carte, zone);
+          var b = el("button", { type: "button", "class": "btn pratique-verifier" }, "J’ai lu, je m’entraîne");
+          b.addEventListener("click", function () { faits++; maj(); suivant(); });
+          d.appendChild(b); b.focus({ preventScroll: true }); window.scrollTo(0, box.offsetTop - 80);
+          return;
+        }
+        if (cur.rejoue) zone.appendChild(el("p", { "class": "pratique-rejoue" }, "↺ Erreur à reprendre"));
+        var t = cur.e.q.type;
+        if (t === "paires") paires(cur); else if (t === "ordre") ordre(cur); else if (t === "saisie") saisie(cur); else choix(cur);
+        var premier = zone.querySelector("button, input"); if (premier) premier.focus();
+      }
+      function bilan() {
+        zone.textContent = ""; fb.textContent = ""; fb.className = "pratique-retour";
+        var reussi = vies > 0;
+        st = etat();
+        var res = opts.fin(st, { reussi: reussi, justes: justes, erreurs: erreurs, nbQ: nbQ });
+        var gain = res.gain;
+        st.xp += gain; st.jours[api.auj] = (st.jours[api.auj] || 0) + gain;
+        api.ecrire(st);
+        var b = el("div", { "class": "pratique-bilan" });
+        b.appendChild(el("h2", { id: "bilan", tabindex: "-1" }, res.titre));
+        if (res.tampon) b.appendChild(el("p", { "class": "jeu-tampon grand", "aria-hidden": "true" }, res.tampon));
+        b.appendChild(el("p", { "class": "pratique-gain" }, "+" + gain + " XP"));
+        b.appendChild(el("p", null, justes + " bonne" + (justes > 1 ? "s" : "") + " réponse" + (justes > 1 ? "s" : "") + " du premier coup sur " + nbQ + (erreurs ? " · " + erreurs + " erreur" + (erreurs > 1 ? "s" : "") : " · aucune erreur") + "."));
+        b.appendChild(el("p", null, "Série : " + api.serie(st) + (api.serie(st) > 1 ? " jours" : " jour") + " · aujourd’hui : " + (st.jours[api.auj] || 0) + " / 20 XP."));
+        if (res.texte) b.appendChild(el("p", null, res.texte));
+        (opts.sources || []).forEach(function (s) { b.appendChild(riche(el("aside", { "class": "callout source" }), s)); });
+        (opts.umons || []).forEach(function (s) { b.appendChild(riche(el("aside", { "class": "callout umons" }), s)); });
+        var act = el("p", { "class": "pratique-mod-actions" });
+        if (res.suite) act.appendChild(el("a", { "class": "btn", href: res.suite[1] }, res.suite[0]));
+        act.appendChild(el("a", { "class": "btn" + (res.suite ? " ghost" : ""), href: urlCours }, "Retour au parcours"));
+        b.appendChild(act);
+        zone.appendChild(b);
+        var h = b.querySelector("h2"); if (h) h.focus();
+      }
+      maj(); suivant();
+    }
+
+    /* ---------- Aiguillage du cours ---------- */
+    var ch = params.ch;
+    var st0 = etat();
+    if (!ch) { carte(); return true; }
+    if (ch === "controle") {
+      if (!quizOk(st0)) { carte(); return true; }
+      var quiz = (window.IT_QUIZZES || {})[cours.quiz];
+      var qs = quiz ? quiz.questions.map(function (x, i) { return { q: { type: "choix", k: cours.id + "#quiz:" + i, consigne: "Contrôle du module", enonce: x.q, options: x.options, rep: x.options[x.reponse], expl: x.explication || "", lien: "../" + cours.page + "#quiz" } }; }) : [];
+      seance(melange(qs), { titre: "Contrôle · " + cours.titre, vies: 99, sansRejeu: true, fin: function (st, b) {
+        var score = b.nbQ ? b.justes / b.nbQ : 0, ok = score >= SEUIL;
+        st.controle[cours.id] = Math.max(st.controle[cours.id] || 0, score);
+        return { titre: ok ? "Module validé" : "Pas encore validé", tampon: ok ? "Validé" : "", gain: ok ? 20 : 5,
+          texte: ok ? "Tu as validé le contrôle avec " + Math.round(score * 100) + " %." : "Score : " + Math.round(score * 100) + " % (80 % pour valider). Révise les chapitres où tu as hésité, puis repasse le contrôle.",
+          suite: ok ? null : ["Repasser le contrôle", urlCours + "&ch=controle"] };
+      } });
+      return true;
+    }
+    if (ch === "erreurs") {
+      var items = [];
+      Object.keys(st0.erreursCours).forEach(function (k) { var t = trouver(k); if (t) questions(t.ex, t.ch).forEach(function (q) { items.push({ q: q }); }); });
+      if (!items.length) { carte(); return true; }
+      seance(melange(items).slice(0, 10), { titre: "Parcours · tes erreurs à reprendre", vies: 3, fin: function (st, b) {
+        return { titre: b.reussi ? "Erreurs reprises" : "Plus de vies", gain: b.justes + (b.reussi ? 5 : 0) };
+      } });
+      return true;
+    }
+    var idx = -1;
+    cours.chapitres.forEach(function (c, i) { if (c.id === ch) idx = i; });
+    if (idx < 0 || !ouvert(st0, idx)) { carte(); return true; }
+    var chap = cours.chapitres[idx], n0 = niv(st0, chap), relire = params.relire === "1";
+    var etapes = [];
+    if (!n0 || relire) {
+      // Premier passage : chaque carte, puis les exercices qui portent sur elle.
+      chap.cartes.forEach(function (c, i) {
+        etapes.push({ carte: c, ch: chap });
+        chap.exercices.forEach(function (ex) { if (ex.carte === i) questions(ex, chap).forEach(function (q) { etapes.push({ q: q }); }); });
+      });
+    } else {
+      chap.exercices.forEach(function (ex) { questions(ex, chap).forEach(function (q) { etapes.push({ q: q }); }); });
+      etapes = melange(etapes);
+    }
+    var suivantCh = cours.chapitres[idx + 1];
+    seance(etapes, { titre: "Chapitre " + chap.n + " · " + chap.titre + (n0 && !relire ? " · révision" : ""), vies: n0 && !relire ? 3 : 5,
+      sources: chap.source, umons: chap.umons, fin: function (st, b) {
+        var cle = cours.id + "#" + chap.id, avant = st.chap[cle] || 0;
+        if (b.reussi) st.chap[cle] = Math.min(NIV_MAX, avant + 1);
+        var nv = st.chap[cle] || 0;
+        var suite = null;
+        if (b.reussi) suite = suivantCh ? ["Chapitre suivant : " + suivantCh.titre, urlCours + "&ch=" + suivantCh.id] : quizOk(st) ? ["Passer le contrôle du module", urlCours + "&ch=controle"] : null;
+        else suite = ["Recommencer le chapitre", urlCours + "&ch=" + chap.id + (n0 ? "" : "")];
+        return { titre: b.reussi ? (avant ? "Révision terminée" : "Chapitre acquis") : "Plus de vies",
+          tampon: b.reussi && !avant ? "Acquis" : "",
+          gain: b.reussi ? (avant ? 10 : 15) + b.justes + (b.erreurs ? 0 : 5) : b.justes,
+          texte: b.reussi ? "Niveau du chapitre : " + nv + " / " + NIV_MAX + "." : "Relis les cartes (« Relire les cartes » sur le parcours), puis recommence.",
+          suite: suite };
+      } });
+    return true;
+  }
+})();

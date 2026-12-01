@@ -136,14 +136,14 @@ for(const mode of ['serveur','file']){
     await p.getByRole('button',{name:'Vérifier'}).click()}
    await p.getByRole('button',{name:/Continuer|Voir le bilan/}).click()};
   await p.evaluate(()=>localStorage.removeItem('it.pratique'));
-  await p.goto(base+'modules/pratique.html?m=itil&date=2026-12-02');
+  await p.goto(base+'modules/pratique.html?r=itil&date=2026-12-02');
   let faux=false,etapes=0;
   while(!(await p.locator('.pratique-bilan').count())&&etapes++<20){const choix=!(await p.locator('.pratique-paires').count());await repondre(faux||!choix);if(choix)faux=true}
   assert.equal(etapes,9);
   assert.match(await p.locator('.pratique-bilan').innerText(),/Leçon terminée[\s\S]*1 erreur/);
   let st=JSON.parse(await p.evaluate(()=>localStorage.getItem('it.pratique')));
   assert.equal(st.mods.itil.lecons,1);assert.equal(Object.keys(st.erreurs).length,0);assert.ok(st.jours['2026-12-02']>=10);
-  await p.goto(base+'modules/pratique.html?m=itil&date=2026-12-03');
+  await p.goto(base+'modules/pratique.html?r=itil&date=2026-12-03');
   await repondre(true);
   for(let i=0;i<3;i++){while(await p.locator('.pratique-paires').count())await repondre(true);await repondre(false)}
   assert.match(await p.locator('.pratique-bilan h2').innerText(),/Plus de vies/);
