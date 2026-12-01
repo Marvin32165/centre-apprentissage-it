@@ -732,4 +732,7 @@ Demande de Marvin (1/12) : « pas juste de la pratique express : tout un parcour
 - [x] 55.1 Données des unités, page `parcours.html`, moteur `assets/parcours-az.js` : prochaine étape, déblocage étape par étape sur tout le parcours, chapitres, contrôles, révision d'unité, examen d'unité (80 %), test de positionnement (valide l'unité et les précédentes), répétition espacée (1, 3, 7 jours), épreuves pratiques cochées depuis l'état existant (tickets, permanence, atelier), examen final et certificat imprimable.
 - [x] 55.2 Séances d'unité dans `assets/cours.js` (`?u=<unité>&ch=revision|examen|saut`, `?u=final`), retour vers l'étape du parcours (`&az=1`), date de dernière réussite des chapitres (`vu`).
 - [x] 55.3 Accès : encadré sur l'accueil, pied de page, recherche, page de pratique ; composant dans `REFONTE.md`.
-- [ ] 55.4 Test `parcours`, `npm run controles`, fusion.
+- [x] 55.4 Test `parcours`, `npm run controles`, fusion.
+  Fait : test « parcours de A à Z » (prochaine étape, révision due le lendemain, test de positionnement qui valide l'unité et les précédentes, retour à l'unité, épreuve cochée) ; liens des épreuves portés à 44 px ; `npm run controles` : 0 problème, 0 avertissement, 0 échec (49 pages, serveur et `file://`), contrastes à 0.
+
+Reste : test en situation (`test-chef`) d'une unité complète ; relecture des leurres par un autre agent ; question pour Marvin : entrée « Parcours A à Z » dans le menu principal (cinq rubriques maximum selon `AGENTS.md`) ?
