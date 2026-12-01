@@ -289,11 +289,11 @@
   var page = box.closest(".pratique");
   var JEU = window.IT_JEU;
   var idCours = params.c || params.m;
-  if (JEU && idCours && JEU.cours(idCours)) {
+  if (JEU && ((idCours && JEU.cours(idCours)) || params.u)) {
     if (page) page.classList.add("en-lecon");
-    var c0 = JEU.cours(idCours); document.title = court(c0.titre) + " — Parcours";
-    JEU.lancer({ box: box, params: params, lire: lire, ecrire: ecrire, serie: serie, auj: auj, melange: melange });
-    return;
+    var c0 = JEU.cours(idCours); if (c0) document.title = court(c0.titre) + " — Parcours";
+    if (JEU.lancer({ box: box, params: params, lire: lire, ecrire: ecrire, serie: serie, auj: auj, melange: melange })) return;
+    if (page) page.classList.remove("en-lecon");
   }
   var m = params.r || params.m ? mod(params.r || params.m) : null;
   if (page && (m || params.mode === "erreurs")) page.classList.add("en-lecon");

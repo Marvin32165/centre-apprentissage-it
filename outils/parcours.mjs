@@ -133,7 +133,7 @@ for(const mode of ['serveur','file']){
     const rep=cherche(await p.locator('.pratique-enonce').textContent());
     const tx=(await p.locator('.pratique-options button').allTextContents()).map(N);
     await p.locator('.pratique-options button').nth(tx.findIndex(x=>juste?x===rep:x!==rep)).click();
-    await p.getByRole('button',{name:'Vérifier'}).click()}
+    await p.getByRole('button',{name:'Vérifier',exact:true}).click()}
    await p.getByRole('button',{name:/Continuer|Voir le bilan/}).click()};
   await p.evaluate(()=>localStorage.removeItem('it.pratique'));
   await p.goto(base+'modules/pratique.html?r=itil&date=2026-12-02');
@@ -161,12 +161,12 @@ for(const mode of ['serveur','file']){
    const k=await p.locator('[data-k]').getAttribute('data-k');
    const ex=await p.evaluate(k=>{const m=/^(.+)#quiz:(\d+)$/.exec(k);if(m){const c=IT_COURS.find(x=>x.id===m[1]);const q=IT_QUIZZES[c.quiz].questions[+m[2]];return {type:'quiz',rep:q.options[q.reponse]}}for(const c of IT_COURS)for(const ch of c.chapitres)for(const e of ch.exercices)if(e.k===k)return e},k);
    if(ex.type==='paires'){const g=p.locator('.pratique-paires > div:first-child button');const n=await g.count();for(let i=0;i<n;i++){const di=await g.nth(i).getAttribute('data-i');await g.nth(i).click();await p.locator(`.pratique-paires > div:last-child button[data-i="${di}"]`).click()}}
-   else if(ex.type==='ordre'){for(let i=0;i<ex.items.length;i++)await p.locator(`[data-k] button[data-i="${i}"]`).click();await p.getByRole('button',{name:'Vérifier'}).click()}
-   else if(ex.type==='saisie'){const en=N(await p.locator('.pratique-enonce').textContent());const l=ex.lignes.find(l=>N(l[1])===en);await p.locator('.jeu-saisie input').fill(juste?N(l[0]):'faux');await p.getByRole('button',{name:'Vérifier'}).click()}
+   else if(ex.type==='ordre'){for(let i=0;i<ex.items.length;i++)await p.locator(`[data-k] button[data-i="${i}"]`).click();await p.getByRole('button',{name:'Vérifier',exact:true}).click()}
+   else if(ex.type==='saisie'){const en=N(await p.locator('.pratique-enonce').textContent());const l=ex.lignes.find(l=>N(l[1])===en);await p.locator('.jeu-saisie input').fill(juste?N(l[0]):'faux');await p.getByRole('button',{name:'Vérifier',exact:true}).click()}
    else{const en=N(await p.locator('.pratique-enonce').textContent());let rep=ex.rep;
     if(ex.type==='trou')rep=ex.terme;else if(ex.type==='notion')rep=ex.items.find(i=>N(i[1])===en)[0];else if(ex.type==='ligne')rep=ex.lignes.find(l=>N(l[1])===en)[0];
     const vs=await p.locator('[data-k] button[data-v]').evaluateAll(b=>b.map(x=>x.getAttribute('data-v')));
-    const i=vs.findIndex(v=>juste?N(v)===N(rep):N(v)!==N(rep));await p.locator('[data-k] button[data-v]').nth(i).click();await p.getByRole('button',{name:'Vérifier'}).click()}
+    const i=vs.findIndex(v=>juste?N(v)===N(rep):N(v)!==N(rep));await p.locator('[data-k] button[data-v]').nth(i).click();await p.getByRole('button',{name:'Vérifier',exact:true}).click()}
    await p.getByRole('button',{name:/Continuer|Voir le bilan/}).click()};
   await p.goto(base+'modules/pratique.html?date=2026-12-02');await p.evaluate(()=>localStorage.removeItem('it.pratique'));
   await p.goto(base+'modules/pratique.html?c=itil&date=2026-12-02');
@@ -193,6 +193,37 @@ for(const mode of ['serveur','file']){
   await p.goto(base+'modules/itil.html');
   assert.equal(await p.getByRole('link',{name:/Pratique express/}).first().getAttribute('href'),'pratique.html?m=itil');
   await p.evaluate(()=>localStorage.removeItem('it.pratique'));
+ });
+ await test(mode+' parcours de A à Z : prochaine étape, révision espacée, positionnement et épreuves',async()=>{
+  const N=s=>String(s).replace(/\*\*|`/g,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+  await p.goto(base+'parcours.html?date=2026-12-01');await p.evaluate(()=>{localStorage.removeItem('it.pratique');localStorage.removeItem('it.permanence.compte')});
+  await p.goto(base+'parcours.html?date=2026-12-01');
+  assert.equal(await p.locator('.az-unite').count(),11);
+  assert.match(await p.getByRole('link',{name:'Apprendre ce chapitre'}).getAttribute('href'),/c=prepa-j1&ch=role&az=1/);
+  assert.equal(await p.locator('#unite-metier.en-cours').count(),1);
+  await p.evaluate(()=>localStorage.setItem('it.pratique',JSON.stringify({xp:20,jours:{'2026-12-01':20},chap:{'prepa-j1#role':1},vu:{'prepa-j1#role':'2026-12-01'}})));
+  await p.goto(base+'parcours.html?date=2026-12-01');
+  assert.equal(await p.locator('.az-revisions li').count(),0);
+  assert.match(await p.locator('.az-prochaine').innerText(),/Incident, demande, problème, changement/);
+  await p.goto(base+'parcours.html?date=2026-12-02');
+  assert.equal(await p.locator('.az-revisions li').count(),1);
+  await p.goto(base+'modules/pratique.html?u=telephone&ch=saut&date=2026-12-02');
+  for(let i=0;i<12;i++){
+   if(await p.locator('.pratique-bilan').count())break;
+   const k=await p.locator('[data-k]').getAttribute('data-k');
+   const rep=await p.evaluate(k=>{const m=/^(.+)#quiz:(\d+)$/.exec(k);const c=IT_COURS.find(x=>x.id===m[1]);const q=IT_QUIZZES[c.quiz].questions[+m[2]];return q.options[q.reponse]},k);
+   const vs=await p.locator('[data-k] button[data-v]').evaluateAll(b=>b.map(x=>x.getAttribute('data-v')));
+   await p.locator('[data-k] button[data-v]').nth(vs.findIndex(v=>N(v)===N(rep))).click();await p.getByRole('button',{name:'Vérifier',exact:true}).click();
+   await p.getByRole('button',{name:/Continuer|Voir le bilan/}).click()}
+  assert.match(await p.locator('.pratique-bilan h2').innerText(),/Unité validée d’avance/);
+  assert.match(await p.getByRole('link',{name:'Retour au parcours A à Z'}).getAttribute('href'),/parcours\.html\?date=2026-12-02#unite-telephone/);
+  await p.evaluate(()=>localStorage.setItem('it.permanence.compte',JSON.stringify({action:0})));
+  await p.goto(base+'parcours.html?date=2026-12-02');
+  assert.match(await p.locator('#unite-telephone .kicker').first().innerText(),/validée d’avance/i);
+  assert.match(await p.locator('#unite-metier .kicker').first().innerText(),/verrouillée|en cours|validée/i);
+  assert.equal(await p.locator('#unite-tickets.en-cours').count(),1);
+  assert.equal(await p.locator('#unite-annuaire .az-epreuves li.faite').count(),1);
+  await p.evaluate(()=>{localStorage.removeItem('it.pratique');localStorage.removeItem('it.permanence.compte')});
  });
  await test(mode+' permanence simulée : reprise, retour et dossier suivant',async()=>{
   await p.goto(base+'stage/permanence.html?cas=reseau#dossier');

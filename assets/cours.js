@@ -11,15 +11,25 @@
 
   function lancer(api) {
     var IT = window.IT, el = IT.el, box = api.box, params = api.params;
-    var cours = window.IT_JEU.cours(params.c || params.m);
+    // Unité du parcours A à Z (?u=<unité>&ch=revision|examen) : séance mêlant les cours de l'unité.
+    var AZ = window.IT_AZ, unite = null;
+    if (params.u && AZ) {
+      AZ.unites.forEach(function (u) { if (u.id === params.u) unite = u; });
+      if (!unite && params.u === "final") unite = { id: "final", titre: AZ.final.titre, cours: [AZ.unites[0].cours[0]], quiz: AZ.final.quiz, examen: 12 };
+    }
+    var cours = unite ? window.IT_JEU.cours(unite.cours[0]) : window.IT_JEU.cours(params.c || params.m);
     if (!cours) return false;
     var suffixe = params.date ? "&date=" + params.date : "";
-    var urlCours = "pratique.html?c=" + cours.id + suffixe;
+    // Venu du parcours A à Z : on y revient (ancre de l'étape), au lieu de la carte du cours.
+    var retourAZ = params.az === "1" || unite ? "../parcours.html" + (params.date ? "?date=" + params.date : "") + "#" + (unite ? "unite-" + unite.id : "etape-" + cours.id + "-" + (params.ch || "")) : null;
+    var urlCours = retourAZ || "pratique.html?c=" + cours.id + suffixe;
 
-    function etat() { var st = api.lire(); st.chap = st.chap || {}; st.controle = st.controle || {}; st.erreursCours = st.erreursCours || {}; return st; }
+    function etat() { var st = api.lire(); st.chap = st.chap || {}; st.controle = st.controle || {}; st.erreursCours = st.erreursCours || {}; st.vu = st.vu || {}; st.unites = st.unites || {}; return st; }
     function niv(st, ch) { return st.chap[cours.id + "#" + ch.id] || 0; }
-    function ouvert(st, i) { return i === 0 || niv(st, cours.chapitres[i - 1]) > 0; }
-    function quizOk(st) { return cours.chapitres.every(function (ch) { return niv(st, ch) > 0; }); }
+    // Une unité validée d'avance (test de positionnement du parcours A à Z) ouvre tous les chapitres de ses cours.
+    function saute(st) { return !!(AZ && AZ.unites.some(function (u) { return u.cours.indexOf(cours.id) >= 0 && (st.unites || {})[u.id] && st.unites[u.id].saute; })); }
+    function ouvert(st, i) { return i === 0 || niv(st, cours.chapitres[i - 1]) > 0 || saute(st); }
+    function quizOk(st) { return saute(st) || cours.chapitres.every(function (ch) { return niv(st, ch) > 0; }); }
     function riche(node, s) {
       // `code` et **gras** ; le reste en texte (jamais d'innerHTML).
       String(s).split("`").forEach(function (part, i) {
@@ -90,8 +100,8 @@
     }
 
     /* ---------- Exercices : chaque exercice du manifeste devient une ou plusieurs questions ---------- */
-    function questions(ex, ch) {
-      var lien = "../" + cours.page + "#" + ch.section;
+    function questions(ex, ch, crs) {
+      var lien = "../" + (crs || cours).page + "#" + ch.section;
       function q(o) { o.k = ex.k; o.lien = lien; o.carte = ex.carte; return o; }
       if (ex.type === "notion") {
         var termes = ex.items.map(function (x) { return x[0]; });
@@ -316,6 +326,56 @@
       maj(); suivant();
     }
 
+    /* ---------- Séances d'unité (parcours A à Z) ---------- */
+    if (unite) {
+      var crsU = unite.cours.map(function (id) { return window.IT_JEU.cours(id); }).filter(Boolean);
+      if (params.ch === "revision") {
+        // Révision d'unité : exercices tirés de tous les chapitres déjà acquis de l'unité, mélangés.
+        var stR = etat(), poolR = [];
+        crsU.forEach(function (c) { c.chapitres.forEach(function (chx) {
+          if (!stR.chap[c.id + "#" + chx.id] && !(stR.unites[unite.id] || {}).saute) return;
+          chx.exercices.forEach(function (ex) { questions(ex, chx, c).forEach(function (q) { poolR.push({ q: q }); }); });
+        }); });
+        seance(melange(poolR).slice(0, 12), { titre: "Révision d’unité · " + unite.titre, vies: 3, fin: function (st, b) {
+          st.unites[unite.id] = st.unites[unite.id] || {};
+          if (b.reussi) { st.unites[unite.id].revision = api.auj; }
+          return { titre: b.reussi ? "Révision d’unité réussie" : "Plus de vies", tampon: b.reussi ? "Révisé" : "", gain: b.reussi ? 15 + b.justes : b.justes,
+            texte: b.reussi ? "Les notions de l’unité tiennent ensemble. Passe à l’examen d’unité." : "Reprends les chapitres où tu as hésité, puis recommence.",
+            suite: b.reussi ? ["Étape suivante du parcours", retourAZ] : ["Recommencer la révision", location.pathname.split("/").pop() + location.search] };
+        } });
+        return true;
+      }
+      if (params.ch === "examen" || params.ch === "saut") {
+        // Examen d'unité : questions des quiz de chaque cours de l'unité, réparties, sans aide. « saut » = test de positionnement.
+        var listeQuiz = function (id, page, titre, pref) {
+          var qz = (window.IT_QUIZZES || {})[id];
+          return melange((qz ? qz.questions : []).map(function (x, i) { return { q: { type: "choix", k: pref + "#quiz:" + i, consigne: "Examen · " + titre, enonce: x.q, options: x.options, rep: x.options[x.reponse], expl: x.explication || "", lien: "../" + page + "#quiz" } }; }));
+        };
+        var parCours = unite.quiz ? [listeQuiz(unite.quiz, "stage/j10.html", "Examen final", "final")] : crsU.map(function (c) {
+          var qz = (window.IT_QUIZZES || {})[c.quiz];
+          return melange((qz ? qz.questions : []).map(function (x, i) { return { q: { type: "choix", k: c.id + "#quiz:" + i, consigne: "Examen · " + c.titre, enonce: x.q, options: x.options, rep: x.options[x.reponse], expl: x.explication || "", lien: "../" + c.page + "#quiz" } }; }));
+        });
+        var qsU = [], max = unite.examen || 12;
+        for (var r = 0; qsU.length < max && r < 20; r++) parCours.forEach(function (l) { if (l[r] && qsU.length < max) qsU.push(l[r]); });
+        var saut = params.ch === "saut";
+        seance(melange(qsU), { titre: (saut ? "Test de positionnement · " : "Examen d’unité · ") + unite.titre, vies: 99, sansRejeu: true, fin: function (st, b) {
+          var score = b.nbQ ? b.justes / b.nbQ : 0, ok = score >= SEUIL;
+          var u = st.unites[unite.id] = st.unites[unite.id] || {};
+          u.examen = Math.max(u.examen || 0, score);
+          if (ok && unite.id === "final") u.fini = u.fini || api.auj;
+          if (ok && saut) {
+            // Le test de positionnement réussi ouvre l'unité et toutes celles d'avant (sans toucher aux niveaux des chapitres).
+            for (var i = 0; i < AZ.unites.length; i++) { var x = st.unites[AZ.unites[i].id] = st.unites[AZ.unites[i].id] || {}; x.saute = true; if (AZ.unites[i].id === unite.id) break; }
+          }
+          return { titre: ok ? (saut ? "Unité validée d’avance" : "Unité validée") : "Pas encore validée", tampon: ok ? "Validé" : "", gain: ok ? 30 : 5,
+            texte: "Score : " + Math.round(score * 100) + " % (80 % pour valider)." + (ok ? "" : " Reprends les chapitres de l’unité, puis repasse l’examen."),
+            suite: ["Retour au parcours A à Z", retourAZ] };
+        } });
+        return true;
+      }
+      return false;
+    }
+
     /* ---------- Aiguillage du cours ---------- */
     var ch = params.ch;
     var st0 = etat();
@@ -329,7 +389,7 @@
         st.controle[cours.id] = Math.max(st.controle[cours.id] || 0, score);
         return { titre: ok ? "Module validé" : "Pas encore validé", tampon: ok ? "Validé" : "", gain: ok ? 20 : 5,
           texte: ok ? "Tu as validé le contrôle avec " + Math.round(score * 100) + " %." : "Score : " + Math.round(score * 100) + " % (80 % pour valider). Révise les chapitres où tu as hésité, puis repasse le contrôle.",
-          suite: ok ? null : ["Repasser le contrôle", urlCours + "&ch=controle"] };
+          suite: ok ? (retourAZ ? ["Étape suivante du parcours", retourAZ] : null) : ["Repasser le contrôle", "pratique.html?c=" + cours.id + suffixe + (retourAZ ? "&az=1" : "") + "&ch=controle"] };
       } });
       return true;
     }
@@ -361,11 +421,13 @@
     seance(etapes, { titre: "Chapitre " + chap.n + " · " + chap.titre + (n0 && !relire ? " · révision" : ""), vies: n0 && !relire ? 3 : 5,
       sources: chap.source, umons: chap.umons, fin: function (st, b) {
         var cle = cours.id + "#" + chap.id, avant = st.chap[cle] || 0;
-        if (b.reussi) st.chap[cle] = Math.min(NIV_MAX, avant + 1);
+        if (b.reussi) { st.chap[cle] = Math.min(NIV_MAX, avant + 1); st.vu[cle] = api.auj; }
         var nv = st.chap[cle] || 0;
         var suite = null;
-        if (b.reussi) suite = suivantCh ? ["Chapitre suivant : " + suivantCh.titre, urlCours + "&ch=" + suivantCh.id] : quizOk(st) ? ["Passer le contrôle du module", urlCours + "&ch=controle"] : null;
-        else suite = ["Recommencer le chapitre", urlCours + "&ch=" + chap.id + (n0 ? "" : "")];
+        var base = "pratique.html?c=" + cours.id + suffixe + (retourAZ ? "&az=1" : "");
+        if (retourAZ && b.reussi) suite = ["Étape suivante du parcours", retourAZ];
+        else if (b.reussi) suite = suivantCh ? ["Chapitre suivant : " + suivantCh.titre, base + "&ch=" + suivantCh.id] : quizOk(st) ? ["Passer le contrôle du module", base + "&ch=controle"] : null;
+        else suite = ["Recommencer le chapitre", base + "&ch=" + chap.id];
         return { titre: b.reussi ? (avant ? "Révision terminée" : "Chapitre acquis") : "Plus de vies",
           tampon: b.reussi && !avant ? "Acquis" : "",
           gain: b.reussi ? (avant ? 10 : 15) + b.justes + (b.erreurs ? 0 : 5) : b.justes,
