@@ -691,5 +691,6 @@ Choix par défaut (calendrier, six séances) : **mar. 1/12 J1 + J2** (≈ 3 h 30
   Fait : annuaire sur papier avec le verrouillage montré, relevés du poste repliés ; arbre de décision Outlook guidé ; cas du mot de passe oublié et du fichier OneDrive non synchronisé. Plan du J7 en 7 blocs (`blocs` à jour).
 - [x] 52.7 J8 + J9 (samedi) : même travail.
   Fait : prise en main montrée, lecture de tests guidée, faux support et méthode seul ; état UEFI/TPM montré, BitLocker guidé, inventaire et clé de récupération seul ; cas Excel à distance et PC du nouvel arrivant ; renvois vers les missions de l'atelier. Plan du J8 en 7 blocs.
-- [ ] 52.8 J10 (dimanche) : examen blanc, permanence, où te réentraîner selon la mission.
+- [x] 52.8 J10 (dimanche) : examen blanc, permanence, où te réentraîner selon la mission.
+  Fait : plan de 2 h en 5 blocs (révision ciblée, quatre appels, examen blanc, permanence, check-list), objectifs, consigne d'examen blanc, tableau des sept missions de la convention. Tests : deux questions d'application ajoutées en fin des quiz J3 à J9 (bonnes réponses à des positions variées, brouillons existants préservés).
 - [ ] 52.9 `npm run controles`, vérification visuelle, coche.
