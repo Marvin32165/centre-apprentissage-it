@@ -1818,3 +1818,4 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
 .accueil-az { margin: var(--s4) 0; padding: var(--s4); border: 2px solid var(--accent); border-radius: var(--r-l); background: var(--surface); }
 .accueil-az h2 { margin: 0 0 var(--s2); }
 @media print { .az-unite, .az-prochaine, .az-stats, .az .pratique-jauge, .az .pratique-aide, .az > h2, .az > ul, .az > p { display: none !important; } .az-final { display: block !important; border: 0; } .az-final > :not(.az-certificat) { display: none !important; } }
+.az-epreuves li a { min-height: 44px; display: inline-flex; align-items: center; }
