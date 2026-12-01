@@ -79,8 +79,8 @@
       var bas = el("p", { "class": "pratique-mod-actions" });
       var nbErr = Object.keys(st.erreursCours).filter(function (k) { return k.indexOf(cours.id + "#") === 0 && trouver(k); }).length;
       if (nbErr) bas.appendChild(el("a", { "class": "btn", href: urlCours + "&ch=erreurs" }, "Rejouer mes erreurs (" + nbErr + ")"));
-      bas.appendChild(el("a", { "class": "btn ghost", href: "pratique.html?r=" + cours.id + suffixe }, "Révision rapide (mélange)"));
-      bas.appendChild(el("a", { href: "../" + cours.page }, "Lire le module"));
+      if ((window.IT_PRATIQUE || []).some(function (x) { return x.id === cours.id; })) bas.appendChild(el("a", { "class": "btn ghost", href: "pratique.html?r=" + cours.id + suffixe }, "Révision rapide (mélange)"));
+      bas.appendChild(el("a", { href: "../" + cours.page }, cours.id.indexOf("prepa-") === 0 ? "Lire le jour" : "Lire le module"));
       bas.appendChild(el("a", { href: "pratique.html" + (params.date ? "?date=" + params.date : "") }, "Tous les modules"));
       box.appendChild(bas);
     }
@@ -126,6 +126,7 @@
       d.appendChild(el("p", { "class": "kicker" }, "Je montre · " + ch.titre));
       c.parts.forEach(function (p) {
         if (p.genre === "texte") d.appendChild(riche(el("p"), p.t));
+        else if (p.genre === "titre") d.appendChild(riche(el("h3"), p.t));
         else if (p.genre === "encadre") d.appendChild(riche(el("aside", { "class": "callout " + p.nature }), p.t));
         else if (p.genre === "liste" || p.genre === "etapes") {
           var l = el(p.genre === "liste" ? "ul" : "ol");

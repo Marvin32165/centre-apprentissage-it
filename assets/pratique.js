@@ -136,6 +136,23 @@
       ul.appendChild(li);
     });
     box.appendChild(ul);
+    // Parcours des jours de la prépa (cours « prepa-jN » du jeu).
+    var jeux = (window.IT_COURS || []).filter(function (c) { return c.id.indexOf("prepa-") === 0; });
+    if (jeux.length) {
+      box.appendChild(el("h2", { id: "prepa" }, "Prépa stage en chapitres"));
+      var up = el("ul", { "class": "pratique-modules" });
+      jeux.forEach(function (c) {
+        var acq = c.chapitres.filter(function (ch) { return st.chap && st.chap[c.id + "#" + ch.id]; }).length;
+        var li = el("li", { id: "pratique-" + c.id, "class": "avec-parcours" });
+        li.appendChild(el("div", { "class": "pratique-mod-tete" }, null)).appendChild(el("strong", null, c.titre));
+        li.appendChild(el("p", { "class": "pratique-aide" }, acq + " / " + c.chapitres.length + " chapitres acquis" + (st.controle && st.controle[c.id] >= 0.8 ? " · jour validé" : "")));
+        var a = el("p", { "class": "pratique-mod-actions" });
+        a.appendChild(el("a", { "class": "btn", href: "?c=" + c.id + (params.date ? "&date=" + params.date : "") }, acq ? "Continuer" : "Commencer"));
+        a.appendChild(el("a", { href: "../" + c.page }, "Lire le jour"));
+        li.appendChild(a); up.appendChild(li);
+      });
+      box.appendChild(up);
+    }
   }
 
   /* ---------- Leçon ---------- */

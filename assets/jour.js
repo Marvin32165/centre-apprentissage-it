@@ -155,6 +155,15 @@
     maj();
   }
 
+  /* ---------- Lien vers le parcours d'apprentissage du jour (mode jeu, modules/pratique.html) ---------- */
+  var obj = prose.querySelector('.callout[data-titre="Objectifs du jour"]');
+  if (obj && N <= 9) {
+    var pj = el("p", { "class": "jour-jeu" });
+    pj.appendChild(el("a", { "class": "btn ghost", href: "../modules/pratique.html?c=prepa-j" + N }, "Apprendre ce jour en mode jeu"));
+    pj.appendChild(document.createTextNode(" chapitres courts, vies, points et révisions."));
+    obj.appendChild(pj);
+  }
+
   /* ---------- Minuteur de séance ---------- */
   var plan = prose.querySelector(".plan-horaire");
   if (plan) (function () {

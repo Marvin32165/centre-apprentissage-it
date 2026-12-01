@@ -33,7 +33,7 @@ export function candidats(fichier) {
     const id = /<h2 id="([^"]+)"/.exec(part)[1];
     const titre = texte(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(part)[1].replace(/<span class="duree">[\s\S]*?<\/span>/, "")).replace(/^\d+\.\s*/, "");
     let s = part.replace(/<h2[\s\S]*?<\/h2>/, "").replace(/<details[\s\S]*?<\/details>/g, "");
-    const el = { titre, p: [], l: [], o: [], t: [], c: [], source: [], umons: [] };
+    const el = { titre, p: [], l: [], o: [], t: [], c: [], h: [], source: [], umons: [] };
     s = s.replace(/<aside class="callout ([a-z]+)"[^>]*>([\s\S]*?)<\/aside>/g, (_, k, c) => {
       const t = texte(c);
       if (k === "source") el.source.push(t); else if (k === "umons") el.umons.push(t); else el.c.push({ k, t });
@@ -55,6 +55,7 @@ export function candidats(fichier) {
       }));
       return "";
     });
+    for (const m of s.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)) el.h.push(texte(m[1]));
     for (const m of s.matchAll(/<p>([\s\S]*?)<\/p>/g)) el.p.push(texte(m[1]));
     out[id] = el;
   }
@@ -63,7 +64,7 @@ export function candidats(fichier) {
 
 // Résolution d'une référence du manifeste : "p1", "l1", "l1.3", "t1", "t1.2", "o1", "c1".
 function resoudre(sec, ref, ou) {
-  const m = /^([plotc])(\d+)(?:\.(\d+))?$/.exec(ref);
+  const m = /^([plotch])(\d+)(?:\.(\d+))?$/.exec(ref);
   if (!m) throw Error(`${ou} : référence invalide « ${ref} »`);
   const liste = sec[m[1]], x = liste[+m[2] - 1];
   if (x === undefined) throw Error(`${ou} : « ${ref} » n'existe pas (la page a changé ?)`);
@@ -88,6 +89,7 @@ async function construire() {
       const cartes = ch.cartes.map((g) => ({ k: g, parts: g.split("+").map((ref) => {
         const r = resoudre(sec, ref, ou);
         if (r.type === "p") return { k: ref, genre: "texte", t: r.v };
+        if (r.type === "h") return { k: ref, genre: "titre", t: r.v };
         if (r.type === "c") return { k: ref, genre: "encadre", nature: r.v.k, t: r.v.t };
         if (r.type === "l") return { k: ref, genre: "liste", items: r.v.map((i) => i.t) };
         if (r.type === "o") return { k: ref, genre: "etapes", items: r.v };
@@ -142,6 +144,7 @@ if (i > 0) {
     console.log(`\n## ${id} — ${s.titre}`);
     s.p.forEach((x, n) => console.log(`  p${n + 1} ${x}`));
     s.c.forEach((x, n) => console.log(`  c${n + 1} [${x.k}] ${x.t}`));
+    s.h.forEach((x, n) => console.log(`  h${n + 1} ${x}`));
     s.l.forEach((x, n) => { console.log(`  l${n + 1}`); x.forEach((y, m) => console.log(`     ${m + 1}. ${y.terme ? "[" + y.terme + "] " + y.def : y.t}`)); });
     s.o.forEach((x, n) => { console.log(`  o${n + 1}`); x.forEach((y, m) => console.log(`     ${m + 1}. ${y}`)); });
     s.t.forEach((x, n) => { console.log(`  t${n + 1} ${x.entetes.join(" | ")}`); x.lignes.forEach((y, m) => console.log(`     ${m + 1}. ${y.join(" | ")}`)); });

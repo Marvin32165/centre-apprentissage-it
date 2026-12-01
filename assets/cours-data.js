@@ -8066,5 +8066,5224 @@ window.IT_COURS = [
     "n": 8
    }
   ]
+ },
+ {
+  "id": "prepa-j1",
+  "page": "stage/j1.html",
+  "titre": "Jour 1 · Le métier de service desk",
+  "quiz": "stage-j1",
+  "chapitres": [
+   {
+    "id": "role",
+    "section": "role",
+    "titre": "Le rôle du service desk",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Le service desk est le **point de contact unique** entre les utilisateurs et le service informatique. Toute demande y entre, qu'elle arrive par téléphone, par courriel, par un portail ou au guichet. L'utilisateur n'a pas besoin de savoir qui gère le Wi-Fi ou les imprimantes : il appelle le service desk, qui oriente."
+       }
+      ]
+     },
+     {
+      "k": "p2+l1",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Sa mission tient en trois verbes :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Enregistrer** : chaque demande devient un ticket, même celle résolue en deux minutes. Ce qui n'est pas tracé n'existe pas (ni statistiques, ni historique, ni preuve).",
+         "**Résoudre** ce qui peut l'être dès le premier contact : mot de passe, compte bloqué, configuration simple, question d'utilisation.",
+         "**Orienter** le reste vers la bonne équipe, avec un ticket assez complet pour qu'elle n'ait pas à rappeler l'utilisateur."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h1+t1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Les niveaux de support"
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Niveau",
+         "Qui",
+         "Exemples"
+        ],
+        "lignes": [
+         [
+          "**N0**",
+          "L'utilisateur lui-même",
+          "FAQ, tutoriels, portail de réinitialisation du mot de passe"
+         ],
+         [
+          "**N1**",
+          "Service desk : c'est ton poste",
+          "Prise d'appel, diagnostic de base, procédures connues"
+         ],
+         [
+          "**N2**",
+          "Techniciens de proximité, support poste de travail",
+          "Intervention sur site, réinstallation, panne matérielle, logiciel métier"
+         ],
+         [
+          "**N3**",
+          "Administrateurs, ingénieurs",
+          "Serveurs, réseau, Active Directory, messagerie, sécurité"
+         ],
+         [
+          "**N4**",
+          "Experts, éditeurs, constructeurs, prestataires",
+          "Bogue logiciel, garantie, expertise pointue"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Retiens le principe plutôt que les numéros : plus on monte, plus c'est spécialisé et plus le temps de ces personnes est rare. Ton travail au N1 protège ce temps."
+       }
+      ]
+     },
+     {
+      "k": "h2+p4",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Le taux de résolution au premier contact"
+       },
+       {
+        "k": "p4",
+        "genre": "texte",
+        "t": "Un indicateur courant est le **FCR** (First Contact Resolution) : la part des demandes résolues pendant le premier échange, sans transfert ni rappel. Trois habitudes peuvent l'aider : connaître les procédures, savoir questionner, documenter ce qu'on apprend (ce sont des pistes de travail, pas une règle mesurée)."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j1#role:1",
+      "type": "notion",
+      "carte": 1,
+      "items": [
+       [
+        "Enregistrer",
+        "chaque demande devient un ticket, même celle résolue en deux minutes. Ce qui n'est pas tracé n'existe pas (ni statistiques, ni historique, ni preuve)."
+       ],
+       [
+        "Résoudre",
+        "ce qui peut l'être dès le premier contact : mot de passe, compte bloqué, configuration simple, question d'utilisation."
+       ],
+       [
+        "Orienter",
+        "le reste vers la bonne équipe, avec un ticket assez complet pour qu'elle n'ait pas à rappeler l'utilisateur."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j1#role:2",
+      "type": "paires",
+      "carte": 2,
+      "entetes": [
+       "Niveau",
+       "Qui"
+      ],
+      "lignes": [
+       [
+        "**N0**",
+        "L'utilisateur lui-même"
+       ],
+       [
+        "**N1**",
+        "Service desk : c'est ton poste"
+       ],
+       [
+        "**N2**",
+        "Techniciens de proximité, support poste de travail"
+       ],
+       [
+        "**N3**",
+        "Administrateurs, ingénieurs"
+       ],
+       [
+        "**N4**",
+        "Experts, éditeurs, constructeurs, prestataires"
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j1#role:3",
+      "type": "ligne",
+      "carte": 2,
+      "entetes": [
+       "Niveau",
+       "Exemples"
+      ],
+      "lignes": [
+       [
+        "**N0**",
+        "FAQ, tutoriels, portail de réinitialisation du mot de passe"
+       ],
+       [
+        "**N1**",
+        "Prise d'appel, diagnostic de base, procédures connues"
+       ],
+       [
+        "**N2**",
+        "Intervention sur site, réinstallation, panne matérielle, logiciel métier"
+       ],
+       [
+        "**N3**",
+        "Serveurs, réseau, Active Directory, messagerie, sécurité"
+       ],
+       [
+        "**N4**",
+        "Bogue logiciel, garantie, expertise pointue"
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j1#role:4",
+      "type": "trou",
+      "carte": 4,
+      "t": "Un indicateur courant est le FCR (First Contact Resolution) : la part des demandes résolues pendant le premier échange, sans transfert ni rappel. Trois habitudes peuvent l'aider : connaître les procédures, savoir questionner, documenter ce qu'on apprend (ce sont des pistes de travail, pas une règle mesurée).",
+      "terme": "FCR",
+      "leurres": [
+       "SLA",
+       "KB"
+      ]
+     }
+    ],
+    "source": [
+     "ITIL® 4 (PeopleCert / Axelos) : pratique « Service desk » (point de contact entre l'organisation et ses utilisateurs). Les niveaux N0 à N4 sont une convention courante, pas une règle ITIL."
+    ],
+    "umons": [
+     "La numérotation varie d'une organisation à l'autre. Ta convention évoque des « projets avec des experts (N4) » : demande à ton tuteur ce que recouvre chaque niveau à la DSI et vers qui tu passes la main pour chaque type de demande."
+    ],
+    "n": 1
+   },
+   {
+    "id": "types",
+    "section": "types",
+    "titre": "Incident, demande, problème, changement",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Ces quatre mots viennent d'**ITIL**, un référentiel de bonnes pratiques de gestion des services informatiques. Jira Service Management reprend ces notions dans ses types de tickets. Les confondre fait mal classer les tickets, et un ticket mal classé arrive dans la mauvaise file."
+       }
+      ]
+     },
+     {
+      "k": "h1+p2+p3",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Incident"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Une **interruption non planifiée** d'un service, ou une **baisse de sa qualité** : quelque chose qui marchait ne marche plus, ou marche mal. Exemples : « Je n'ai plus Internet », « Outlook plante à l'ouverture », « L'imprimante imprime des pages blanches »."
+       },
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "**Objectif : rétablir le service le plus vite possible**, quitte à contourner. Si redémarrer le service d'impression remet l'imprimante en route, l'incident est résolu, même si l'on ne sait pas encore pourquoi elle s'était bloquée."
+       }
+      ]
+     },
+     {
+      "k": "h2+p4+p5",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Demande de service"
+       },
+       {
+        "k": "p4",
+        "genre": "texte",
+        "t": "Une demande **standard**, prévue, souvent pré-approuvée. Rien n'est cassé : l'utilisateur veut quelque chose. Exemples : un accès à un dossier partagé, l'installation d'un logiciel, un compte pour un nouvel arrivant."
+       },
+       {
+        "k": "p5",
+        "genre": "texte",
+        "t": "**Objectif : la traiter selon la procédure**, avec les validations prévues (par exemple l'accord du responsable pour un accès)."
+       }
+      ]
+     },
+     {
+      "k": "h3+p6+p7",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "Problème"
+       },
+       {
+        "k": "p6",
+        "genre": "texte",
+        "t": "La **cause**, souvent inconnue au départ, d'un ou de plusieurs incidents. Dix personnes qui appellent pour la même erreur : ce sont dix signalements, souvent de la même interruption (selon l'organisation, un incident principal et des tickets reliés). Le nombre d'appels ne prouve pas une cause ; il peut justifier d'ouvrir un problème pour la chercher."
+       },
+       {
+        "k": "p7",
+        "genre": "texte",
+        "t": "Ce n'est pas toi qui le résous au N1, mais tu as un rôle clé : **repérer la répétition**. Trois appels identiques en une heure, c'est le moment de prévenir ton responsable ou le N2 et de relier les tickets entre eux."
+       }
+      ]
+     },
+     {
+      "k": "h4+p8",
+      "parts": [
+       {
+        "k": "h4",
+        "genre": "titre",
+        "t": "Changement"
+       },
+       {
+        "k": "p8",
+        "genre": "texte",
+        "t": "L'ajout, la modification ou le retrait d'un élément du système d'information : mise à jour d'un serveur, remplacement des PC d'une salle, nouvelle règle de pare-feu. ITIL 4 parle de « change enablement » : un changement est **évalué, planifié et approuvé**, parce qu'il peut provoquer des incidents. Au service desk, tu dois surtout **savoir qu'il a lieu** : si une maintenance a eu lieu hier soir, les appels de ce matin ont peut-être la même origine."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Le test rapide : « Est-ce que ça marchait avant ? » Si oui, c'est probablement un incident, à condition que l'arrêt soit imprévu (un service retiré comme prévu ou un accès arrivé à échéance n'est pas un incident). Si l'utilisateur veut quelque chose de nouveau, c'est une demande."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Phrase de l'utilisateur",
+         "Type"
+        ],
+        "lignes": [
+         [
+          "« Mon PC ne démarre plus. »",
+          "Incident"
+         ],
+         [
+          "« Je voudrais un deuxième écran. »",
+          "Demande"
+         ],
+         [
+          "« Comment partager un fichier OneDrive ? »",
+          "Demande d'information"
+         ],
+         [
+          "« Le Wi-Fi coupe toutes les dix minutes depuis lundi, tout le bâtiment est touché. »",
+          "Incident, avec probablement un problème derrière"
+         ],
+         [
+          "« Mon mot de passe a expiré. »",
+          "Souvent une demande (procédure standard) ; certaines organisations la classent en incident"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j1#types:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Objectif : rétablir le service le plus vite possible, quitte à contourner. Si redémarrer le service d'impression remet l'imprimante en route, l'incident est résolu, même si l'on ne sait pas encore pourquoi elle s'était bloquée.",
+      "terme": "rétablir le service le plus vite possible",
+      "leurres": [
+       "trouver la cause profonde",
+       "attendre une validation"
+      ]
+     },
+     {
+      "k": "prepa-j1#types:2",
+      "type": "trou",
+      "carte": 3,
+      "t": "Ce n'est pas toi qui le résous au N1, mais tu as un rôle clé : repérer la répétition. Trois appels identiques en une heure, c'est le moment de prévenir ton responsable ou le N2 et de relier les tickets entre eux.",
+      "terme": "repérer la répétition",
+      "leurres": [
+       "corriger la cause",
+       "fermer les tickets"
+      ]
+     },
+     {
+      "k": "prepa-j1#types:3",
+      "type": "ligne",
+      "carte": 6,
+      "entetes": [
+       "Type",
+       "Phrase de l'utilisateur"
+      ],
+      "lignes": [
+       [
+        "Incident",
+        "« Mon PC ne démarre plus. »"
+       ],
+       [
+        "Demande",
+        "« Je voudrais un deuxième écran. »"
+       ],
+       [
+        "Demande d'information",
+        "« Comment partager un fichier OneDrive ? »"
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "ITIL® 4 Foundation (PeopleCert / Axelos) : pratiques « Incident management », « Service request management », « Problem management » et « Change enablement ». Documentation Atlassian : types de demande et de ticket dans Jira Service Management."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "priorite",
+    "section": "priorite",
+    "titre": "Priorité, SLA et cycle de vie",
+    "cartes": [
+     {
+      "k": "h1+p1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Priorité = impact × urgence"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "On ne traite pas les tickets dans l'ordre d'arrivée, ni selon qui crie le plus fort. La priorité se déduit de deux critères :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Impact** : combien de personnes, ou quel service important, sont touchés ? Une personne, un service, un bâtiment, toute l'université.",
+         "**Urgence** : à quelle vitesse cela devient-il grave ? Peut-il travailler autrement ? Y a-t-il une échéance (examen, cours, paie, défense) ?"
+        ]
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Impact ↓ / Urgence →",
+         "Élevée",
+         "Moyenne",
+         "Faible"
+        ],
+        "lignes": [
+         [
+          "Élevé (beaucoup de monde)",
+          "**P1 Critique**",
+          "P2 Haute",
+          "P3 Moyenne"
+         ],
+         [
+          "Moyen (un service)",
+          "P2 Haute",
+          "P3 Moyenne",
+          "P4 Basse"
+         ],
+         [
+          "Faible (une personne)",
+          "P3 Moyenne",
+          "P4 Basse",
+          "P4 Basse"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Cette matrice est un **exemple** : chaque organisation définit la sienne. Exemple d'application : un enseignant dont le vidéoprojecteur ne marche pas, cours dans dix minutes devant 200 étudiants. Impact : une salle, mais 200 personnes attendent ; urgence : immédiate. Priorité haute, même si une seule personne appelle."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Le titre de l'appelant ne change pas la priorité en théorie. Certaines organisations ont des règles pour certaines fonctions : ne décide pas seul, applique la règle de la maison et demande en cas de doute."
+       }
+      ]
+     },
+     {
+      "k": "h2+p3+l2",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "SLA"
+       },
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Un **SLA** (Service Level Agreement, accord de niveau de service) fixe des délais selon la priorité. Jira Service Management les affiche sous forme de compteurs dans le ticket. Deux délais sont très souvent suivis :"
+       },
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "**Première réponse** : le temps avant qu'une personne réponde réellement à l'utilisateur (un accusé de réception automatique ne compte généralement pas).",
+         "**Résolution** : le temps avant que le ticket soit résolu. Le compteur peut être mis en pause quand le ticket attend une réponse de l'utilisateur, selon la configuration."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h3+p4+o1",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "Cycle de vie d'un ticket"
+       },
+       {
+        "k": "p4",
+        "genre": "texte",
+        "t": "Les noms exacts et les étapes dépendent du flux de travail configuré dans Jira. Voici le schéma d'exercice que nous utilisons (proche du modèle ITSM d'Atlassian) :"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Ouvert / À trier** : le ticket vient d'arriver.",
+         "**En cours** : un agent l'a pris (il est « assigné »).",
+         "**En attente du client** : on attend une information ou un test de l'utilisateur.",
+         "**En attente d'un tiers / escaladé** : une autre équipe ou un fournisseur doit agir.",
+         "**Résolu** : la solution est appliquée et l'utilisateur est prévenu.",
+         "**Fermé** : après confirmation de l'utilisateur ou après un délai sans réponse."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c2",
+      "parts": [
+       {
+        "k": "c2",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "« Résolu » n'est pas « fermé ». On résout quand la solution est en place, mais l'utilisateur doit pouvoir répondre « non, ça ne marche toujours pas ». Ne ferme jamais un ticket sans avoir prévenu la personne."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j1#priorite:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Impact : combien de personnes, ou quel service important, sont touchés ? Une personne, un service, un bâtiment, toute l'université.",
+      "terme": "Impact",
+      "leurres": [
+       "Urgence",
+       "Priorité"
+      ]
+     },
+     {
+      "k": "prepa-j1#priorite:2",
+      "type": "trou",
+      "carte": 0,
+      "t": "Urgence : à quelle vitesse cela devient-il grave ? Peut-il travailler autrement ? Y a-t-il une échéance (examen, cours, paie, défense) ?",
+      "terme": "Urgence",
+      "leurres": [
+       "Impact",
+       "Statut"
+      ]
+     },
+     {
+      "k": "prepa-j1#priorite:3",
+      "type": "trou",
+      "carte": 4,
+      "t": "Un SLA (Service Level Agreement, accord de niveau de service) fixe des délais selon la priorité. Jira Service Management les affiche sous forme de compteurs dans le ticket. Deux délais sont très souvent suivis :",
+      "terme": "SLA",
+      "leurres": [
+       "FCR",
+       "KB"
+      ]
+     },
+     {
+      "k": "prepa-j1#priorite:4",
+      "type": "ordre",
+      "carte": 5,
+      "items": [
+       "**Ouvert / À trier** : le ticket vient d'arriver.",
+       "**En cours** : un agent l'a pris (il est « assigné »).",
+       "**En attente du client** : on attend une information ou un test de l'utilisateur.",
+       "**En attente d'un tiers / escaladé** : une autre équipe ou un fournisseur doit agir.",
+       "**Résolu** : la solution est appliquée et l'utilisateur est prévenu.",
+       "**Fermé** : après confirmation de l'utilisateur ou après un délai sans réponse."
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian Support, JSM Cloud : impact, urgence et priorité, SLA, flux de travail des incidents, clôture automatique des tickets résolus ; schéma : réouverture d'un ticket résolu commenté, fermeture automatique (Atlassian)."
+    ],
+    "umons": [
+     "Les niveaux de priorité, la matrice et les délais utilisés par la DSI. Jira propose par défaut cinq niveaux (de « Highest » à « Lowest »), mais chaque site peut les adapter."
+    ],
+    "n": 3
+   },
+   {
+    "id": "escalade",
+    "section": "escalade",
+    "titre": "L'escalade : quand et comment",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Escalader n'est pas un échec, c'est une partie normale du travail. Ce qui compte, c'est d'escalader **au bon moment** et **proprement**."
+       }
+      ]
+     },
+     {
+      "k": "h1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Deux sortes d'escalade"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Fonctionnelle** : vers une équipe plus compétente sur le sujet (N2, réseau, système). C'est celle que tu feras le plus souvent au N1.",
+         "**Hiérarchique** : vers un responsable, quand il faut une décision ou un arbitrage, ou quand la situation devient sensible (utilisateur très mécontent, demande hors procédure, sécurité)."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+l2",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Quand escalader"
+       },
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "Tu as épuisé la procédure connue et les vérifications de base.",
+         "Il faut des droits que tu n'as pas (normal en stage).",
+         "Il faut se déplacer et ce n'est pas ton rôle à ce moment-là.",
+         "Le délai du SLA approche.",
+         "Plusieurs personnes signalent la même panne : incident de masse probable.",
+         "Tu suspectes un incident de sécurité (hameçonnage suivi d'une saisie de mot de passe, compte compromis, rançongiciel) : **immédiatement**."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h3+p2+l3",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "Comment escalader proprement"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "L'équipe qui reçoit ton ticket ne doit pas avoir à rappeler l'utilisateur pour reposer les mêmes questions. Un ticket escaladé contient :"
+       },
+       {
+        "k": "l3",
+        "genre": "liste",
+        "items": [
+         "qui, où, comment le joindre, depuis quand ;",
+         "le symptôme exact (message d'erreur recopié ou capture) ;",
+         "ce qui a déjà été testé, avec le résultat de chaque test ;",
+         "l'impact et l'urgence (« cours à 14 h », « tout le service comptabilité ») ;",
+         "la raison de l'escalade (« nécessite des droits d'administration », « matériel à remplacer »)."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Et tu préviens l'utilisateur : « Je transmets à l'équipe X, qui vous recontactera. Votre numéro de ticket est le SD-1234. »"
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j1#escalade:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Fonctionnelle : vers une équipe plus compétente sur le sujet (N2, réseau, système). C'est celle que tu feras le plus souvent au N1.",
+      "terme": "Fonctionnelle",
+      "leurres": [
+       "Hiérarchique",
+       "Automatique"
+      ]
+     },
+     {
+      "k": "prepa-j1#escalade:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Hiérarchique : vers un responsable, quand il faut une décision ou un arbitrage, ou quand la situation devient sensible (utilisateur très mécontent, demande hors procédure, sécurité).",
+      "terme": "Hiérarchique",
+      "leurres": [
+       "Fonctionnelle",
+       "Technique"
+      ]
+     },
+     {
+      "k": "prepa-j1#escalade:3",
+      "type": "trou",
+      "carte": 2,
+      "t": "Plusieurs personnes signalent la même panne : incident de masse probable.",
+      "terme": "incident de masse",
+      "leurres": [
+       "changement standard",
+       "demande de service"
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian : politiques d'escalade et niveaux de support ; relier des tickets."
+    ],
+    "umons": [],
+    "n": 4
+   }
+  ]
+ },
+ {
+  "id": "prepa-j2",
+  "page": "stage/j2.html",
+  "titre": "Jour 2 · Le téléphone",
+  "quiz": "stage-j2",
+  "chapitres": [
+   {
+    "id": "structure",
+    "section": "structure",
+    "titre": "La structure d'un appel",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Dans nos exercices, un appel suit six temps : **accueil → écoute → questionnement → reformulation → action → clôture**. Quand un appel dérape, vérifie si une étape n'a pas été sautée (la reformulation, par exemple)."
+       }
+      ]
+     },
+     {
+      "k": "h1+p2",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Accueil"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "L'utilisateur est souvent déjà agacé : il a perdu du temps avant de t'appeler. Un accueil clair et chaleureux change le ton de tout l'appel. Il contient le nom du service, ton prénom et une invitation à parler."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Exemple : « Service desk, bonjour, ici [ton prénom]. Que puis-je faire pour vous ? » Parle un peu plus lentement que d'habitude et souris : cela s'entend."
+       }
+      ]
+     },
+     {
+      "k": "h2+p3",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Écoute"
+       },
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Laisse l'utilisateur décrire son problème **sans l'interrompre**, même si tu crois avoir compris au bout de dix secondes. Note les mots exacts (messages d'erreur, noms d'applications, lieux). Un « d'accord », « je vois » ou « je note » montre que tu es présent."
+       }
+      ]
+     },
+     {
+      "k": "h3+p4",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "Questionnement"
+       },
+       {
+        "k": "p4",
+        "genre": "texte",
+        "t": "Commence par des **questions ouvertes** (« Que se passe-t-il quand vous cliquez ? »), puis resserre avec des **questions fermées** (« Le message est-il rouge ? Oui ou non ? »). Les questions ouvertes font sortir l'information, les fermées la précisent."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Quoi savoir",
+         "Question type"
+        ],
+        "lignes": [
+         [
+          "**Qui**",
+          "« Pouvez-vous me donner votre nom, votre service et un numéro où vous joindre ? »"
+         ],
+         [
+          "**Quoi**",
+          "« Quel message voyez-vous exactement ? Que cherchiez-vous à faire ? »"
+         ],
+         [
+          "**Depuis quand**",
+          "« Est-ce que cela fonctionnait avant ? Depuis quand ne fonctionne-t-il plus ? »"
+         ],
+         [
+          "**Où**",
+          "« Sur quel poste, dans quel bâtiment ? En Wi-Fi ou en câble ? »"
+         ],
+         [
+          "**Combien**",
+          "« Vos collègues sont-ils touchés aussi ? »"
+         ],
+         [
+          "**Ce qui a changé**",
+          "« Quelque chose a-t-il changé récemment : mise à jour, déménagement, nouveau mot de passe ? »"
+         ],
+         [
+          "**Déjà essayé**",
+          "« Qu'avez-vous déjà tenté ? Avez-vous redémarré ? »"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c2",
+      "parts": [
+       {
+        "k": "c2",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "Ces réponses nourrissent directement le ticket (jour 3) et l'impact / l'urgence (jour 1). Une question sur l'impact (« Combien de personnes ? ») et une sur l'urgence (« Pour quand en avez-vous besoin ? ») ne sont jamais de trop."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j2#structure:1",
+      "type": "trou",
+      "carte": 4,
+      "t": "Commence par des questions ouvertes (« Que se passe-t-il quand vous cliquez ? »), puis resserre avec des questions fermées (« Le message est-il rouge ? Oui ou non ? »). Les questions ouvertes font sortir l'information, les fermées la précisent.",
+      "terme": "questions ouvertes",
+      "leurres": [
+       "questions pièges",
+       "questions personnelles"
+      ]
+     },
+     {
+      "k": "prepa-j2#structure:2",
+      "type": "paires",
+      "carte": 5,
+      "entetes": [
+       "Quoi savoir",
+       "Question type"
+      ],
+      "lignes": [
+       [
+        "**Qui**",
+        "« Pouvez-vous me donner votre nom, votre service et un numéro où vous joindre ? »"
+       ],
+       [
+        "**Quoi**",
+        "« Quel message voyez-vous exactement ? Que cherchiez-vous à faire ? »"
+       ],
+       [
+        "**Depuis quand**",
+        "« Est-ce que cela fonctionnait avant ? Depuis quand ne fonctionne-t-il plus ? »"
+       ],
+       [
+        "**Où**",
+        "« Sur quel poste, dans quel bâtiment ? En Wi-Fi ou en câble ? »"
+       ],
+       [
+        "**Combien**",
+        "« Vos collègues sont-ils touchés aussi ? »"
+       ],
+       [
+        "**Ce qui a changé**",
+        "« Quelque chose a-t-il changé récemment : mise à jour, déménagement, nouveau mot de passe ? »"
+       ],
+       [
+        "**Déjà essayé**",
+        "« Qu'avez-vous déjà tenté ? Avez-vous redémarré ? »"
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j2#structure:3",
+      "type": "ligne",
+      "carte": 5,
+      "entetes": [
+       "Quoi savoir",
+       "Question type"
+      ],
+      "lignes": [
+       [
+        "**Qui**",
+        "« Pouvez-vous me donner votre nom, votre service et un numéro où vous joindre ? »"
+       ],
+       [
+        "**Quoi**",
+        "« Quel message voyez-vous exactement ? Que cherchiez-vous à faire ? »"
+       ],
+       [
+        "**Depuis quand**",
+        "« Est-ce que cela fonctionnait avant ? Depuis quand ne fonctionne-t-il plus ? »"
+       ],
+       [
+        "**Où**",
+        "« Sur quel poste, dans quel bâtiment ? En Wi-Fi ou en câble ? »"
+       ],
+       [
+        "**Combien**",
+        "« Vos collègues sont-ils touchés aussi ? »"
+       ],
+       [
+        "**Ce qui a changé**",
+        "« Quelque chose a-t-il changé récemment : mise à jour, déménagement, nouveau mot de passe ? »"
+       ],
+       [
+        "**Déjà essayé**",
+        "« Qu'avez-vous déjà tenté ? Avez-vous redémarré ? »"
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Pour la conduite d'un entretien (écouter, clarifier, reformuler, expliquer la suite) : guide d'entretien du Parliamentary and Health Service Ombudsman (Royaume-Uni). La trame en six temps est celle de nos exercices, pas une norme ; celle de la DSI est à vérifier sur place."
+    ],
+    "umons": [
+     "La formule d'accueil attendue (nom du service, vouvoiement, présentation) et les outils de téléphonie utilisés : ton tuteur te donnera le modèle de la maison."
+    ],
+    "n": 1
+   },
+   {
+    "id": "reformuler",
+    "section": "reformuler",
+    "titre": "Reformuler et guider à distance",
+    "cartes": [
+     {
+      "k": "h1+p1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Reformuler"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Reformuler, c'est redire avec tes mots ce que tu as compris, pour que l'utilisateur confirme ou corrige. C'est la manière la plus rapide d'éviter une heure de dépannage dans la mauvaise direction."
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**L'écho** : répéter les mots-clés. « Donc l'imprimante affiche \"bourrage papier\". »",
+         "**Le résumé** : condenser. « Si je comprends bien : depuis ce matin, Outlook se ferme à l'ouverture, et seulement sur votre poste. »",
+         "**La vérification** : « Est-ce bien cela ? »"
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+l2",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Guider à distance"
+       },
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "Une seule action à la fois, puis attends la confirmation : « Appuyez sur la touche Windows de votre clavier (le logo à quatre carreaux). Dites-moi quand c'est fait. » (Sous Windows 11, le bouton Démarrer est centré par défaut, mais sa place peut être changée : un repère au clavier est plus sûr.)",
+         "Décris ce que l'utilisateur doit voir, pas seulement ce qu'il doit faire : « Une fenêtre grise doit s'ouvrir avec trois onglets. »",
+         "Évite le jargon, ou explique-le : « le navigateur, c'est le programme que vous utilisez pour aller sur Internet. »",
+         "Annonce ce que tu vas faire avant les silences : « Je vais regarder votre dossier, cela me prend une minute. »",
+         "N'enchaîne jamais trois manipulations dont tu n'as pas expliqué l'utilité : l'utilisateur doit comprendre ce qu'il fait, surtout s'il s'agit de supprimer ou de modifier quelque chose."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j2#reformuler:1",
+      "type": "notion",
+      "carte": 0,
+      "items": [
+       [
+        "L'écho",
+        "répéter les mots-clés. « Donc l'imprimante affiche \"bourrage papier\". »"
+       ],
+       [
+        "Le résumé",
+        "condenser. « Si je comprends bien : depuis ce matin, Outlook se ferme à l'ouverture, et seulement sur votre poste. »"
+       ],
+       [
+        "La vérification",
+        "« Est-ce bien cela ? »"
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j2#reformuler:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Une seule action à la fois, puis attends la confirmation : « Appuyez sur la touche Windows de votre clavier (le logo à quatre carreaux). Dites-moi quand c'est fait. » (Sous Windows 11, le bouton Démarrer est centré par défaut, mais sa place peut être changée : un repère au clavier est plus sûr.)",
+      "terme": "Une seule action à la fois",
+      "leurres": [
+       "Trois actions d'un coup",
+       "Toutes les actions ensemble"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : personnaliser la barre des tâches (alignement des icônes sous Windows 11)."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "difficile",
+    "section": "difficile",
+    "titre": "L'utilisateur difficile",
+    "cartes": [
+     {
+      "k": "p1+t1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Souvent, un utilisateur en colère ne l'est pas contre toi : ils sont bloqués, stressés, parfois en retard. Quelques profils fréquents :"
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Profil",
+         "Ce qui aide"
+        ],
+        "lignes": [
+         [
+          "**Le pressé / stressé** (échéance)",
+          "Montrer que tu prends l'urgence au sérieux, poser peu de questions mais les bonnes, donner un délai honnête."
+         ],
+         [
+          "**Le fâché**",
+          "Le laisser s'exprimer, reconnaître l'émotion (« Je comprends que ce soit gênant »), puis recentrer sur une question fermée."
+         ],
+         [
+          "**Le perdu** (peu à l'aise)",
+          "Parler simplement, aller très lentement, ne jamais le faire sentir bête."
+         ],
+         [
+          "**Le bavard**",
+          "Résumer et recentrer poliment : « Pour avancer sur votre problème, j'aurais besoin de… »"
+         ],
+         [
+          "**Celui qui invoque sa fonction**",
+          "Rester courtois, appliquer la priorité qui découle de l'impact et de l'urgence, demander à ton responsable si une règle spéciale existe."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Quelques réflexes"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Reconnaître sans t'excuser pour ce qui n'est pas de ta faute** : « Je comprends que ce soit frustrant » plutôt que « c'est la faute du réseau ».",
+         "**Proposer une action concrète et un délai réaliste**. Ne promets jamais ce que tu ne contrôles pas (« ce sera réglé dans une heure ») ; dis ce que tu fais toi-même et quand tu rappelles.",
+         "**Ne pas répondre à l'agressivité par l'agressivité**, ni à la familiarité par la familiarité. Ton calme est ton meilleur outil.",
+         "**Si l'appel devient insultant**, tu peux le dire calmement une fois, puis passer la main à ton responsable. Tu n'as pas à encaisser les insultes."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j2#difficile:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Profil",
+       "Ce qui aide"
+      ],
+      "lignes": [
+       [
+        "**Le pressé / stressé** (échéance)",
+        "Montrer que tu prends l'urgence au sérieux, poser peu de questions mais les bonnes, donner un délai honnête."
+       ],
+       [
+        "**Le fâché**",
+        "Le laisser s'exprimer, reconnaître l'émotion (« Je comprends que ce soit gênant »), puis recentrer sur une question fermée."
+       ],
+       [
+        "**Le perdu** (peu à l'aise)",
+        "Parler simplement, aller très lentement, ne jamais le faire sentir bête."
+       ],
+       [
+        "**Le bavard**",
+        "Résumer et recentrer poliment : « Pour avancer sur votre problème, j'aurais besoin de… »"
+       ],
+       [
+        "**Celui qui invoque sa fonction**",
+        "Rester courtois, appliquer la priorité qui découle de l'impact et de l'urgence, demander à ton responsable si une règle spéciale existe."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j2#difficile:2",
+      "type": "ligne",
+      "carte": 0,
+      "entetes": [
+       "Profil",
+       "Ce qui aide"
+      ],
+      "lignes": [
+       [
+        "**Le pressé / stressé** (échéance)",
+        "Montrer que tu prends l'urgence au sérieux, poser peu de questions mais les bonnes, donner un délai honnête."
+       ],
+       [
+        "**Le fâché**",
+        "Le laisser s'exprimer, reconnaître l'émotion (« Je comprends que ce soit gênant »), puis recentrer sur une question fermée."
+       ],
+       [
+        "**Le perdu** (peu à l'aise)",
+        "Parler simplement, aller très lentement, ne jamais le faire sentir bête."
+       ],
+       [
+        "**Le bavard**",
+        "Résumer et recentrer poliment : « Pour avancer sur votre problème, j'aurais besoin de… »"
+       ],
+       [
+        "**Celui qui invoque sa fonction**",
+        "Rester courtois, appliquer la priorité qui découle de l'impact et de l'urgence, demander à ton responsable si une règle spéciale existe."
+       ]
+      ]
+     }
+    ],
+    "source": [],
+    "umons": [
+     "La conduite à tenir face à un appel agressif (avertissement, transfert au responsable, trace dans le ticket) est propre à chaque organisation : à demander à ton tuteur."
+    ],
+    "n": 3
+   },
+   {
+    "id": "identite",
+    "section": "identite",
+    "titre": "Vérification d'identité et ingénierie sociale",
+    "cartes": [
+     {
+      "k": "h1+p1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Pourquoi vérifier"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Le service desk dispose d'un pouvoir rare : il peut réinitialiser un mot de passe, débloquer un compte, ouvrir un accès. C'est exactement ce que cherche une personne malveillante qui appelle en se faisant passer pour quelqu'un d'autre."
+       }
+      ]
+     },
+     {
+      "k": "h2+l1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Les règles de base"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**On ne demande jamais le mot de passe** d'un utilisateur, et on ne l'accepte pas s'il le propose (« voici mon mot de passe »). Il doit rester secret, y compris pour le support.",
+         "**Pour les actions sensibles** (mot de passe, accès, authentification multifacteur, redirection de courriel), on **vérifie l'identité** avec la méthode prévue par l'organisation (rappel sur un numéro déjà connu, code envoyé sur un moyen déjà enregistré, passage sur place avec une pièce d'identité…). Un matricule, une date de naissance ou le nom d'un responsable servent à retrouver le dossier, mais d'autres personnes peuvent les connaître : seuls, ils ne prouvent pas l'identité.",
+         "Quand c'est possible, on **rappelle la personne sur un numéro déjà connu** de l'organisation, pas sur celui qu'elle donne au téléphone.",
+         "On ne divulgue **aucune information** sur un autre compte (« Est-ce que Mme X est en congé ? », « Quel est son identifiant ? »).",
+         "La procédure s'applique **même** si l'appelant est pressé, sympathique ou important."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h3+p2+l2",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "L'ingénierie sociale"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "L'**ingénierie sociale** consiste à manipuler une personne pour obtenir une information ou une action, plutôt que de s'attaquer à une machine. Par téléphone, on parle aussi de vishing (hameçonnage vocal). Les ficelles reviennent souvent :"
+       },
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "**L'autorité** : « Je suis le directeur / le responsable informatique / la sécurité. »",
+         "**L'urgence** : « Je suis en réunion dans cinq minutes, c'est vital. »",
+         "**La sympathie ou la pitié** : « Je suis nouveau, j'ai peur de me faire gronder. »",
+         "**Le faux prétexte** (pretexting) : un scénario crédible, avec des détails glanés ailleurs (noms de collègues, vocabulaire interne).",
+         "**L'inversion** : l'appelant se fait passer pour du support et te demande, à toi, un code ou un accès."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Si tu te sens poussé à « faire une exception rapide », c'est le signe qu'il faut au contraire appliquer la procédure à la lettre. Tu peux dire : « C'est la procédure, elle vous protège autant que moi. » Si l'appel te paraît suspect, signale-le à ton responsable ou à la sécurité, même si tu n'as pas de preuve."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j2#identite:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Quand c'est possible, on rappelle la personne sur un numéro déjà connu de l'organisation, pas sur celui qu'elle donne au téléphone.",
+      "terme": "numéro déjà connu",
+      "leurres": [
+       "numéro qu'elle donne",
+       "numéro masqué"
+      ]
+     },
+     {
+      "k": "prepa-j2#identite:2",
+      "type": "notion",
+      "carte": 2,
+      "items": [
+       [
+        "L'autorité",
+        "« Je suis le directeur / le responsable informatique / la sécurité. »"
+       ],
+       [
+        "L'urgence",
+        "« Je suis en réunion dans cinq minutes, c'est vital. »"
+       ],
+       [
+        "La sympathie ou la pitié",
+        "« Je suis nouveau, j'ai peur de me faire gronder. »"
+       ],
+       [
+        "Le faux prétexte",
+        "(pretexting) : un scénario crédible, avec des détails glanés ailleurs (noms de collègues, vocabulaire interne)."
+       ],
+       [
+        "L'inversion",
+        "l'appelant se fait passer pour du support et te demande, à toi, un code ou un accès."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Centre pour la Cybersécurité Belgique (CCB) et Safeonweb.be : fiches grand public sur l'hameçonnage et l'ingénierie sociale. ENISA : rapports « Threat Landscape » sur l'ingénierie sociale. Ces sources décrivent les techniques ; la procédure à appliquer est celle de la DSI. NIST SP 800-63B : les questions de sécurité ne sont pas un moyen d'authentification acceptable ; récupération d'un compte."
+    ],
+    "umons": [
+     "Les méthodes acceptées pour vérifier une identité (et ce qui sert seulement à retrouver le dossier), la procédure de réinitialisation et le cas des étudiants par rapport au personnel : à demander à ton tuteur. Ne les invente pas."
+    ],
+    "n": 4
+   },
+   {
+    "id": "cloture",
+    "section": "cloture",
+    "titre": "Clôturer un appel",
+    "cartes": [
+     {
+      "k": "p1+o1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "La clôture est facile à expédier quand on est pressé. Elle sert à rassurer et à dire clairement la suite, ce qui évite des malentendus."
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Récapituler** : ce qui a été fait, ce qui reste à faire, et par qui.",
+         "**Donner le numéro du ticket** et expliquer comment le rappeler ou le suivre.",
+         "**Donner un délai honnête** pour la suite.",
+         "**Vérifier** : « Est-ce que cela vous convient ? Y a-t-il autre chose que je peux faire ? »",
+         "**Remercier** et raccrocher après l'utilisateur.",
+         "**Documenter tout de suite** : le ticket est complété pendant que tu t'en souviens."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Modèle : « Pour résumer : j'ai redémarré votre session et le dossier réseau est revenu. Si cela se reproduit, rappelez-nous en donnant le numéro SD-1234. Y a-t-il autre chose pour vous aujourd'hui ? »"
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j2#cloture:1",
+      "type": "ordre",
+      "carte": 0,
+      "items": [
+       "**Récapituler** : ce qui a été fait, ce qui reste à faire, et par qui.",
+       "**Donner le numéro du ticket** et expliquer comment le rappeler ou le suivre.",
+       "**Donner un délai honnête** pour la suite.",
+       "**Vérifier** : « Est-ce que cela vous convient ? Y a-t-il autre chose que je peux faire ? »",
+       "**Remercier** et raccrocher après l'utilisateur.",
+       "**Documenter tout de suite** : le ticket est complété pendant que tu t'en souviens."
+      ]
+     }
+    ],
+    "source": [
+     "Pour l'utilisateur difficile et la clôture, même référence : conduite d'un entretien (écouter, clarifier, reformuler, expliquer la suite) : guide d'entretien du Parliamentary and Health Service Ombudsman (Royaume-Uni)."
+    ],
+    "umons": [],
+    "n": 5
+   }
+  ]
+ },
+ {
+  "id": "prepa-j3",
+  "page": "stage/j3.html",
+  "titre": "Jour 3 · Jira, du ticket à la clôture",
+  "quiz": "stage-j3",
+  "chapitres": [
+   {
+    "id": "jsm",
+    "section": "jsm",
+    "titre": "Jira Service Management en bref",
+    "cartes": [
+     {
+      "k": "p1+l1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Jira Service Management (JSM) est l'outil de tickets d'Atlassian pour les services informatiques. Il présente **deux faces** :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Le **portail** : ce que voit l'utilisateur (le « client » ou « demandeur »). Il choisit un **type de demande** (« Signaler un incident », « Demander un logiciel », etc.), remplit un formulaire, suit ses tickets et lit les articles de la base de connaissances.",
+         "La **vue agent** : ce que voit le service desk. Les tickets arrivent dans des **files d'attente** (queues) ; l'agent les ouvre, change le statut, commente, assigne, relie."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Un ticket peut aussi naître d'un **courriel** envoyé à l'adresse du service, ou être créé par l'agent après un appel (sans doute fréquent pour toi ; la part de chaque canal à l'UMONS est à vérifier sur place)."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j3#jsm:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "La vue agent : ce que voit le service desk. Les tickets arrivent dans des files d'attente (queues) ; l'agent les ouvre, change le statut, commente, assigne, relie.",
+      "terme": "files d'attente",
+      "leurres": [
+       "types de demande",
+       "articles"
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian Support, JSM Cloud : comment les clients envoient leurs demandes (portail, courriel, création par un agent)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "anatomie",
+    "section": "anatomie",
+    "titre": "Anatomie d'un ticket et statuts",
+    "cartes": [
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Champ",
+         "À quoi il sert"
+        ],
+        "lignes": [
+         [
+          "**Clé** (ex. `SD-123`)",
+          "Identifiant unique : c'est ce que tu donnes à l'utilisateur."
+         ],
+         [
+          "**Résumé**",
+          "Le titre. Il doit être lisible dans une liste."
+         ],
+         [
+          "**Description**",
+          "Le détail : contexte, message d'erreur, ce qui a été testé."
+         ],
+         [
+          "**Type de ticket**",
+          "Incident, demande de service, problème, changement…"
+         ],
+         [
+          "**Demandeur** (reporter)",
+          "La personne qui a le besoin. Peut différer de celle qui a appelé."
+         ],
+         [
+          "**Responsable** (assignee)",
+          "La personne chargée du ticket maintenant. L'équipe se lit plutôt dans la file d'attente ou dans un champ d'équipe, selon la configuration."
+         ],
+         [
+          "**Priorité**",
+          "Déduite de l'impact et de l'urgence (jour 1)."
+         ],
+         [
+          "**Statut**",
+          "L'étape du cycle de vie (voir plus bas)."
+         ],
+         [
+          "**SLA**",
+          "Compteurs de première réponse et de résolution, selon configuration."
+         ],
+         [
+          "**Pièces jointes**",
+          "Captures d'écran, journaux. Jamais de mots de passe."
+         ],
+         [
+          "**Liens**",
+          "Relier à un autre ticket (doublon, lié, bloque, ticket principal…)."
+         ],
+         [
+          "**Étiquettes / composants**",
+          "Classer pour retrouver et faire des statistiques (selon configuration)."
+         ],
+         [
+          "**Activité**",
+          "Historique des commentaires, des notes internes, des modifications de champs et des changements de statut."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h1+p1+t2",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Les statuts"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un statut décrit où en est le ticket ; le **flux de travail** (workflow) définit les passages autorisés d'un statut à l'autre (les transitions). Voici des exemples courants, sans garantie que ta DSI utilise les mêmes noms :"
+       },
+       {
+        "k": "t2",
+        "genre": "tableau",
+        "entetes": [
+         "Statut (exemple)",
+         "Sens"
+        ],
+        "lignes": [
+         [
+          "Ouvert / Nouveau",
+          "Le ticket vient d'arriver, personne ne l'a pris."
+         ],
+         [
+          "En cours",
+          "Un agent y travaille."
+         ],
+         [
+          "En attente du client",
+          "On attend la réponse de l'utilisateur ; le compteur SLA est souvent en pause."
+         ],
+         [
+          "En attente d'un tiers / Escaladé",
+          "Une autre équipe ou un fournisseur doit agir."
+         ],
+         [
+          "Résolu",
+          "La solution est en place, l'utilisateur est prévenu."
+         ],
+         [
+          "Fermé / Annulé",
+          "Terminé après confirmation, ou abandonné (avec raison notée)."
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j3#anatomie:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Champ",
+       "À quoi il sert"
+      ],
+      "lignes": [
+       [
+        "**Clé** (ex. `SD-123`)",
+        "Identifiant unique : c'est ce que tu donnes à l'utilisateur."
+       ],
+       [
+        "**Résumé**",
+        "Le titre. Il doit être lisible dans une liste."
+       ],
+       [
+        "**Description**",
+        "Le détail : contexte, message d'erreur, ce qui a été testé."
+       ],
+       [
+        "**Type de ticket**",
+        "Incident, demande de service, problème, changement…"
+       ],
+       [
+        "**Demandeur** (reporter)",
+        "La personne qui a le besoin. Peut différer de celle qui a appelé."
+       ],
+       [
+        "**Responsable** (assignee)",
+        "La personne chargée du ticket maintenant. L'équipe se lit plutôt dans la file d'attente ou dans un champ d'équipe, selon la configuration."
+       ],
+       [
+        "**Priorité**",
+        "Déduite de l'impact et de l'urgence (jour 1)."
+       ],
+       [
+        "**Statut**",
+        "L'étape du cycle de vie (voir plus bas)."
+       ],
+       [
+        "**SLA**",
+        "Compteurs de première réponse et de résolution, selon configuration."
+       ],
+       [
+        "**Pièces jointes**",
+        "Captures d'écran, journaux. Jamais de mots de passe."
+       ],
+       [
+        "**Liens**",
+        "Relier à un autre ticket (doublon, lié, bloque, ticket principal…)."
+       ],
+       [
+        "**Étiquettes / composants**",
+        "Classer pour retrouver et faire des statistiques (selon configuration)."
+       ],
+       [
+        "**Activité**",
+        "Historique des commentaires, des notes internes, des modifications de champs et des changements de statut."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j3#anatomie:2",
+      "type": "ligne",
+      "carte": 0,
+      "entetes": [
+       "Champ",
+       "À quoi il sert"
+      ],
+      "lignes": [
+       [
+        "**Clé** (ex. `SD-123`)",
+        "Identifiant unique : c'est ce que tu donnes à l'utilisateur."
+       ],
+       [
+        "**Résumé**",
+        "Le titre. Il doit être lisible dans une liste."
+       ],
+       [
+        "**Description**",
+        "Le détail : contexte, message d'erreur, ce qui a été testé."
+       ],
+       [
+        "**Type de ticket**",
+        "Incident, demande de service, problème, changement…"
+       ],
+       [
+        "**Demandeur** (reporter)",
+        "La personne qui a le besoin. Peut différer de celle qui a appelé."
+       ],
+       [
+        "**Responsable** (assignee)",
+        "La personne chargée du ticket maintenant. L'équipe se lit plutôt dans la file d'attente ou dans un champ d'équipe, selon la configuration."
+       ],
+       [
+        "**Priorité**",
+        "Déduite de l'impact et de l'urgence (jour 1)."
+       ],
+       [
+        "**Statut**",
+        "L'étape du cycle de vie (voir plus bas)."
+       ],
+       [
+        "**SLA**",
+        "Compteurs de première réponse et de résolution, selon configuration."
+       ],
+       [
+        "**Pièces jointes**",
+        "Captures d'écran, journaux. Jamais de mots de passe."
+       ],
+       [
+        "**Liens**",
+        "Relier à un autre ticket (doublon, lié, bloque, ticket principal…)."
+       ],
+       [
+        "**Étiquettes / composants**",
+        "Classer pour retrouver et faire des statistiques (selon configuration)."
+       ],
+       [
+        "**Activité**",
+        "Historique des commentaires, des notes internes, des modifications de champs et des changements de statut."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j3#anatomie:3",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "Statut (exemple)",
+       "Sens"
+      ],
+      "lignes": [
+       [
+        "Ouvert / Nouveau",
+        "Le ticket vient d'arriver, personne ne l'a pris."
+       ],
+       [
+        "En cours",
+        "Un agent y travaille."
+       ],
+       [
+        "En attente du client",
+        "On attend la réponse de l'utilisateur ; le compteur SLA est souvent en pause."
+       ],
+       [
+        "En attente d'un tiers / Escaladé",
+        "Une autre équipe ou un fournisseur doit agir."
+       ],
+       [
+        "Résolu",
+        "La solution est en place, l'utilisateur est prévenu."
+       ],
+       [
+        "Fermé / Annulé",
+        "Terminé après confirmation, ou abandonné (avec raison notée)."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j3#anatomie:4",
+      "type": "ligne",
+      "carte": 1,
+      "entetes": [
+       "Statut (exemple)",
+       "Sens"
+      ],
+      "lignes": [
+       [
+        "Ouvert / Nouveau",
+        "Le ticket vient d'arriver, personne ne l'a pris."
+       ],
+       [
+        "En cours",
+        "Un agent y travaille."
+       ],
+       [
+        "En attente du client",
+        "On attend la réponse de l'utilisateur ; le compteur SLA est souvent en pause."
+       ],
+       [
+        "En attente d'un tiers / Escaladé",
+        "Une autre équipe ou un fournisseur doit agir."
+       ],
+       [
+        "Résolu",
+        "La solution est en place, l'utilisateur est prévenu."
+       ],
+       [
+        "Fermé / Annulé",
+        "Terminé après confirmation, ou abandonné (avec raison notée)."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Documentation Atlassian (Atlassian Support) : « Jira Service Management Cloud », rubriques sur les files d'attente, les flux de travail, les SLA et les types de demande ; les personnes liées à un ticket ; l'activité d'un ticket."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "rediger",
+    "section": "rediger",
+    "titre": "Bien rédiger un ticket",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Pose-toi la question : **« Si quelqu'un d'autre ouvre ce ticket dans trois jours, sans m'appeler, peut-il agir ? »**"
+       }
+      ]
+     },
+     {
+      "k": "h1+p2+t1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Le résumé"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Une phrase courte qui dit **quoi, où, quel symptôme**. Évite « Problème », « Urgent », « PC »."
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "À éviter",
+         "À préférer"
+        ],
+        "lignes": [
+         [
+          "Imprimante",
+          "Imprimante du 2e étage, bâtiment A : pages blanches"
+         ],
+         [
+          "Ne marche pas",
+          "Outlook se ferme à l'ouverture sur le poste de Mme X (depuis ce matin)"
+         ],
+         [
+          "URGENT !!!",
+          "Salle B204 : 4 PC sur 24 sans affichage, examen demain 8 h 30"
+         ],
+         [
+          "Mot de passe",
+          "Déverrouillage du compte de M. Y après vérification d'identité"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h3+l1",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "Les règles d'or"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Des faits, pas des opinions** : « le message dit 0x80070005 » plutôt que « Windows bugue ».",
+         "**Un ticket = un sujet**. Deux problèmes distincts, deux tickets (liés si besoin).",
+         "**Pas de données sensibles** : jamais de mot de passe, de code de vérification ou de donnée personnelle inutile, ni dans la description, ni dans les commentaires, ni dans les pièces jointes.",
+         "**Une capture d'écran vaut dix lignes**, à condition qu'elle ne montre rien de sensible.",
+         "**Relis-toi** : orthographe, noms, numéros de salle. Un ticket est un document de travail et une trace."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j3#rediger:1",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "À éviter",
+       "À préférer"
+      ],
+      "lignes": [
+       [
+        "Imprimante",
+        "Imprimante du 2e étage, bâtiment A : pages blanches"
+       ],
+       [
+        "Ne marche pas",
+        "Outlook se ferme à l'ouverture sur le poste de Mme X (depuis ce matin)"
+       ],
+       [
+        "URGENT !!!",
+        "Salle B204 : 4 PC sur 24 sans affichage, examen demain 8 h 30"
+       ],
+       [
+        "Mot de passe",
+        "Déverrouillage du compte de M. Y après vérification d'identité"
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j3#rediger:2",
+      "type": "notion",
+      "carte": 2,
+      "items": [
+       [
+        "Des faits, pas des opinions",
+        "« le message dit 0x80070005 » plutôt que « Windows bugue »."
+       ],
+       [
+        "Un ticket = un sujet",
+        ". Deux problèmes distincts, deux tickets (liés si besoin)."
+       ],
+       [
+        "Pas de données sensibles",
+        "jamais de mot de passe, de code de vérification ou de donnée personnelle inutile, ni dans la description, ni dans les commentaires, ni dans les pièces jointes."
+       ],
+       [
+        "Une capture d'écran vaut dix lignes",
+        ", à condition qu'elle ne montre rien de sensible."
+       ],
+       [
+        "Relis-toi",
+        "orthographe, noms, numéros de salle. Un ticket est un document de travail et une trace."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Consortium for Service Innovation, KCS v6 Practices Guide : décrire le problème avec les mots et le contexte du demandeur. Le modèle de description ci-dessus est une méthode d'exercice ; celui de la DSI est à vérifier sur place."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "commentaires",
+    "section": "commentaires",
+    "titre": "Commentaires publics et notes internes",
+    "cartes": [
+     {
+      "k": "p1+l1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Dans JSM, un commentaire peut être :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Public** (« Répondre au client ») : l'utilisateur le voit et reçoit en général une notification. C'est la réponse officielle.",
+         "**Interne** (« Ajouter une note interne ») : le demandeur ne la voit pas sur le portail ; les agents la voient, ainsi que les collaborateurs du projet autorisés, selon les permissions. C'est l'endroit des échanges techniques, des pistes testées, des consignes pour l'équipe suivante."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Vérifie le bouton avant d'envoyer : une note technique ou un jugement envoyé au client en commentaire public ne se rattrape pas. Et même en note interne, écris comme si le texte pouvait être relu par la hiérarchie ou par l'utilisateur lors d'une réclamation : factuel et courtois."
+       }
+      ]
+     },
+     {
+      "k": "h1+l2",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Bien commenter"
+       },
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "**Public** : remercie, explique ce qui a été fait, dis ce que l'utilisateur doit faire ensuite et à quelle échéance. Pas de jargon, pas de reproche.",
+         "**Interne** : dis ce que tu as testé et ce que tu en déduis, pour que personne ne refasse la même chose.",
+         "Mets **chaque appel ou contact** en commentaire (heure, résumé), pour garder l'historique."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j3#commentaires:1",
+      "type": "trou",
+      "carte": 0,
+      "t": "Public (« Répondre au client ») : l'utilisateur le voit et reçoit en général une notification. C'est la réponse officielle.",
+      "terme": "Public",
+      "leurres": [
+       "Interne",
+       "Privé"
+      ]
+     },
+     {
+      "k": "prepa-j3#commentaires:2",
+      "type": "trou",
+      "carte": 0,
+      "t": "Interne (« Ajouter une note interne ») : le demandeur ne la voit pas sur le portail ; les agents la voient, ainsi que les collaborateurs du projet autorisés, selon les permissions. C'est l'endroit des échanges techniques, des pistes testées, des consignes pour l'équipe suivante.",
+      "terme": "Interne",
+      "leurres": [
+       "Public",
+       "Urgent"
+      ]
+     }
+    ],
+    "source": [
+     "Atlassian Support, JSM Cloud : répondre au client ou ajouter une note interne ; les collaborateurs et ce qu'ils voient."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "kb",
+    "section": "kb",
+    "titre": "La base de connaissances",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Une base de connaissances (knowledge base, KB) rassemble des articles que l'on peut réutiliser : la réponse au problème qui revient. Dans l'écosystème Atlassian, JSM s'associe à **Confluence** pour héberger les articles et les montrer dans le portail et dans le ticket (selon la configuration)."
+       }
+      ]
+     },
+     {
+      "k": "p2+l1",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Elle sert à deux publics :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Les **utilisateurs** (N0) : articles publics qui évitent d'ouvrir un ticket (« Configurer eduroam », « Réinitialiser mon mot de passe »).",
+         "Les **agents** : procédures internes, plus techniques."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h1+l2",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Un bon article"
+       },
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "**Titre** : le symptôme tel que l'utilisateur le dirait (« Je ne reçois plus mes courriels sur mon téléphone »).",
+         "**Cause** en une phrase, si elle est établie (sinon, on ne l'invente pas).",
+         "**Solution** en étapes numérotées, une action par étape, avec captures.",
+         "**Quand escalader** et vers qui.",
+         "**Mots-clés** pour que la recherche le trouve.",
+         "**Date et auteur**, pour savoir quand le revoir."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Avant d'écrire, **cherche** : ne crée pas un doublon. Après avoir résolu un ticket, relie l'article au ticket pour mesurer ce qui est réellement utile."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j3#kb:1",
+      "type": "notion",
+      "carte": 2,
+      "items": [
+       [
+        "Titre",
+        "le symptôme tel que l'utilisateur le dirait (« Je ne reçois plus mes courriels sur mon téléphone »)."
+       ],
+       [
+        "Cause",
+        "en une phrase, si elle est établie (sinon, on ne l'invente pas)."
+       ],
+       [
+        "Solution",
+        "en étapes numérotées, une action par étape, avec captures."
+       ],
+       [
+        "Quand escalader",
+        "et vers qui."
+       ],
+       [
+        "Mots-clés",
+        "pour que la recherche le trouve."
+       ],
+       [
+        "Date et auteur",
+        ", pour savoir quand le revoir."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j3#kb:2",
+      "type": "trou",
+      "carte": 3,
+      "t": "Avant d'écrire, cherche : ne crée pas un doublon. Après avoir résolu un ticket, relie l'article au ticket pour mesurer ce qui est réellement utile.",
+      "terme": "cherche",
+      "leurres": [
+       "écris",
+       "supprime"
+      ]
+     }
+    ],
+    "source": [
+     "Consortium for Service Innovation, KCS v6 Practices Guide : structure d'un article (problème, environnement, résolution ; la cause est facultative)."
+    ],
+    "umons": [
+     "Où se trouve la base de connaissances de la DSI (Confluence ? autre ?), qui peut y écrire, et quel modèle d'article utiliser : à demander à ton tuteur."
+    ],
+    "n": 5
+   }
+  ]
+ },
+ {
+  "id": "prepa-j4",
+  "page": "stage/j4.html",
+  "titre": "Jour 4 · Windows côté poste",
+  "quiz": "stage-j4",
+  "chapitres": [
+   {
+    "id": "outils",
+    "section": "outils",
+    "titre": "Les outils de diagnostic intégrés",
+    "cartes": [
+     {
+      "k": "p1+t1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Avant de chercher la cause, **regarde ce que Windows te dit déjà**. Tous ces outils sont installés d'origine. Ouvre-les avec Windows + R (Exécuter) en tapant la commande."
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Outil",
+         "Commande",
+         "Ce qu'on y cherche"
+        ],
+        "lignes": [
+         [
+          "Gestionnaire des tâches",
+          "Ctrl + Maj + Échap",
+          "Quel processus consomme processeur, mémoire, disque ? Programmes au démarrage."
+         ],
+         [
+          "Moniteur de ressources",
+          "`resmon`",
+          "Détail disque / réseau par processus."
+         ],
+         [
+          "Observateur d'événements",
+          "`eventvwr`",
+          "Erreurs et avertissements : journaux « Système » et « Application »."
+         ],
+         [
+          "Gestionnaire de périphériques",
+          "`devmgmt.msc`",
+          "Pilotes manquants ou en erreur (point d'exclamation jaune)."
+         ],
+         [
+          "Gestion des disques",
+          "`diskmgmt.msc`",
+          "Disques, partitions, espace libre."
+         ],
+         [
+          "Services",
+          "`services.msc`",
+          "Service arrêté, démarré, type de démarrage."
+         ],
+         [
+          "Informations système",
+          "`msinfo32`",
+          "Version de Windows, BIOS/UEFI, mémoire, état du démarrage sécurisé."
+         ],
+         [
+          "Version de Windows",
+          "`winver`",
+          "Version et build installés."
+         ],
+         [
+          "Gestion de l'ordinateur",
+          "`compmgmt.msc`",
+          "Entrée commune vers la plupart des outils ci-dessus."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Un poste lent : regarde dans l'ordre **le disque** (utilisation à 100 % ?), **la mémoire**, **le processeur**, puis **les programmes au démarrage**. Une cause évidente (une mise à jour en cours, un antivirus qui analyse) évite bien des recherches."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j4#outils:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Outil",
+       "Ce qu'on y cherche"
+      ],
+      "lignes": [
+       [
+        "Gestionnaire des tâches",
+        "Quel processus consomme processeur, mémoire, disque ? Programmes au démarrage."
+       ],
+       [
+        "Moniteur de ressources",
+        "Détail disque / réseau par processus."
+       ],
+       [
+        "Observateur d'événements",
+        "Erreurs et avertissements : journaux « Système » et « Application »."
+       ],
+       [
+        "Gestionnaire de périphériques",
+        "Pilotes manquants ou en erreur (point d'exclamation jaune)."
+       ],
+       [
+        "Gestion des disques",
+        "Disques, partitions, espace libre."
+       ],
+       [
+        "Services",
+        "Service arrêté, démarré, type de démarrage."
+       ],
+       [
+        "Informations système",
+        "Version de Windows, BIOS/UEFI, mémoire, état du démarrage sécurisé."
+       ],
+       [
+        "Version de Windows",
+        "Version et build installés."
+       ],
+       [
+        "Gestion de l'ordinateur",
+        "Entrée commune vers la plupart des outils ci-dessus."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j4#outils:2",
+      "type": "saisie",
+      "carte": 0,
+      "entetes": [
+       "Commande",
+       "Outil"
+      ],
+      "lignes": [
+       [
+        "`resmon`",
+        "Moniteur de ressources"
+       ],
+       [
+        "`eventvwr`",
+        "Observateur d'événements"
+       ],
+       [
+        "`devmgmt.msc`",
+        "Gestionnaire de périphériques"
+       ],
+       [
+        "`services.msc`",
+        "Services"
+       ],
+       [
+        "`winver`",
+        "Version de Windows"
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j4#outils:3",
+      "type": "trou",
+      "carte": 1,
+      "t": "Un poste lent : regarde dans l'ordre le disque (utilisation à 100 % ?), la mémoire, le processeur, puis les programmes au démarrage. Une cause évidente (une mise à jour en cours, un antivirus qui analyse) évite bien des recherches.",
+      "terme": "le disque",
+      "leurres": [
+       "l'écran",
+       "la souris"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : documentation de `systeminfo`, `tasklist` et `Get-WinEvent` (références de commandes Windows et PowerShell)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "profils",
+    "section": "profils",
+    "titre": "Profils utilisateur",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un **profil** contient tout ce qui est propre à un utilisateur : bureau, documents, réglages d'applications, fond d'écran. Sur un poste, il se trouve dans `C:\\Users\\nom_utilisateur`. Le profil est créé à la **première ouverture de session** à partir du profil par défaut (`C:\\Users\\Default`)."
+       }
+      ]
+     },
+     {
+      "k": "h1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Types de profils"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Local** : stocké sur ce poste uniquement.",
+         "**Itinérant** (roaming) : copié depuis et vers un serveur, pour suivre l'utilisateur d'un poste à l'autre.",
+         "**Temporaire** : Windows ouvre une session avec un profil provisoire quand le vrai profil ne peut pas être chargé ; tout ce qui est modifié est perdu à la déconnexion."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+l2",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Symptômes d'un profil abîmé"
+       },
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "Message du type « Nous ne pouvons pas nous connecter à votre compte » ou « Impossible de charger votre profil ».",
+         "Bureau vide, documents « disparus », fond d'écran par défaut, menu Démarrer qui ne s'ouvre plus. Ces signes seuls ne suffisent pas : on cherche le message affiché à la connexion et le profil réellement chargé.",
+         "Applications qui oublient leurs réglages à chaque ouverture."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "Un profil temporaire **n'efface pas l'ancien profil** : les données s'y trouvent en général encore, mais on ne peut pas le garantir avant vérification. Ne supprime donc rien et ne promets pas de « tout retrouver » : escalade selon la procédure, en précisant le message exact et le compte concerné."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j4#profils:1",
+      "type": "notion",
+      "carte": 1,
+      "items": [
+       [
+        "Local",
+        "stocké sur ce poste uniquement."
+       ],
+       [
+        "Itinérant",
+        "(roaming) : copié depuis et vers un serveur, pour suivre l'utilisateur d'un poste à l'autre."
+       ],
+       [
+        "Temporaire",
+        "Windows ouvre une session avec un profil provisoire quand le vrai profil ne peut pas être chargé ; tout ce qui est modifié est perdu à la déconnexion."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j4#profils:2",
+      "type": "trou",
+      "carte": 3,
+      "t": "Un profil temporaire n'efface pas l'ancien profil : les données s'y trouvent en général encore, mais on ne peut pas le garantir avant vérification. Ne supprime donc rien et ne promets pas de « tout retrouver » : escalade selon la procédure, en précisant le message exact et le compte concerné.",
+      "terme": "n'efface pas l'ancien profil",
+      "leurres": [
+       "supprime l'ancien profil",
+       "remplace l'ancien profil"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : types de profils utilisateur ; Microsoft Support : « Nous ne pouvons pas nous connecter à votre compte » (profil temporaire)."
+    ],
+    "umons": [
+     "À l'UMONS, la gestion des profils (itinérants ? redirection de dossiers vers un serveur ? OneDrive ?) conditionne la réparation. À demander à ton tuteur, ainsi que la procédure de sauvegarde avant intervention."
+    ],
+    "n": 2
+   },
+   {
+    "id": "maj",
+    "section": "maj",
+    "titre": "Mises à jour Windows",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Les mises à jour de sécurité et de qualité arrivent régulièrement. Elles sont à l'origine de nombreux appels : redémarrage non prévu, lenteur, échec d'installation."
+       }
+      ]
+     },
+     {
+      "k": "h1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Où regarder"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Paramètres → Windows Update** : état, mises à jour en attente, **historique des mises à jour** (réussites et échecs, avec un code d'erreur), possibilité de **désinstaller** une mise à jour récente.",
+         "**services.msc** : le service « Windows Update » est-il arrêté ou désactivé ?",
+         "**Espace disque** : une mise à jour a besoin de place libre."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+o1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Que faire quand une mise à jour échoue"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "Noter le **code d'erreur** de l'historique.",
+         "Vérifier l'espace disque et l'heure / le fuseau horaire du poste.",
+         "Redémarrer, puis relancer la recherche de mises à jour.",
+         "Utiliser l'**utilitaire de résolution des problèmes** Windows Update : sous Windows 11, Paramètres → Système → Résolution des problèmes → Autres utilitaires ; sous Windows 10, Paramètres → Mise à jour et sécurité → Résolution des problèmes. Selon la version, Windows peut renvoyer vers l'application Obtenir de l'aide.",
+         "Réparer l'image système (`DISM` puis `sfc`, voir la section suivante).",
+         "Si cela persiste : escalader avec le code d'erreur et ce qui a été tenté."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Dans un parc géré, les mises à jour sont souvent déployées par un outil central (WSUS, Intune, Configuration Manager…) : l'utilisateur n'a pas la main sur les versions installées. Ne force pas de mise à jour sans l'accord de l'équipe qui gère le parc."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j4#maj:1",
+      "type": "ordre",
+      "carte": 2,
+      "items": [
+       "Noter le **code d'erreur** de l'historique.",
+       "Vérifier l'espace disque et l'heure / le fuseau horaire du poste.",
+       "Redémarrer, puis relancer la recherche de mises à jour.",
+       "Utiliser l'**utilitaire de résolution des problèmes** Windows Update : sous Windows 11, Paramètres → Système → Résolution des problèmes → Autres utilitaires ; sous Windows 10, Paramètres → Mise à jour et sécurité → Résolution des problèmes. Selon la version, Windows peut renvoyer vers l'application Obtenir de l'aide.",
+       "Réparer l'image système (`DISM` puis `sfc`, voir la section suivante).",
+       "Si cela persiste : escalader avec le code d'erreur et ce qui a été tenté."
+      ]
+     },
+     {
+      "k": "prepa-j4#maj:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "Noter le code d'erreur de l'historique.",
+      "terme": "code d'erreur",
+      "leurres": [
+       "nom du poste",
+       "mot de passe"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : « Résoudre les problèmes de Windows Update » et « Historique des mises à jour Windows » (documentation pour Windows 10 et 11) ; Microsoft Support : utilitaire de résolution des problèmes de Windows Update."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "reparer",
+    "section": "reparer",
+    "titre": "Réparer : sfc, DISM, chkdsk",
+    "cartes": [
+     {
+      "k": "p1+t1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Trois outils, trois niveaux de réparation. Ils s'exécutent dans une invite de commandes ou un PowerShell **« en tant qu'administrateur »**."
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Outil",
+         "Rôle",
+         "Commande"
+        ],
+        "lignes": [
+         [
+          "**DISM**",
+          "Vérifier et réparer l'image Windows (la source des composants système).",
+          "`DISM /Online /Cleanup-Image /RestoreHealth`"
+         ],
+         [
+          "**sfc**",
+          "Vérifier les fichiers système et les remplacer par des copies saines.",
+          "`sfc /scannow`"
+         ],
+         [
+          "**chkdsk**",
+          "Vérifier le système de fichiers du disque.",
+          "`chkdsk C: /scan`"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h1+p2",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Dans quel ordre ?"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "La documentation de Microsoft indique, quand `sfc` ne parvient pas à réparer, d'exécuter `DISM` pour restaurer l'image, puis de relancer `sfc`. Une pratique courante est donc : **DISM `/RestoreHealth`, puis `sfc /scannow`**, puis redémarrer."
+       }
+      ]
+     },
+     {
+      "k": "h2+l1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Lire le résultat de sfc"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "« La Protection des ressources Windows n'a trouvé aucune violation d'intégrité » : rien à réparer de ce côté.",
+         "« …a trouvé des fichiers corrompus et les a réparés » : redémarre et teste.",
+         "« …a trouvé des fichiers corrompus mais n'a pas pu en réparer certains » : lance DISM puis recommence ; sinon, escalade avec le journal."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Les journaux sont dans `C:\\Windows\\Logs\\CBS\\CBS.log` (sfc) et `C:\\Windows\\Logs\\DISM\\dism.log` (DISM)."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "`chkdsk` avec réparation (`/f`, `/r`) peut nécessiter un redémarrage et durer longtemps. Sur un disque qui montre des signes de défaillance (bruits, erreurs répétées), la priorité est la **sauvegarde** des données, pas la réparation."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j4#reparer:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Outil",
+       "Rôle"
+      ],
+      "lignes": [
+       [
+        "**DISM**",
+        "Vérifier et réparer l'image Windows (la source des composants système)."
+       ],
+       [
+        "**sfc**",
+        "Vérifier les fichiers système et les remplacer par des copies saines."
+       ],
+       [
+        "**chkdsk**",
+        "Vérifier le système de fichiers du disque."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j4#reparer:2",
+      "type": "saisie",
+      "carte": 0,
+      "entetes": [
+       "Commande",
+       "Rôle"
+      ],
+      "lignes": [
+       [
+        "`sfc /scannow`",
+        "Vérifier les fichiers système et les remplacer par des copies saines."
+       ],
+       [
+        "`chkdsk C: /scan`",
+        "Vérifier le système de fichiers du disque."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j4#reparer:3",
+      "type": "trou",
+      "carte": 2,
+      "t": "« …a trouvé des fichiers corrompus mais n'a pas pu en réparer certains » : lance DISM puis recommence ; sinon, escalade avec le journal.",
+      "terme": "DISM",
+      "leurres": [
+       "chkdsk",
+       "winver"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn / Microsoft Support : « Utiliser l'outil Vérificateur des fichiers système », « Réparer une image Windows » (DISM), référence de `chkdsk`."
+    ],
+    "umons": [],
+    "n": 4
+   },
+   {
+    "id": "winre",
+    "section": "winre",
+    "titre": "WinRE : l'environnement de récupération",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "**WinRE** (Windows Recovery Environment) est un mini-Windows installé sur une partition de récupération. Il permet de réparer un poste qui ne démarre plus."
+       }
+      ]
+     },
+     {
+      "k": "h1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Comment y accéder"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Depuis Windows** : maintenir Maj en cliquant sur Redémarrer, ou la commande `shutdown /r /o /t 0`.",
+         "**Automatiquement** : après plusieurs échecs de démarrage consécutifs, Windows lance la réparation automatique, qui conduit à WinRE.",
+         "**Depuis un support d'installation** Windows : « Réparer l'ordinateur » à la place d'« Installer maintenant »."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+p2+t1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Ce qu'on y trouve (Dépannage, puis Options avancées)"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "« Réinitialiser ce PC » est directement sous **Dépannage** ; les autres outils sont dans **Dépannage → Options avancées**."
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Option",
+         "À quoi elle sert"
+        ],
+        "lignes": [
+         [
+          "Réparation du démarrage",
+          "Tente de corriger automatiquement les problèmes de démarrage."
+         ],
+         [
+          "Restauration du système",
+          "Revient à un point de restauration antérieur, si la protection était activée."
+         ],
+         [
+          "Désinstaller les mises à jour",
+          "Supprime la dernière mise à jour de qualité ou de fonctionnalités."
+         ],
+         [
+          "Invite de commandes",
+          "Outils en ligne de commande (`sfc`, `DISM`, `chkdsk`) sur l'installation hors ligne."
+         ],
+         [
+          "Paramètres de démarrage",
+          "Dont le mode sans échec."
+         ],
+         [
+          "Réinitialiser ce PC (sous Dépannage)",
+          "Réinstalle Windows, en conservant ou non les fichiers. **Dernier recours.**"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "La commande `reagentc /info` indique si WinRE est activé sur le poste et où il est installé."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Avant « Réinitialiser ce PC » ou toute réinstallation, vérifie qu'il y a une sauvegarde et que la procédure de la maison l'autorise. Sur un poste d'organisation, le master ou l'outil de déploiement fait normalement ce travail (jour 9)."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j4#winre:1",
+      "type": "paires",
+      "carte": 2,
+      "entetes": [
+       "Option",
+       "À quoi elle sert"
+      ],
+      "lignes": [
+       [
+        "Réparation du démarrage",
+        "Tente de corriger automatiquement les problèmes de démarrage."
+       ],
+       [
+        "Restauration du système",
+        "Revient à un point de restauration antérieur, si la protection était activée."
+       ],
+       [
+        "Désinstaller les mises à jour",
+        "Supprime la dernière mise à jour de qualité ou de fonctionnalités."
+       ],
+       [
+        "Invite de commandes",
+        "Outils en ligne de commande (`sfc`, `DISM`, `chkdsk`) sur l'installation hors ligne."
+       ],
+       [
+        "Paramètres de démarrage",
+        "Dont le mode sans échec."
+       ],
+       [
+        "Réinitialiser ce PC (sous Dépannage)",
+        "Réinstalle Windows, en conservant ou non les fichiers. **Dernier recours.**"
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j4#winre:2",
+      "type": "ligne",
+      "carte": 2,
+      "entetes": [
+       "Option",
+       "À quoi elle sert"
+      ],
+      "lignes": [
+       [
+        "Réparation du démarrage",
+        "Tente de corriger automatiquement les problèmes de démarrage."
+       ],
+       [
+        "Restauration du système",
+        "Revient à un point de restauration antérieur, si la protection était activée."
+       ],
+       [
+        "Désinstaller les mises à jour",
+        "Supprime la dernière mise à jour de qualité ou de fonctionnalités."
+       ],
+       [
+        "Invite de commandes",
+        "Outils en ligne de commande (`sfc`, `DISM`, `chkdsk`) sur l'installation hors ligne."
+       ],
+       [
+        "Paramètres de démarrage",
+        "Dont le mode sans échec."
+       ],
+       [
+        "Réinitialiser ce PC (sous Dépannage)",
+        "Réinstalle Windows, en conservant ou non les fichiers. **Dernier recours.**"
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j4#winre:3",
+      "type": "trou",
+      "carte": 3,
+      "t": "La commande reagentc /info indique si WinRE est activé sur le poste et où il est installé.",
+      "terme": "reagentc /info",
+      "leurres": [
+       "winver",
+       "sfc /scannow"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : « Windows Recovery Environment (Windows RE) » et « Options de démarrage avancées » (documentation Windows 10 et 11)."
+    ],
+    "umons": [],
+    "n": 5
+   }
+  ]
+ },
+ {
+  "id": "prepa-j5",
+  "page": "stage/j5.html",
+  "titre": "Jour 5 · Le réseau côté utilisateur",
+  "quiz": "stage-j5",
+  "chapitres": [
+   {
+    "id": "notions",
+    "section": "notions",
+    "titre": "Les notions utiles",
+    "cartes": [
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Notion",
+         "En clair"
+        ],
+        "lignes": [
+         [
+          "**Adresse IP**",
+          "L'adresse du poste sur le réseau (ex. `192.168.1.25`)."
+         ],
+         [
+          "**Masque de sous-réseau**",
+          "Dit quelles adresses sont « dans le même réseau » (ex. `255.255.255.0`, noté `/24`)."
+         ],
+         [
+          "**Passerelle par défaut**",
+          "Le routeur par lequel on sort du réseau local, notamment vers Internet."
+         ],
+         [
+          "**DHCP**",
+          "Service qui distribue automatiquement adresse, masque, passerelle et serveurs DNS."
+         ],
+         [
+          "**DNS**",
+          "L'annuaire qui traduit un nom (`www.example.org`) en adresse IP."
+         ],
+         [
+          "**Adresse MAC**",
+          "Identifiant de la carte réseau, utilisé sur le réseau local."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h1+o1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "DHCP : la poignée de main en quatre temps"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Discover** : le poste crie, en diffusion, « Y a-t-il un serveur DHCP ? ».",
+         "**Offer** : un serveur propose une adresse.",
+         "**Request** : le poste demande formellement cette adresse.",
+         "**Acknowledge** : le serveur confirme et fixe la durée du **bail** (lease)."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+p1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "APIPA : l'adresse 169.254.x.x"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Si un poste configuré en DHCP ne reçoit aucune réponse, Windows s'attribue lui-même une adresse en **169.254.0.0/16** (adressage « link-local », appelé APIPA chez Microsoft). Cette adresse ne permet de parler qu'au réseau local immédiat, pas à Internet."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "Une adresse en `169.254.x.x` veut dire « **le poste n'a pas réussi à joindre un serveur DHCP** ». Ce n'est pas un problème de DNS ni de site web : cherche du côté du câble / Wi-Fi, du port, du VLAN, ou du service DHCP."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j5#notions:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Notion",
+       "En clair"
+      ],
+      "lignes": [
+       [
+        "**Adresse IP**",
+        "L'adresse du poste sur le réseau (ex. `192.168.1.25`)."
+       ],
+       [
+        "**Masque de sous-réseau**",
+        "Dit quelles adresses sont « dans le même réseau » (ex. `255.255.255.0`, noté `/24`)."
+       ],
+       [
+        "**Passerelle par défaut**",
+        "Le routeur par lequel on sort du réseau local, notamment vers Internet."
+       ],
+       [
+        "**DHCP**",
+        "Service qui distribue automatiquement adresse, masque, passerelle et serveurs DNS."
+       ],
+       [
+        "**DNS**",
+        "L'annuaire qui traduit un nom (`www.example.org`) en adresse IP."
+       ],
+       [
+        "**Adresse MAC**",
+        "Identifiant de la carte réseau, utilisé sur le réseau local."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j5#notions:2",
+      "type": "ligne",
+      "carte": 0,
+      "entetes": [
+       "Notion",
+       "En clair"
+      ],
+      "lignes": [
+       [
+        "**Adresse IP**",
+        "L'adresse du poste sur le réseau (ex. `192.168.1.25`)."
+       ],
+       [
+        "**Masque de sous-réseau**",
+        "Dit quelles adresses sont « dans le même réseau » (ex. `255.255.255.0`, noté `/24`)."
+       ],
+       [
+        "**Passerelle par défaut**",
+        "Le routeur par lequel on sort du réseau local, notamment vers Internet."
+       ],
+       [
+        "**DHCP**",
+        "Service qui distribue automatiquement adresse, masque, passerelle et serveurs DNS."
+       ],
+       [
+        "**DNS**",
+        "L'annuaire qui traduit un nom (`www.example.org`) en adresse IP."
+       ],
+       [
+        "**Adresse MAC**",
+        "Identifiant de la carte réseau, utilisé sur le réseau local."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j5#notions:3",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "**Discover** : le poste crie, en diffusion, « Y a-t-il un serveur DHCP ? ».",
+       "**Offer** : un serveur propose une adresse.",
+       "**Request** : le poste demande formellement cette adresse.",
+       "**Acknowledge** : le serveur confirme et fixe la durée du **bail** (lease)."
+      ]
+     }
+    ],
+    "source": [
+     "RFC 2131 (DHCP), RFC 3927 (adresses IPv4 link-local), RFC 1918 (adresses privées), RFC 1034 et 1035 (DNS), RFC 792 (ICMP, utilisé par ping). Microsoft Learn : documentation des commandes `ipconfig`, `ping`, `tracert`, `nslookup`."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "methode",
+    "section": "methode",
+    "titre": "Du plus proche au plus lointain",
+    "cartes": [
+     {
+      "k": "p1+o1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Le principe : tester d'abord ce qui est près de l'utilisateur, puis s'éloigner. Le premier test qui échoue oriente vers une zone à vérifier. Prudence : un équipement peut fonctionner tout en refusant le ping (pare-feu), donc un échec de ping est un indice, pas une preuve."
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Le poste lui-même** : `ping 127.0.0.1`. Échec = la pile réseau du poste est en cause.",
+         "**Sa configuration** : `ipconfig /all`. Adresse valide ? 169.254 ? passerelle présente ?",
+         "**La passerelle** : `ping` de l'adresse de la passerelle. Échec = piste locale (câble, Wi-Fi, port, VLAN), sauf si la passerelle filtre le ping : compare avec un poste voisin.",
+         "**Une adresse publique** : `ping 8.8.8.8` par exemple (le résolveur public de Google ; la cible à utiliser à l'UMONS est à vérifier sur place). Réussite = cette adresse est joignable : la sortie fonctionne au moins pour ce test.",
+         "**La résolution de noms** : `nslookup www.example.org` ou `ping www.example.org`. Si le nom est introuvable alors que l'étape 4 réussit, la **résolution de noms (DNS)** est la piste. Si le nom se résout mais que le ping expire, ce n'est pas le DNS : la destination peut filtrer le ping, teste le service lui-même (`Test-NetConnection … -Port 443`).",
+         "**Le chemin** : `tracert` liste les routeurs qui répondent ; un saut muet (`*`) n'est pas forcément une panne. `pathping` ajoute des mesures de perte sur les sauts qui répondent."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Une réponse « Délai d'attente de la demande dépassé » à un `ping` ne prouve pas que la machine est éteinte : elle peut simplement ne pas répondre au ping. Pour un service, teste le port avec `Test-NetConnection`."
+       }
+      ]
+     },
+     {
+      "k": "h1+t1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Les commandes"
+       },
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Commande",
+         "Ce qu'elle fait"
+        ],
+        "lignes": [
+         [
+          "`ipconfig /all`",
+          "Affiche adresse IP, masque, passerelle, serveurs DNS, serveur DHCP, bail, adresse MAC."
+         ],
+         [
+          "`ipconfig /release` puis `/renew`",
+          "Rend l'adresse actuelle puis en redemande une au serveur DHCP."
+         ],
+         [
+          "`ipconfig /flushdns`",
+          "Vide le cache DNS local (utile si un nom pointe vers une ancienne adresse)."
+         ],
+         [
+          "`ping`",
+          "Envoie des paquets ICMP et mesure la réponse. Un pare-feu peut bloquer le ping même si le service fonctionne."
+         ],
+         [
+          "`tracert`",
+          "Liste les routeurs traversés, un par un, jusqu'à la destination."
+         ],
+         [
+          "`nslookup`",
+          "Interroge un serveur DNS pour un nom, éventuellement un serveur précis (second argument)."
+         ],
+         [
+          "`Test-NetConnection`",
+          "(PowerShell) teste l'accès à un port TCP précis, par exemple 443 (HTTPS)."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+p2",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Quand rien ne va plus : la réinitialisation"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Réservées aux postes dont la configuration réseau semble corrompue, et à faire avec l'accord de la procédure, ces commandes s'exécutent en administrateur et demandent un redémarrage :"
+       }
+      ]
+     },
+     {
+      "k": "c2",
+      "parts": [
+       {
+        "k": "c2",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Ces deux commandes réinitialisent la pile réseau : à ne pas lancer à l'aveugle. Essaie d'abord `ipconfig /release`, `/renew` et `/flushdns`, puis éventuellement le redémarrage de la carte (désactiver / réactiver)."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j5#methode:1",
+      "type": "ordre",
+      "carte": 0,
+      "items": [
+       "**Le poste lui-même** : `ping 127.0.0.1`. Échec = la pile réseau du poste est en cause.",
+       "**Sa configuration** : `ipconfig /all`. Adresse valide ? 169.254 ? passerelle présente ?",
+       "**La passerelle** : `ping` de l'adresse de la passerelle. Échec = piste locale (câble, Wi-Fi, port, VLAN), sauf si la passerelle filtre le ping : compare avec un poste voisin.",
+       "**Une adresse publique** : `ping 8.8.8.8` par exemple (le résolveur public de Google ; la cible à utiliser à l'UMONS est à vérifier sur place). Réussite = cette adresse est joignable : la sortie fonctionne au moins pour ce test.",
+       "**La résolution de noms** : `nslookup www.example.org` ou `ping www.example.org`. Si le nom est introuvable alors que l'étape 4 réussit, la **résolution de noms (DNS)** est la piste. Si le nom se résout mais que le ping expire, ce n'est pas le DNS : la destination peut filtrer le ping, teste le service lui-même (`Test-NetConnection … -Port 443`).",
+       "**Le chemin** : `tracert` liste les routeurs qui répondent ; un saut muet (`*`) n'est pas forcément une panne. `pathping` ajoute des mesures de perte sur les sauts qui répondent."
+      ]
+     },
+     {
+      "k": "prepa-j5#methode:2",
+      "type": "paires",
+      "carte": 2,
+      "entetes": [
+       "Commande",
+       "Ce qu'elle fait"
+      ],
+      "lignes": [
+       [
+        "`ipconfig /all`",
+        "Affiche adresse IP, masque, passerelle, serveurs DNS, serveur DHCP, bail, adresse MAC."
+       ],
+       [
+        "`ipconfig /release` puis `/renew`",
+        "Rend l'adresse actuelle puis en redemande une au serveur DHCP."
+       ],
+       [
+        "`ipconfig /flushdns`",
+        "Vide le cache DNS local (utile si un nom pointe vers une ancienne adresse)."
+       ],
+       [
+        "`ping`",
+        "Envoie des paquets ICMP et mesure la réponse. Un pare-feu peut bloquer le ping même si le service fonctionne."
+       ],
+       [
+        "`tracert`",
+        "Liste les routeurs traversés, un par un, jusqu'à la destination."
+       ],
+       [
+        "`nslookup`",
+        "Interroge un serveur DNS pour un nom, éventuellement un serveur précis (second argument)."
+       ],
+       [
+        "`Test-NetConnection`",
+        "(PowerShell) teste l'accès à un port TCP précis, par exemple 443 (HTTPS)."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j5#methode:3",
+      "type": "saisie",
+      "carte": 2,
+      "entetes": [
+       "Commande",
+       "Ce qu'elle fait"
+      ],
+      "lignes": [
+       [
+        "`ipconfig /all`",
+        "Affiche adresse IP, masque, passerelle, serveurs DNS, serveur DHCP, bail, adresse MAC."
+       ],
+       [
+        "`ipconfig /flushdns`",
+        "Vide le cache DNS local (utile si un nom pointe vers une ancienne adresse)."
+       ],
+       [
+        "`tracert`",
+        "Liste les routeurs traversés, un par un, jusqu'à la destination."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn, commandes Windows : ping, tracert, pathping, nslookup, ipconfig ; PowerShell : Test-NetConnection. Noms d'exemple réservés : RFC 2606 (`example.org`)."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "eduroam",
+    "section": "eduroam",
+    "titre": "eduroam et le Wi-Fi d'organisation",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "**eduroam** (education roaming) est un réseau Wi-Fi mondial pour l'enseignement et la recherche : un utilisateur d'une institution peut se connecter dans une autre avec **son propre compte institutionnel**. Il repose sur l'authentification **802.1X** (WPA2 ou WPA3 « Enterprise ») : le poste prouve son identité avec un identifiant et un mot de passe, et non avec une clé Wi-Fi partagée."
+       }
+      ]
+     },
+     {
+      "k": "h1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Les pannes classiques"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Identifiant mal saisi** : eduroam attend en général un identifiant complet, de la forme `nom@domaine`, où le domaine est celui de l'institution.",
+         "**Mot de passe changé récemment** (si l'institution utilise une connexion par mot de passe) : le poste peut garder l'ancien. On met à jour le mot de passe enregistré, ou on « oublie » le réseau, puis on se reconnecte avec le profil officiel de l'institution. Certaines institutions utilisent des certificats plutôt qu'un mot de passe.",
+         "**Certificat du serveur** : un message d'avertissement ou de refus lié au certificat, souvent après un changement de configuration. Le profil de configuration fourni par l'institution règle normalement ce point.",
+         "**Mauvais réseau choisi** : un réseau « invité » ou un réseau au nom proche, alors que la connexion doit se faire sur eduroam.",
+         "**Appareil personnel** : configurations très variées ; le support se limite souvent à renvoyer vers le guide officiel."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j5#eduroam:1",
+      "type": "notion",
+      "carte": 1,
+      "items": [
+       [
+        "Identifiant mal saisi",
+        "eduroam attend en général un identifiant complet, de la forme `nom@domaine`, où le domaine est celui de l'institution."
+       ],
+       [
+        "Mot de passe changé récemment",
+        "(si l'institution utilise une connexion par mot de passe) : le poste peut garder l'ancien. On met à jour le mot de passe enregistré, ou on « oublie » le réseau, puis on se reconnecte avec le profil officiel de l'institution. Certaines institutions utilisent des certificats plutôt qu'un mot de passe."
+       ],
+       [
+        "Certificat du serveur",
+        "un message d'avertissement ou de refus lié au certificat, souvent après un changement de configuration. Le profil de configuration fourni par l'institution règle normalement ce point."
+       ],
+       [
+        "Mauvais réseau choisi",
+        "un réseau « invité » ou un réseau au nom proche, alors que la connexion doit se faire sur eduroam."
+       ],
+       [
+        "Appareil personnel",
+        "configurations très variées ; le support se limite souvent à renvoyer vers le guide officiel."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "eduroam.org : fonctionnement du service et outil de configuration (CAT). IEEE 802.1X : authentification par port. Microsoft Learn : réseaux sans fil WPA2/WPA3 Enterprise."
+    ],
+    "umons": [
+     "La configuration d'eduroam à l'UMONS (domaine de l'identifiant, outil de configuration, certificat, réseaux invités, ce que le service desk prend en charge) : à demander à ton tuteur. Ne communique aucune information réelle à un utilisateur sans l'avoir confirmée."
+    ],
+    "n": 3
+   },
+   {
+    "id": "lecteurs",
+    "section": "lecteurs",
+    "titre": "Lecteurs réseau et imprimantes",
+    "cartes": [
+     {
+      "k": "h1+p1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Lecteurs réseau"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un lecteur réseau (`P:`, `S:`…) est un raccourci vers un dossier partagé sur un serveur, via le protocole SMB. Un chemin réseau s'écrit `\\\\serveur\\partage`."
+       }
+      ]
+     },
+     {
+      "k": "p2+o1",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Quand « le lecteur P: ne marche plus », pose-toi ces questions dans l'ordre :"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "L'utilisateur est-il **sur le bon réseau** (sur site, ou à distance via VPN si l'accès l'exige) ?",
+         "Le **nom du serveur** se résout-il (`nslookup`, `ping`) ?",
+         "L'utilisateur a-t-il **encore le droit** d'y accéder (groupe, changement de service) ?",
+         "Son **mot de passe a-t-il changé** ? Des identifiants anciens en cache peuvent bloquer l'accès.",
+         "D'autres utilisateurs sont-ils touchés ? Si oui, la cause est commune (serveur, réseau, ou autorisations d'un groupe) : escalade avec le chemin, le message exact et les personnes touchées."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+p3+l1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Imprimantes"
+       },
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Une imprimante en réseau se connecte généralement de deux façons :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "via un **serveur d'impression** (`\\\\serveur\\imprimante`) qui centralise pilotes et files d'attente ;",
+         "directement par **adresse IP** (port TCP/IP)."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p4",
+      "parts": [
+       {
+        "k": "p4",
+        "genre": "texte",
+        "t": "Un cas fréquent : une file bloquée. Sur un poste, on vérifie la file d'impression, puis on redémarre le **spouleur** (le service qui gère les travaux en attente) :"
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Ces commandes demandent un invite de commandes administrateur et **suppriment les travaux en attente** : prévient l'utilisateur. Sur un serveur d'impression partagé, ne touche à rien sans l'équipe responsable."
+       }
+      ]
+     },
+     {
+      "k": "p5",
+      "parts": [
+       {
+        "k": "p5",
+        "genre": "texte",
+        "t": "Autres causes fréquentes : mauvaise imprimante par défaut, pilote manquant ou obsolète, imprimante éteinte ou hors réseau, bourrage papier ou consommable à remplacer, droit d'impression absent."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j5#lecteurs:1",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "L'utilisateur est-il **sur le bon réseau** (sur site, ou à distance via VPN si l'accès l'exige) ?",
+       "Le **nom du serveur** se résout-il (`nslookup`, `ping`) ?",
+       "L'utilisateur a-t-il **encore le droit** d'y accéder (groupe, changement de service) ?",
+       "Son **mot de passe a-t-il changé** ? Des identifiants anciens en cache peuvent bloquer l'accès.",
+       "D'autres utilisateurs sont-ils touchés ? Si oui, la cause est commune (serveur, réseau, ou autorisations d'un groupe) : escalade avec le chemin, le message exact et les personnes touchées."
+      ]
+     },
+     {
+      "k": "prepa-j5#lecteurs:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "via un serveur d'impression (\\\\serveur\\imprimante) qui centralise pilotes et files d'attente ;",
+      "terme": "serveur d'impression",
+      "leurres": [
+       "contrôleur de domaine",
+       "serveur DNS"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : accès impossible à un dossier partagé ; Microsoft Support : travaux d'impression bloqués dans la file."
+    ],
+    "umons": [
+     "La façon dont les imprimantes sont déployées à l'UMONS (serveur d'impression, impression « sécurisée » par badge, nommage des files) et ce que le service desk peut faire seul : à demander à ton tuteur."
+    ],
+    "n": 4
+   }
+  ]
+ },
+ {
+  "id": "prepa-j6",
+  "page": "stage/j6.html",
+  "titre": "Jour 6 · Active Directory côté support",
+  "quiz": "stage-j6",
+  "chapitres": [
+   {
+    "id": "notions",
+    "section": "notions",
+    "titre": "Les notions utiles",
+    "cartes": [
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Notion",
+         "En clair"
+        ],
+        "lignes": [
+         [
+          "**Active Directory (AD DS)**",
+          "L'annuaire de Microsoft : il centralise comptes, ordinateurs et groupes, et vérifie qui a le droit de faire quoi."
+         ],
+         [
+          "**Domaine**",
+          "Un ensemble de comptes et d'ordinateurs gérés ensemble, avec un nom (ex. `lab.local` dans notre labo)."
+         ],
+         [
+          "**Contrôleur de domaine (DC)**",
+          "Le serveur qui héberge l'annuaire et authentifie les connexions."
+         ],
+         [
+          "**Objet**",
+          "Un compte utilisateur, un ordinateur, un groupe, une imprimante…"
+         ],
+         [
+          "**Unité d'organisation (OU)**",
+          "Un « dossier » de l'annuaire, qui range les objets et permet de leur appliquer des GPO ou de déléguer des droits."
+         ],
+         [
+          "**Groupe**",
+          "Un ensemble d'utilisateurs auquel on donne des droits (accès à un dossier, une imprimante, une application). On donne les droits au groupe, pas à chaque personne."
+         ],
+         [
+          "**GPO** (stratégie de groupe)",
+          "Un jeu de paramètres appliqué automatiquement aux utilisateurs ou aux ordinateurs ; une GPO se lie à un site, au domaine ou à une OU (fond d'écran, lecteurs réseau, pare-feu…). Les règles de mot de passe des comptes du domaine se définissent au niveau du domaine, pas d'une OU."
+         ],
+         [
+          "**Authentification Kerberos**",
+          "Le mécanisme par défaut qui permet de se connecter au domaine sans renvoyer le mot de passe à chaque service."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "**Droits = groupes. Paramètres = GPO. Rangement = OU.** Si quelqu'un « n'a pas accès », on regarde d'abord ses groupes (c'est une piste, pas une certitude). Si un poste « n'a pas le bon réglage », on regarde les GPO qui s'y appliquent."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j6#notions:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Notion",
+       "En clair"
+      ],
+      "lignes": [
+       [
+        "**Domaine**",
+        "Un ensemble de comptes et d'ordinateurs gérés ensemble, avec un nom (ex. `lab.local` dans notre labo)."
+       ],
+       [
+        "**Contrôleur de domaine (DC)**",
+        "Le serveur qui héberge l'annuaire et authentifie les connexions."
+       ],
+       [
+        "**Unité d'organisation (OU)**",
+        "Un « dossier » de l'annuaire, qui range les objets et permet de leur appliquer des GPO ou de déléguer des droits."
+       ],
+       [
+        "**Groupe**",
+        "Un ensemble d'utilisateurs auquel on donne des droits (accès à un dossier, une imprimante, une application). On donne les droits au groupe, pas à chaque personne."
+       ],
+       [
+        "**GPO** (stratégie de groupe)",
+        "Un jeu de paramètres appliqué automatiquement aux utilisateurs ou aux ordinateurs ; une GPO se lie à un site, au domaine ou à une OU (fond d'écran, lecteurs réseau, pare-feu…). Les règles de mot de passe des comptes du domaine se définissent au niveau du domaine, pas d'une OU."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j6#notions:2",
+      "type": "ligne",
+      "carte": 0,
+      "entetes": [
+       "Notion",
+       "En clair"
+      ],
+      "lignes": [
+       [
+        "**Active Directory (AD DS)**",
+        "L'annuaire de Microsoft : il centralise comptes, ordinateurs et groupes, et vérifie qui a le droit de faire quoi."
+       ],
+       [
+        "**Domaine**",
+        "Un ensemble de comptes et d'ordinateurs gérés ensemble, avec un nom (ex. `lab.local` dans notre labo)."
+       ],
+       [
+        "**Contrôleur de domaine (DC)**",
+        "Le serveur qui héberge l'annuaire et authentifie les connexions."
+       ],
+       [
+        "**Objet**",
+        "Un compte utilisateur, un ordinateur, un groupe, une imprimante…"
+       ],
+       [
+        "**Unité d'organisation (OU)**",
+        "Un « dossier » de l'annuaire, qui range les objets et permet de leur appliquer des GPO ou de déléguer des droits."
+       ],
+       [
+        "**Groupe**",
+        "Un ensemble d'utilisateurs auquel on donne des droits (accès à un dossier, une imprimante, une application). On donne les droits au groupe, pas à chaque personne."
+       ],
+       [
+        "**GPO** (stratégie de groupe)",
+        "Un jeu de paramètres appliqué automatiquement aux utilisateurs ou aux ordinateurs ; une GPO se lie à un site, au domaine ou à une OU (fond d'écran, lecteurs réseau, pare-feu…). Les règles de mot de passe des comptes du domaine se définissent au niveau du domaine, pas d'une OU."
+       ],
+       [
+        "**Authentification Kerberos**",
+        "Le mécanisme par défaut qui permet de se connecter au domaine sans renvoyer le mot de passe à chaque service."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j6#notions:3",
+      "type": "trou",
+      "carte": 1,
+      "t": "Droits = groupes. Paramètres = GPO. Rangement = OU. Si quelqu'un « n'a pas accès », on regarde d'abord ses groupes (c'est une piste, pas une certitude). Si un poste « n'a pas le bon réglage », on regarde les GPO qui s'y appliquent.",
+      "terme": "Droits = groupes",
+      "leurres": [
+       "Droits = GPO",
+       "Droits = OU"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Active Directory Domain Services overview, Group Policy overview (liens sur site, domaine et OU), Group Policy processing, Account Policies (stratégie de compte au niveau du domaine), Active Directory security groups (droits donnés aux groupes)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "actes",
+    "section": "actes",
+    "titre": "Les actes du support",
+    "cartes": [
+     {
+      "k": "h1+o1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Réinitialiser un mot de passe"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Vérifie l'identité** selon la procédure (jour 2) : jamais de réinitialisation sur la seule base « c'est moi ».",
+         "Réinitialise avec un **mot de passe temporaire** et coche « l'utilisateur doit changer son mot de passe à la prochaine ouverture de session ».",
+         "Transmets-le par le canal prévu (jamais par courriel en clair), puis note l'action dans le ticket **sans écrire le mot de passe**."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+p1+l1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Déverrouiller un compte"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un compte se verrouille après un certain nombre d'échecs de connexion (seuil défini par la **stratégie de verrouillage du compte** ; un seuil à 0 désactive ce verrouillage). Le **déverrouiller ne suffit pas** s'il se reverrouille cinq minutes plus tard : cherche qui envoie encore un mauvais mot de passe."
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Un **téléphone** ou une **messagerie** qui a gardé l'ancien mot de passe.",
+         "Un **lecteur réseau** ou une **session ouverte sur un autre poste** (salle, bureau, bureau à distance).",
+         "Une **tâche planifiée** ou un **service** configuré avec l'ancien mot de passe.",
+         "Une **tentative malveillante** : si les échecs viennent d'ailleurs, escalade (sécurité)."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Sur un contrôleur de domaine, l'événement de sécurité **4740** (« compte verrouillé ») indique le nom de l'ordinateur à l'origine du verrouillage. Si tu n'y as pas accès, donne l'heure et le nom du compte à l'équipe qui l'a."
+       }
+      ]
+     },
+     {
+      "k": "h3+p2",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "Groupes"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "« Il n'a plus accès au dossier » ou « il vient d'arriver dans le service » : la première piste est l'**appartenance à un groupe**, sans être la seule (autorisations du dossier lui-même, groupes imbriqués, session ouverte avant l'ajout et donc jeton d'accès sans le nouveau groupe). Vérifie à quels groupes appartient l'utilisateur, compare avec un collègue du même service, mais **ne modifie l'appartenance que sur demande validée** (responsable ou procédure). Après un ajout, l'utilisateur doit **fermer puis rouvrir sa session**, connecté au réseau de l'université (ou au VPN), pour que son jeton d'accès soit reconstruit par un contrôleur de domaine qui connaît déjà le nouveau groupe : une ouverture de session avec les informations en cache, ou un DC pas encore à jour (réplication), ne donne pas le groupe."
+       }
+      ]
+     },
+     {
+      "k": "c2",
+      "parts": [
+       {
+        "k": "c2",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Ne donne jamais de droits « pour dépanner vite » : ajouter quelqu'un à un groupe d'administration ou de partage sensible sans validation est une faute de sécurité, même bien intentionnée."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j6#actes:1",
+      "type": "ordre",
+      "carte": 0,
+      "items": [
+       "**Vérifie l'identité** selon la procédure (jour 2) : jamais de réinitialisation sur la seule base « c'est moi ».",
+       "Réinitialise avec un **mot de passe temporaire** et coche « l'utilisateur doit changer son mot de passe à la prochaine ouverture de session ».",
+       "Transmets-le par le canal prévu (jamais par courriel en clair), puis note l'action dans le ticket **sans écrire le mot de passe**."
+      ]
+     },
+     {
+      "k": "prepa-j6#actes:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "Sur un contrôleur de domaine, l'événement de sécurité 4740 (« compte verrouillé ») indique le nom de l'ordinateur à l'origine du verrouillage. Si tu n'y as pas accès, donne l'heure et le nom du compte à l'équipe qui l'a.",
+      "terme": "4740",
+      "leurres": [
+       "4625",
+       "1001"
+      ]
+     },
+     {
+      "k": "prepa-j6#actes:3",
+      "type": "trou",
+      "carte": 1,
+      "t": "Une tâche planifiée ou un service configuré avec l'ancien mot de passe.",
+      "terme": "tâche planifiée",
+      "leurres": [
+       "imprimante",
+       "fond d'écran"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Active Directory security groups ; Access tokens (les groupes sont lus à l'ouverture de session) ; événement 4740."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "gpo",
+    "section": "gpo",
+    "titre": "Les GPO côté support",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Les GPO s'appliquent au démarrage de l'ordinateur et à l'ouverture de session, puis sont réactualisées périodiquement (environ toutes les 90 minutes pour un poste, avec un décalage aléatoire). Deux commandes à retenir :"
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Commande",
+         "Ce qu'elle fait"
+        ],
+        "lignes": [
+         [
+          "`gpupdate /force`",
+          "Redemande tout de suite le traitement de tous les paramètres, même inchangés. Certains (installation de logiciels, redirection de dossiers) ne s'appliquent qu'à la déconnexion ou au redémarrage suivant."
+         ],
+         [
+          "`gpresult /r`",
+          "Résume les GPO appliquées à l'utilisateur et à l'ordinateur, et celles qui sont filtrées."
+         ],
+         [
+          "`gpresult /h fichier.html`",
+          "Produit un rapport détaillé lisible dans un navigateur (le plus utile pour comparer deux postes)."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Cas typique : un lecteur réseau ou un réglage manque sur un poste mais pas sur le poste voisin. On compare les deux rapports `gpresult` : la GPO apparaît-elle dans « appliquées » ? dans « refusées » ? Le poste est-il dans la bonne **OU** ? Un poste mal rangé dans l'annuaire n'a pas les bonnes stratégies."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Le support **lit** les GPO ; leur modification relève de l'équipe d'administration. Une GPO touche des centaines de postes : ne la change jamais « pour essayer »."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j6#gpo:1",
+      "type": "paires",
+      "carte": 1,
+      "entetes": [
+       "Commande",
+       "Ce qu'elle fait"
+      ],
+      "lignes": [
+       [
+        "`gpupdate /force`",
+        "Redemande tout de suite le traitement de tous les paramètres, même inchangés. Certains (installation de logiciels, redirection de dossiers) ne s'appliquent qu'à la déconnexion ou au redémarrage suivant."
+       ],
+       [
+        "`gpresult /r`",
+        "Résume les GPO appliquées à l'utilisateur et à l'ordinateur, et celles qui sont filtrées."
+       ],
+       [
+        "`gpresult /h fichier.html`",
+        "Produit un rapport détaillé lisible dans un navigateur (le plus utile pour comparer deux postes)."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j6#gpo:2",
+      "type": "saisie",
+      "carte": 1,
+      "entetes": [
+       "Commande",
+       "Ce qu'elle fait"
+      ],
+      "lignes": [
+       [
+        "`gpupdate /force`",
+        "Redemande tout de suite le traitement de tous les paramètres, même inchangés. Certains (installation de logiciels, redirection de dossiers) ne s'appliquent qu'à la déconnexion ou au redémarrage suivant."
+       ],
+       [
+        "`gpresult /r`",
+        "Résume les GPO appliquées à l'utilisateur et à l'ordinateur, et celles qui sont filtrées."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : gpupdate, gpresult, Group Policy processing."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "powershell",
+    "section": "powershell",
+    "titre": "PowerShell en lecture",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Les cmdlets de lecture ne modifient rien : tu peux les utiliser sans risque (si tu as le droit de lire l'annuaire). Elles demandent le module **ActiveDirectory**, installé avec les outils d'administration à distance (RSAT) ou sur le contrôleur de domaine."
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Et les deux actions que le support fait le plus souvent (à n'utiliser que dans le cadre de ta procédure) :"
+       }
+      ]
+     },
+     {
+      "k": "p3",
+      "parts": [
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Sur le **poste** de l'utilisateur, quelques commandes en lecture suffisent souvent :"
+       }
+      ]
+     },
+     {
+      "k": "p4",
+      "parts": [
+       {
+        "k": "p4",
+        "genre": "texte",
+        "t": "`nltest /dsgetdc:` teste la localisation d'un contrôleur de domaine et affiche celui qui est trouvé (le résultat peut venir du cache). Un échec oriente vers la découverte du domaine ou la connectivité (réseau, DNS, VPN), sans désigner seul la cause."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j6#powershell:1",
+      "type": "trou",
+      "carte": 3,
+      "t": "nltest /dsgetdc: teste la localisation d'un contrôleur de domaine et affiche celui qui est trouvé (le résultat peut venir du cache). Un échec oriente vers la découverte du domaine ou la connectivité (réseau, DNS, VPN), sans désigner seul la cause.",
+      "terme": "nltest /dsgetdc:",
+      "leurres": [
+       "gpupdate /force",
+       "ipconfig /all"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Get-ADUser, Unlock-ADAccount, Set-ADAccountPassword (module ActiveDirectory) ; Locating Active Directory domain controllers (localisation et cache), Cached domain logon information (ouverture de session en cache) ; Account lockout threshold (seuil à 0 : pas de verrouillage)."
+    ],
+    "umons": [],
+    "n": 4
+   }
+  ]
+ },
+ {
+  "id": "prepa-j7",
+  "page": "stage/j7.html",
+  "titre": "Jour 7 · Messagerie et Microsoft 365",
+  "quiz": "stage-j7",
+  "chapitres": [
+   {
+    "id": "notions",
+    "section": "notions",
+    "titre": "Les notions utiles",
+    "cartes": [
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Notion",
+         "En clair"
+        ],
+        "lignes": [
+         [
+          "**Microsoft 365**",
+          "Une suite de services en ligne (messagerie Exchange Online, Teams, OneDrive, SharePoint, applications Office) liés à un compte professionnel ou scolaire."
+         ],
+         [
+          "**Microsoft Entra ID**",
+          "Le service d'identité en ligne de Microsoft 365 (anciennement Azure Active Directory) : il gère la connexion, la MFA et les licences."
+         ],
+         [
+          "**Licence**",
+          "Le droit d'utiliser un service. Sans licence, un compte peut exister mais ne pas avoir de boîte aux lettres ni d'application."
+         ],
+         [
+          "**Client lourd / application web**",
+          "Outlook installé sur le poste, ou Outlook sur le web : même compte, mais des logiciels différents."
+         ],
+         [
+          "**Boîte partagée**",
+          "Une boîte aux lettres commune à une équipe (ex. un guichet), sans mot de passe propre, accessible par des droits."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h1+p1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "La question magique : « Et sur le web ? »"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Quand « la messagerie ne marche pas », demande à l'utilisateur d'ouvrir la même boîte dans un **navigateur** (Outlook sur le web). Le résultat t'oriente, sans rien prouver à lui seul :"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Ça marche sur le web, pas dans Outlook** → cherche d'abord sur le **poste** et le client : profil, cache, module complémentaire, mise à jour. Un réglage propre au client ou un incident partiel reste possible.",
+         "**Ça ne marche pas non plus sur le web** → cherche d'abord du côté du **compte ou du service** : mot de passe, licence, MFA, droits, panne du service ; mais le navigateur, le réseau ou une règle d'accès peuvent aussi bloquer.",
+         "**Ça marche pour l'un mais pas pour le collègue** → un problème propre à l'utilisateur, ou un incident de masse si plusieurs sont touchés."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j7#notions:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Notion",
+       "En clair"
+      ],
+      "lignes": [
+       [
+        "**Microsoft 365**",
+        "Une suite de services en ligne (messagerie Exchange Online, Teams, OneDrive, SharePoint, applications Office) liés à un compte professionnel ou scolaire."
+       ],
+       [
+        "**Microsoft Entra ID**",
+        "Le service d'identité en ligne de Microsoft 365 (anciennement Azure Active Directory) : il gère la connexion, la MFA et les licences."
+       ],
+       [
+        "**Licence**",
+        "Le droit d'utiliser un service. Sans licence, un compte peut exister mais ne pas avoir de boîte aux lettres ni d'application."
+       ],
+       [
+        "**Client lourd / application web**",
+        "Outlook installé sur le poste, ou Outlook sur le web : même compte, mais des logiciels différents."
+       ],
+       [
+        "**Boîte partagée**",
+        "Une boîte aux lettres commune à une équipe (ex. un guichet), sans mot de passe propre, accessible par des droits."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j7#notions:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Ça marche sur le web, pas dans Outlook → cherche d'abord sur le poste et le client : profil, cache, module complémentaire, mise à jour. Un réglage propre au client ou un incident partiel reste possible.",
+      "terme": "poste",
+      "leurres": [
+       "compte",
+       "service"
+      ]
+     },
+     {
+      "k": "prepa-j7#notions:3",
+      "type": "trou",
+      "carte": 1,
+      "t": "Ça ne marche pas non plus sur le web → cherche d'abord du côté du compte ou du service : mot de passe, licence, MFA, droits, panne du service ; mais le navigateur, le réseau ou une règle d'accès peuvent aussi bloquer.",
+      "terme": "compte ou du service",
+      "leurres": [
+       "poste ou du client",
+       "câble ou du Wi-Fi"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Synchronization issues between Outlook and Outlook Web App, Outlook continually prompts for password, How to check Microsoft 365 service health (l'état du service, consultable par les administrateurs)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "outlook",
+    "section": "outlook",
+    "titre": "Outlook",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Les profils, le mode mis en cache et le commutateur `outlook.exe /safe` ci-dessous concernent **Outlook classique** (l'application de bureau de Microsoft 365). Avec le nouvel Outlook pour Windows, ou si le client classique n'est pas installé, on commence par tester Outlook sur le web."
+       }
+      ]
+     },
+     {
+      "k": "h1+p2",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Profil, mode mis en cache et fichier OST"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Un **profil Outlook** regroupe les comptes et paramètres de l'utilisateur. En **mode mis en cache**, une copie de la boîte aux lettres est conservée sur le poste dans un fichier **.ost** : l'affichage est rapide, et la boîte se resynchronise avec le serveur. Ce fichier n'est **qu'une copie** : le supprimer ou le recréer ne détruit pas les messages du serveur."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Un fichier **.pst** est différent : c'est un fichier local qui sert à stocker, archiver ou exporter des éléments ; il peut contenir des messages que le serveur n'a plus, ou des copies. Faute de savoir lesquels, ne supprime jamais un .pst sans accord, et avant toute intervention, vérifie où se trouvent les archives de l'utilisateur."
+       }
+      ]
+     },
+     {
+      "k": "h2+l1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Les pannes classiques et les réflexes"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Outlook classique se bloque ou ne démarre pas** : lancer en mode sans échec (`outlook.exe /safe`, depuis Exécuter). S'il fonctionne ainsi, un module complémentaire devient la piste : on les désactive, puis on les réactive un par un pour trouver le coupable.",
+         "**Mot de passe demandé en boucle** : mot de passe changé, identifiants en cache obsolètes (Gestionnaire d'identifiants Windows), MFA, ou compte verrouillé (jour 6).",
+         "**Courriels qui n'arrivent pas, dossiers pas à jour** : vérifier le mode « Travail hors connexion », la connexion Internet, l'espace de la boîte, puis tester sur le web.",
+         "**Profil corrompu** : créer un **nouveau profil** (Panneau de configuration → Courrier → Afficher les profils → Ajouter), l'essayer, puis le définir par défaut s'il fonctionne. L'ancien reste en réserve.",
+         "**Boîte pleine** : il y a plusieurs seuils : un avertissement, puis l'interdiction d'envoyer, puis l'interdiction d'envoyer et de recevoir. Vérifie le quota et le message reçu, puis propose vidage et archivage selon les règles du service."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h3+p3+l2",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "Boîte partagée"
+       },
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Un utilisateur y accède grâce à des **droits** attribués par les administrateurs : « Contrôle total » (Full Access : ouvrir la boîte et gérer son contenu, sans droit d'envoi) ; pour envoyer, « Envoyer en tant que » (le message semble venir de la boîte) ou « Envoyer de la part de » (le destinataire voit le nom de la personne « de la part de » la boîte). La boîte apparaît généralement toute seule dans Outlook (mappage automatique) après l'ajout du droit, parfois avec un délai. Pour dépanner :"
+       },
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "Les droits ont-ils bien été donnés (et validés par le responsable) ?",
+         "L'utilisateur a-t-il relancé Outlook, et attendu un peu ?",
+         "La boîte s'ouvre-t-elle sur le web (« Ouvrir une autre boîte aux lettres ») ? Vérifie aussi l'adresse saisie et le message exact."
+        ]
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j7#outlook:1",
+      "type": "notion",
+      "carte": 3,
+      "items": [
+       [
+        "Outlook classique se bloque ou ne démarre pas",
+        "lancer en mode sans échec (`outlook.exe /safe`, depuis Exécuter). S'il fonctionne ainsi, un module complémentaire devient la piste : on les désactive, puis on les réactive un par un pour trouver le coupable."
+       ],
+       [
+        "Mot de passe demandé en boucle",
+        "mot de passe changé, identifiants en cache obsolètes (Gestionnaire d'identifiants Windows), MFA, ou compte verrouillé (jour 6)."
+       ],
+       [
+        "Courriels qui n'arrivent pas, dossiers pas à jour",
+        "vérifier le mode « Travail hors connexion », la connexion Internet, l'espace de la boîte, puis tester sur le web."
+       ],
+       [
+        "Profil corrompu",
+        "créer un **nouveau profil** (Panneau de configuration → Courrier → Afficher les profils → Ajouter), l'essayer, puis le définir par défaut s'il fonctionne. L'ancien reste en réserve."
+       ],
+       [
+        "Boîte pleine",
+        "il y a plusieurs seuils : un avertissement, puis l'interdiction d'envoyer, puis l'interdiction d'envoyer et de recevoir. Vérifie le quota et le message reçu, puis propose vidage et archivage selon les règles du service."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j7#outlook:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "Un fichier .pst est différent : c'est un fichier local qui sert à stocker, archiver ou exporter des éléments ; il peut contenir des messages que le serveur n'a plus, ou des copies. Faute de savoir lesquels, ne supprime jamais un .pst sans accord, et avant toute intervention, vérifie où se trouvent les archives de l'utilisateur.",
+      "terme": ".pst",
+      "leurres": [
+       ".ost",
+       ".exe"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Command-line switches for Microsoft Office products (`/safe`), Turn on Cached Exchange Mode, Create an Outlook Data File (.pst), Open and use a shared mailbox in Outlook ; Microsoft Learn : Exchange Online limits (seuils de quota), Manage permissions for recipients (Full Access, Send As, Send on Behalf)."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "teams-onedrive",
+    "section": "teams-onedrive",
+    "titre": "Teams et OneDrive",
+    "cartes": [
+     {
+      "k": "h1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Teams"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Pas de son ou de micro** : choisir le bon périphérique dans les paramètres de Teams, puis dans Windows (Paramètres → Son), vérifier les autorisations de confidentialité du micro et de la caméra, et tester avec un autre périphérique.",
+         "**Comportement étrange ou mises à jour de l'application** : fermer complètement Teams (y compris dans la zone de notification), le relancer, puis tester la version web. La procédure de vidage du cache dépend de la version de l'application : suis la page à jour de Microsoft Learn.",
+         "**« Je ne vois pas l'équipe »** : l'utilisateur est-il membre de l'équipe ? C'est un droit, géré par le propriétaire de l'équipe."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+l2",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "OneDrive"
+       },
+       {
+        "k": "l2",
+        "genre": "liste",
+        "items": [
+         "L'**icône nuage** de la zone de notification indique l'état : à jour, synchronisation en cours, en pause, erreur. Cliquer dessus donne le message.",
+         "Causes fréquentes : **espace plein**, **nom de fichier invalide** (caractères interdits, chemin trop long), **fichier ouvert** par une autre application, compte déconnecté ou mot de passe changé.",
+         "**Fichiers à la demande** : un fichier avec un nuage n'est pas sur le disque ; sans connexion, il n'est pas accessible.",
+         "En dernier recours, la **réinitialisation** de l'application (commande `onedrive.exe /reset`, depuis le dossier d'installation) force une nouvelle synchronisation, **sans supprimer les fichiers** du serveur : fais-la seulement en suivant la procédure."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Pour OneDrive comme pour Outlook, **l'accès web** (office.com) est ton témoin : ce qui est là-bas est bien sur le serveur. Mais une modification faite sur le poste et pas encore synchronisée n'y est pas encore : ne supprime ni ne réinitialise rien avant d'avoir vérifié."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j7#teams-onedrive:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "L'icône nuage de la zone de notification indique l'état : à jour, synchronisation en cours, en pause, erreur. Cliquer dessus donne le message.",
+      "terme": "icône nuage",
+      "leurres": [
+       "barre des tâches",
+       "corbeille"
+      ]
+     },
+     {
+      "k": "prepa-j7#teams-onedrive:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "Pour OneDrive comme pour Outlook, l'accès web (office.com) est ton témoin : ce qui est là-bas est bien sur le serveur. Mais une modification faite sur le poste et pas encore synchronisée n'y est pas encore : ne supprime ni ne réinitialise rien avant d'avoir vérifié.",
+      "terme": "l'accès web",
+      "leurres": [
+       "le cache local",
+       "le mode hors connexion"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Restrictions and limitations in OneDrive and SharePoint (noms et chemins), Fix OneDrive sync problems, Reset OneDrive ; Microsoft Learn : Clear the Teams client cache."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "mfa",
+    "section": "mfa",
+    "titre": "L'authentification multifacteur",
+    "cartes": [
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "La MFA combine au moins deux preuves de types différents : ce que l'on sait (un mot de passe), ce que l'on possède (un téléphone, une clé de sécurité), ce que l'on est (empreinte, visage). Le cas le plus courant : le mot de passe, puis une notification dans l'application d'authentification, un code ou un SMS ; certaines méthodes sans mot de passe (clé de sécurité, Windows Hello) réunissent déjà deux facteurs. Elle bloque l'immense majorité des piratages par mot de passe volé."
+       }
+      ]
+     },
+     {
+      "k": "l1",
+      "parts": [
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "**Nouveau téléphone, ancien téléphone perdu** : l'utilisateur n'a plus sa deuxième preuve. Selon le cas : s'il a déjà une **autre méthode enregistrée** (autre téléphone, SMS, clé), il s'en sert pour se connecter puis met à jour ses méthodes ; sinon, la réinscription passe par le canal autorisé (un administrateur peut exiger un nouvel enregistrement de la MFA), toujours **après vérification d'identité renforcée**.",
+         "**Notifications MFA reçues sans connexion en cours** : c'est le signe d'une tentative de connexion, sans certitude sur la façon dont elle se fait (un tiers connaît peut-être le mot de passe). Il ne faut **jamais approuver** : changement de mot de passe et signalement immédiat à la sécurité.",
+         "**Code qui ne marche pas** : l'heure du téléphone est-elle correcte (codes basés sur l'heure) ? La bonne application, le bon compte ?"
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "N'accepte **jamais** de contourner ou désactiver la MFA « parce que c'est urgent » : c'est précisément ce que cherche un attaquant qui se fait passer pour l'utilisateur."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j7#mfa:1",
+      "type": "notion",
+      "carte": 1,
+      "items": [
+       [
+        "Nouveau téléphone, ancien téléphone perdu",
+        "l'utilisateur n'a plus sa deuxième preuve. Selon le cas : s'il a déjà une **autre méthode enregistrée** (autre téléphone, SMS, clé), il s'en sert pour se connecter puis met à jour ses méthodes ; sinon, la réinscription passe par le canal autorisé (un administrateur peut exiger un nouvel enregistrement de la MFA), toujours **après vérification d'identité renforcée**."
+       ],
+       [
+        "Notifications MFA reçues sans connexion en cours",
+        "c'est le signe d'une tentative de connexion, sans certitude sur la façon dont elle se fait (un tiers connaît peut-être le mot de passe). Il ne faut **jamais approuver** : changement de mot de passe et signalement immédiat à la sécurité."
+       ],
+       [
+        "Code qui ne marche pas",
+        "l'heure du téléphone est-elle correcte (codes basés sur l'heure) ? La bonne application, le bon compte ?"
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j7#mfa:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "N'accepte jamais de contourner ou désactiver la MFA « parce que c'est urgent » : c'est précisément ce que cherche un attaquant qui se fait passer pour l'utilisateur.",
+      "terme": "jamais",
+      "leurres": [
+       "toujours",
+       "parfois"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : How it works: Microsoft Entra multifactor authentication, What is Microsoft Entra authentication?. ; Microsoft Learn : Manage user authentication methods (exiger un nouvel enregistrement de la MFA)."
+    ],
+    "umons": [
+     "Méthodes de MFA acceptées à l'UMONS, procédure en cas de perte du téléphone, personnes habilitées à réinitialiser une méthode : à vérifier sur place."
+    ],
+    "n": 4
+   }
+  ]
+ },
+ {
+  "id": "prepa-j8",
+  "page": "stage/j8.html",
+  "titre": "Jour 8 · Dépannage à distance et méthode",
+  "quiz": "stage-j8",
+  "chapitres": [
+   {
+    "id": "outils",
+    "section": "outils",
+    "titre": "Les outils",
+    "cartes": [
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Outil",
+         "Principe",
+         "À savoir"
+        ],
+        "lignes": [
+         [
+          "**Assistance rapide** (Quick Assist)",
+          "Application disponible sous Windows 10 et 11 (menu Démarrer) ; selon le poste, elle est à installer ou à mettre à jour depuis le Microsoft Store. L'aidant génère un **code à 6 chiffres** à communiquer à l'utilisateur, qui le saisit et accepte la session.",
+          "L'utilisateur est **présent** et voit tout. Le code est de courte durée (quelques minutes). Mode « afficher l'écran » ou « prendre le contrôle »."
+         ],
+         [
+          "**Bureau à distance** (RDP, `mstsc`)",
+          "Ouvre une session sur un autre ordinateur, par le réseau (port TCP **3389** par défaut).",
+          "Le poste cible doit l'autoriser, être joignable (réseau, VPN), et le compte doit avoir le droit de s'y connecter : par défaut, les administrateurs du poste et les membres du groupe « Utilisateurs du Bureau à distance », sauf si une stratégie en décide autrement. Sur un poste de bureau, la session locale est verrouillée pendant la connexion."
+         ],
+         [
+          "**Outil de gestion à distance de l'organisation**",
+          "Logiciel déployé par le service, avec journal et droits.",
+          "À vérifier sur place : c'est probablement l'outil à connaître en premier."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Trois choses différentes : l'**accord de l'utilisateur**, indispensable pour voir ou prendre sa session ; l'**habilitation technique** (ton compte a-t-il le droit de se connecter ?) ; l'**autorisation de l'organisation** (politique interne, charte informatique), qui dit quand une intervention de maintenance est permise. Sans les trois, ou sans certitude, ne prends pas la main : demande à ton tuteur (à vérifier sur place)."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j8#outils:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Outil",
+       "Principe"
+      ],
+      "lignes": [
+       [
+        "**Assistance rapide** (Quick Assist)",
+        "Application disponible sous Windows 10 et 11 (menu Démarrer) ; selon le poste, elle est à installer ou à mettre à jour depuis le Microsoft Store. L'aidant génère un **code à 6 chiffres** à communiquer à l'utilisateur, qui le saisit et accepte la session."
+       ],
+       [
+        "**Bureau à distance** (RDP, `mstsc`)",
+        "Ouvre une session sur un autre ordinateur, par le réseau (port TCP **3389** par défaut)."
+       ],
+       [
+        "**Outil de gestion à distance de l'organisation**",
+        "Logiciel déployé par le service, avec journal et droits."
+       ]
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Use Quick Assist to help users, Enable Remote Desktop on your PC, Allow log on through Remote Desktop Services (comptes autorisés par défaut) ; Microsoft Support : Solve PC problems remotely using Quick Assist (code à 6 chiffres donné par l'aidant)."
+    ],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "consentement",
+    "section": "consentement",
+    "titre": "Consentement, confidentialité, traçabilité",
+    "cartes": [
+     {
+      "k": "o1",
+      "parts": [
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Demander l'accord** avant toute prise en main : « Je vais prendre le contrôle de votre écran pour résoudre le problème. Êtes-vous d'accord ? »",
+         "**Expliquer ce que tu fais**, en continu : l'utilisateur n'est pas un spectateur muet.",
+         "**Ne pas fouiller** : tu ouvres ce qui est nécessaire au dépannage, rien d'autre (courriels, documents, photos, navigateur).",
+         "**Ne pas saisir ses mots de passe** à sa place : il les saisit lui-même.",
+         "**Fermer** la session à la fin, vérifier avec lui que le problème est résolu.",
+         "**Tracer** dans le ticket : accord obtenu, heure, outil, actions menées, résultat."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "retenir",
+        "t": "Le cadre légal et les chartes varient : en cas de doute sur ce qu'on a le droit de voir (données personnelles, données de recherche, cas d'un étudiant), **arrête et demande à ton tuteur**."
+       }
+      ]
+     },
+     {
+      "k": "c2",
+      "parts": [
+       {
+        "k": "c2",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Méfie-toi d'un appel **non sollicité** qui te demande de donner un code ou d'installer un outil « pour que le support t'aide » : c'est le scénario habituel d'une arnaque au faux support. Le sens du code dépend de l'outil (avec Assistance rapide, c'est l'aidant qui donne le code et l'utilisateur qui le saisit) ; dans tous les cas, avant de donner ou saisir un code, on vérifie le ticket ou on rappelle sur un numéro officiel de l'organisation."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j8#consentement:1",
+      "type": "ordre",
+      "carte": 0,
+      "items": [
+       "**Demander l'accord** avant toute prise en main : « Je vais prendre le contrôle de votre écran pour résoudre le problème. Êtes-vous d'accord ? »",
+       "**Expliquer ce que tu fais**, en continu : l'utilisateur n'est pas un spectateur muet.",
+       "**Ne pas fouiller** : tu ouvres ce qui est nécessaire au dépannage, rien d'autre (courriels, documents, photos, navigateur).",
+       "**Ne pas saisir ses mots de passe** à sa place : il les saisit lui-même.",
+       "**Fermer** la session à la fin, vérifier avec lui que le problème est résolu.",
+       "**Tracer** dans le ticket : accord obtenu, heure, outil, actions menées, résultat."
+      ]
+     },
+     {
+      "k": "prepa-j8#consentement:2",
+      "type": "trou",
+      "carte": 2,
+      "t": "Méfie-toi d'un appel non sollicité qui te demande de donner un code ou d'installer un outil « pour que le support t'aide » : c'est le scénario habituel d'une arnaque au faux support. Le sens du code dépend de l'outil (avec Assistance rapide, c'est l'aidant qui donne le code et l'utilisateur qui le saisit) ; dans tous les cas, avant de donner ou saisir un code, on vérifie le ticket ou on rappelle sur un numéro officiel de l'organisation.",
+      "terme": "non sollicité",
+      "leurres": [
+       "attendu",
+       "programmé"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Support : Solve PC problems remotely using Quick Assist, Protect yourself from online scams and attacks. Le RGPD (règlement (UE) 2016/679, article 5 : limitation des finalités, minimisation) éclaire le « ne pas fouiller » ; son application précise à l'UMONS est à vérifier sur place."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "methode",
+    "section": "methode",
+    "titre": "La méthode de diagnostic en sept étapes",
+    "cartes": [
+     {
+      "k": "o1",
+      "parts": [
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Décrire le symptôme** avec les mots de l'utilisateur : « Qu'attendiez-vous ? Que s'est-il passé ? Quel message exact ? »",
+         "**Cadrer** : depuis quand, que s'est-il passé juste avant (mise à jour, installation, déplacement, mot de passe) ? Une seule personne ou plusieurs ? Un seul poste ?",
+         "**Reproduire** si possible, et noter l'heure et le message.",
+         "**Formuler une hypothèse**, du plus simple et du plus probable au plus rare.",
+         "**Tester une seule chose à la fois**, et noter chaque résultat. Si tu changes trois choses et que ça marche, tu ne sais pas laquelle compte.",
+         "**Résoudre ou contourner**, puis **faire confirmer** par l'utilisateur.",
+         "**Documenter** : cause, solution, éventuelle fiche de base de connaissances (jour 3)."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Si un test n'est pas concluant, on revient à l'étape 4 avec une nouvelle hypothèse, ou on escalade."
+       }
+      ]
+     },
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Question à se poser",
+         "Pour trouver…"
+        ],
+        "lignes": [
+         [
+          "Cela a-t-il déjà fonctionné ? Qu'est-ce qui a changé ?",
+          "La cause récente (mise à jour, changement de mot de passe, nouvelle installation)."
+         ],
+         [
+          "Quelqu'un d'autre est-il touché ?",
+          "Poste ou utilisateur seul, ou incident plus large (jour 5)."
+         ],
+         [
+          "Cela marche-t-il avec un autre compte, un autre poste, le web ?",
+          "La zone : compte, poste ou service (jour 7)."
+         ],
+         [
+          "Qu'ont déjà essayé l'utilisateur et le support ?",
+          "Les pistes à ne pas refaire, et les effets de bord possibles."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Avant d'escalader, vérifie que ton ticket permettrait à N2 de **ne pas rappeler l'utilisateur** : symptôme exact, heure, poste, compte, ce qui a été testé, résultat."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j8#methode:1",
+      "type": "ordre",
+      "carte": 0,
+      "items": [
+       "**Décrire le symptôme** avec les mots de l'utilisateur : « Qu'attendiez-vous ? Que s'est-il passé ? Quel message exact ? »",
+       "**Cadrer** : depuis quand, que s'est-il passé juste avant (mise à jour, installation, déplacement, mot de passe) ? Une seule personne ou plusieurs ? Un seul poste ?",
+       "**Reproduire** si possible, et noter l'heure et le message.",
+       "**Formuler une hypothèse**, du plus simple et du plus probable au plus rare.",
+       "**Tester une seule chose à la fois**, et noter chaque résultat. Si tu changes trois choses et que ça marche, tu ne sais pas laquelle compte.",
+       "**Résoudre ou contourner**, puis **faire confirmer** par l'utilisateur.",
+       "**Documenter** : cause, solution, éventuelle fiche de base de connaissances (jour 3)."
+      ]
+     },
+     {
+      "k": "prepa-j8#methode:2",
+      "type": "paires",
+      "carte": 2,
+      "entetes": [
+       "Question à se poser",
+       "Pour trouver…"
+      ],
+      "lignes": [
+       [
+        "Cela a-t-il déjà fonctionné ? Qu'est-ce qui a changé ?",
+        "La cause récente (mise à jour, changement de mot de passe, nouvelle installation)."
+       ],
+       [
+        "Quelqu'un d'autre est-il touché ?",
+        "Poste ou utilisateur seul, ou incident plus large (jour 5)."
+       ],
+       [
+        "Cela marche-t-il avec un autre compte, un autre poste, le web ?",
+        "La zone : compte, poste ou service (jour 7)."
+       ],
+       [
+        "Qu'ont déjà essayé l'utilisateur et le support ?",
+        "Les pistes à ne pas refaire, et les effets de bord possibles."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j8#methode:3",
+      "type": "trou",
+      "carte": 0,
+      "t": "Tester une seule chose à la fois, et noter chaque résultat. Si tu changes trois choses et que ça marche, tu ne sais pas laquelle compte.",
+      "terme": "une seule chose à la fois",
+      "leurres": [
+       "tout en même temps",
+       "trois réglages d'un coup"
+      ]
+     }
+    ],
+    "source": [
+     "ITIL (gestion des incidents) pour le cadre général de la résolution : PeopleCert, introduction au modèle de maturité ITIL ; démarche de dépannage : objectifs CompTIA A+ 220-1101 (méthodologie de dépannage). La démarche « une hypothèse, un test à la fois » est une pratique générale de dépannage, pas une règle propre à un éditeur."
+    ],
+    "umons": [],
+    "n": 3
+   },
+   {
+    "id": "securite",
+    "section": "securite",
+    "titre": "Incident de sécurité : reconnaître et réagir",
+    "cartes": [
+     {
+      "k": "h1+l1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Quelques signaux"
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Un utilisateur a **saisi son mot de passe** ou ouvert une pièce jointe d'un courriel douteux.",
+         "**Messages de rançon**, fichiers qui changent d'extension, fichiers inaccessibles en masse.",
+         "**Notifications MFA** non sollicitées, connexions à des heures ou lieux inhabituels.",
+         "Courriels envoyés **depuis son compte** qu'il n'a pas écrits, règles de redirection inconnues.",
+         "Programme inconnu, **antivirus désactivé**, comportement anormal du poste.",
+         "Une personne qui **demande des informations sensibles** ou des accès sans pouvoir les justifier."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h2+o1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Premiers réflexes"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Ne pas paniquer et ne pas minimiser** : mieux vaut un signalement de trop qu'un manquant.",
+         "**Prévenir** immédiatement selon la procédure de sécurité (équipe dédiée) ; ouvrir un ticket de sécurité avec les faits : qui, quoi, quand, quel poste.",
+         "**Limiter l'extension** : demander de **déconnecter le poste du réseau** (câble, Wi-Fi) si la procédure le prévoit, sans éteindre à la légère, car l'équipe sécurité peut avoir besoin de l'état du poste.",
+         "**Ne rien supprimer** : les messages, fichiers et journaux servent d'indices.",
+         "**Changer le mot de passe** du compte concerné si on a soupçon de compromission (par un autre appareil sain), mais seulement dans le cadre de la procédure.",
+         "**Garder le secret professionnel** : on ne diffuse pas l'incident hors des canaux prévus."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Tu n'enquêtes pas, tu **signales et limites**. La conduite à tenir précise (isoler, éteindre ou laisser allumé, qui appeler, y compris hors horaires) est définie par l'organisation : à vérifier sur place le jour 1."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j8#securite:1",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "**Ne pas paniquer et ne pas minimiser** : mieux vaut un signalement de trop qu'un manquant.",
+       "**Prévenir** immédiatement selon la procédure de sécurité (équipe dédiée) ; ouvrir un ticket de sécurité avec les faits : qui, quoi, quand, quel poste.",
+       "**Limiter l'extension** : demander de **déconnecter le poste du réseau** (câble, Wi-Fi) si la procédure le prévoit, sans éteindre à la légère, car l'équipe sécurité peut avoir besoin de l'état du poste.",
+       "**Ne rien supprimer** : les messages, fichiers et journaux servent d'indices.",
+       "**Changer le mot de passe** du compte concerné si on a soupçon de compromission (par un autre appareil sain), mais seulement dans le cadre de la procédure.",
+       "**Garder le secret professionnel** : on ne diffuse pas l'incident hors des canaux prévus."
+      ]
+     },
+     {
+      "k": "prepa-j8#securite:2",
+      "type": "trou",
+      "carte": 1,
+      "t": "Ne rien supprimer : les messages, fichiers et journaux servent d'indices.",
+      "terme": "Ne rien supprimer",
+      "leurres": [
+       "Tout supprimer",
+       "Vider la corbeille"
+      ]
+     }
+    ],
+    "source": [
+     "CISA : #StopRansomware Guide (isoler, conserver les traces, signaler) ; Microsoft Learn : Respond to a compromised email account (signaux et réaction pour un compte de messagerie)."
+    ],
+    "umons": [
+     "Qui est l'équipe sécurité de la DSI, comment la joindre, et quelle est la procédure officielle en cas de compromission ou d'hameçonnage : à demander à ton tuteur dès le premier jour."
+    ],
+    "n": 4
+   }
+  ]
+ },
+ {
+  "id": "prepa-j9",
+  "page": "stage/j9.html",
+  "titre": "Jour 9 · Matériel et PC",
+  "quiz": "stage-j9",
+  "chapitres": [
+   {
+    "id": "composants",
+    "section": "composants",
+    "titre": "Les composants et ce qu'ils disent d'une panne",
+    "cartes": [
+     {
+      "k": "t1",
+      "parts": [
+       {
+        "k": "t1",
+        "genre": "tableau",
+        "entetes": [
+         "Composant",
+         "Rôle",
+         "Symptôme typique quand il lâche"
+        ],
+        "lignes": [
+         [
+          "**Alimentation**",
+          "Fournit le courant à tous les composants.",
+          "Rien ne s'allume, redémarrages aléatoires."
+         ],
+         [
+          "**Carte mère**",
+          "Relie tous les composants ; contient le BIOS/UEFI et la pile CMOS.",
+          "Pas d'affichage, horloge remise à zéro (pile), ports qui ne marchent plus."
+         ],
+         [
+          "**Processeur (CPU)** et refroidissement",
+          "Effectue les calculs ; un ventirad le garde à bonne température.",
+          "Arrêts brusques ou lenteur par surchauffe."
+         ],
+         [
+          "**Mémoire (RAM)**",
+          "Mémoire de travail.",
+          "Écrans bleus aléatoires, bips au démarrage, pas d'affichage."
+         ],
+         [
+          "**Stockage (SSD/disque)**",
+          "Conserve Windows et les données.",
+          "« Aucun périphérique de démarrage », lenteur extrême, erreurs de lecture."
+         ],
+         [
+          "**Carte graphique** ou sortie vidéo",
+          "Produit l'image.",
+          "Pas d'image, ou image dégradée."
+         ],
+         [
+          "**Carte réseau**",
+          "Relie le poste au réseau.",
+          "« Média déconnecté », pas d'adresse IP (jour 5)."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Avant d'ouvrir un PC : éteins-le, **débranche l'alimentation**, décharge l'électricité statique en touchant une partie métallique du boîtier (ou bracelet antistatique), et ne manipule les composants que par les bords."
+       }
+      ]
+     },
+     {
+      "k": "c2",
+      "parts": [
+       {
+        "k": "c2",
+        "genre": "encadre",
+        "nature": "astuce",
+        "t": "Pour une panne matérielle, le **remplacement par une pièce témoin** qui fonctionne est un bon réflexe : si le problème disparaît, la pièce d'origine est en cause. Fais-le un composant à la fois."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j9#composants:1",
+      "type": "paires",
+      "carte": 0,
+      "entetes": [
+       "Composant",
+       "Rôle"
+      ],
+      "lignes": [
+       [
+        "**Alimentation**",
+        "Fournit le courant à tous les composants."
+       ],
+       [
+        "**Carte mère**",
+        "Relie tous les composants ; contient le BIOS/UEFI et la pile CMOS."
+       ],
+       [
+        "**Processeur (CPU)** et refroidissement",
+        "Effectue les calculs ; un ventirad le garde à bonne température."
+       ],
+       [
+        "**Mémoire (RAM)**",
+        "Mémoire de travail."
+       ],
+       [
+        "**Stockage (SSD/disque)**",
+        "Conserve Windows et les données."
+       ],
+       [
+        "**Carte graphique** ou sortie vidéo",
+        "Produit l'image."
+       ],
+       [
+        "**Carte réseau**",
+        "Relie le poste au réseau."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j9#composants:2",
+      "type": "ligne",
+      "carte": 0,
+      "entetes": [
+       "Composant",
+       "Symptôme typique quand il lâche"
+      ],
+      "lignes": [
+       [
+        "**Alimentation**",
+        "Rien ne s'allume, redémarrages aléatoires."
+       ],
+       [
+        "**Carte mère**",
+        "Pas d'affichage, horloge remise à zéro (pile), ports qui ne marchent plus."
+       ],
+       [
+        "**Processeur (CPU)** et refroidissement",
+        "Arrêts brusques ou lenteur par surchauffe."
+       ],
+       [
+        "**Mémoire (RAM)**",
+        "Écrans bleus aléatoires, bips au démarrage, pas d'affichage."
+       ],
+       [
+        "**Stockage (SSD/disque)**",
+        "« Aucun périphérique de démarrage », lenteur extrême, erreurs de lecture."
+       ],
+       [
+        "**Carte graphique** ou sortie vidéo",
+        "Pas d'image, ou image dégradée."
+       ],
+       [
+        "**Carte réseau**",
+        "« Média déconnecté », pas d'adresse IP (jour 5)."
+       ]
+      ]
+     },
+     {
+      "k": "prepa-j9#composants:3",
+      "type": "trou",
+      "carte": 2,
+      "t": "Pour une panne matérielle, le remplacement par une pièce témoin qui fonctionne est un bon réflexe : si le problème disparaît, la pièce d'origine est en cause. Fais-le un composant à la fois.",
+      "terme": "pièce témoin",
+      "leurres": [
+       "pièce neuve",
+       "pièce d'occasion"
+      ]
+     }
+    ],
+    "source": [],
+    "umons": [],
+    "n": 1
+   },
+   {
+    "id": "demarrage",
+    "section": "demarrage",
+    "titre": "BIOS/UEFI, Secure Boot, TPM, BitLocker",
+    "cartes": [
+     {
+      "k": "h1+p1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "BIOS et UEFI"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Le **micrologiciel** (firmware) de la carte mère démarre en premier : il teste le matériel, puis lance le système. Les PC récents utilisent l'**UEFI** (successeur du BIOS historique). On y accède au démarrage par une touche qui varie selon le constructeur (souvent F2, Suppr, F10 ou F12 pour le menu de démarrage). On y règle l'ordre de démarrage, le mode de démarrage, Secure Boot, le TPM, et on y protège l'accès par un mot de passe."
+       }
+      ]
+     },
+     {
+      "k": "h2+p2",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Secure Boot"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "**Secure Boot** vérifie, au démarrage, que le chargeur de démarrage est signé par une autorité reconnue : il bloque des logiciels malveillants qui s'installeraient avant Windows. Il fonctionne avec le mode UEFI (pas avec l'ancien mode « Legacy / CSM »). Une installation d'un autre système ou un vieux média de démarrage peut ne pas passer avec Secure Boot actif."
+       }
+      ]
+     },
+     {
+      "k": "h3+p3",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "TPM"
+       },
+       {
+        "k": "p3",
+        "genre": "texte",
+        "t": "Le **TPM** (Trusted Platform Module) est une puce (ou une fonction du processeur) qui stocke des clés de chiffrement de façon sécurisée. **Windows 11 demande un TPM 2.0** et le démarrage sécurisé (Secure Boot) activable. L'outil `tpm.msc` indique s'il est présent et prêt."
+       }
+      ]
+     },
+     {
+      "k": "h4+p4+l1",
+      "parts": [
+       {
+        "k": "h4",
+        "genre": "titre",
+        "t": "BitLocker"
+       },
+       {
+        "k": "p4",
+        "genre": "texte",
+        "t": "**BitLocker** chiffre le disque : sans la clé, les données sont illisibles, même si l'on retire le disque. Il s'appuie en général sur le TPM. En cas de changement jugé suspect (modification du BIOS, changement de carte mère, certains changements de démarrage), Windows demande une **clé de récupération** de 48 chiffres."
+       },
+       {
+        "k": "l1",
+        "genre": "liste",
+        "items": [
+         "Cette clé est sauvegardée à un endroit défini par l'organisation (annuaire, compte en ligne, outil de gestion). **À vérifier sur place**.",
+         "C'est un **secret** : on ne l'envoie pas par courriel et on ne la lit qu'à la personne dont l'identité est vérifiée.",
+         "**Avant** de modifier le BIOS, de mettre à jour le micrologiciel, ou de changer du matériel sur un poste chiffré, vérifie que la clé de récupération est disponible."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p5",
+      "parts": [
+       {
+        "k": "p5",
+        "genre": "texte",
+        "t": "`Confirm-SecureBootUEFI` renvoie `True` si Secure Boot est actif ; `msinfo32` affiche « État du démarrage sécurisé » et « Mode BIOS »."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j9#demarrage:1",
+      "type": "trou",
+      "carte": 1,
+      "t": "Secure Boot vérifie, au démarrage, que le chargeur de démarrage est signé par une autorité reconnue : il bloque des logiciels malveillants qui s'installeraient avant Windows. Il fonctionne avec le mode UEFI (pas avec l'ancien mode « Legacy / CSM »). Une installation d'un autre système ou un vieux média de démarrage peut ne pas passer avec Secure Boot actif.",
+      "terme": "Secure Boot",
+      "leurres": [
+       "BitLocker",
+       "TPM"
+      ]
+     },
+     {
+      "k": "prepa-j9#demarrage:2",
+      "type": "trou",
+      "carte": 3,
+      "t": "BitLocker chiffre le disque : sans la clé, les données sont illisibles, même si l'on retire le disque. Il s'appuie en général sur le TPM. En cas de changement jugé suspect (modification du BIOS, changement de carte mère, certains changements de démarrage), Windows demande une clé de récupération de 48 chiffres.",
+      "terme": "BitLocker",
+      "leurres": [
+       "Secure Boot",
+       "WinRE"
+      ]
+     },
+     {
+      "k": "prepa-j9#demarrage:3",
+      "type": "trou",
+      "carte": 3,
+      "t": "C'est un secret : on ne l'envoie pas par courriel et on ne la lit qu'à la personne dont l'identité est vérifiée.",
+      "terme": "secret",
+      "leurres": [
+       "identifiant public",
+       "numéro de ticket"
+      ]
+     }
+    ],
+    "source": [
+     "Microsoft Learn : Windows 11 requirements (TPM 2.0, Secure Boot), BitLocker overview, BitLocker recovery overview (causes d'une demande de clé), Secure Boot, manage-bde -status. Norme UEFI (uefi.org)."
+    ],
+    "umons": [],
+    "n": 2
+   },
+   {
+    "id": "deploiement",
+    "section": "deploiement",
+    "titre": "Déploiement et intégration d'un PC",
+    "cartes": [
+     {
+      "k": "p1+o1",
+      "parts": [
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Un PC neuf ou réinstallé doit arriver à l'utilisateur **à jour, au bon nom, dans le bon domaine, avec les bons logiciels**. Les organisations le font avec des outils (image de référence, installation automatisée, Autopilot…) pour avoir des postes identiques. Le principe se résume en étapes :"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Préparer** : vérifier le matériel reçu (inventaire, étiquette), mettre à jour le micrologiciel si la procédure le demande.",
+         "**Installer** Windows (ou appliquer l'image) avec la langue, le clavier et la région prévus.",
+         "**Nommer** le poste selon la nomenclature (ex. : lieu ou service + numéro).",
+         "**Joindre au domaine** (jour 6) et le ranger dans la **bonne OU**, pour qu'il reçoive les bonnes GPO.",
+         "**Installer les logiciels** standards et les pilotes, appliquer les mises à jour.",
+         "**Activer BitLocker** et vérifier que la clé de récupération est sauvegardée.",
+         "**Tester** avec un compte de test : connexion au domaine, réseau, imprimante, lecteur réseau, messagerie.",
+         "**Documenter** : inventaire (nom, numéro de série, utilisateur, lieu) et ticket clôturé."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "p2",
+      "parts": [
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Pour la jonction au domaine en PowerShell (en administrateur, sur le poste, avec un compte autorisé) :"
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j9#deploiement:1",
+      "type": "ordre",
+      "carte": 0,
+      "items": [
+       "**Préparer** : vérifier le matériel reçu (inventaire, étiquette), mettre à jour le micrologiciel si la procédure le demande.",
+       "**Installer** Windows (ou appliquer l'image) avec la langue, le clavier et la région prévus.",
+       "**Nommer** le poste selon la nomenclature (ex. : lieu ou service + numéro).",
+       "**Joindre au domaine** (jour 6) et le ranger dans la **bonne OU**, pour qu'il reçoive les bonnes GPO.",
+       "**Installer les logiciels** standards et les pilotes, appliquer les mises à jour.",
+       "**Activer BitLocker** et vérifier que la clé de récupération est sauvegardée.",
+       "**Tester** avec un compte de test : connexion au domaine, réseau, imprimante, lecteur réseau, messagerie.",
+       "**Documenter** : inventaire (nom, numéro de série, utilisateur, lieu) et ticket clôturé."
+      ]
+     }
+    ],
+    "source": [],
+    "umons": [
+     "Méthode de déploiement, nomenclature des noms, rangement des postes par OU, logiciels standards, qui peut joindre un poste au domaine : à demander à ton tuteur."
+    ],
+    "n": 3
+   },
+   {
+    "id": "salles",
+    "section": "salles",
+    "titre": "Salles, colis et inventaire",
+    "cartes": [
+     {
+      "k": "h1+p1",
+      "parts": [
+       {
+        "k": "h1",
+        "genre": "titre",
+        "t": "Salles informatiques"
+       },
+       {
+        "k": "p1",
+        "genre": "texte",
+        "t": "Dans une salle (par exemple pour des cours), on veut **des postes identiques** : même image, mêmes logiciels, même configuration. Un projet de salle (renouvellement, extension) suit en général : **besoin** → **commande** → **réception** → **préparation d'un poste modèle** → **déploiement en série** → **test** → **mise en service** et suivi des premiers jours. On teste toujours un seul poste complet avant de multiplier."
+       }
+      ]
+     },
+     {
+      "k": "h2+o1",
+      "parts": [
+       {
+        "k": "h2",
+        "genre": "titre",
+        "t": "Réception d'un colis"
+       },
+       {
+        "k": "o1",
+        "genre": "etapes",
+        "items": [
+         "**Regarder l'extérieur** : carton abîmé, humide ? Le noter (et le photographier) avant de signer la livraison si c'est le cas, selon la procédure.",
+         "**Comparer avec le bon de livraison / la commande** : quantité, références, modèles.",
+         "**Vérifier le contenu** : appareil, alimentation, câbles, accessoires.",
+         "**Relever les numéros de série** et les associer au bon de livraison.",
+         "**Étiqueter** avec le numéro d'inventaire et **enregistrer** dans l'outil d'inventaire.",
+         "**Ranger** en lieu sûr, signaler tout écart (manquant, abîmé) à qui de droit."
+        ]
+       }
+      ]
+     },
+     {
+      "k": "h3+p2",
+      "parts": [
+       {
+        "k": "h3",
+        "genre": "titre",
+        "t": "Inventaire"
+       },
+       {
+        "k": "p2",
+        "genre": "texte",
+        "t": "Un inventaire utile contient pour chaque appareil : numéro d'inventaire, numéro de série, modèle, date de réception, lieu, état (en stock, en service, en réparation, retiré), utilisateur ou salle, et éventuellement nom de la machine. Les écarts entre inventaire et réalité sont fréquents : tenir l'inventaire à jour à chaque mouvement évite beaucoup de temps perdu."
+       }
+      ]
+     },
+     {
+      "k": "c1",
+      "parts": [
+       {
+        "k": "c1",
+        "genre": "encadre",
+        "nature": "attention",
+        "t": "Un appareil retiré ou renvoyé doit être **effacé de façon sûre** selon la procédure de l'organisation avant de quitter l'organisation ou d'être jeté : n'improvise pas. Un disque chiffré ne suffit pas tant que ses clés existent encore : un effacement par destruction des clés a ses propres conditions."
+       }
+      ]
+     }
+    ],
+    "exercices": [
+     {
+      "k": "prepa-j9#salles:1",
+      "type": "ordre",
+      "carte": 1,
+      "items": [
+       "**Regarder l'extérieur** : carton abîmé, humide ? Le noter (et le photographier) avant de signer la livraison si c'est le cas, selon la procédure.",
+       "**Comparer avec le bon de livraison / la commande** : quantité, références, modèles.",
+       "**Vérifier le contenu** : appareil, alimentation, câbles, accessoires.",
+       "**Relever les numéros de série** et les associer au bon de livraison.",
+       "**Étiqueter** avec le numéro d'inventaire et **enregistrer** dans l'outil d'inventaire.",
+       "**Ranger** en lieu sûr, signaler tout écart (manquant, abîmé) à qui de droit."
+      ]
+     },
+     {
+      "k": "prepa-j9#salles:2",
+      "type": "trou",
+      "carte": 3,
+      "t": "Un appareil retiré ou renvoyé doit être effacé de façon sûre selon la procédure de l'organisation avant de quitter l'organisation ou d'être jeté : n'improvise pas. Un disque chiffré ne suffit pas tant que ses clés existent encore : un effacement par destruction des clés a ses propres conditions.",
+      "terme": "effacé de façon sûre",
+      "leurres": [
+       "simplement éteint",
+       "vidé de sa corbeille"
+      ]
+     }
+    ],
+    "source": [
+     "NIST : SP 800-88 Rev. 2, Guidelines for Media Sanitization. Réception des colis : les délais et formalités dépendent du transporteur et du contrat (exemple : UPS Belgique, déclarer un dommage) ; la procédure de l'UMONS est à vérifier sur place."
+    ],
+    "umons": [],
+    "n": 4
+   }
+  ]
  }
 ];

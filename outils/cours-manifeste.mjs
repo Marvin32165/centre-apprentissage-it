@@ -444,5 +444,200 @@ export default [
           { type: "ligne", carte: "t1", colonnes: [0, 1] }
         ] }
     ]
-  }
+  },
+  {
+    id: "prepa-j1", page: "stage/j1.html", titre: "Jour 1 · Le métier de service desk", quiz: "stage-j1",
+    chapitres: [
+      { section: "role", titre: "Le rôle du service desk", cartes: ["p1", "p2+l1", "h1+t1", "p3", "h2+p4"],
+        exercices: [
+          { type: "notion", carte: "l1" },
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 2] },
+          { type: "trou", ref: "p4", terme: "FCR", leurres: ["SLA", "KB"] }
+        ] },
+      { section: "types", titre: "Incident, demande, problème, changement", cartes: ["p1", "h1+p2+p3", "h2+p4+p5", "h3+p6+p7", "h4+p8", "c1", "t1"],
+        exercices: [
+          { type: "trou", ref: "p3", terme: "rétablir le service le plus vite possible", leurres: ["trouver la cause profonde", "attendre une validation"] },
+          { type: "trou", ref: "p7", terme: "repérer la répétition", leurres: ["corriger la cause", "fermer les tickets"] },
+          { type: "ligne", carte: "t1", colonnes: [1, 0], lignes: [1, 2, 3] }
+        ] },
+      { section: "priorite", titre: "Priorité, SLA et cycle de vie", cartes: ["h1+p1+l1", "t1", "p2", "c1", "h2+p3+l2", "h3+p4+o1", "c2"],
+        exercices: [
+          { type: "trou", ref: "l1.1", terme: "Impact", leurres: ["Urgence", "Priorité"] },
+          { type: "trou", ref: "l1.2", terme: "Urgence", leurres: ["Impact", "Statut"] },
+          { type: "trou", ref: "p3", terme: "SLA", leurres: ["FCR", "KB"] },
+          { type: "ordre", carte: "o1" }
+        ] },
+      { section: "escalade", titre: "L'escalade : quand et comment", cartes: ["p1", "h1+l1", "h2+l2", "h3+p2+l3", "p3"],
+        exercices: [
+          { type: "trou", ref: "l1.1", terme: "Fonctionnelle", leurres: ["Hiérarchique", "Automatique"] },
+          { type: "trou", ref: "l1.2", terme: "Hiérarchique", leurres: ["Fonctionnelle", "Technique"] },
+          { type: "trou", ref: "l2.5", terme: "incident de masse", leurres: ["changement standard", "demande de service"] }
+        ] }
+    ]
+  },
+  {
+    id: "prepa-j2", page: "stage/j2.html", titre: "Jour 2 · Le téléphone", quiz: "stage-j2",
+    chapitres: [
+      { section: "structure", titre: "La structure d'un appel", cartes: ["p1", "h1+p2", "c1", "h2+p3", "h3+p4", "t1", "c2"],
+        exercices: [
+          { type: "trou", ref: "p4", terme: "questions ouvertes", leurres: ["questions pièges", "questions personnelles"] },
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] }
+        ] },
+      { section: "reformuler", titre: "Reformuler et guider à distance", cartes: ["h1+p1+l1", "h2+l2"],
+        exercices: [
+          { type: "notion", carte: "l1" },
+          { type: "trou", ref: "l2.1", terme: "Une seule action à la fois", leurres: ["Trois actions d'un coup", "Toutes les actions ensemble"] }
+        ] },
+      { section: "difficile", titre: "L'utilisateur difficile", cartes: ["p1+t1", "h1+l1"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "ligne", carte: "t1", colonnes: [0, 1] } ] },
+      { section: "identite", titre: "Vérification d'identité et ingénierie sociale", cartes: ["h1+p1", "h2+l1", "h3+p2+l2", "c1"],
+        exercices: [
+          { type: "trou", ref: "l1.3", terme: "numéro déjà connu", leurres: ["numéro qu'elle donne", "numéro masqué"] },
+          { type: "notion", carte: "l2" }
+        ] },
+      { section: "cloture", titre: "Clôturer un appel", cartes: ["p1+o1", "c1"],
+        exercices: [ { type: "ordre", carte: "o1" } ] }
+    ]
+  },
+  {
+    id: "prepa-j3", page: "stage/j3.html", titre: "Jour 3 · Jira, du ticket à la clôture", quiz: "stage-j3",
+    chapitres: [
+      { section: "jsm", titre: "Jira Service Management en bref", cartes: ["p1+l1", "p2"],
+        exercices: [ { type: "trou", ref: "l1.2", terme: "files d'attente", leurres: ["types de demande", "articles"] } ] },
+      { section: "anatomie", titre: "Anatomie d'un ticket et statuts", cartes: ["t1", "h1+p1+t2"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "paires", carte: "t2", colonnes: [0, 1] },
+          { type: "ligne", carte: "t2", colonnes: [0, 1] }
+        ] },
+      { section: "rediger", titre: "Bien rédiger un ticket", cartes: ["p1", "h1+p2+t1", "h3+l1"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "notion", carte: "l1" } ] },
+      { section: "commentaires", titre: "Commentaires publics et notes internes", cartes: ["p1+l1", "c1", "h1+l2"],
+        exercices: [
+          { type: "trou", ref: "l1.1", terme: "Public", leurres: ["Interne", "Privé"] },
+          { type: "trou", ref: "l1.2", terme: "Interne", leurres: ["Public", "Urgent"] }
+        ] },
+      { section: "kb", titre: "La base de connaissances", cartes: ["p1", "p2+l1", "h1+l2", "p3"],
+        exercices: [ { type: "notion", carte: "l2" }, { type: "trou", ref: "p3", terme: "cherche", leurres: ["écris", "supprime"] } ] }
+    ]
+  },
+  {
+    id: "prepa-j4", page: "stage/j4.html", titre: "Jour 4 · Windows côté poste", quiz: "stage-j4",
+    chapitres: [
+      { section: "outils", titre: "Les outils de diagnostic intégrés", cartes: ["p1+t1", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 2] },
+          { type: "saisie", carte: "t1", colonnes: [1, 0], lignes: [2, 3, 4, 6, 8] },
+          { type: "trou", ref: "c1", terme: "le disque", leurres: ["l'écran", "la souris"] }
+        ] },
+      { section: "profils", titre: "Profils utilisateur", cartes: ["p1", "h1+l1", "h2+l2", "c1"],
+        exercices: [ { type: "notion", carte: "l1" }, { type: "trou", ref: "c1", terme: "n'efface pas l'ancien profil", leurres: ["supprime l'ancien profil", "remplace l'ancien profil"] } ] },
+      { section: "maj", titre: "Mises à jour Windows", cartes: ["p1", "h1+l1", "h2+o1", "c1"],
+        exercices: [ { type: "ordre", carte: "o1" }, { type: "trou", ref: "o1.1", terme: "code d'erreur", leurres: ["nom du poste", "mot de passe"] } ] },
+      { section: "reparer", titre: "Réparer : sfc, DISM, chkdsk", cartes: ["p1+t1", "h1+p2", "h2+l1", "p3", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "saisie", carte: "t1", colonnes: [2, 1], lignes: [2, 3] },
+          { type: "trou", ref: "l1.3", terme: "DISM", leurres: ["chkdsk", "winver"] }
+        ] },
+      { section: "winre", titre: "WinRE : l'environnement de récupération", cartes: ["p1", "h1+l1", "h2+p2+t1", "p3", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "p3", terme: "reagentc /info", leurres: ["winver", "sfc /scannow"] }
+        ] }
+    ]
+  },
+  {
+    id: "prepa-j5", page: "stage/j5.html", titre: "Jour 5 · Le réseau côté utilisateur", quiz: "stage-j5",
+    chapitres: [
+      { section: "notions", titre: "Les notions utiles", cartes: ["t1", "h1+o1", "h2+p1", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "ordre", carte: "o1" }
+        ] },
+      { section: "methode", titre: "Du plus proche au plus lointain", cartes: ["p1+o1", "c1", "h1+t1", "h2+p2", "c2"],
+        exercices: [
+          { type: "ordre", carte: "o1" },
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "saisie", carte: "t1", colonnes: [0, 1], lignes: [1, 3, 5] }
+        ] },
+      { section: "eduroam", titre: "eduroam et le Wi-Fi d'organisation", cartes: ["p1", "h1+l1"],
+        exercices: [ { type: "notion", carte: "l1" } ] },
+      { section: "lecteurs", titre: "Lecteurs réseau et imprimantes", cartes: ["h1+p1", "p2+o1", "h2+p3+l1", "p4", "c1", "p5"],
+        exercices: [ { type: "ordre", carte: "o1" }, { type: "trou", ref: "l1.1", terme: "serveur d'impression", leurres: ["contrôleur de domaine", "serveur DNS"] } ] }
+    ]
+  },
+  {
+    id: "prepa-j6", page: "stage/j6.html", titre: "Jour 6 · Active Directory côté support", quiz: "stage-j6",
+    chapitres: [
+      { section: "notions", titre: "Les notions utiles", cartes: ["t1", "c1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1], lignes: [2, 3, 5, 6, 7] },
+          { type: "ligne", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "c1", terme: "Droits = groupes", leurres: ["Droits = GPO", "Droits = OU"] }
+        ] },
+      { section: "actes", titre: "Les actes du support", cartes: ["h1+o1", "h2+p1+l1", "c1", "h3+p2", "c2"],
+        exercices: [
+          { type: "ordre", carte: "o1" },
+          { type: "trou", ref: "c1", terme: "4740", leurres: ["4625", "1001"] },
+          { type: "trou", ref: "l1.3", terme: "tâche planifiée", leurres: ["imprimante", "fond d'écran"] }
+        ] },
+      { section: "gpo", titre: "Les GPO côté support", cartes: ["p1", "t1", "p2", "c1"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "saisie", carte: "t1", colonnes: [0, 1], lignes: [1, 2] } ] },
+      { section: "powershell", titre: "PowerShell en lecture", cartes: ["p1", "p2", "p3", "p4"],
+        exercices: [ { type: "trou", ref: "p4", terme: "nltest /dsgetdc:", leurres: ["gpupdate /force", "ipconfig /all"] } ] }
+    ]
+  },
+  {
+    id: "prepa-j7", page: "stage/j7.html", titre: "Jour 7 · Messagerie et Microsoft 365", quiz: "stage-j7",
+    chapitres: [
+      { section: "notions", titre: "Les notions utiles", cartes: ["t1", "h1+p1+l1"],
+        exercices: [
+          { type: "paires", carte: "t1", colonnes: [0, 1] },
+          { type: "trou", ref: "l1.1", terme: "poste", leurres: ["compte", "service"] },
+          { type: "trou", ref: "l1.2", terme: "compte ou du service", leurres: ["poste ou du client", "câble ou du Wi-Fi"] }
+        ] },
+      { section: "outlook", titre: "Outlook", cartes: ["p1", "h1+p2", "c1", "h2+l1", "h3+p3+l2"],
+        exercices: [ { type: "notion", carte: "l1" }, { type: "trou", ref: "c1", terme: ".pst", leurres: [".ost", ".exe"] } ] },
+      { section: "teams-onedrive", titre: "Teams et OneDrive", cartes: ["h1+l1", "h2+l2", "c1"],
+        exercices: [ { type: "trou", ref: "l2.1", terme: "icône nuage", leurres: ["barre des tâches", "corbeille"] }, { type: "trou", ref: "c1", terme: "l'accès web", leurres: ["le cache local", "le mode hors connexion"] } ] },
+      { section: "mfa", titre: "L'authentification multifacteur", cartes: ["p1", "l1", "c1"],
+        exercices: [ { type: "notion", carte: "l1" }, { type: "trou", ref: "c1", terme: "jamais", leurres: ["toujours", "parfois"] } ] }
+    ]
+  },
+  {
+    id: "prepa-j8", page: "stage/j8.html", titre: "Jour 8 · Dépannage à distance et méthode", quiz: "stage-j8",
+    chapitres: [
+      { section: "outils", titre: "Les outils", cartes: ["t1", "c1"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] } ] },
+      { section: "consentement", titre: "Consentement, confidentialité, traçabilité", cartes: ["o1", "c1", "c2"],
+        exercices: [ { type: "ordre", carte: "o1" }, { type: "trou", ref: "c2", terme: "non sollicité", leurres: ["attendu", "programmé"] } ] },
+      { section: "methode", titre: "La méthode de diagnostic en sept étapes", cartes: ["o1", "p1", "t1", "c1"],
+        exercices: [ { type: "ordre", carte: "o1" }, { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "trou", ref: "o1.5", terme: "une seule chose à la fois", leurres: ["tout en même temps", "trois réglages d'un coup"] } ] },
+      { section: "securite", titre: "Incident de sécurité : reconnaître et réagir", cartes: ["h1+l1", "h2+o1", "c1"],
+        exercices: [ { type: "ordre", carte: "o1" }, { type: "trou", ref: "o1.4", terme: "Ne rien supprimer", leurres: ["Tout supprimer", "Vider la corbeille"] } ] }
+    ]
+  },
+  {
+    id: "prepa-j9", page: "stage/j9.html", titre: "Jour 9 · Matériel et PC", quiz: "stage-j9",
+    chapitres: [
+      { section: "composants", titre: "Les composants et ce qu'ils disent d'une panne", cartes: ["t1", "c1", "c2"],
+        exercices: [ { type: "paires", carte: "t1", colonnes: [0, 1] }, { type: "ligne", carte: "t1", colonnes: [0, 2] }, { type: "trou", ref: "c2", terme: "pièce témoin", leurres: ["pièce neuve", "pièce d'occasion"] } ] },
+      { section: "demarrage", titre: "BIOS/UEFI, Secure Boot, TPM, BitLocker", cartes: ["h1+p1", "h2+p2", "h3+p3", "h4+p4+l1", "p5"],
+        exercices: [
+          { type: "trou", ref: "p2", terme: "Secure Boot", leurres: ["BitLocker", "TPM"] },
+          { type: "trou", ref: "p4", terme: "BitLocker", leurres: ["Secure Boot", "WinRE"] },
+          { type: "trou", ref: "l1.2", terme: "secret", leurres: ["identifiant public", "numéro de ticket"] }
+        ] },
+      { section: "deploiement", titre: "Déploiement et intégration d'un PC", cartes: ["p1+o1", "p2"],
+        exercices: [ { type: "ordre", carte: "o1" } ] },
+      { section: "salles", titre: "Salles, colis et inventaire", cartes: ["h1+p1", "h2+o1", "h3+p2", "c1"],
+        exercices: [ { type: "ordre", carte: "o1" }, { type: "trou", ref: "c1", terme: "effacé de façon sûre", leurres: ["simplement éteint", "vidé de sa corbeille"] } ] }
+    ]
+  },
 ];
