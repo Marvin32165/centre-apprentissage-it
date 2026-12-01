@@ -107,6 +107,8 @@ Mêmes couleurs, même logo, mêmes règles (HTML/CSS/JS natifs, sans build, loc
 
 - **Pratique express (lot 53)** : `modules/pratique.html` (accueil) et `?m=<id>` (leçon). Tuiles de statistiques, jauge d'objectif, cartes de module avec cinq pastilles de niveau ; en leçon : barre d'avancement, vies (♥), options en boutons à bordure épaisse (sélection rouille, juste vert ✓, faux rouge ✗), panneau de retour à liseré, bilan avec le gain en XP. Jetons existants uniquement.
 
+- **Parcours d'apprentissage (lot 54)** : `pratique.html?c=<cours>`. Chemin vertical de tickets `CH-01`… reliés par un trait pointillé, pastille (ouvert rouille, acquis vert, verrouillé grisé), tampon « Acquis » / « Validé » incliné ; carte « Je montre » à liseré rouille ; remise en ordre (zone pointillée) ; saisie en police de code. Encadrés source et UMONS de la section au bilan.
+
 ### 2.6 Thèmes (`themes.html`) = l'atlas
 - Une grille de 9 tuiles (3 colonnes, 2 sur tablette, 1 sur mobile). Chaque tuile montre :
   - le numéro ;

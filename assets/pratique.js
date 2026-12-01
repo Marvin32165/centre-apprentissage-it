@@ -106,7 +106,7 @@
     var rempli = el("span"); rempli.style.width = Math.min(100, Math.round(xpJour / OBJECTIF * 100)) + "%"; jauge.appendChild(rempli);
     box.appendChild(jauge);
     box.appendChild(el("p", { "class": "pratique-aide" }, xpJour >= OBJECTIF ? "Objectif du jour atteint. Une leçon de plus consolide ta série." : "Objectif du jour : " + OBJECTIF + " XP, soit environ deux leçons de 5 minutes."));
-    var nbErr = Object.keys(st.erreurs).length;
+    var nbErr = composerErreurs(st).length;
     if (nbErr) {
       var pe = el("p");
       pe.appendChild(el("a", { "class": "btn", href: "?mode=erreurs" + (params.date ? "&date=" + params.date : "") }, "Rejouer mes erreurs (" + nbErr + ")"));
@@ -123,12 +123,36 @@
       tete.appendChild(pts);
       li.appendChild(tete);
       var act = el("p", { "class": "pratique-mod-actions" });
-      act.appendChild(el("a", { "class": "btn" + (n ? " ghost" : ""), href: "?m=" + m.id + (params.date ? "&date=" + params.date : "") }, n >= NIVEAUX ? "Réviser" : "Leçon " + (n + 1)));
+      var jeu = window.IT_JEU && window.IT_JEU.cours(m.id);
+      if (jeu) {
+        var acq = jeu.chapitres.filter(function (ch) { return st.chap && st.chap[m.id + "#" + ch.id]; }).length;
+        li.classList.add("avec-parcours");
+        li.appendChild(el("p", { "class": "pratique-aide" }, "Parcours : " + acq + " / " + jeu.chapitres.length + " chapitres acquis" + (st.controle && st.controle[m.id] >= 0.8 ? " · module validé" : "")));
+        act.appendChild(el("a", { "class": "btn", href: "?c=" + m.id + (params.date ? "&date=" + params.date : "") }, acq ? "Continuer le parcours" : "Commencer le parcours"));
+        act.appendChild(el("a", { "class": "btn ghost", href: "?r=" + m.id + (params.date ? "&date=" + params.date : "") }, "Révision rapide"));
+      } else act.appendChild(el("a", { "class": "btn" + (n ? " ghost" : ""), href: "?m=" + m.id + (params.date ? "&date=" + params.date : "") }, n >= NIVEAUX ? "Réviser" : "Leçon " + (n + 1)));
       act.appendChild(el("a", { href: "../modules/" + m.id + ".html" }, "Lire le module"));
       li.appendChild(act);
       ul.appendChild(li);
     });
     box.appendChild(ul);
+    // Parcours des jours de la prépa (cours « prepa-jN » du jeu).
+    var jeux = (window.IT_COURS || []).filter(function (c) { return c.id.indexOf("prepa-") === 0; });
+    if (jeux.length) {
+      box.appendChild(el("h2", { id: "prepa" }, "Prépa stage en chapitres"));
+      var up = el("ul", { "class": "pratique-modules" });
+      jeux.forEach(function (c) {
+        var acq = c.chapitres.filter(function (ch) { return st.chap && st.chap[c.id + "#" + ch.id]; }).length;
+        var li = el("li", { id: "pratique-" + c.id, "class": "avec-parcours" });
+        li.appendChild(el("div", { "class": "pratique-mod-tete" }, null)).appendChild(el("strong", null, c.titre));
+        li.appendChild(el("p", { "class": "pratique-aide" }, acq + " / " + c.chapitres.length + " chapitres acquis" + (st.controle && st.controle[c.id] >= 0.8 ? " · jour validé" : "")));
+        var a = el("p", { "class": "pratique-mod-actions" });
+        a.appendChild(el("a", { "class": "btn", href: "?c=" + c.id + (params.date ? "&date=" + params.date : "") }, acq ? "Continuer" : "Commencer"));
+        a.appendChild(el("a", { href: "../" + c.page }, "Lire le jour"));
+        li.appendChild(a); up.appendChild(li);
+      });
+      box.appendChild(up);
+    }
   }
 
   /* ---------- Leçon ---------- */
@@ -260,8 +284,18 @@
   }
 
   /* ---------- Aiguillage ---------- */
-  var m = params.m ? mod(params.m) : null;
+  // ?c=<cours> (ou ?m=<module> quand le module a un parcours) : parcours d'apprentissage (assets/cours.js).
+  // ?r=<module> : révision rapide (leçon mélangée), aussi pour les modules sans parcours via ?m=.
   var page = box.closest(".pratique");
+  var JEU = window.IT_JEU;
+  var idCours = params.c || params.m;
+  if (JEU && idCours && JEU.cours(idCours)) {
+    if (page) page.classList.add("en-lecon");
+    var c0 = JEU.cours(idCours); document.title = court(c0.titre) + " — Parcours";
+    JEU.lancer({ box: box, params: params, lire: lire, ecrire: ecrire, serie: serie, auj: auj, melange: melange });
+    return;
+  }
+  var m = params.r || params.m ? mod(params.r || params.m) : null;
   if (page && (m || params.mode === "erreurs")) page.classList.add("en-lecon");
   if (m) {
     var info = null; M.modules.forEach(function (x) { if (x.id === m.id) info = x; });

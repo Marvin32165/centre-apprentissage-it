@@ -136,14 +136,14 @@ for(const mode of ['serveur','file']){
     await p.getByRole('button',{name:'Vérifier'}).click()}
    await p.getByRole('button',{name:/Continuer|Voir le bilan/}).click()};
   await p.evaluate(()=>localStorage.removeItem('it.pratique'));
-  await p.goto(base+'modules/pratique.html?m=itil&date=2026-12-02');
+  await p.goto(base+'modules/pratique.html?r=itil&date=2026-12-02');
   let faux=false,etapes=0;
   while(!(await p.locator('.pratique-bilan').count())&&etapes++<20){const choix=!(await p.locator('.pratique-paires').count());await repondre(faux||!choix);if(choix)faux=true}
   assert.equal(etapes,9);
   assert.match(await p.locator('.pratique-bilan').innerText(),/Leçon terminée[\s\S]*1 erreur/);
   let st=JSON.parse(await p.evaluate(()=>localStorage.getItem('it.pratique')));
   assert.equal(st.mods.itil.lecons,1);assert.equal(Object.keys(st.erreurs).length,0);assert.ok(st.jours['2026-12-02']>=10);
-  await p.goto(base+'modules/pratique.html?m=itil&date=2026-12-03');
+  await p.goto(base+'modules/pratique.html?r=itil&date=2026-12-03');
   await repondre(true);
   for(let i=0;i<3;i++){while(await p.locator('.pratique-paires').count())await repondre(true);await repondre(false)}
   assert.match(await p.locator('.pratique-bilan h2').innerText(),/Plus de vies/);
@@ -153,6 +153,45 @@ for(const mode of ['serveur','file']){
   assert.match(await p.locator('.pratique-stat').first().innerText(),/2 jours/);
   assert.match(await p.getByRole('link',{name:/Rejouer mes erreurs \(3\)/}).innerText(),/3/);
   assert.equal(await p.locator('#pratique-itil .pratique-niveau').getAttribute('aria-label'),'Niveau 1 sur 5');
+  await p.evaluate(()=>localStorage.removeItem('it.pratique'));
+ });
+ await test(mode+' parcours d’apprentissage : chapitre, erreur rejouée, déblocage et contrôle',async()=>{
+  const N=s=>String(s).replace(/\*\*|`/g,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+  const resoudre=async(juste)=>{
+   const k=await p.locator('[data-k]').getAttribute('data-k');
+   const ex=await p.evaluate(k=>{const m=/^(.+)#quiz:(\d+)$/.exec(k);if(m){const c=IT_COURS.find(x=>x.id===m[1]);const q=IT_QUIZZES[c.quiz].questions[+m[2]];return {type:'quiz',rep:q.options[q.reponse]}}for(const c of IT_COURS)for(const ch of c.chapitres)for(const e of ch.exercices)if(e.k===k)return e},k);
+   if(ex.type==='paires'){const g=p.locator('.pratique-paires > div:first-child button');const n=await g.count();for(let i=0;i<n;i++){const di=await g.nth(i).getAttribute('data-i');await g.nth(i).click();await p.locator(`.pratique-paires > div:last-child button[data-i="${di}"]`).click()}}
+   else if(ex.type==='ordre'){for(let i=0;i<ex.items.length;i++)await p.locator(`[data-k] button[data-i="${i}"]`).click();await p.getByRole('button',{name:'Vérifier'}).click()}
+   else if(ex.type==='saisie'){const en=N(await p.locator('.pratique-enonce').textContent());const l=ex.lignes.find(l=>N(l[1])===en);await p.locator('.jeu-saisie input').fill(juste?N(l[0]):'faux');await p.getByRole('button',{name:'Vérifier'}).click()}
+   else{const en=N(await p.locator('.pratique-enonce').textContent());let rep=ex.rep;
+    if(ex.type==='trou')rep=ex.terme;else if(ex.type==='notion')rep=ex.items.find(i=>N(i[1])===en)[0];else if(ex.type==='ligne')rep=ex.lignes.find(l=>N(l[1])===en)[0];
+    const vs=await p.locator('[data-k] button[data-v]').evaluateAll(b=>b.map(x=>x.getAttribute('data-v')));
+    const i=vs.findIndex(v=>juste?N(v)===N(rep):N(v)!==N(rep));await p.locator('[data-k] button[data-v]').nth(i).click();await p.getByRole('button',{name:'Vérifier'}).click()}
+   await p.getByRole('button',{name:/Continuer|Voir le bilan/}).click()};
+  await p.goto(base+'modules/pratique.html?date=2026-12-02');await p.evaluate(()=>localStorage.removeItem('it.pratique'));
+  await p.goto(base+'modules/pratique.html?c=itil&date=2026-12-02');
+  assert.equal(await p.locator('.jeu-etape').count(),9);
+  assert.equal(await p.locator('#chapitre-svs-chaine a').count(),0);
+  await p.locator('#chapitre-svs-dimensions').getByRole('link',{name:'Apprendre'}).click();
+  let cartes=0,faux=false,etapes=0;
+  while(!(await p.locator('.pratique-bilan').count())&&etapes++<40){
+   if(await p.locator('.jeu-carte').count()){cartes++;await p.getByRole('button',{name:/J’ai lu/}).click();continue}
+   const choix=await p.locator('[data-k] button[data-v]').count();await resoudre(faux||!choix);if(choix)faux=true}
+  assert.equal(cartes,4);
+  assert.match(await p.locator('.pratique-bilan').innerText(),/Chapitre acquis[\s\S]*1 erreur/);
+  const st=JSON.parse(await p.evaluate(()=>localStorage.getItem('it.pratique')));
+  assert.equal(st.chap['itil#svs-dimensions'],1);assert.equal(Object.keys(st.erreursCours).length,0);
+  await p.goto(base+'modules/pratique.html?c=itil&date=2026-12-02');
+  assert.equal(await p.locator('#chapitre-svs-chaine').getByRole('link',{name:'Apprendre'}).count(),1);
+  assert.equal(await p.locator('#chapitre-controle a').count(),0);
+  await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('it.pratique'));for(const ch of IT_COURS.find(c=>c.id==='itil').chapitres)s.chap['itil#'+ch.id]=1;localStorage.setItem('it.pratique',JSON.stringify(s))});
+  await p.goto(base+'modules/pratique.html?c=itil&ch=controle&date=2026-12-02');
+  for(let i=0;i<6;i++)await resoudre(true);
+  assert.match(await p.locator('.pratique-bilan h2').innerText(),/Module validé/);
+  await p.goto(base+'modules/pratique.html?date=2026-12-02');
+  assert.match(await p.locator('#pratique-itil').innerText(),/8 \/ 8 chapitres acquis · module validé/);
+  await p.goto(base+'modules/itil.html');
+  assert.equal(await p.getByRole('link',{name:/Pratique express/}).first().getAttribute('href'),'pratique.html?m=itil');
   await p.evaluate(()=>localStorage.removeItem('it.pratique'));
  });
  await test(mode+' permanence simulée : reprise, retour et dossier suivant',async()=>{
