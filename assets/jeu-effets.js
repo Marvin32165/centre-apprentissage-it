@@ -31,7 +31,7 @@
   // Joker de série : protège automatiquement un jour manqué (hier), si la série tenait avant-hier.
   function appliquerJoker(st) {
     var h = veille(auj), ah = veille(h);
-    if (st.jokers > 0 && !actif(st, auj) && !actif(st, h) && actif(st, ah)) { st.gels[h] = true; st.jokers--; return true; }
+    if (st.jokers > 0 && !actif(st, h) && actif(st, ah)) { st.gels[h] = true; st.jokers--; return true; }
     return false;
   }
 

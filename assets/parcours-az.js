@@ -103,7 +103,19 @@
     }
     box.appendChild(next);
 
-    // Les unités
+    // Défis du jour (méta : docs/recherche-jeu.md)
+    if (J.recompenses) box.appendChild(J.recompenses.panneauDefis(st));
+
+    // Sélecteur d'unités (pastilles) : saute à une unité
+    var sel = el("nav", { "class": "az-unites-nav", "aria-label": "Unités du parcours" });
+    AZ.unites.forEach(function (u, iu) {
+      var x = st.unites[u.id] || {}, v = ok(u), en = !v && E.filter(function (e) { return e.u === u; })[0].ouvert;
+      var a = el("a", { href: "#unite-" + u.id, "class": "az-pastille" + (v ? " validee" : en ? " en-cours" : ""), "aria-label": "Unité " + (iu + 1) + " : " + u.titre + (v ? ", validée" : en ? ", en cours" : "") }, String(iu + 1));
+      sel.appendChild(a);
+    });
+    box.appendChild(sel);
+
+    // Les unités : la carte en chemin est dessinée pour l'unité en cours ; les autres la montrent sur demande.
     AZ.unites.forEach(function (u, iu) {
       var EU = E.filter(function (e) { return e.u === u; });
       var su = st.unites[u.id] || {}, valide = ok(u), ouverte = EU[0].ouvert, enCours = ouverte && !valide;
@@ -115,6 +127,7 @@
       tete.appendChild(el("p", null, u.but));
       var ju = el("div", { "class": "pratique-jauge", role: "progressbar", "aria-label": "Étapes faites dans l’unité", "aria-valuemin": "0", "aria-valuemax": String(EU.length), "aria-valuenow": String(faits) });
       var ru = el("span"); ru.style.width = Math.round(faits / EU.length * 100) + "%"; ju.appendChild(ru); tete.appendChild(ju);
+      tete.appendChild(el("p", { "class": "pratique-aide" }, faits + " / " + EU.length + " étapes"));
       if (valide) tete.appendChild(el("span", { "class": "jeu-tampon", "aria-hidden": "true" }, "Validée"));
       sec.appendChild(tete);
       if (!ouverte) {
@@ -123,30 +136,15 @@
         sec.appendChild(ps);
         sec.appendChild(el("p", { "class": "pratique-aide" }, "Réussis l’examen de l’unité (80 %) pour l’ouvrir, ainsi que les unités précédentes."));
       }
-      var d = el("details", { "class": "az-detail" });
-      if (enCours) d.open = true;
-      d.appendChild(el("summary", null, "Les " + EU.length + " étapes de l’unité (" + faits + " faites)"));
-      var ol = el("ol", { "class": "jeu-chemin az-chemin" });
-      var dernierCours = null;
-      EU.forEach(function (e) {
-        if (e.c && e.c !== dernierCours) { dernierCours = e.c; ol.appendChild(el("li", { "class": "az-cours" }, court(e.c.titre))); }
-        var li = el("li", { "class": "jeu-etape" + (e.fait ? " acquis" : e.ouvert ? " ouvert" : " ferme") + " az-" + e.genre, id: e.id });
-        var t = el("div", { "class": "jeu-ticket" });
-        var h = el("header");
-        h.appendChild(el("span", { "class": "cas-id" }, e.genre === "chapitre" ? "Chapitre" : e.genre === "controle" ? "Contrôle" : e.genre === "revision" ? "Révision" : "Examen"));
-        h.appendChild(el("span", { "class": "jeu-etat" }, e.fait ? (e.genre === "chapitre" ? "Acquis · niveau " + Math.max(1, e.niveau) + "/3" : e.score != null ? Math.round(e.score * 100) + " %" : "Fait") : e.ouvert ? "À faire" : "Verrouillé"));
-        t.appendChild(h);
-        t.appendChild(el("p", { "class": "jeu-ch-titre" }, e.titre));
-        if (e.ouvert) {
-          var p = el("p", { "class": "pratique-mod-actions" });
-          p.appendChild(el("a", { "class": "btn" + (e.fait ? " ghost" : ""), href: e.href }, e.fait ? (e.genre === "chapitre" ? "Réviser" : "Refaire") : e.genre === "chapitre" ? "Apprendre" : "Commencer"));
-          t.appendChild(p);
-        }
-        li.appendChild(t); ol.appendChild(li);
-      });
-      d.appendChild(ol);
-      if (u.epreuves.length) d.appendChild(epreuves(u.epreuves));
-      sec.appendChild(d);
+      if (enCours) sec.appendChild(chemin(EU, prochaine));
+      else {
+        var d = el("details", { "class": "az-detail" });
+        d.appendChild(el("summary", null, "Voir le chemin de l’unité (" + EU.length + " étapes)"));
+        var fait1 = false;
+        d.addEventListener("toggle", function () { if (d.open && !fait1) { fait1 = true; d.appendChild(chemin(EU, prochaine)); } });
+        sec.appendChild(d);
+      }
+      if (u.epreuves.length) sec.appendChild(epreuves(u.epreuves));
       box.appendChild(sec);
     });
 
@@ -173,6 +171,53 @@
       sf.appendChild(cert);
     }
     box.appendChild(sf);
+    if (J.recompenses) box.appendChild(J.recompenses.panneauBadges(st));
+  }
+
+
+  /* ---------- Carte en chemin sinueux (pastilles reliées), une unité ---------- */
+  var ICONES = {
+    chapitre: '<path d="M5 4.5h6.5v15H5zM12.5 4.5H19v15h-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    controle: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    revision: '<path d="M19 12a7 7 0 1 1-2-4.9M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    examen: '<path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    verrou: '<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    fait: '<path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  var DECALAGE = [0, 1, 2, 1, 0, -1, -2, -1], PAS = 122, LARGE = 300;
+  function chemin(EU, prochaine) {
+    var w = el("div", { "class": "az-carte" });
+    var h = EU.length * PAS + 30, cx = function (i) { return LARGE / 2 + DECALAGE[i % 8] * 52; }, cy = function (i) { return i * PAS + 50; };
+    var d = "", dFait = "";
+    EU.forEach(function (e, i) {
+      if (!i) return;
+      var seg = "M" + cx(i - 1) + " " + cy(i - 1) + " C" + cx(i - 1) + " " + (cy(i - 1) + PAS / 2) + " " + cx(i) + " " + (cy(i) - PAS / 2) + " " + cx(i) + " " + cy(i) + " ";
+      if (EU[i - 1].fait && e.fait) dFait += seg; else d += seg;
+    });
+    w.innerHTML = '<svg class="az-trace" viewBox="0 0 ' + LARGE + " " + h + '" width="' + LARGE + '" height="' + h + '" aria-hidden="true" focusable="false"><path d="' + d + '" class="az-trace-reste"/><path d="' + dFait + '" class="az-trace-fait"/></svg>';
+    var ol = el("ol", { "class": "jeu-chemin az-noeuds" });
+    ol.style.height = h + "px";
+    EU.forEach(function (e, i) {
+      var etat = e.fait ? "acquis" : e.ouvert ? "ouvert" : "ferme", courant = prochaine === e;
+      var li = el("li", { "class": "jeu-etape az-noeud " + etat + " az-" + e.genre + (courant ? " courant" : ""), id: e.id });
+      li.style.left = cx(i) + "px"; li.style.top = cy(i) + "px";
+      var nom = (e.genre === "chapitre" ? "Chapitre : " : "") + e.titre;
+      var etatTxt = e.fait ? (e.genre === "chapitre" ? "acquis, niveau " + Math.max(1, e.niveau) + " sur 3" : e.score != null ? "fait, " + Math.round(e.score * 100) + " %" : "fait") : e.ouvert ? "à faire" : "verrouillé";
+      var rond = e.ouvert ? el("a", { "class": "az-rond", href: e.href, "aria-label": nom + " (" + etatTxt + ")" }) : el("span", { "class": "az-rond", role: "img", "aria-label": nom + " (" + etatTxt + ")" });
+      rond.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">' + ICONES[e.fait ? "fait" : e.ouvert ? e.genre : "verrou"] + "</svg>";
+      li.appendChild(rond);
+      if (courant) li.appendChild(el("span", { "class": "az-bulle", "aria-hidden": "true" }, e.genre === "chapitre" ? "Commencer" : e.genre === "examen" ? "Examen" : "À toi"));
+      var lab = el("span", { "class": "az-noeud-titre", "aria-hidden": "true" }, e.titre);
+      li.appendChild(lab);
+      if (e.genre === "chapitre" && e.fait) {
+        var niv = el("span", { "class": "az-niveau", "aria-hidden": "true" });
+        for (var k = 1; k <= 3; k++) niv.appendChild(el("span", { "class": k <= Math.max(1, e.niveau) ? "on" : "" }));
+        li.appendChild(niv);
+      }
+      ol.appendChild(li);
+    });
+    w.appendChild(ol);
+    return w;
   }
 
   function epreuves(liste) {
@@ -199,5 +244,6 @@
     return false;
   }
 
+  (function () { var st = lire(); if (E.appliquerJoker(st)) { E.ecrire(st); if (J.fx) J.fx.toast("Joker de série utilisé", "Ta série est sauvée pour hier."); } })();
   rendre();
 })();
