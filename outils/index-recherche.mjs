@@ -49,6 +49,8 @@ for (const cas of W.IT_PERMANENCE) {
 sections("stage/tickets.html", "Prépa · entraînement aux tickets", "page");
 sections("stage/glossaire.html", "Prépa · glossaire", "page");
 sections("modules/pratique.html", "Modules · pratique express", "page");
+sections("parcours.html", "Parcours complet de A à Z", "page");
+ajoute("Notions", "exercice", "Parcours IT de A à Z : tout apprendre en jouant", "Parcours complet", "parcours.html", "parcours complet a à z de a à z apprendre tout jeu duolingo unités chapitres examen certificat");
 ajoute("Notions", "exercice", "Pratique express : leçons de 5 minutes (style Duolingo)", "Modules · pratique express", "modules/pratique.html", "duolingo leçon entraînement série XP vies exercices quotidien");
 for (const m of W.IT_MODULES.modules) ajoute("Notions", "exercice", `Pratique express : ${m.titre.split(" : ")[0]}`, "Modules · pratique express", `modules/pratique.html?m=${m.id}`, "duolingo leçon entraînement exercices " + m.titre);
 M.modules.forEach((mo) => sections(`modules/${mo.id}.html`, `Module · ${mo.titre.split(" : ")[0]}`, "module"));

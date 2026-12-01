@@ -1790,3 +1790,31 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
 .jeu-saisie input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pratique-modules li.avec-parcours { border-color: var(--accent); }
 .jour-jeu { margin: var(--s3) 0 0; font-family: var(--font-ui); font-size: 0.875rem; color: var(--ink-soft); }
+
+/* ===== Lot 55 — Parcours de A à Z (parcours.html) ===== */
+.az-prochaine { margin: var(--s5) 0; padding: var(--s4); background: var(--surface); border: 2px solid var(--accent); border-radius: var(--r-l); }
+.az-prochaine h2 { margin-top: 0; }
+.az-prochaine-titre { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; margin: 0; }
+.az-revisions { padding-left: 1.2em; font-family: var(--font-ui); }
+.az-revisions li { margin: var(--s2) 0; }
+.az-revisions a { min-height: 44px; display: inline-flex; align-items: center; }
+.az-unite { position: relative; margin: var(--s5) 0; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--paper); overflow: hidden; }
+.az-unite.en-cours { border: 2px solid var(--accent); }
+.az-unite.validee { border-color: var(--green); }
+.az-unite.fermee { border-style: dashed; }
+.az-unite-tete h2 { margin: var(--s1) 0 var(--s2); padding-right: 96px; }
+.az-unite-tete .jeu-tampon { top: 20px; }
+.az-detail > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-family: var(--font-ui); font-weight: 600; color: var(--accent); }
+.az-cours { list-style: none; margin: var(--s4) 0 var(--s2); padding-left: 56px; font-family: var(--font-code); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.az-chemin .jeu-etape.az-examen .jeu-ticket { border-style: double; border-width: 4px; }
+.az-epreuves { margin-top: var(--s4); padding: var(--s3) var(--s4); background: var(--surface); border-radius: var(--r-m); }
+.az-epreuves h3 { margin-top: 0; font-size: 1rem; }
+.az-epreuves ul { list-style: none; padding: 0; margin: 0; }
+.az-epreuves li { display: flex; align-items: center; gap: var(--s2); min-height: 44px; }
+.az-epreuves li.faite a { color: var(--ink-soft); }
+.az-coche { width: 1.5em; text-align: center; font-weight: 700; color: var(--green); }
+.az-certificat { position: relative; margin-top: var(--s4); padding: var(--s5); border: 3px double var(--accent); border-radius: var(--r-m); text-align: center; background: var(--surface); }
+.az-cert-titre { font-size: 1.5rem; font-weight: 600; margin: var(--s2) 0; }
+.accueil-az { margin: var(--s4) 0; padding: var(--s4); border: 2px solid var(--accent); border-radius: var(--r-l); background: var(--surface); }
+.accueil-az h2 { margin: 0 0 var(--s2); }
+@media print { .az-unite, .az-prochaine, .az-stats, .az .pratique-jauge, .az .pratique-aide, .az > h2, .az > ul, .az > p { display: none !important; } .az-final { display: block !important; border: 0; } .az-final > :not(.az-certificat) { display: none !important; } }

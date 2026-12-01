@@ -160,7 +160,7 @@
     fw.appendChild(marque);
     var plan = el("nav", { "class": "colo-plan", "aria-label": "Plan du site" });
     [["Prépa stage", [["Programme", "stage/index.html"], ["Plan d’étude", "stage/plan-etude.html"], ["Permanence simulée", "stage/permanence.html"], ["Boîte à outils", "stage/outils.html"], ["Révision express", "stage/revision.html"], ["Entraînement aux tickets", "stage/tickets.html"], ["Glossaire", "stage/glossaire.html"]]],
-     ["Apprendre", [["Accueil", "index.html"], ["Suivi général", "suivi.html"], ["Modules", "modules/index.html"], ["Pratique express", "modules/pratique.html"], ["Thèmes", "themes.html"], ["Atelier hardware", "atelier/index.html"]]]].forEach(function (col) {
+     ["Apprendre", [["Accueil", "index.html"], ["Suivi général", "suivi.html"], ["Modules", "modules/index.html"], ["Parcours A à Z", "parcours.html"], ["Pratique express", "modules/pratique.html"], ["Thèmes", "themes.html"], ["Atelier hardware", "atelier/index.html"]]]].forEach(function (col) {
       var d = el("div");
       d.appendChild(el("p", { "class": "colo-titre" }, col[0]));
       var ul = el("ul");

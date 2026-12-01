@@ -1,6 +1,7 @@
 /* Index de la recherche rapide — fichier GÉNÉRÉ par outils/index-recherche.mjs (ne pas modifier à la main).
    g = groupe, tag = étiquette, t = titre, o = provenance, u = lien depuis la racine, m = mots-clés. */
-window.IT_RECHERCHE = [{"g":"Notions","tag":"page","t":"Calendrier de la prépa","o":"Accueil","u":"index.html#frise-titre","m":" "},
+window.IT_RECHERCHE = [{"g":"Notions","tag":"page","t":"Tout apprendre, de A à Z, en jouant","o":"Accueil","u":"index.html#accueil-az-titre","m":" Dix unités, du métier de service desk au matériel et à Linux : des chapitres qui montrent puis font pratiquer, des révisions espacées, des examens et des épreuves pratiques."},
+{"g":"Notions","tag":"page","t":"Calendrier de la prépa","o":"Accueil","u":"index.html#frise-titre","m":" "},
 {"g":"Notions","tag":"page","t":"Toute la plateforme","o":"Accueil","u":"index.html#rub-titre","m":"Dix jours pour arriver prêt · Cours ciblés · L'IT rangée par domaine · Le manuel technique Théorie sourcée, labos chez soi, appels simulés, tickets à trier, boîte à outils."},
 {"g":"Notions","tag":"page","t":"Comment on apprend ici","o":"Accueil","u":"index.html#meth-titre","m":"Je montre · On fait ensemble · Tu fais seul Une théorie courte, qui cite sa source officielle."},
 {"g":"Notions","tag":"page","t":"Passer du PC au téléphone","o":"Suivi général","u":"suivi.html#changer-appareil","m":" "},
@@ -133,6 +134,8 @@ window.IT_RECHERCHE = [{"g":"Notions","tag":"page","t":"Calendrier de la prépa"
 {"g":"Notions","tag":"page","t":"Comment s'en servir","o":"Prépa · glossaire","u":"stage/glossaire.html#mode-emploi","m":" Tape un mot en français ou en anglais (« bail », « lease », « GPO »), ou choisis un domaine. Chaque terme a sa propre adresse : le lien « # » à côté du terme se copie et s'envoie. La définition est volontairement courte"},
 {"g":"Notions","tag":"page","t":"Les termes, de A à Z","o":"Prépa · glossaire","u":"stage/glossaire.html#termes","m":" Le glossaire s'affiche avec JavaScript. Les mêmes notions sont expliquées dans les pages de la prépa et des modules."},
 {"g":"Notions","tag":"page","t":"Comment ça marche","o":"Modules · pratique express","u":"modules/pratique.html#regles","m":" ← Retour au catalogue des modules"},
+{"g":"Notions","tag":"page","t":"Comment ça marche","o":"Parcours complet de A à Z","u":"parcours.html#comment","m":" Pratique libre par cours · Prépa stage · Modules"},
+{"g":"Notions","tag":"exercice","t":"Parcours IT de A à Z : tout apprendre en jouant","o":"Parcours complet","u":"parcours.html","m":"parcours complet a à z de a à z apprendre tout jeu duolingo unités chapitres examen certificat"},
 {"g":"Notions","tag":"exercice","t":"Pratique express : leçons de 5 minutes (style Duolingo)","o":"Modules · pratique express","u":"modules/pratique.html","m":"duolingo leçon entraînement série XP vies exercices quotidien"},
 {"g":"Notions","tag":"exercice","t":"Pratique express : Support poste Windows","o":"Modules · pratique express","u":"modules/pratique.html?m=support-windows","m":"duolingo leçon entraînement exercices Support poste Windows : méthode, journaux et réparation"},
 {"g":"Notions","tag":"exercice","t":"Pratique express : ITIL 4 pour le service desk","o":"Modules · pratique express","u":"modules/pratique.html?m=itil","m":"duolingo leçon entraînement exercices ITIL 4 pour le service desk : pratiques et flux"},
