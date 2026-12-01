@@ -696,4 +696,18 @@ Choix par défaut (calendrier, six séances) : **mar. 1/12 J1 + J2** (≈ 3 h 30
 - [x] 52.9 `npm run controles`, vérification visuelle, coche.
   Fait : `npm run controles` réussi (47 pages, 4 largeurs, 2 thèmes, serveur et `file://` : 0 problème, 0 avertissement, 0 échec, aucun contraste sous le seuil) ; vérification visuelle à 390 px (objectifs, échauffement, cas guidé, clair et sombre).
 
-Reste : fusion dans `main` à confirmer par Marvin (le site en ligne garde l'ancien calendrier d'ici là) ; test en situation d'une séance double (`test-chef`) ; les minuteurs déjà lancés repartent au premier bloc (plans en nouvelle version).
+Test en situation (agent `chef`, séance double du jeudi J4 + J5 à 390 px, 1/12) : 8 critères réussis, aucun blocage. Corrigé : rubrique « Contact » et détails inventés du cas J5, question DNS reformulée, doublon de quiz J5 remplacé (passerelle absente), encadré UMONS du J4 aligné sur « sans PC », `sfc /verifyonly` présenté. Justifié : étiquettes du minuteur tronquées à 390 px en fin de séance et bouton « jour 1 à reprendre » prioritaire sur l'accueil (comportement du lot 51), laissés tels quels.
+
+Reste : fusionné dans `main` le 1/12 ; les minuteurs déjà lancés repartent au premier bloc (plans en nouvelle version).
+
+## Lot 53 — Pratique express : leçons courtes pour chaque module
+Demande de Marvin (1/12) : « une partie type Duolingo pour tous les modules ». Mécanique reprise (leçons de 5 min, retour immédiat, erreurs rejouées, vies, XP, objectif du jour, série), ni le nom ni l'apparence. Aucun texte nouveau : la matière vient des quiz des modules, de leur fiche mémo, de leurs tableaux à deux colonnes et du glossaire.
+- [x] 53.1 Générateur `outils/pratique.mjs` → `assets/pratique-data.js` (dans `npm run index`, vérifié par `garde`), relecture de chaque élément généré, liste d'exclusion.
+  Fait : 14 modules, 6 à 9 notions, 0 à 2 tableaux et 0 à 9 termes chacun, plus 6 questions de quiz ; exposants conservés (2^n) ; une entrée écartée (`dsregcmd /status`, illisible hors contexte).
+- [x] 53.2 Page `modules/pratique.html` et moteur `assets/pratique.js` : accueil (série, XP du jour sur 20, niveaux 0 à 5 par module, « Rejouer mes erreurs »), leçon de 8 exercices (question, notion de la fiche, traduction, paires à toucher), 3 vies, erreur rejouée une fois en fin de leçon, bilan. État `it.pratique` (pas d'unité de progression, pas de `it.quiz.*`), date locale forçable par `?date=`.
+  Fait : retour en texte et en couleur (✓ / ✗), cibles ≥ 44 px, focus déplacé sur « Continuer » et sur le bilan, mouvement réduit respecté.
+- [x] 53.3 Entrées : bouton « Pratique express » dans l'en-tête et la suite de chaque module (`modules-ui.js`), bouton sur le catalogue ; composant dans `REFONTE.md` § 2.5.
+- [x] 53.4 Test `parcours` (leçon complète, erreur rejouée, plus de vies, série sur deux jours), `npm run controles`, fusion.
+  Fait : nouveau test réussi en serveur et en `file://` ; `npm run controles` : garde, audit (48 pages, serveur et `file://`), accessibilité et contrastes à 0. Justifié : `parcours` échoue par intermittence en `file://` sur des tests anciens (progression, minuteur, calendrier), un ou deux par passage, différents à chaque fois ; `main` sans ce lot a le même comportement (1 passage sur 3 en échec), donc instabilité de l'environnement, pas une régression.
+
+Reste : fiabiliser les tests `file://` de `parcours` (attente après rechargement) ; pratique express à étendre aux jours de la prépa si utile.

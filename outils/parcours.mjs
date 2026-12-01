@@ -120,6 +120,41 @@ for(const mode of ['serveur','file']){
   assert.equal(await p.evaluate(()=>localStorage.getItem('it.done.stage-j2')),null);
   await seance.getByRole('checkbox').uncheck();
  });
+ await test(mode+' pratique express : leçon, erreur rejouée, vies et série',async()=>{
+  // Les réponses sont lues dans les données (ordre tiré au sort) ; N() neutralise la typographie appliquée par app.js.
+  const N=s=>String(s).replace(/`/g,'').replace(/^✓ /,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+  const donnees=await (async()=>{await p.goto(base+'modules/pratique.html');return p.evaluate(()=>{const out=[];for(const k in IT_QUIZZES)for(const q of IT_QUIZZES[k].questions)out.push([q.q,q.options[q.reponse]]);for(const m of IT_PRATIQUE){for(const x of m.memo)out.push([x.def,x.terme],[x.terme,x.def]);for(const x of m.glossaire)out.push([x.en,x.fr]);for(const tb of m.tables)for(const l of tb.lignes)out.push([l[0],l[1]])}return out})})();
+  const cherche=s=>{const e=N(s);const r=donnees.find(x=>N(x[0])===e);if(!r)throw Error('réponse introuvable : '+s);return N(r[1])};
+  const repondre=async(juste)=>{
+   if(await p.locator('.pratique-paires').count()){
+    const g=p.locator('.pratique-paires > div:first-child button'),dr=p.locator('.pratique-paires > div:last-child button');const n=await g.count();
+    for(let i=0;i<n;i++){const d=cherche(await g.nth(i).textContent());await g.nth(i).click();const tx=(await dr.allTextContents()).map(N);await dr.nth(tx.indexOf(d)).click()}
+   }else{
+    const rep=cherche(await p.locator('.pratique-enonce').textContent());
+    const tx=(await p.locator('.pratique-options button').allTextContents()).map(N);
+    await p.locator('.pratique-options button').nth(tx.findIndex(x=>juste?x===rep:x!==rep)).click();
+    await p.getByRole('button',{name:'Vérifier'}).click()}
+   await p.getByRole('button',{name:/Continuer|Voir le bilan/}).click()};
+  await p.evaluate(()=>localStorage.removeItem('it.pratique'));
+  await p.goto(base+'modules/pratique.html?m=itil&date=2026-12-02');
+  let faux=false,etapes=0;
+  while(!(await p.locator('.pratique-bilan').count())&&etapes++<20){const choix=!(await p.locator('.pratique-paires').count());await repondre(faux||!choix);if(choix)faux=true}
+  assert.equal(etapes,9);
+  assert.match(await p.locator('.pratique-bilan').innerText(),/Leçon terminée[\s\S]*1 erreur/);
+  let st=JSON.parse(await p.evaluate(()=>localStorage.getItem('it.pratique')));
+  assert.equal(st.mods.itil.lecons,1);assert.equal(Object.keys(st.erreurs).length,0);assert.ok(st.jours['2026-12-02']>=10);
+  await p.goto(base+'modules/pratique.html?m=itil&date=2026-12-03');
+  await repondre(true);
+  for(let i=0;i<3;i++){while(await p.locator('.pratique-paires').count())await repondre(true);await repondre(false)}
+  assert.match(await p.locator('.pratique-bilan h2').innerText(),/Plus de vies/);
+  st=JSON.parse(await p.evaluate(()=>localStorage.getItem('it.pratique')));
+  assert.equal(st.mods.itil.lecons,1);assert.equal(Object.keys(st.erreurs).length,3);
+  await p.goto(base+'modules/pratique.html?date=2026-12-03');
+  assert.match(await p.locator('.pratique-stat').first().innerText(),/2 jours/);
+  assert.match(await p.getByRole('link',{name:/Rejouer mes erreurs \(3\)/}).innerText(),/3/);
+  assert.equal(await p.locator('#pratique-itil .pratique-niveau').getAttribute('aria-label'),'Niveau 1 sur 5');
+  await p.evaluate(()=>localStorage.removeItem('it.pratique'));
+ });
  await test(mode+' permanence simulée : reprise, retour et dossier suivant',async()=>{
   await p.goto(base+'stage/permanence.html?cas=reseau#dossier');
   const dossier=p.locator('[data-permanence-cas]');

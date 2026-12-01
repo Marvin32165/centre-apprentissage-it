@@ -1707,3 +1707,58 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
 .transfert-apercu > p { margin: 0 0 var(--s2); }
 .pied-progression .transfert-apercu { background: transparent; border-color: currentColor; }
 .transfert-progression .pied-statut { color: var(--ink-soft); }
+
+/* ===== Lot 53 — Pratique express (modules/pratique.html) ===== */
+.pratique-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin: var(--s4) 0 var(--s3); }
+.pratique-stat { padding: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); }
+.pratique-stat .label { display: block; font-family: var(--font-code); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-pale); }
+.pratique-stat strong { font-family: var(--font-ui); font-size: 1.125rem; }
+.pratique-jauge { height: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; flex: 1; }
+.pratique-jauge > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+.pratique-aide { font-family: var(--font-ui); font-size: 0.875rem; color: var(--ink-soft); }
+.pratique-modules { list-style: none; padding: 0; display: grid; gap: var(--s3); }
+@media (min-width: 40rem) { .pratique-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pratique-modules li { margin: 0; padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); }
+.pratique-mod-tete { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); font-family: var(--font-ui); }
+.pratique-niveau { display: inline-flex; gap: 4px; flex: none; }
+.pratique-niveau span { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); }
+.pratique-niveau span.on { background: var(--accent); }
+.pratique-mod-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin: var(--s3) 0 0; font-family: var(--font-ui); }
+.pratique-mod-actions a:not(.btn) { min-height: 44px; display: inline-flex; align-items: center; }
+.pratique-tete { display: flex; align-items: center; gap: var(--s3); margin: var(--s4) 0 var(--s2); font-family: var(--font-ui); }
+.pratique-quitter { min-height: 44px; display: inline-flex; align-items: center; flex: none; color: var(--ink-soft); }
+.pratique-vies { flex: none; font-weight: 700; color: var(--red); }
+.pratique-consigne { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; color: var(--ink-soft); margin-bottom: var(--s2); }
+.pratique-enonce { font-size: 1.25rem; line-height: 1.4; }
+.pratique-options { display: grid; gap: var(--s2); margin: var(--s3) 0; }
+.pratique-option { min-height: 48px; width: 100%; padding: 10px var(--s3); text-align: left; font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-bottom-width: 4px; border-radius: var(--r-m); cursor: pointer; }
+.pratique-option:hover:not([disabled]) { border-color: var(--ink-pale); }
+.pratique-option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pratique-option.juste { border-color: var(--green); }
+.pratique-option.juste::before { content: "✓ "; color: var(--green); font-weight: 700; }
+.pratique-option.faux { border-color: var(--red); }
+.pratique-option.faux::before { content: "✗ "; color: var(--red); font-weight: 700; }
+.pratique-option[disabled] { cursor: default; }
+.pratique-option code { font-size: 0.875em; }
+.pratique-paires { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s2); margin: var(--s3) 0; }
+.pratique-paires > div { display: grid; gap: var(--s2); align-content: start; }
+.pratique-paires .pratique-option { font-size: 0.9375rem; }
+.pratique-verifier { width: 100%; justify-content: center; }
+.pratique-verifier[disabled] { opacity: 0.5; cursor: not-allowed; }
+.pratique-retour:empty { display: none; }
+.pratique-retour { margin: var(--s3) 0; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-left: 4px solid var(--ink-pale); border-radius: var(--r-m); background: var(--surface); font-family: var(--font-ui); }
+.pratique-retour.ok { border-left-color: var(--green); }
+.pratique-retour.ko { border-left-color: var(--red); }
+.pratique-verdict { font-weight: 700; margin-top: 0; }
+.pratique-retour.ok .pratique-verdict { color: var(--green); }
+.pratique-retour.ko .pratique-verdict { color: var(--red); }
+.pratique-expl { font-family: var(--font-text); }
+.pratique-suite { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-bottom: 0; }
+.pratique-suite a { min-height: 44px; display: inline-flex; align-items: center; }
+.pratique-rejoue { font-family: var(--font-code); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+.pratique-bilan h2 { margin-top: var(--s4); }
+.pratique-bilan h2:focus { outline: none; }
+.pratique-gain { font-family: var(--font-ui); font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 0; }
+.module-pratique { margin: var(--s4) 0; }
+@media (prefers-reduced-motion: reduce) { .pratique-jauge > span { transition: none; } }
+.pratique.en-lecon > .lead, .pratique.en-lecon > [data-pratique-regles] { display: none; }

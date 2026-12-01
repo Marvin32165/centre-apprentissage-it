@@ -105,6 +105,8 @@ Mêmes couleurs, même logo, mêmes règles (HTML/CSS/JS natifs, sans build, loc
   - colonne gauche : **jauge de niveau** à 3 barres croissantes, « Niv. N », durée en mono ;
   - colonne droite : domaine (kicker), titre en 23 px, résumé, pastille « Après : … » si prérequis, 5 mots-clés.
 
+- **Pratique express (lot 53)** : `modules/pratique.html` (accueil) et `?m=<id>` (leçon). Tuiles de statistiques, jauge d'objectif, cartes de module avec cinq pastilles de niveau ; en leçon : barre d'avancement, vies (♥), options en boutons à bordure épaisse (sélection rouille, juste vert ✓, faux rouge ✗), panneau de retour à liseré, bilan avec le gain en XP. Jetons existants uniquement.
+
 ### 2.6 Thèmes (`themes.html`) = l'atlas
 - Une grille de 9 tuiles (3 colonnes, 2 sur tablette, 1 sur mobile). Chaque tuile montre :
   - le numéro ;
