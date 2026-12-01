@@ -242,9 +242,13 @@ for(const mode of ['serveur','file']){
   await p.evaluate(()=>localStorage.setItem('it.permanence.compte',JSON.stringify({action:0})));
   await p.goto(base+'parcours.html?date=2026-12-02');
   assert.match(await p.locator('#unite-telephone .kicker').first().innerText(),/validée d’avance/i);
-  assert.match(await p.locator('#unite-metier .kicker').first().innerText(),/verrouillée|en cours|validée/i);
-  assert.equal(await p.locator('#unite-tickets.en-cours').count(),1);
+  assert.equal(await p.locator('#unite-metier.en-cours').count(),1);
+  assert.equal(await p.locator('#unite-tickets.fermee').count(),1);
+  assert.equal(await p.locator('#unite-final.fermee').count(),1);
   assert.equal(await p.locator('#unite-annuaire .az-epreuves li.faite').count(),1);
+  await p.goto(base+'modules/pratique.html?u=final&ch=examen&date=2026-12-02');
+  await p.waitForURL(new URL('parcours.html?date=2026-12-02#unite-final',base).href);
+  assert.equal(await p.locator('#unite-final.fermee').count(),1);
   await p.evaluate(()=>{localStorage.removeItem('it.pratique');localStorage.removeItem('it.permanence.compte')});
  });
  await test(mode+' pause de Jouer, conflit d’onglets et reprise sur mobile',async()=>{

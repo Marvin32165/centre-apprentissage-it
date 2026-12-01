@@ -60,7 +60,7 @@
     var st = lire(), E = etapes(st), prochaine = null;
     for (var i = 0; i < E.length; i++) if (!E[i].fait) { prochaine = E[i]; break; }
     var nbCh = E.filter(function (e) { return e.genre === "chapitre"; }), acquis = nbCh.filter(function (e) { return e.niveau > 0; }).length;
-    function ok(u) { var x = st.unites[u.id] || {}; return x.examen >= SEUIL || !!x.saute; }
+    function ok(u) { return window.IT_JEU_SUIVI.uniteValidee(st, u.id); }
     var unitesOk = AZ.unites.filter(ok).length;
     var fin = st.unites.final || {};
     box.textContent = "";
@@ -156,7 +156,7 @@
         var ps = el("p", { "class": "pratique-mod-actions" });
         ps.appendChild(el("a", { "class": "btn ghost", href: P + "u=" + u.id + "&ch=saut" + suffixe }, "Je connais déjà : test de positionnement"));
         sec.appendChild(ps);
-        sec.appendChild(el("p", { "class": "pratique-aide" }, "Réussis l’examen de l’unité (80 %) pour l’ouvrir, ainsi que les unités précédentes."));
+        sec.appendChild(el("p", { "class": "pratique-aide" }, "Réussis le test à 80 % pour valider cette unité d’avance. Chaque unité a son propre test."));
       }
       if (enCours) sec.appendChild(chemin(EU, prochaine));
       else {
@@ -175,7 +175,7 @@
     var sf = el("section", { "class": "az-unite az-final" + (fin.examen >= SEUIL ? " validee" : tousOk ? " en-cours" : " fermee"), id: "unite-final" });
     sf.appendChild(el("p", { "class": "kicker" }, "Arrivée"));
     sf.appendChild(el("h2", null, AZ.final.titre));
-    sf.appendChild(el("p", null, "Le quiz final de la prépa, sans aide (80 %), puis la répétition générale."));
+    sf.appendChild(el("p", null, "22 questions sur les dix unités et la répétition générale. Il faut 80 % pour valider."));
     var pf = el("p", { "class": "pratique-mod-actions" });
     if (tousOk) pf.appendChild(el("a", { "class": "btn", href: P + "u=final&ch=examen" + suffixe }, fin.examen >= SEUIL ? "Repasser l’examen final" : "Passer l’examen final"));
     else pf.appendChild(el("span", { "class": "pratique-aide" }, "S’ouvre quand les " + AZ.unites.length + " unités sont validées."));

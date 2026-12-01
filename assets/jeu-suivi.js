@@ -125,5 +125,11 @@
     return box;
   }
 
-  window.IT_JEU_SUIVI = { V: V, route: route, reprise: reprise, liste: liste, lienCours: lienCours, panneau: panneau, disponible: disponible };
+  function uniteValidee(st, id) {
+    var unite = st.unites[id];
+    return !!unite && (unite.examen >= 0.8 || unite.saute === true);
+  }
+
+  window.IT_JEU_SUIVI = { V: V, route: route, reprise: reprise, liste: liste, lienCours: lienCours,
+    panneau: panneau, disponible: disponible, uniteValidee: uniteValidee };
 })();

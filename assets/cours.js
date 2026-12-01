@@ -655,7 +655,11 @@
         return true;
       }
       if (params.ch === "examen" || params.ch === "saut") {
-        var saut = params.ch === "saut";
+        var saut = params.ch === "saut", stE = etat();
+        if (unite.id === "final" && (saut || !AZ.unites.every(function (u) { return suivi.uniteValidee(stE, u.id); }))) {
+          location.replace(retourAZ);
+          return true;
+        }
         var groupes = crsU.map(function (c) { return [c]; });
         var taille = crsU.length === 1 ? 6 : 12;
         if (unite.id === "final") {
@@ -663,21 +667,14 @@
           groupes.push([{ id: "final", quiz: unite.quiz, page: "stage/j10.html" }]);
           taille = groupes.length * 2;
         }
-        lancerExamen(etat(), "u:" + unite.id + ":" + params.ch, groupes, taille, {
+        lancerExamen(stE, "u:" + unite.id + ":" + params.ch, groupes, taille, {
           titre: unite.id === "final" ? unite.titre : (saut ? "Test de positionnement · " : "Examen d’unité · ") + unite.titre,
           vies: 99, sansRejeu: true, examen: true, coffre: true, fin: function (st, b) {
             var score = b.nbQ ? b.justes / b.nbQ : 0, ok = score >= SEUIL;
             var u = st.unites[unite.id] = st.unites[unite.id] || {};
             u.examen = Math.max(u.examen || 0, score);
             if (ok && unite.id === "final") u.fini = u.fini || api.auj;
-            if (ok && saut) {
-              // Valide les unités précédentes sans toucher aux niveaux des chapitres.
-              for (var i = 0; i < AZ.unites.length; i++) {
-                var x = st.unites[AZ.unites[i].id] = st.unites[AZ.unites[i].id] || {};
-                x.saute = true;
-                if (AZ.unites[i].id === unite.id) break;
-              }
-            }
+            if (ok && saut) u.saute = true;
             return { ok: ok, titre: ok ? (unite.id === "final" ? "Examen final réussi" : saut ? "Unité validée d’avance" : "Unité validée") : "Pas encore validée", tampon: ok ? "Validé" : "", gain: ok ? 30 : 5,
               texte: "Score : " + Math.round(score * 100) + " % (80 % pour valider)." + (ok ? "" : " Ouvre le corrigé et reprends les décisions qui t’ont fait hésiter."),
               suite: ["Retour au parcours A à Z", retourAZ] };

@@ -314,3 +314,4 @@ Chaque lot : 390 px sombre et 1280 px clair, sans erreur console, clavier comple
 - Un encadré rassemble les séances enregistrées et les erreurs à retravailler. Jouer propose les trois plus récentes et Suivi présente la liste complète, avec les chapitres acquis et les contrôles réussis.
 - Le tirage, les cartes lues et les réponses validées sont conservés dans le fichier de progression. La reprise repart de l’étape suivante. Une sélection ou une saisie en cours reste à valider. Jusqu’à douze séances peuvent être conservées simultanément.
 - Une erreur corrigée lors d’un rejeu immédiat revient le lendemain. Une réponse retrouvée du premier coup au rappel retire l’erreur de la liste. Une séance peut mélanger jusqu’à dix erreurs en alternant les cours concernés.
+- Le positionnement valide l’unité testée. Les dix validations d’unité donnent accès à l’examen final.

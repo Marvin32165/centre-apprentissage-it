@@ -769,4 +769,6 @@ Reste : rien pour ce lot.
   Fait : état du tirage et des réponses validées sauvegardé, reprise après rechargement et import, détection d’un onglet en retard.
 - [x] 58.2 Rendre les séances et les erreurs accessibles depuis Jouer et Suivi. Reprogrammer les erreurs corrigées le lendemain et conserver les tirages existants.
   Fait : liste des séances et des rappels par cours, révision mêlée de dix erreurs au maximum, rappel le lendemain après rejeu réussi et compteurs de chapitres réellement acquis.
-- [ ] 58.3 Vérifier les interruptions, la reprise entre appareils, la correction différée et le parcours au clavier et sur mobile.
+- [x] 58.3 Aligner le positionnement et l’examen final sur les compétences effectivement évaluées.
+  Fait : un positionnement vaut pour l’unité testée. L’examen final vérifie la validation des dix unités à son ouverture.
+- [ ] 58.4 Vérifier les interruptions, la reprise entre appareils, la correction différée et le parcours au clavier et sur mobile.
