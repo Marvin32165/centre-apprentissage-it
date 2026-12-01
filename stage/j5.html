@@ -35,15 +35,15 @@
 <p><strong>Production attendue :</strong> le ticket d'une panne qui touche plusieurs personnes, transmis à la bonne équipe.</p>
 </aside>
 
-<h2 id="plan">Plan de la journée <span class="duree">≈ 3 h 30</span></h2>
+<h2 id="plan">Plan de la journée <span class="duree">≈ 1 h 45</span></h2>
 <aside class="callout astuce"><p><strong>Séance double du jeudi 3 décembre</strong>, après le <a href="j4.html">jour 4</a> : ≈ 1 h 45. Le plus utile au téléphone : la méthode « du plus proche au plus lointain » et la question « d'autres personnes sont-elles touchées ? ».</p></aside>
-<ol class="plan-horaire" data-version="2">
+<ol class="plan-horaire" data-version="3">
   <li><span class="h">15 min</span><a href="#rappel">Échauffement, puis les notions utiles : IP, masque, passerelle, DHCP, DNS</a></li>
-  <li><span class="h">20 min</span><a href="#methode">ipconfig, ping, tracert, nslookup : la méthode</a></li>
+  <li><span class="h">15 min</span><a href="#methode">ipconfig, ping, tracert, nslookup : la méthode</a></li>
   <li><span class="h">10 min</span><a href="#eduroam">eduroam et le Wi-Fi d'organisation</a></li>
   <li><span class="h">10 min</span><a href="#lecteurs">Lecteurs réseau et imprimantes</a></li>
-  <li><span class="h">30 min</span><a href="#labo">Exercices guidés : quatre pannes à lire</a></li>
-  <li><span class="h">20 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
+  <li><span class="h">25 min</span><a href="#labo">Exercices guidés : quatre pannes à lire</a></li>
+  <li><span class="h">30 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
 
 <div class="bloc rappel" id="rappel">
@@ -234,7 +234,7 @@ net start spooler</code></pre>
 <aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer">accès impossible à un dossier partagé</a> ; Microsoft Support : <a href="https://support.microsoft.com/en-us/windows/hardware/printer/fix-print-job-stuck-in-queue-errors-in-windows">travaux d'impression bloqués dans la file</a>.</p></aside>
 <aside class="callout umons"><p>La façon dont les imprimantes sont déployées à l'UMONS (serveur d'impression, impression « sécurisée » par badge, nommage des files) et ce que le service desk peut faire seul : à demander à ton tuteur.</p></aside>
 
-<h2 id="labo">Exercices guidés : quatre pannes à lire <span class="duree">30 min</span></h2>
+<h2 id="labo">Exercices guidés : quatre pannes à lire <span class="duree">25 min</span></h2>
 <p>Pas de PC à manipuler : pour chaque panne, tu dis ce que montrerait <code>ipconfig /all</code>, ton premier test et ta phrase à l'utilisateur. Les noms example.org et .invalid sont réservés aux exemples et aux tests (RFC 2606).</p>
 <h3>1. Je montre : le serveur DHCP ne répond plus</h3>
 <p><strong>Ce qu'on voit</strong> : un poste en DHCP finit en 169.254.x.x, masque 255.255.0.0, sans passerelle. <strong>Ce qu'on en conclut</strong> : le poste n'a pas joint de serveur DHCP. <strong>Premier test</strong> : un voisin a-t-il le même problème ? <strong>À l'utilisateur</strong> : « Votre poste n'obtient pas d'adresse du réseau ; je vérifie si d'autres personnes sont touchées et je transmets à l'équipe réseau si c'est le cas. »</p>
@@ -297,7 +297,7 @@ net start spooler</code></pre>
 </details>
 
 <h2 id="cas">Mises en situation</h2>
-<p>Écris ta réponse avant d'ouvrir chaque résolution. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t04">T04</a> et <a href="tickets.html#ticket-t02">T02</a>, et le <a href="permanence.html?cas=reseau#dossier">dossier de permanence « Site inaccessible »</a>.</p>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. <strong>Si le temps manque</strong> : fais le cas « De l'appel au ticket » (le dernier) et le quiz, garde les autres cas pour le soir. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t04">T04</a> et <a href="tickets.html#ticket-t02">T02</a>, et le <a href="permanence.html?cas=reseau#dossier">dossier de permanence « Site inaccessible »</a>.</p>
 <h3>1. « Je n'ai plus Internet »</h3>
 <p>Un utilisateur sur poste fixe filaire appelle : « Plus d'Internet ». Il voit un petit triangle jaune sur l'icône réseau. À la demande de <code>ipconfig</code>, il lit une adresse <code>169.254.12.7</code>.</p>
 <details class="correction"><summary>Voir la correction</summary>

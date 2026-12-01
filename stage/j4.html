@@ -35,16 +35,16 @@
 <p><strong>Production attendue :</strong> le ticket d'une mise à jour en échec, rédigé avec le modèle du jour 3.</p>
 </aside>
 
-<h2 id="plan">Plan de la journée <span class="duree">≈ 3 h 30</span></h2>
+<h2 id="plan">Plan de la journée <span class="duree">≈ 1 h 45</span></h2>
 <aside class="callout astuce"><p><strong>Séance double du jeudi 3 décembre</strong>, avec le <a href="j5.html">jour 5</a> : ≈ 1 h 45 par jour. Lis les tableaux de commandes une fois, sans les apprendre : ils sont dans la <a href="outils.html">boîte à outils</a>. Retiens surtout l'ordre : regarder, vérifier, puis réparer.</p></aside>
-<ol class="plan-horaire" data-version="2">
+<ol class="plan-horaire" data-version="3">
   <li><span class="h">15 min</span><a href="#rappel">Échauffement, puis les outils de diagnostic intégrés</a></li>
-  <li><span class="h">15 min</span><a href="#profils">Profils utilisateur</a></li>
+  <li><span class="h">10 min</span><a href="#profils">Profils utilisateur</a></li>
   <li><span class="h">15 min</span><a href="#maj">Mises à jour Windows</a></li>
-  <li><span class="h">15 min</span><a href="#reparer">Réparer : sfc, DISM, chkdsk</a></li>
+  <li><span class="h">10 min</span><a href="#reparer">Réparer : sfc, DISM, chkdsk</a></li>
   <li><span class="h">10 min</span><a href="#winre">WinRE : l'environnement de récupération</a></li>
   <li><span class="h">20 min</span><a href="#labo">Exercices guidés : lire un poste sans le toucher</a></li>
-  <li><span class="h">15 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
+  <li><span class="h">25 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
 <aside class="callout attention"><p>Windows 10 version 22H2 (éditions Famille, Professionnel, Entreprise, Éducation) n'est plus pris en charge depuis le 14 octobre 2025, sauf programme de mises à jour de sécurité étendues (ESU) ; certaines éditions LTSC ont leur propre calendrier (Windows 10 Entreprise LTSC 2021 : janvier 2027). Sources : <a href="https://learn.microsoft.com/en-us/lifecycle/announcements/windows-10-end-of-support">fin de support de Windows 10</a>, <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-ltsc-2021">cycle de vie de LTSC 2021</a>. Dans une organisation, tu verras sans doute les deux versions : demande à ton tuteur quel parc tu auras en charge.</p></aside>
 <aside class="callout umons"><p>Les droits dont dispose le service desk sur les postes (administrateur local ou non), les outils de gestion de parc et les procédures de réinstallation de l'UMONS : à demander à ton tuteur. Ce que tu pratiques ici se fait sur <strong>ton propre PC</strong>, en lecture seulement.</p></aside>
@@ -180,8 +180,8 @@ sfc /scannow</code></pre>
 
 <h2 id="labo">Exercices guidés : lire un poste sans le toucher <span class="duree">20 min</span></h2>
 <p>Pas de PC à manipuler : on te décrit ce que montre l'écran, tu conclus, tu dis la suite et ce que tu dis à l'utilisateur. Les observations reprennent les sections 1 à 5.</p>
-<h3>1. Je montre : un poste lent</h3>
-<p>L'utilisatrice ouvre le Gestionnaire des tâches à ta demande (Ctrl + Maj + Échap), onglet Performances : le disque est à 100 % en permanence. Raisonnement : on regarde dans l'ordre le disque, la mémoire, le processeur, puis les programmes au démarrage ; ici le disque est le premier suspect. Avant de conclure, on cherche une cause évidente (une mise à jour en cours, un antivirus qui analyse). Si le disque semble en cause (erreurs, lenteur constante), <strong>priorité à la sauvegarde</strong>, puis escalade au N2 pour un diagnostic matériel. À l'utilisatrice : « Votre disque travaille en continu ; je vérifie s'il s'agit d'une tâche en cours avant de transmettre à l'équipe matériel. »</p>
+<h3>1. Je montre : des fichiers système abîmés</h3>
+<p>Sur un poste qui plante au hasard, <code>sfc /verifyonly</code> (console administrateur) trouve des violations d'intégrité. Raisonnement : la vérification ne répare rien ; la réparation se fait <strong>selon la procédure</strong>, sur le poste qui en a besoin, dans l'ordre <code>DISM /Online /Cleanup-Image /RestoreHealth</code> puis <code>sfc /scannow</code> (en administrateur), puis un redémarrage ; on note dans le ticket les deux résultats et les journaux. Une action plus lourde (WinRE, réinitialisation) vient après, et toujours avec une sauvegarde avant toute action destructive. À l'utilisateur : « Des fichiers de Windows sont abîmés ; je lance une réparation qui demandera un redémarrage. Pouvez-vous enregistrer votre travail ? »</p>
 <h3>2. On fait ensemble : quel outil pour quel symptôme ?</h3>
 <ol class="guide">
   <li>Une souris USB neuve ne fonctionne pas.
@@ -222,7 +222,7 @@ sfc /scannow</code></pre>
 <ul>
   <li><strong>Profil</strong> : chaque compte qui a ouvert une session a un dossier dans <code>C:\Users</code> ; il contient Bureau, Documents, Téléchargements, etc.</li>
   <li><strong>Mise à jour</strong> : sur un poste normal, le service est en démarrage manuel et démarre à la demande. Si on l'arrête, selon la version, la recherche peut échouer, rester bloquée, ou Windows peut le relancer lui-même ; un service <em>désactivé</em> ne redémarre pas seul. Dans un cas réel, l'état et le type de démarrage du service font partie des vérifications, avec l'historique et l'espace disque.</li>
-  <li><strong>DISM / sfc</strong> : sur un poste sain, <code>CheckHealth</code> indique en général qu'aucune corruption n'est détectée, et <code>sfc /verifyonly</code> ne trouve aucune violation d'intégrité. S'il en trouve, la réparation (<code>DISM … /RestoreHealth</code> puis <code>sfc /scannow</code>) se fait selon la procédure, pas en labo.</li>
+  <li><strong>DISM / sfc</strong> : sur un poste sain, <code>CheckHealth</code> indique en général qu'aucune corruption n'est détectée, et <code>sfc /verifyonly</code> ne trouve aucune violation d'intégrité. S'il en trouve, la réparation (<code>DISM … /RestoreHealth</code> puis <code>sfc /scannow</code>) se fait selon la procédure, pas en exercice.</li>
   <li><strong>WinRE</strong> : <code>reagentc /info</code> affiche « Enabled » et l'emplacement de WinRE. Dans l'invite de commandes WinRE, le disque système est souvent vu avec une autre lettre que <code>C:</code>.</li>
   <li><strong>Réparation automatique</strong> : après plusieurs démarrages interrompus, le message « Préparation de la réparation automatique » apparaît, puis l'écran de récupération (section 5).</li>
 </ul>
@@ -231,7 +231,7 @@ sfc /scannow</code></pre>
 </details>
 
 <h2 id="cas">Mises en situation</h2>
-<p>Écris ta réponse avant d'ouvrir chaque résolution. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t12">T12</a> (un PC lent après une mise à jour) et <a href="tickets.html#ticket-t07">T07</a> (un écran sans image).</p>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. <strong>Si le temps manque</strong> : fais le cas « De l'appel au ticket » (le dernier) et le quiz, garde les autres cas pour le soir. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t12">T12</a> (un PC lent après une mise à jour) et <a href="tickets.html#ticket-t07">T07</a> (un écran sans image).</p>
 <h3>1. « Mon PC est super lent depuis ce matin »</h3>
 <p>Une utilisatrice appelle : son PC met dix minutes à démarrer et les applications se figent. Que demandes-tu, que regardes-tu, dans quel ordre ?</p>
 <details class="correction"><summary>Voir la correction</summary>

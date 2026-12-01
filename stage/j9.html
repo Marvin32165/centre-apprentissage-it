@@ -34,15 +34,15 @@
 </ul>
 <p><strong>Production attendue :</strong> la demande d'installation d'un PC neuf, du carton au ticket clôturé.</p>
 </aside>
-<h2 id="plan">Plan de la journée <span class="duree">≈ 3 h</span></h2>
+<h2 id="plan">Plan de la journée <span class="duree">≈ 1 h 45</span></h2>
 <aside class="callout astuce"><p><strong>Séance double du samedi 5 décembre</strong>, après le <a href="j8.html">jour 8</a> : ≈ 1 h 45. L'essentiel : la clé BitLocker est un secret, une pièce à la fois, et l'ordre d'intégration d'un PC neuf. Pour voir les pièces en vrai, l'<a href="../atelier/index.html">atelier hardware</a> se pratique au doigt ou à la souris.</p></aside>
-<ol class="plan-horaire" data-version="2">
+<ol class="plan-horaire" data-version="3">
   <li><span class="h">15 min</span><a href="#rappel">Échauffement, puis les composants d'un PC et leur rôle dans un diagnostic</a></li>
-  <li><span class="h">20 min</span><a href="#demarrage">BIOS/UEFI, Secure Boot, TPM, BitLocker</a></li>
-  <li><span class="h">15 min</span><a href="#deploiement">Déploiement et intégration d'un PC au domaine</a></li>
+  <li><span class="h">15 min</span><a href="#demarrage">BIOS/UEFI, Secure Boot, TPM, BitLocker</a></li>
+  <li><span class="h">10 min</span><a href="#deploiement">Déploiement et intégration d'un PC au domaine</a></li>
   <li><span class="h">10 min</span><a href="#salles">Salles informatiques, réception des colis, inventaire</a></li>
   <li><span class="h">25 min</span><a href="#labo">Exercices guidés : lire un état, tenir un inventaire</a></li>
-  <li><span class="h">20 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
+  <li><span class="h">30 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
 
 <aside class="callout umons"><p>Les modèles de PC, l'outil d'inventaire, la méthode de déploiement (image, installation automatisée), la nomenclature des noms de machines et la gestion des colis de la DSI : tout est à vérifier sur place. Ce jour pose les principes ; ton tuteur te donnera la méthode de la maison.</p></aside>
@@ -140,7 +140,7 @@ Add-Computer -DomainName "lab.local" -Credential LAB\Administrateur -Restart</co
 <h3>2. On fait ensemble : BitLocker</h3>
 <ol class="guide">
   <li><code>manage-bde -status</code> affiche deux informations : lesquelles, et pourquoi les deux comptent ?
-    <details class="correction"><summary>Indice</summary><p>L'état de la conversion (entièrement chiffré, espace utilisé seulement, ou en cours) et l'état de la protection (activée ou non) : un disque peut être chiffré avec une protection suspendue.</p></details></li>
+    <details class="correction"><summary>Indice</summary><p>L'état de la conversion (entièrement chiffré, espace utilisé seulement, ou en cours) et l'état de la protection (activée ou non) : ce sont deux informations distinctes, à relever toutes les deux.</p></details></li>
   <li>À quoi ressemble une clé de récupération, et où ne doit-elle jamais apparaître ?
     <details class="correction"><summary>Indice</summary><p>Huit groupes de six chiffres (48 chiffres). C'est un secret : jamais dans le ticket, ni en capture d'écran.</p></details></li>
   <li>Avant de toucher au BIOS ou au matériel d'un poste chiffré, que vérifies-tu ?
@@ -158,7 +158,7 @@ Add-Computer -DomainName "lab.local" -Credential LAB\Administrateur -Restart</co
 </ol>
 </details>
 <details class="plus-tard"><summary>Plus tard, sur un PC : lire l'état de ton propre poste (facultatif)</summary>
-<p>Pas de machine virtuelle : tu <strong>lis</strong> l'état de ton propre PC, sans rien activer ni désactiver (ne touche pas aux réglages du firmware ni à BitLocker). Console <strong>administrateur</strong> pour les commandes.</p>
+<p>Tu <strong>lis</strong> l'état de ton propre PC, sans rien activer ni désactiver (ne touche pas aux réglages du firmware ni à BitLocker). Console <strong>administrateur</strong> pour les commandes.</p>
 <ol>
   <li><code>msinfo32</code> : relève « Mode BIOS » (UEFI ou hérité) et « État du démarrage sécurisé ».</li>
   <li><code>Get-Tpm</code> et <code>tpm.msc</code> : un TPM est-il présent et prêt ? En quelle version ? Puis <code>Confirm-SecureBootUEFI</code>.</li>
@@ -181,7 +181,7 @@ Add-Computer -DomainName "lab.local" -Credential LAB\Administrateur -Restart</co
 </details>
 
 <h2 id="cas">Mises en situation</h2>
-<p>Écris ta réponse avant d'ouvrir chaque résolution. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t08">T08</a> (une salle bloquée) et <a href="tickets.html#ticket-t11">T11</a> (un second écran), le <a href="permanence.html?cas=materiel#dossier">dossier de permanence « PC de salle sans image »</a> et les <a href="../atelier/missions.html">missions de l'atelier</a> (colis, PC neuf, salle).</p>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. <strong>Si le temps manque</strong> : fais le cas « De l'appel au ticket » (le dernier) et le quiz, garde les autres cas pour le soir. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t08">T08</a> (une salle bloquée) et <a href="tickets.html#ticket-t11">T11</a> (un second écran), le <a href="permanence.html?cas=materiel#dossier">dossier de permanence « PC de salle sans image »</a> et les <a href="../atelier/missions.html">missions de l'atelier</a> (colis, PC neuf, salle).</p>
 <h3>1. « Mon PC demande une clé à 48 chiffres »</h3>
 <p>Un utilisateur a démarré son portable après une mise à jour du BIOS faite hier par un collègue. Windows réclame une clé de récupération BitLocker.</p>
 <details class="correction"><summary>Voir la correction</summary>

@@ -80,6 +80,7 @@ Mêmes couleurs, même logo, mêmes règles (HTML/CSS/JS natifs, sans build, loc
   - bouton « J'ai répondu : voir la résolution », un `<details>` restylé, avec « Résolution » en vert.
 - **Clôture du jour** : en bas de page, encadré pointillé et bouton vert « Clôturer le jour N ». Quand le jour est fait, un **tampon RÉSOLU** apparaît : double bordure rouille, incliné de −12°, avec la date, sans animation si mouvement réduit. Il remplace les cases « fait » actuelles pour l'unité du jour.
 - Numéros de section `§N` dans les h2.
+- **Fil pédagogique (lot 52)** : sous le chapeau, encadré `.callout[data-titre="Objectifs du jour"]` (savoir-faire et production attendue) ; avant le § 1, `div.bloc.rappel#rappel` (échauffement de trois questions, correction cachée) ; dans les exercices et le cas « De l'appel au ticket », `ol.guide` (étapes avec `details.correction` « Indice ») ; gestes sur un vrai PC dans `details.plus-tard`, hors minuteur. Le cas « De l'appel au ticket » est le dernier `h3` de `#cas`.
 
 ### 2.3 Recherche rapide (`/` ou Ctrl+K, et bouton de l'en-tête)
 - Dialogue centré de 680 px sur un voile sombre. Champ en 19 px. Résultats groupés : **Commandes** (mono), **Notions**, **Modules**, **Atelier**.

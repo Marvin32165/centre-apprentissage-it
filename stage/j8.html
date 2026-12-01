@@ -199,13 +199,14 @@
 </ol>
 </details>
 <details class="plus-tard"><summary>Plus tard, sur un PC : observer les outils avec un proche (facultatif)</summary>
-<p>Pas de machine virtuelle : le Bureau à distance s'observe depuis ton PC, et la vraie prise en main se fait avec <strong>Assistance rapide</strong> entre ton PC et celui d'un proche qui accepte (chacun sur son Windows, avec son accord explicite).</p>
+<p>Le Bureau à distance s'observe depuis ton PC, et la vraie prise en main se fait avec <strong>Assistance rapide</strong> entre ton PC et celui d'un proche qui accepte (chacun sur son Windows, avec son accord explicite).</p>
 <ol>
   <li><strong>Bureau à distance, côté client</strong> : lance <code>mstsc</code>, ouvre « Afficher les options » et repère les onglets (ordinateur, affichage, ressources locales) <strong>sans te connecter</strong>. Puis Paramètres → Système → <strong>Bureau à distance</strong> : ton édition permet-elle de l'activer (Pro, Entreprise, Éducation) ou non (Famille) ? Ne change rien.</li>
   <li><strong>Le port</strong> : <code>Test-NetConnection -ComputerName localhost -Port 3389</code>. Que vaut <code>TcpTestSucceeded</code> sur ton PC, où le Bureau à distance n'est pas activé ?</li>
   <li><strong>Assistance rapide</strong> avec un proche (si l'un de vous deux a un compte Microsoft pour le rôle d'aidant ; si l'application manque, elle s'installe depuis le Microsoft Store) : tu joues le support, il joue l'utilisateur. Demande son accord, donne le code, regarde son écran, demande le contrôle, puis laisse-le le reprendre et quitter. Ne touche à aucun de ses fichiers.</li>
   <li><strong>Jeu à deux</strong> (avec ce proche, ou en jouant les deux rôles) : un « utilisateur » décrit un symptôme que tu as choisi à l'avance (ex. un lecteur réseau qui manque, une imprimante par défaut mauvaise, une application qui ne s'ouvre pas) ; l'autre applique la méthode en sept étapes, en demandant l'accord, et rédige le ticket.</li>
 </ol>
+<p>Repères : §1 et ses sources (Bureau à distance, Assistance rapide), §2 (accord et traçabilité), §3 (méthode).</p>
 <details class="correction"><summary>Voir des repères pour contrôler tes résultats</summary>
 <ul>
   <li><code>mstsc</code> s'ouvre sur n'importe quelle édition : c'est le client. Seuls les PC en Pro, Entreprise ou Éducation peuvent recevoir une connexion.</li>
@@ -217,7 +218,7 @@
 </details>
 
 <h2 id="cas">Mises en situation</h2>
-<p>Écris ta réponse avant d'ouvrir chaque résolution. Pour t'entraîner encore : le ticket <a href="tickets.html#ticket-t05">T05</a> (un lien suspect) et le <a href="permanence.html?cas=securite#dossier">dossier de permanence « Notifications inattendues »</a>.</p>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. <strong>Si le temps manque</strong> : fais le cas « De l'appel au ticket » (le dernier) et le quiz, garde les autres cas pour le soir. Pour t'entraîner encore : le ticket <a href="tickets.html#ticket-t05">T05</a> (un lien suspect) et le <a href="permanence.html?cas=securite#dossier">dossier de permanence « Notifications inattendues »</a>.</p>
 <h3>1. L'accord « implicite »</h3>
 <p>Un professeur dit au téléphone : « Faites ce que vous voulez, je vais chercher un café. » Il s'éloigne de son poste, où sont ouverts ses courriels et un document d'examen.</p>
 <details class="correction"><summary>Voir la correction</summary>
@@ -257,7 +258,7 @@
   <li><strong>Prise en main</strong> : accord obtenu à [heure], Assistance rapide, utilisatrice présente ; session fermée à [heure].</li>
   <li><strong>Tests</strong> : reproduit devant l'utilisatrice (fermeture à l'ouverture du fichier) ; autre fichier : s'ouvre → piste du fichier lui-même.</li>
   <li><strong>Impact</strong> : une personne ; urgence selon l'échéance liée au fichier.</li>
-  <li><strong>Action prévue</strong> : selon la procédure (version précédente du fichier, transmission au N2 avec le nom du fichier et les tests faits).</li>
+  <li><strong>Action prévue</strong> : transmission au N2 selon la procédure, avec le nom du fichier et les tests faits.</li>
   <li><strong>Clôture</strong> : « J'ai fermé la session. Les autres fichiers s'ouvrent, c'est ce fichier qui pose problème ; je transmets avec ce que nous avons testé. Ticket SD-…. Autre chose ? »</li>
 </ul>
 </details>

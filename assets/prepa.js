@@ -110,7 +110,7 @@ window.IT_QUIZZES["stage-j4"] = { titre: "Quiz du jour 4", questions: [
   { q: "Où se trouvent les journaux de sfc ?",
     options: ["C:\\Windows\\Logs\\CBS\\CBS.log", "C:\\Users\\Default", "C:\\Program Files", "C:\\Temp\\sfc.txt"], reponse: 0,
     explication: "Le journal CBS.log est dans C:\\Windows\\Logs\\CBS ; celui de DISM est dans C:\\Windows\\Logs\\DISM." },
-  { q: "En labo sur ton propre PC, pourquoi lancer sfc /verifyonly plutôt que sfc /scannow ?",
+  { q: "Pour vérifier un poste sans rien modifier, pourquoi lancer sfc /verifyonly plutôt que sfc /scannow ?",
     options: ["Parce qu'il vérifie l'intégrité des fichiers système sans rien réparer", "Parce qu'il est plus rapide", "Parce qu'il répare davantage", "Parce que /scannow n'existe plus"], reponse: 0,
     explication: "/verifyonly analyse sans modifier ; la réparation (DISM puis sfc /scannow) se fait selon la procédure, sur un poste qui en a besoin." },
   { q: "Le disque est à 100 % en permanence et aucune tâche évidente (mise à jour, antivirus) ne tourne. Ensuite ?",

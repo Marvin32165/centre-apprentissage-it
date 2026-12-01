@@ -1,4 +1,4 @@
-# Étude pédagogique de la prépa, jours 3 à 10 (lot 52, 1/12/2026)
+# Étude pédagogique de la prépa, jours 1 à 10 (lot 52, 1/12/2026)
 
 Demande de Marvin (1/12) : étudier la pédagogie à partir du mardi et l’améliorer au maximum ; précisée ensuite : la prépa recommence le mardi 1/12, sans labo physique, avec plus d’exercices et de tests. Le calendrier et la répartition sont dans `docs/PLAN.md` (lot 52).
 
@@ -35,5 +35,7 @@ Demande de Marvin (1/12) : étudier la pédagogie à partir du mardi et l’amé
 - Dans les mises en situation, un cas **« De l'appel au ticket »** : *on fait ensemble* (étapes avec indice caché), puis *tu fais seul* (priorité, résumé, description, clôture) ; il réemploie la matrice du J1, les six temps du J2 et le modèle du J3.
 - Un renvoi **« Pour t'entraîner encore »** vers les tickets à qualifier et le dossier de permanence du sujet.
 - J10 : examen blanc (quiz final), permanence, tableau **« Où te réentraîner selon la mission »**.
+
+Après le lot 52, la pratique (exercices, cas, quiz) occupe 105 / 210 min au J3, 45 à 55 / 105 min aux jours 4 à 9, et le dernier bloc a 25 à 35 min ; l'intro des cas dit ce qui est essentiel quand le temps manque (constat 6).
 
 Aucun fait nouveau : corrections et exercices reprennent les faits et sources déjà présents sur les pages. Les données (noms, salles) sont fictives.

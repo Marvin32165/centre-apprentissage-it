@@ -34,15 +34,15 @@
 </ul>
 <p><strong>Production attendue :</strong> le ticket d'une réinitialisation de mot de passe, sans aucun mot de passe écrit.</p>
 </aside>
-<h2 id="plan">Plan de la journée <span class="duree">≈ 3 h 30</span></h2>
+<h2 id="plan">Plan de la journée <span class="duree">≈ 1 h 45</span></h2>
 <aside class="callout astuce"><p><strong>Séance double du vendredi 4 décembre</strong>, avec le <a href="j7.html">jour 7</a> : ≈ 1 h 45 par jour. L'essentiel : vérifier l'identité avant tout acte, trouver pourquoi un compte se reverrouille, et ne jamais donner un droit sans validation.</p></aside>
-<ol class="plan-horaire" data-version="2">
+<ol class="plan-horaire" data-version="3">
   <li><span class="h">15 min</span><a href="#rappel">Échauffement, puis ce qu'est Active Directory : domaine, utilisateurs, ordinateurs, OU, groupes</a></li>
-  <li><span class="h">20 min</span><a href="#actes">Les actes du support : mot de passe, déverrouillage, groupes</a></li>
-  <li><span class="h">15 min</span><a href="#gpo">Les GPO : gpupdate et gpresult</a></li>
+  <li><span class="h">15 min</span><a href="#actes">Les actes du support : mot de passe, déverrouillage, groupes</a></li>
+  <li><span class="h">10 min</span><a href="#gpo">Les GPO : gpupdate et gpresult</a></li>
   <li><span class="h">10 min</span><a href="#powershell">PowerShell en lecture</a></li>
   <li><span class="h">25 min</span><a href="#labo">Exercices guidés : l'annuaire sur papier</a></li>
-  <li><span class="h">20 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
+  <li><span class="h">30 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
 
 <aside class="callout umons"><p>Les droits exacts du service desk dans l'annuaire (réinitialiser un mot de passe, déverrouiller, modifier des groupes ou non), les outils utilisés (console, portail de gestion) et la procédure de vérification d'identité : à demander à ton tuteur. Ici, tu pratiques sur ton propre PC (en lecture) et sur papier.</p></aside>
@@ -171,7 +171,7 @@ klist</code></pre>
 
 <h2 id="labo">Exercices guidés : l'annuaire sur papier <span class="duree">25 min</span></h2>
 <p>Pas de domaine de test : tu prépares sur papier les gestes de l'annuaire. Le domaine de test se pratiquera au stage, si ton tuteur te donne accès à un environnement de test (à vérifier sur place).</p>
-<p><strong>Je montre</strong> : un compte verrouillé se traite toujours dans le même ordre. Vérification d'identité ; lecture de l'état du compte (<code>Search-ADAccount -LockedOut</code> ou <code>Get-ADUser … -Properties LockedOut</code>) ; recherche de la cause (téléphone, session ouverte ailleurs) ; déverrouillage dans le cadre de ta procédure ; note de ticket avec l'heure, la cause trouvée et l'action, sans mot de passe. <strong>On fait ensemble</strong> les deux premiers points ci-dessous (dessine, puis compare avec les repères), <strong>tu fais seul</strong> les trois suivants.</p>
+<p><strong>Je montre</strong> : un compte verrouillé se traite toujours dans le même ordre. Vérification d'identité ; lecture de l'état du compte (<code>Search-ADAccount -LockedOut</code> ou <code>Get-ADUser … -Properties LockedOut</code>) ; recherche de la cause (téléphone, session ouverte ailleurs) ; déverrouillage dans le cadre de ta procédure ; note de ticket avec l'heure, la cause trouvée et l'action, sans mot de passe. C'est le point 2 ci-dessous, ainsi corrigé d'avance. <strong>On fait ensemble</strong> le point 1 (dessine, puis compare avec les repères), <strong>tu fais seul</strong> les points 3 à 5.</p>
 <ol>
   <li>Dessine l'arbre d'un domaine <code>lab.local</code> avec deux OU, « Salle01 » (les ordinateurs d'une salle) et « Personnel » (les comptes), deux utilisateurs <code>etu.test</code> et <code>prof.test</code> et un groupe <code>GRP-Partage-Test</code> qui donne accès à un dossier. Place chaque objet.</li>
   <li><code>etu.test</code> appelle : compte verrouillé. Écris, dans l'ordre, les commandes de lecture puis d'action (§4) et la note de ticket, sans mot de passe.</li>
@@ -202,7 +202,7 @@ klist</code></pre>
 </details>
 
 <h2 id="cas">Mises en situation</h2>
-<p>Écris ta réponse avant d'ouvrir chaque résolution. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t06">T06</a> (accès à un dossier) et <a href="tickets.html#ticket-t10">T10</a> (un faux directeur), et le <a href="permanence.html?cas=compte#dossier">dossier de permanence « Compte verrouillé »</a>.</p>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. <strong>Si le temps manque</strong> : fais le cas « De l'appel au ticket » (le dernier) et le quiz, garde les autres cas pour le soir. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t06">T06</a> (accès à un dossier) et <a href="tickets.html#ticket-t10">T10</a> (un faux directeur), et le <a href="permanence.html?cas=compte#dossier">dossier de permanence « Compte verrouillé »</a>.</p>
 <h3>1. « Mon compte est bloqué »</h3>
 <p>Une enseignante appelle à 9 h : impossible de se connecter. Tu déverrouilles son compte ; à 9 h 20, elle rappelle : de nouveau bloqué. Elle a changé son mot de passe hier.</p>
 <details class="correction"><summary>Voir la correction</summary>
