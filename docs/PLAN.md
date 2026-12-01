@@ -754,6 +754,7 @@ Reste : mises en situation « mini-appel » par chapitre (à bâtir à partir de
 
 ## Lot 57 — Pédagogie, mises en situation et tests rejouables dans Jouer
 
-- [ ] 57.1 Étudier le rappel actif, la variation des exemples et le retour pédagogique. Écrire des situations fictives reliées à chaque cours.
+- [x] 57.1 Étudier le rappel actif, la variation des exemples et le retour pédagogique. Écrire des situations fictives reliées à chaque cours.
+  Fait : synthèse sourcée dans `docs/recherche-jeu.md` et 69 dossiers fictifs de deux décisions, couvrant les 23 cours avec leurs sections de référence.
 - [ ] 57.2 Élargir les pools et renouveler les tirages des contrôles, examens et tests de positionnement. Ajouter des missions guidées et un corrigé exploitable.
 - [ ] 57.3 Revoir le parcours et l’écran de leçon à 390 et 1280 px, vérifier les tirages, la progression et les contrôles du dépôt.
