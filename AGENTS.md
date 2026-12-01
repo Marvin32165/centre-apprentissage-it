@@ -5,7 +5,7 @@ Tout en français. Ce fichier est la règle commune à tous les agents (Claude C
 ## Vision
 Plateforme d'apprentissage IT indépendante, appelée à devenir une grande base de connaissances. Priorité : le stage de Marvin, « Service desk – Support et Services » à la DSI de l'UMONS (Mons), à partir du lundi 7/12/2026 (du 7 au 18/12, puis du 4/01 au 5/02/2027, de 8h30 à 16h). Missions de la convention : appels téléphoniques, tickets Jira, dépannage à distance et sur site, projets salles informatiques, réception des colis, installation et intégration de PC ; plus tard, maintenance (pôle opération) et projets avec des experts (N4).
 
-Rubriques : Accueil · Prépa stage · Modules · Thèmes · Atelier hardware (voir `docs/PLAN.md`).
+Rubriques : Accueil · Jouer (parcours de A à Z, décision de Marvin du 1/12/2026) · Prépa stage · Modules · Suivi · Thèmes · Atelier hardware (voir `docs/PLAN.md`).
 
 ## Dépôts
 - Ce dépôt est **public** et le seul à modifier. Rien de privé (mots de passe, IP réelles, noms de personnes).

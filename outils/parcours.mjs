@@ -156,7 +156,7 @@ for(const mode of ['serveur','file']){
   await p.evaluate(()=>localStorage.removeItem('it.pratique'));
  });
  await test(mode+' parcours d’apprentissage : chapitre, erreur rejouée, déblocage et contrôle',async()=>{
-  const N=s=>String(s).replace(/\*\*|`/g,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+  const N=s=>String(s).replace(/\*\*|`/g,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
   const resoudre=async(juste)=>{
    const k=await p.locator('[data-k]').getAttribute('data-k');
    const ex=await p.evaluate(k=>{const m=/^(.+)#quiz:(\d+)$/.exec(k);if(m){const c=IT_COURS.find(x=>x.id===m[1]);const q=IT_QUIZZES[c.quiz].questions[+m[2]];return {type:'quiz',rep:q.options[q.reponse]}}for(const c of IT_COURS)for(const ch of c.chapitres)for(const e of ch.exercices)if(e.k===k)return e},k);
@@ -195,7 +195,7 @@ for(const mode of ['serveur','file']){
   await p.evaluate(()=>localStorage.removeItem('it.pratique'));
  });
  await test(mode+' parcours de A à Z : prochaine étape, révision espacée, positionnement et épreuves',async()=>{
-  const N=s=>String(s).replace(/\*\*|`/g,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+  const N=s=>String(s).replace(/\*\*|`/g,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
   await p.goto(base+'parcours.html?date=2026-12-01');await p.evaluate(()=>{localStorage.removeItem('it.pratique');localStorage.removeItem('it.permanence.compte')});
   await p.goto(base+'parcours.html?date=2026-12-01');
   assert.equal(await p.locator('.az-unite').count(),11);

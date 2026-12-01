@@ -125,7 +125,10 @@ async function construire() {
           const motif = new RegExp("(^|[^\\p{L}\\d])" + e.terme.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\d])", "u");
           if (!motif.test(brut(t))) throw Error(`${ou} : exercice ${ie + 1}, « ${e.terme} » absent de la phrase (mot entier)`);
           if (!e.leurres || e.leurres.length < 2) throw Error(`${ou} : exercice ${ie + 1}, leurres manquants`);
-          return { k, type: "trou", carte: e.carte, t: brut(t), terme: e.terme, leurres: e.leurres };
+          // Énoncé court (10 à 20 s, docs/recherche-jeu.md) : seulement la phrase qui contient le terme, copiée telle quelle.
+          const phrases = brut(t).split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÝÉÈ«“0-9])/);
+          const phrase = phrases.find((p) => motif.test(p)) || brut(t);
+          return { k, type: "trou", carte: e.carte, t: phrase, terme: e.terme, leurres: e.leurres };
         }
         throw Error(`${ou} : type d'exercice inconnu « ${e.type} »`);
       });
