@@ -25,18 +25,43 @@
 <p class="kicker">Prépa stage · Jour 9 · samedi 5 décembre</p>
 <h1>Matériel et <em>PC</em></h1>
 <p class="lead">Une partie du stage se passe les mains dans le matériel : réception des colis, inventaire, installation et intégration de PC, projets de salles informatiques. Aujourd'hui, tu revois les composants, le démarrage (BIOS/UEFI, Secure Boot, TPM), le chiffrement BitLocker, et la chaîne « colis → inventaire → PC prêt à l'emploi ».</p>
+<aside class="callout" data-titre="Objectifs du jour">
+<p>En fin de séance, tu sais :</p>
+<ul>
+  <li>dire ce qu'un composant explique d'une panne et changer une pièce à la fois ;</li>
+  <li>lire l'état UEFI, Secure Boot, TPM et BitLocker, et traiter une demande de clé de récupération ;</li>
+  <li>réceptionner un colis et intégrer un PC neuf dans le bon ordre, jusqu'à l'inventaire.</li>
+</ul>
+<p><strong>Production attendue :</strong> la demande d'installation d'un PC neuf, du carton au ticket clôturé.</p>
+</aside>
 <h2 id="plan">Plan de la journée <span class="duree">≈ 3 h</span></h2>
-<aside class="callout astuce"><p><strong>Séance double du dimanche 6/12, veille du stage.</strong> Prévois environ 3 h pour le jour 9. Dans le labo, vérifie le TPM et Secure Boot, puis l'état de BitLocker et l'emplacement de ta clé. Garde l'exercice d'inventaire pour plus tard. Enchaîne avec <a href="j10.html#plan">le jour 10</a>.</p></aside>
-<ol class="plan-horaire">
-  <li><span class="h">30 min</span><a href="#composants">Les composants d'un PC et leur rôle dans un diagnostic</a></li>
-  <li><span class="h">30 min</span><a href="#demarrage">BIOS/UEFI, Secure Boot, TPM, BitLocker</a></li>
-  <li><span class="h">30 min</span><a href="#deploiement">Déploiement et intégration d'un PC au domaine</a></li>
-  <li><span class="h">20 min</span><a href="#salles">Salles informatiques, réception des colis, inventaire</a></li>
-  <li><span class="h">35 min</span><a href="#labo">Labo raccourci : TPM, Secure Boot et BitLocker sur ton PC, en lecture</a></li>
-  <li><span class="h">35 min</span><a href="#cas">Mises en situation, quiz, fiche mémo</a></li>
+<aside class="callout astuce"><p><strong>Séance double du samedi 5 décembre</strong>, après le <a href="j8.html">jour 8</a> : ≈ 1 h 45. L'essentiel : la clé BitLocker est un secret, une pièce à la fois, et l'ordre d'intégration d'un PC neuf. Pour voir les pièces en vrai, l'<a href="../atelier/index.html">atelier hardware</a> se pratique au doigt ou à la souris.</p></aside>
+<ol class="plan-horaire" data-version="2">
+  <li><span class="h">15 min</span><a href="#rappel">Échauffement, puis les composants d'un PC et leur rôle dans un diagnostic</a></li>
+  <li><span class="h">20 min</span><a href="#demarrage">BIOS/UEFI, Secure Boot, TPM, BitLocker</a></li>
+  <li><span class="h">15 min</span><a href="#deploiement">Déploiement et intégration d'un PC au domaine</a></li>
+  <li><span class="h">10 min</span><a href="#salles">Salles informatiques, réception des colis, inventaire</a></li>
+  <li><span class="h">25 min</span><a href="#labo">Exercices guidés : lire un état, tenir un inventaire</a></li>
+  <li><span class="h">20 min</span><a href="#cas">Mises en situation, de l'appel au ticket, quiz, fiche mémo</a></li>
 </ol>
 
 <aside class="callout umons"><p>Les modèles de PC, l'outil d'inventaire, la méthode de déploiement (image, installation automatisée), la nomenclature des noms de machines et la gestion des colis de la DSI : tout est à vérifier sur place. Ce jour pose les principes ; ton tuteur te donnera la méthode de la maison.</p></aside>
+
+<div class="bloc rappel" id="rappel">
+<p><strong>Échauffement sur les jours 4, 5 et 8 (3 min).</strong> Réponds de mémoire, à voix haute ou sur ta feuille, puis vérifie.</p>
+<ol>
+  <li>Les sept étapes de la méthode de diagnostic ?</li>
+  <li>Que fais-tu toujours avant une action destructive sur un poste ?</li>
+  <li>La méthode réseau, du plus proche au plus lointain ?</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>Symptôme → cadrage → reproduction → hypothèse → un test à la fois → confirmation → documentation. Voir <a href="j8.html#methode">jour 8</a>.</li>
+  <li>Une sauvegarde. Voir <a href="j4.html#memo">jour 4</a>.</li>
+  <li>127.0.0.1 → ipconfig /all → passerelle → adresse publique → nom (DNS) → tracert. Voir <a href="j5.html#methode">jour 5</a>.</li>
+</ol>
+</details>
+</div>
 
 <h2 id="composants">1. Les composants et ce qu'ils disent d'une panne</h2>
 <div class="table-wrap"><table>
@@ -109,7 +134,30 @@ Add-Computer -DomainName "lab.local" -Credential LAB\Administrateur -Restart</co
 <aside class="callout attention"><p>Un appareil retiré ou renvoyé doit être <strong>effacé de façon sûre</strong> selon la procédure de l'organisation avant de quitter l'organisation ou d'être jeté : n'improvise pas. Un disque chiffré ne suffit pas tant que ses clés existent encore : un effacement par destruction des clés a ses propres conditions.</p></aside>
 <aside class="callout source"><p>NIST : <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final">SP 800-88 Rev. 2, Guidelines for Media Sanitization</a>. Réception des colis : les délais et formalités dépendent du transporteur et du contrat (exemple : <a href="https://www.ups.com/be/en/support/file-a-claim">UPS Belgique, déclarer un dommage</a>) ; la procédure de l'UMONS est à vérifier sur place.</p></aside>
 
-<h2 id="labo">Labo : TPM, Secure Boot et BitLocker sur ton PC, en lecture <span class="duree">Labo complet · 1 h 05</span></h2>
+<h2 id="labo">Exercices guidés : lire un état, tenir un inventaire <span class="duree">25 min</span></h2>
+<h3>1. Je montre : l'état d'un PC récent</h3>
+<p>Sur un PC récent sous Windows 11, on lit en général : <code>msinfo32</code> → Mode BIOS « UEFI » et démarrage sécurisé « Activé » ; <code>tpm.msc</code> → un TPM présent et prêt, version 2.0 ; <code>Confirm-SecureBootUEFI</code> → <code>True</code>. Conclusion : le poste démarre en UEFI avec Secure Boot et dispose du TPM 2.0 requis par Windows 11.</p>
+<h3>2. On fait ensemble : BitLocker</h3>
+<ol class="guide">
+  <li><code>manage-bde -status</code> affiche deux informations : lesquelles, et pourquoi les deux comptent ?
+    <details class="correction"><summary>Indice</summary><p>L'état de la conversion (entièrement chiffré, espace utilisé seulement, ou en cours) et l'état de la protection (activée ou non) : un disque peut être chiffré avec une protection suspendue.</p></details></li>
+  <li>À quoi ressemble une clé de récupération, et où ne doit-elle jamais apparaître ?
+    <details class="correction"><summary>Indice</summary><p>Huit groupes de six chiffres (48 chiffres). C'est un secret : jamais dans le ticket, ni en capture d'écran.</p></details></li>
+  <li>Avant de toucher au BIOS ou au matériel d'un poste chiffré, que vérifies-tu ?
+    <details class="correction"><summary>Indice</summary><p>Que la clé de récupération existe et est sauvegardée à l'endroit prévu.</p></details></li>
+</ol>
+<h3>3. Tu fais seul</h3>
+<ol>
+  <li>Sur papier, prépare un tableau d'inventaire (numéro d'inventaire, numéro de série, modèle, lieu, état, utilisateur) et remplis trois lignes de « colis reçu » inventées.</li>
+  <li>Un utilisateur appelle : son PC demande la clé de récupération après une mise à jour du BIOS. Écris tes questions et tes gestes dans l'ordre.</li>
+</ol>
+<details class="correction"><summary>Voir la correction</summary>
+<ol>
+  <li>Chaque appareil et chaque colis reçu a un numéro de série et une date, sans doublons ; l'étiquette posée correspond à la ligne d'inventaire.</li>
+  <li>Identité vérifiée ; clé récupérée à l'endroit prévu et transmise par un canal sûr, jamais écrite dans le ticket ; puis contrôle que la protection a repris (<code>manage-bde -status</code>). Voir aussi le cas 1 ci-dessous.</li>
+</ol>
+</details>
+<details class="plus-tard"><summary>Plus tard, sur un PC : lire l'état de ton propre poste (facultatif)</summary>
 <p>Pas de machine virtuelle : tu <strong>lis</strong> l'état de ton propre PC, sans rien activer ni désactiver (ne touche pas aux réglages du firmware ni à BitLocker). Console <strong>administrateur</strong> pour les commandes.</p>
 <ol>
   <li><code>msinfo32</code> : relève « Mode BIOS » (UEFI ou hérité) et « État du démarrage sécurisé ».</li>
@@ -130,8 +178,10 @@ Add-Computer -DomainName "lab.local" -Credential LAB\Administrateur -Restart</co
 <p>Sources : <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/">BitLocker overview</a> (chiffrement de l'appareil), <a href="https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key">Find your BitLocker recovery key</a>, <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process">BitLocker recovery process</a>, <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-status">manage-bde -status</a> et l'encadré du §2.</p>
 </details>
 <aside class="callout umons"><p>Activer BitLocker, provoquer une demande de clé ou préparer un PC complet : sur un poste de test au stage, si ton tuteur le permet (à vérifier sur place).</p></aside>
+</details>
 
 <h2 id="cas">Mises en situation</h2>
+<p>Écris ta réponse avant d'ouvrir chaque résolution. Pour t'entraîner encore : les tickets <a href="tickets.html#ticket-t08">T08</a> (une salle bloquée) et <a href="tickets.html#ticket-t11">T11</a> (un second écran), le <a href="permanence.html?cas=materiel#dossier">dossier de permanence « PC de salle sans image »</a> et les <a href="../atelier/missions.html">missions de l'atelier</a> (colis, PC neuf, salle).</p>
 <h3>1. « Mon PC demande une clé à 48 chiffres »</h3>
 <p>Un utilisateur a démarré son portable après une mise à jour du BIOS faite hier par un collègue. Windows réclame une clé de récupération BitLocker.</p>
 <details class="correction"><summary>Voir la correction</summary>
@@ -151,6 +201,27 @@ Add-Computer -DomainName "lab.local" -Credential LAB\Administrateur -Restart</co
 <p>Un technicien prépare un PC de salle : « Aucun périphérique de démarrage » apparaît. Le disque est visible dans le BIOS.</p>
 <details class="correction"><summary>Voir la correction</summary>
 <p>Vérifier le <strong>mode de démarrage</strong> (UEFI ou Legacy) et que l'installation a été faite dans le même mode, l'<strong>ordre de démarrage</strong>, et la présence de la partition de démarrage. Si Windows a été installé en mode Legacy sur un disque MBR et que le poste doit démarrer en UEFI, l'outil Microsoft <code>MBR2GPT</code> peut convertir le disque sans réinstaller, après validation et avec une sauvegarde, selon la procédure ; sinon, on réinstalle en UEFI (<a href="https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt">MBR2GPT</a>). On teste d'abord le plus simple : débrancher les clés USB et vérifier l'ordre.</p>
+</details>
+
+<h3>De l'appel au ticket : le PC du nouvel arrivant</h3>
+<p>Appel fictif : une responsable de service appelle : « Le PC de notre nouvel assistant est arrivé ce matin, il commence lundi. Vous pouvez l'installer ? »</p>
+<p><strong>On fait ensemble.</strong> Réponds à chaque étape avant d'ouvrir son indice.</p>
+<ol class="guide">
+  <li>Quel type de ticket ?
+    <details class="correction"><summary>Indice</summary><p>Une demande de service (besoin standard, planifié), pas un incident ; l'échéance est lundi.</p></details></li>
+  <li>Que contrôles-tu à la réception du carton ?
+    <details class="correction"><summary>Indice</summary><p>L'extérieur, le bon de livraison, le contenu, les numéros de série, l'étiquette, puis l'inventaire.</p></details></li>
+  <li>Dans quel ordre intègres-tu le PC ?
+    <details class="correction"><summary>Indice</summary><p>Nom selon la nomenclature, jonction au domaine dans la bonne OU, logiciels et mises à jour, BitLocker avec clé sauvegardée, test avec un compte de test, inventaire.</p></details></li>
+</ol>
+<p><strong>Tu fais seul.</strong> Rédige le résumé, la description (la liste de ce qui sera fait) et ton message à la responsable : ce dont tu as besoin et le délai.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<ul>
+  <li><strong>Résumé</strong> : « Installation du PC du nouvel assistant de [service fictif] – arrivé ce matin – échéance lundi ».</li>
+  <li><strong>Description</strong> : réception contrôlée (carton, bon de livraison, contenu, numéro de série relevé, étiquette) ; nom selon la nomenclature ; jonction au domaine, bonne OU ; logiciels standards et mises à jour ; BitLocker activé, clé de récupération sauvegardée ; test (connexion au domaine, réseau, imprimante, lecteur réseau, messagerie) ; inventaire (nom, numéro de série, utilisateur, lieu) ; ticket clôturé.</li>
+  <li><strong>Message</strong> : « Je m'en occupe. Pouvez-vous me confirmer le nom du nouvel assistant, son bureau et les logiciels propres au service ? Le poste sera prêt pour lundi ; je vous préviens dès qu'il est installé. Ticket SD-…. »</li>
+  <li>La nomenclature, l'OU, les logiciels et qui peut joindre un poste au domaine sont à vérifier sur place.</li>
+</ul>
 </details>
 
 <h2 id="quiz">Quiz</h2>

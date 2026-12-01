@@ -689,6 +689,7 @@ Choix par défaut (calendrier, six séances) : **mar. 1/12 J1 + J2** (≈ 3 h 30
   Fait : exercices « je montre / ensemble / seul » tirés des repères et des sections (poste lent, outil par symptôme, quatre lectures ; quatre pannes réseau), relevés sur PC repliés ; cas de la mise à jour en échec et de plusieurs postes sans réseau.
 - [x] 52.6 J6 + J7 (vendredi) : même travail.
   Fait : annuaire sur papier avec le verrouillage montré, relevés du poste repliés ; arbre de décision Outlook guidé ; cas du mot de passe oublié et du fichier OneDrive non synchronisé. Plan du J7 en 7 blocs (`blocs` à jour).
-- [ ] 52.7 J8 + J9 (samedi) : même travail.
+- [x] 52.7 J8 + J9 (samedi) : même travail.
+  Fait : prise en main montrée, lecture de tests guidée, faux support et méthode seul ; état UEFI/TPM montré, BitLocker guidé, inventaire et clé de récupération seul ; cas Excel à distance et PC du nouvel arrivant ; renvois vers les missions de l'atelier. Plan du J8 en 7 blocs.
 - [ ] 52.8 J10 (dimanche) : examen blanc, permanence, où te réentraîner selon la mission.
 - [ ] 52.9 `npm run controles`, vérification visuelle, coche.
