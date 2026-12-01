@@ -758,4 +758,7 @@ Reste : mises en situation « mini-appel » par chapitre (à bâtir à partir de
   Fait : synthèse sourcée dans `docs/recherche-jeu.md` et 92 dossiers fictifs de deux décisions, couvrant les 23 cours avec leurs sections de référence.
 - [x] 57.2 Élargir les pools et renouveler les tirages des contrôles, examens et tests de positionnement. Ajouter des missions guidées et un corrigé exploitable.
   Fait : tirages conservés par épreuve, trois premières versions sans question commune pour chaque épreuve, dossiers en deux décisions et corrigé replié à la fin de l’évaluation. Vérification automatique des pools dans les garde-fous.
-- [ ] 57.3 Revoir le parcours et l’écran de leçon à 390 et 1280 px, vérifier les tirages, la progression et les contrôles du dépôt.
+- [x] 57.3 Revoir le parcours et l’écran de leçon à 390 et 1280 px, vérifier les tirages, la progression et les contrôles du dépôt.
+  Fait : prochaine étape et dossier en haut du parcours, contexte et décisions séparés dans la leçon. Essais à 320, 390 et 1280 px, examen final jusqu’au certificat et transfert de l’historique PC vers mobile. L’audit GitHub Actions n° 66 a réussi les parcours, l’impression, le clavier, les contrastes et les audits serveur et fichiers locaux.
+
+Reste : rien pour ce lot.
