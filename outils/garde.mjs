@@ -54,6 +54,9 @@ const crs = spawnSync(process.execPath, ["outils/cours.mjs", "--verifier"], { cw
 if (crs.status !== 0) pb("assets/cours-data.js", "parcours d'apprentissage pas à jour ou manifeste invalide — lancer npm run index (" + (crs.stderr || "").trim().split("\n").pop() + ")");
 if (pra.status !== 0) pb("assets/pratique-data.js", "matière de la pratique express pas à jour ou modifiée à la main — lancer npm run index");
 
+const jeu = spawnSync(process.execPath, ["outils/controle-jeu.mjs"], { cwd: R, encoding: "utf8" });
+if (jeu.status !== 0) pb("assets/jeu-cas.js", "banque ou tirage invalide — " + ((jeu.stderr || "").split("\n").find(l => l.includes("AssertionError")) || "lancer node outils/controle-jeu.mjs"));
+
 // 3. Ressources externes : seulement Google Fonts (la police fait partie de la DA et ne doit pas disparaître).
 const HOTES_OK = /^https:\/\/fonts\.(googleapis|gstatic)\.com(\/|$)/;
 for (const f of html) {

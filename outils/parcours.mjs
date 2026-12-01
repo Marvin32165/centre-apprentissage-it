@@ -159,7 +159,7 @@ for(const mode of ['serveur','file']){
   const N=s=>String(s).replace(/\*\*|`/g,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
   const resoudre=async(juste)=>{
    const k=await p.locator('[data-k]').getAttribute('data-k');
-   const ex=await p.evaluate(k=>{const m=/^(.+)#quiz:(\d+)$/.exec(k);if(m){const c=IT_COURS.find(x=>x.id===m[1]);const q=IT_QUIZZES[c.quiz].questions[+m[2]];return {type:'quiz',rep:q.options[q.reponse]}}for(const c of IT_COURS)for(const ch of c.chapitres)for(const e of ch.exercices)if(e.k===k)return e},k);
+   const ex=await p.evaluate(k=>{const m=/^(.+)#quiz:(\d+)$/.exec(k);if(m||k.includes('#cas:')){const c=IT_COURS.find(x=>x.id===k.split('#')[0]);const banque=IT_QUESTIONS_JEU.banque(c);const q=banque.rappel.concat(banque.pratique).find(x=>x.k===k);return {type:'quiz',rep:q.rep}}for(const c of IT_COURS)for(const ch of c.chapitres)for(const e of ch.exercices)if(e.k===k)return e},k);
    if(ex.type==='paires'){const g=p.locator('.pratique-paires > div:first-child button');const n=await g.count();for(let i=0;i<n;i++){const di=await g.nth(i).getAttribute('data-i');await g.nth(i).click();await p.locator(`.pratique-paires > div:last-child button[data-i="${di}"]`).click()}}
    else if(ex.type==='ordre'){for(let i=0;i<ex.items.length;i++)await p.locator(`[data-k] button[data-i="${i}"]`).click();await p.getByRole('button',{name:'Vérifier',exact:true}).click()}
    else if(ex.type==='saisie'){const en=N(await p.locator('.pratique-enonce').textContent());const l=ex.lignes.find(l=>N(l[1])===en);await p.locator('.jeu-saisie input').fill(juste?N(l[0]):'faux');await p.getByRole('button',{name:'Vérifier',exact:true}).click()}
@@ -186,8 +186,24 @@ for(const mode of ['serveur','file']){
   assert.equal(await p.locator('#chapitre-controle a').count(),0);
   await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('it.pratique'));for(const ch of IT_COURS.find(c=>c.id==='itil').chapitres)s.chap['itil#'+ch.id]=1;localStorage.setItem('it.pratique',JSON.stringify(s))});
   await p.goto(base+'modules/pratique.html?c=itil&ch=controle&date=2026-12-02');
-  for(let i=0;i<6;i++)await resoudre(true);
+  const premierTirage = await p.evaluate(()=>JSON.parse(localStorage.getItem('it.pratique')).tirages['c:itil']);
+  assert.equal(premierTirage.filter(k=>k.includes('#cas:')).length,3);
+  assert.equal(await p.locator('.jeu-indice').count(),0);
+  await p.locator('[data-k] button[data-v]').first().click();
+  await p.getByRole('button',{name:'Vérifier',exact:true}).click();
+  assert.equal(await p.locator('.jeu-verdict').innerText().then(s=>s.split('\n')[0]),'Réponse enregistrée');
+  assert.equal(await p.locator('.jeu-question button.juste, .jeu-question button.faux').count(),0);
+  await p.getByRole('button',{name:'Continuer',exact:true}).click();
+  for(let i=1;i<6;i++)await resoudre(true);
   assert.match(await p.locator('.pratique-bilan h2').innerText(),/Module validé/);
+  const corrige = p.locator('details.jeu-corrige');
+  assert.equal(await corrige.getAttribute('open'),null);
+  await corrige.locator('summary').click();
+  assert.equal(await corrige.locator('ol > li').count(),6);
+  await p.getByRole('link',{name:'Rejouer avec un autre tirage'}).click();
+  await p.waitForFunction(()=>JSON.parse(localStorage.getItem('it.pratique')).tirages['c:itil'].length===12);
+  const secondTirage = await p.evaluate(()=>JSON.parse(localStorage.getItem('it.pratique')).tirages['c:itil'].slice(-6));
+  assert.equal(secondTirage.some(k=>premierTirage.includes(k)),false);
   await p.goto(base+'modules/pratique.html?date=2026-12-02');
   assert.match(await p.locator('#pratique-itil').innerText(),/8 \/ 8 chapitres acquis · module validé/);
   await p.goto(base+'modules/itil.html');
@@ -211,7 +227,7 @@ for(const mode of ['serveur','file']){
   for(let i=0;i<12;i++){
    if(await p.locator('.pratique-bilan').count())break;
    const k=await p.locator('[data-k]').getAttribute('data-k');
-   const rep=await p.evaluate(k=>{const m=/^(.+)#quiz:(\d+)$/.exec(k);const c=IT_COURS.find(x=>x.id===m[1]);const q=IT_QUIZZES[c.quiz].questions[+m[2]];return q.options[q.reponse]},k);
+   const rep=await p.evaluate(k=>{const c=IT_COURS.find(x=>x.id===k.split('#')[0]);const banque=IT_QUESTIONS_JEU.banque(c);return banque.rappel.concat(banque.pratique).find(q=>q.k===k).rep},k);
    const vs=await p.locator('[data-k] button[data-v]').evaluateAll(b=>b.map(x=>x.getAttribute('data-v')));
    await p.locator('[data-k] button[data-v]').nth(vs.findIndex(v=>N(v)===N(rep))).click();await p.getByRole('button',{name:'Vérifier',exact:true}).click();
    await p.getByRole('button',{name:/Continuer|Voir le bilan/}).click()}
