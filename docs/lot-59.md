@@ -4,7 +4,8 @@
   Fait : neuf dossiers (impression, réseau, Outlook, annuaire, MFA, OneDrive, affichage, réception et Linux), un exercice de relève et des liens de révision.
 - [x] 59.2 Relier les dossiers à la prépa et à Jouer. Permettre de rédiger, sauvegarder et reprendre sa réponse sur PC ou mobile.
   Fait : accès depuis Jouer, le pied de page, la recherche, Suivi et la permanence. Les brouillons sont enregistrés par dossier et inclus dans le fichier de progression.
-- [ ] 59.3 Vérifier les liens, l’usage sur téléphone, la sauvegarde, le transfert et les contrôles du dépôt.
+- [x] 59.3 Vérifier les liens, l’usage sur téléphone, la sauvegarde, le transfert et les contrôles du dépôt.
+  Fait : 50 pages vérifiées à quatre largeurs et dans deux thèmes, sur serveur et en fichier local. Clavier, contrastes, parcours et impression vérifiés. Les onze entrées de recherche ouvrent la bonne section. Un brouillon saisi sur PC a été retrouvé à 390 px après import et les corrigés restent accessibles sans JavaScript.
 
 ## Présentation et pédagogie
 
