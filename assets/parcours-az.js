@@ -103,6 +103,8 @@
       next.appendChild(el("p", null, "Toutes les unités sont validées : il reste l’examen final."));
       next.appendChild(el("p", { "class": "pratique-mod-actions" })).appendChild(el("a", { "class": "btn", href: P + "u=final&ch=examen" + suffixe }, "Passer l’examen final"));
     } else next.appendChild(el("p", null, "Parcours terminé. Garde ta série avec les révisions du jour."));
+    var pieces = el("a", { "class": "az-dossiers", href: "stage/dossiers.html" }, "Rédiger un ticket sur pièces");
+    next.appendChild(pieces);
     var dues = aReviser(st);
     if (dues.length) {
       next.appendChild(el("h3", null, "À réviser aujourd’hui (" + dues.length + ")"));

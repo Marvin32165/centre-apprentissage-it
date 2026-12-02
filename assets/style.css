@@ -2016,3 +2016,23 @@ body.jeu-focus.verdict-ouvert main.page { padding-bottom: min(57dvh, 26rem); }
 .jeu-reprise-liste a { display: inline-flex; align-items: center; min-height: 44px; }
 .jeu-reprise-liste span { margin-bottom: var(--s2); color: var(--ink-soft); font: 0.8rem var(--font-code); }
 @media print { .jeu-reprise { display: none; } }
+
+/* ===== Lot 59 — Dossiers pratiques de support ===== */
+.dossiers-stage .permanence-file li { margin: 0; }
+.dossier-reponse { display: block; font: 600 0.9375rem var(--font-ui); }
+.dossier-reponse textarea {
+  display: block;
+  width: 100%;
+  min-height: 7rem;
+  margin-top: var(--s2);
+  padding: var(--s3);
+  resize: vertical;
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font-ui);
+}
+.dossier-sauvegarde { margin: var(--s2) 0; color: var(--ink-soft); font: 0.875rem var(--font-ui); }
+.dossier-sauvegarde:empty { margin: 0; }
+.az-dossiers { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s2); }
