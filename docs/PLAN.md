@@ -775,3 +775,14 @@ Reste : rien pour ce lot.
   Fait : exercices et évaluations vérifiés sur serveur et en fichier local, avec conflit d’onglets, rechargement, transfert vers le profil mobile et rappel le lendemain. Pages Jouer, Pratique et Suivi auditées à 320, 390 et 1280 px dans les deux thèmes.
 
 Reste : fusion du lot après audit GitHub et autorisation.
+
+## Lot 60 — Dix-huit appels à traiter avant le stage
+
+Complément au lot 59 : les dossiers sur pièces font travailler l’analyse écrite ; la permanence fait travailler la première question, la décision après une réponse et la transmission sans connaître les éléments à l’avance.
+
+- [x] 60.1 Étendre la file de six à dix-huit appels fictifs sans modifier les dossiers existants.
+  Fait : douze scénarios supplémentaires avec décisions, transmission et renvoi au cours : accès étudiant, salle bloquée, habilitation, lecteur partagé, profil, Wi-Fi, assistance interrompue, BitLocker, recette, station réseau, retour de poste et incident connu.
+- [ ] 60.2 Intégrer un tirage de dossier inédit et une grille d’autoévaluation au plan d’étude.
+- [ ] 60.3 Vérifier le parcours, la compatibilité des anciens dossiers et l’index de recherche.
+
+Reste : intégration, contrôles et relecture croisée.
