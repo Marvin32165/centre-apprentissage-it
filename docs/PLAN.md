@@ -787,4 +787,13 @@ Complément au lot 59 : les dossiers sur pièces font travailler l’analyse éc
 - [x] 60.3 Vérifier le parcours, la compatibilité des anciens dossiers et l’index de recherche.
   Fait : garde-fous sur les 18 identifiants, les choix et les renvois, recherche régénérée. Les parcours historique et MyUMONS ont réussi sur serveur et en `file://` (390 px, recharge, corrigé au clavier, tirage et liens). Audit serveur des 49 pages et audit en fichier local des quatre pages concernées, à 390 et 1280 px dans les deux thèmes : 0 problème, 0 avertissement.
 
-Reste : audit complet GitHub sur le dernier commit et relecture croisée avant fusion.
+Reste : relecture croisée éditoriale ; audit GitHub n° 82 et fusion vérifiés.
+
+
+## Lot 61 — Protéger la progression lors d’un changement d’appareil
+
+- [x] 61.1 Créer une copie locale avant import, permettre son rétablissement dans Suivi et séparer copie locale et fichier portable.
+  Fait : aperçu et validation des deux opérations, dernier état conservé hors export, refus de l’import si la copie ne peut pas être créée. Les formats existants restent compatibles ; aucune fusion automatique des historiques.
+- [ ] 61.2 Vérifier le transfert et la restauration sur mobile, sur serveur et en fichier local, y compris les refus d’écriture.
+
+Reste : tests du transfert et audit GitHub.
