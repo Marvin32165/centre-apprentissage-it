@@ -5,6 +5,7 @@
   var queue = document.querySelector("[data-permanence-file]");
   var zone = document.querySelector("[data-permanence-cas]");
   var bilan = document.querySelector("[data-permanence-bilan]");
+  var surprise = document.querySelector("[data-permanence-surprise]");
   if (!IT || !queue || !zone || !bilan || !cas.length) return;
   var el = IT.el;
   var demande = new URLSearchParams(location.search).get("cas");
@@ -33,6 +34,17 @@
   function rendreFile() {
     var resolus = cas.filter(function (c) { return etats[c.id].action !== null; }).length;
     bilan.textContent = resolus + " dossier" + (resolus === 1 ? "" : "s") + " traité" + (resolus === 1 ? "" : "s") + " sur " + cas.length;
+    if (surprise) {
+      var nouveaux = cas.filter(function (c) { return etats[c.id].question === null; });
+      var autres = nouveaux.filter(function (c) { return c !== actif; });
+      var pool = autres.length ? autres : nouveaux;
+      surprise.textContent = "";
+      surprise.hidden = !pool.length;
+      if (pool.length) {
+        var tire = pool[Math.floor(Math.random() * pool.length)];
+        surprise.appendChild(el("a", { "class": "btn ghost", href: href(tire) }, "Tirer un appel non commencé"));
+      }
+    }
     queue.textContent = "";
     cas.forEach(function (c) {
       var li = el("li");
@@ -101,6 +113,7 @@
         liste.appendChild(el("li", null, "Exemple de transmission — " + actif.attendu));
         corrige.appendChild(liste);
         corrige.appendChild(el("p", null, actif.retour));
+        corrige.appendChild(el("p", null, "Relis ta transmission : indique-t-elle le symptôme et son périmètre, un fait vérifié, puis la prochaine action sans transformer une hypothèse en certitude ? As-tu écarté les secrets et les informations inutiles ?"));
         var revoir = el("p");
         revoir.appendChild(el("a", { href: actif.cours }, actif.lecture));
         corrige.appendChild(revoir);

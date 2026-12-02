@@ -782,7 +782,8 @@ Complément au lot 59 : les dossiers sur pièces font travailler l’analyse éc
 
 - [x] 60.1 Étendre la file de six à dix-huit appels fictifs sans modifier les dossiers existants.
   Fait : douze scénarios supplémentaires avec décisions, transmission et renvoi au cours : accès étudiant, salle bloquée, habilitation, lecteur partagé, profil, Wi-Fi, assistance interrompue, BitLocker, recette, station réseau, retour de poste et incident connu.
-- [ ] 60.2 Intégrer un tirage de dossier inédit et une grille d’autoévaluation au plan d’étude.
+- [x] 60.2 Intégrer un tirage de dossier inédit et une grille d’autoévaluation au plan d’étude.
+  Fait : tirage parmi les appels non commencés, protocole court avec formulation à voix haute, grille de transmission dans chaque corrigé, accès à l’appel MyUMONS le vendredi et au tirage le dimanche. Sept nouvelles épreuves de permanence accessibles depuis les unités de Jouer, sans déblocage obligatoire.
 - [ ] 60.3 Vérifier le parcours, la compatibilité des anciens dossiers et l’index de recherche.
 
-Reste : intégration, contrôles et relecture croisée.
+Reste : contrôles et relecture croisée.
