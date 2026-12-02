@@ -315,3 +315,8 @@ Chaque lot : 390 px sombre et 1280 px clair, sans erreur console, clavier comple
 - Le tirage, les cartes lues et les réponses validées sont conservés dans le fichier de progression. La reprise repart de l’étape suivante. Une sélection ou une saisie en cours reste à valider. Jusqu’à douze séances peuvent être conservées simultanément.
 - Une erreur corrigée lors d’un rejeu immédiat revient le lendemain. Une réponse retrouvée du premier coup au rappel retire l’erreur de la liste. Une séance peut mélanger jusqu’à dix erreurs en alternant les cours concernés.
 - Le positionnement valide l’unité testée. Les dix validations d’unité donnent accès à l’examen final.
+
+
+### Permanence : de l’appel au ticket (lot 62)
+
+Le score porte sur les deux décisions. Il ne note pas le texte. Le bloc de rédaction présente un résumé court, une note interne et un message à l’appelant. Le brouillon reste local et fait partie du fichier de progression. Après le ticket, un changement de scénario invite à revoir la décision. Les deux corrigés restent repliés et Jouer renvoie vers l’unité d’origine.

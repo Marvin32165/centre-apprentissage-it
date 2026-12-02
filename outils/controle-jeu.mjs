@@ -9,7 +9,7 @@ for (const fichier of fichiers) {
   runInNewContext(readFileSync(new URL("../assets/" + fichier + ".js", import.meta.url), "utf8"), ctx, { filename: fichier + ".js" });
 }
 
-const { IT_CAS_JEU: cas, IT_COURS: cours, IT_AZ: az, IT_QUESTIONS_JEU: banque, IT_PERMANENCE: permanence } = ctx.window;
+const { IT_CAS_JEU: cas, IT_COURS: cours, IT_AZ: az, IT_QUESTIONS_JEU: banque, IT_PERMANENCE: permanence, IT_PERMANENCE_VARIANTES: variantes } = ctx.window;
 const parId = new Map(cours.map(c => [c.id, c]));
 const ids = new Set();
 const texte = new Set();
@@ -69,6 +69,7 @@ for (const d of permanence) {
   assert.match(d.id, /^[a-z0-9-]+$/);
   assert.ok(!idsAppel.has(d.id), "Identifiant de permanence en double : " + d.id);
   idsAppel.add(d.id);
+  assert.ok(variantes[d.id]?.length === 2 && variantes[d.id].every(nonVide), "Variante incomplète : " + d.id);
   assert.ok([d.titre, d.appel, d.redaction, d.attendu, d.retour, d.lecture].every(nonVide), "Dossier incomplet : " + d.id);
   assert.equal(new Set(d.questions.map(q => q[0])).size, 3, "Questions non distinctes : " + d.id);
   assert.ok(d.questions.every(q => q.length === 2 && q.every(nonVide)), "Réponse d’appelant manquante : " + d.id);
@@ -81,6 +82,7 @@ for (const d of permanence) {
   const html = readFileSync(new URL("../stage/" + page, import.meta.url), "utf8");
   assert.ok(html.includes('id="' + ancre + '"'), "Renvoi de permanence absent : " + d.id + " → " + d.cours);
 }
+assert.deepEqual(Object.keys(variantes).sort(), [...idsAppel].sort(), "Variante manquante ou sans dossier");
 for (const e of az.unites.flatMap(u => u.epreuves)) {
   if (e.type === "permanence") assert.ok(idsAppel.has(e.cas), "Épreuve sans dossier de permanence : " + e.cas);
 }

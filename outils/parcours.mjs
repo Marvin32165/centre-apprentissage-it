@@ -326,7 +326,7 @@ for(const mode of ['serveur','file']){
   assert.match(await dossier.locator('.permanence-score').innerText(),/^1 \/ 2/);
   assert.match(await p.locator('[data-permanence-bilan]').innerText(),/1 dossier traité sur 18/);
   assert.equal(await dossier.locator('details[open]').count(),0);
-  await dossier.locator('details summary').click();
+  await dossier.getByText('Comparer ma réponse et ma transmission',{exact:true}).click();
   assert.equal(await dossier.getByRole('link',{name:'La méthode de diagnostic réseau'}).getAttribute('href'),'j5.html#methode');
   await p.reload();
   assert.match(await dossier.locator('.permanence-score').innerText(),/^1 \/ 2/);
@@ -356,7 +356,7 @@ for(const mode of ['serveur','file']){
    await dossier.getByRole('button',{name:'Terminer le dossier'}).click();
    assert.match(await dossier.locator('.permanence-score').innerText(),/^2 \/ 2/);
    assert.equal(await dossier.getByText('Exemple de transmission', {exact:false}).isVisible(),false);
-   await dossier.locator('details summary').focus();
+   await dossier.getByText('Comparer ma réponse et ma transmission',{exact:true}).focus();
    await m.keyboard.press('Enter');
    assert.match(await dossier.locator('details[open]').innerText(),/hypothèse en certitude/);
    const liens=await m.evaluate(()=>IT_PERMANENCE.map(c=>c.cours));
@@ -371,6 +371,47 @@ for(const mode of ['serveur','file']){
    assert.doesNotMatch(m.url(),/cas=portail-etudiant/);
    assert.equal(await dossier.getByRole('button',{name:'Poser la question'}).count(),1);
   } finally { await mobile.close(); }
+ });
+ await test(mode+' Jouer : écrire le ticket et transférer le brouillon',async()=>{
+  const pc=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
+  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
+  try {
+   const ticket=await pc.newPage();
+   await ticket.goto(base+'parcours.html#unite-telephone');
+   await ticket.getByRole('link',{name:'Permanence : accès au portail étudiant'}).click();
+   const cas=ticket.locator('[data-permanence-cas]');
+   await cas.locator('input[value="1"]').check();
+   await cas.getByRole('button',{name:'Poser la question'}).click();
+   await cas.locator('input[value="1"]').check();
+   await cas.getByRole('button',{name:'Terminer le dossier'}).click();
+   await cas.getByRole('textbox',{name:'Résumé du ticket'}).fill('Portail étudiant inaccessible');
+   await cas.getByRole('textbox',{name:'Note interne'}).fill('Périmètre à confirmer. Vérifier le message exact.');
+   await cas.getByRole('textbox',{name:'Message à l’appelant'}).fill('Je vérifie le canal officiel pour retrouver ton horaire.');
+   assert.match(await cas.locator('[role=status]').innerText(),/Brouillon enregistré/);
+   await ticket.reload();
+   assert.match(await cas.getByRole('textbox',{name:'Note interne'}).inputValue(),/Périmètre à confirmer/);
+   const boutonCorrige=cas.getByText('Comparer ma réponse et ma transmission',{exact:true});
+   assert.equal(await cas.getByText(/Ce que cette question aurait révélé/).isVisible(),false);
+   await boutonCorrige.click();
+   assert.match(await cas.getByText(/Ce que cette question aurait révélé/).innerText(),/webmail aussi/);
+   const variante=cas.locator('.permanence-variante');
+   assert.match(await variante.innerText(),/navigation privée/);
+   assert.equal(await variante.getByText(/Réduis le périmètre/).isVisible(),false);
+   await variante.getByText('Voir le raisonnement de la variante',{exact:true}).focus();
+   await ticket.keyboard.press('Enter');
+   assert.equal(await variante.getByText(/Réduis le périmètre/).isVisible(),true);
+   await ticket.goto(base+'suivi.html');
+   const [dl]=await Promise.all([ticket.waitForEvent('download'),ticket.getByRole('button',{name:'Exporter ma progression'}).click()]);
+   const m=await mobile.newPage();
+   await m.goto(base+'suivi.html');
+   await m.locator('[data-transfert] input[type=file]').setInputFiles(await dl.path());
+   await Promise.all([m.waitForEvent('load'),m.getByRole('button',{name:'Importer ce fichier',exact:true}).click()]);
+   await m.goto(base+'stage/permanence.html?cas=portail-etudiant&depuis=telephone#dossier');
+   assert.match(await m.getByRole('textbox',{name:'Message à l’appelant'}).inputValue(),/canal officiel/);
+   assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+   await m.getByRole('link',{name:'Retour à Jouer'}).click();
+   assert.ok(m.url().endsWith('parcours.html#unite-telephone'));
+  } finally { await mobile.close(); await pc.close(); }
  });
  await test(mode+' chaque destination de la recherche',async()=>{
   await p.goto(base+'index.html');await p.locator('[data-recherche]').click();await p.waitForFunction(()=>Array.isArray(window.IT_RECHERCHE));const entries=await p.evaluate(()=>[...new Map(window.IT_RECHERCHE.map(e=>[e.u,e])).values()]);
