@@ -1680,6 +1680,17 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
 .dossier-permanence > h3 { margin-top: 0; }
 .dossier-permanence :is(h3, h4, .permanence-score) { scroll-margin-top: 6rem; }
 .permanence-reponse { padding: var(--s3); border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.permanence-ticket, .permanence-variante { margin-block: var(--s4); }
+.permanence-ticket { padding: clamp(0.75rem, 3vw, 1.25rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); }
+.permanence-ticket > h4 { margin-top: 0; }
+.permanence-ticket > div { margin-block: var(--s3); }
+.permanence-ticket label { display: block; font-weight: 600; }
+.permanence-ticket :is(input, textarea) { box-sizing: border-box; display: block; width: 100%; min-height: 44px; margin-top: var(--s1); padding: 0.6em 0.75em; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--paper); color: var(--ink); font: inherit; }
+.permanence-ticket textarea { resize: vertical; }
+.permanence-ticket :is(input, textarea)::placeholder { color: var(--ink-soft); }
+.permanence-ticket .permanence-aide { color: var(--ink-soft); font: 0.875rem var(--font-ui); }
+.permanence-ticket .permanence-aide:last-child:empty { margin: 0; }
+
 
 /* ===== Lot 51 — Suivi général ===== */
 .suivi > section { margin-block: var(--s6); }

@@ -798,3 +798,13 @@ Reste : relecture croisée éditoriale ; audit GitHub n° 82 et fusion vérifié
   Fait : quatre parcours à 390 px (serveur et fichier local) validant le changement de navigateur, les formats 1 et 2, l’export sans copie locale, le retour arrière, l’annulation de l’aperçu et le refus ou l’interruption d’une écriture. Audit `file://` de Suivi à 320, 390 et 1280 px dans les deux thèmes : 0 problème, 0 avertissement.
 
 Reste : audit GitHub du lot et publication après validation.
+
+
+## Lot 62 — Faire un ticket à la fin de chaque appel
+
+- [x] 62.1 Relier le choix d’action à une production écrite et prévoir une variante par appel.
+  Fait : 18 tickets à rédiger avec résumé, note interne et message public sauvegardés ; 18 variantes fictives avec corrigé caché ; distinction entre la réponse obtenue et celle qu’aurait donnée la question attendue.
+- [x] 62.2 Vérifier la saisie, le rechargement, le transfert et la reprise depuis Jouer.
+  Fait : six parcours navigateur réussis sur serveur et en `file://`, dont rédaction, conservation après rechargement, export PC et import à 390 px, lecture de la variante au clavier et retour à l’unité d’origine. Garde-fous sur les 18 variantes et leurs identifiants.
+
+Reste : audit complet GitHub sur le lot avant fusion.

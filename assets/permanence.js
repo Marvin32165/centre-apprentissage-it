@@ -8,9 +8,17 @@
   var surprise = document.querySelector("[data-permanence-surprise]");
   if (!IT || !queue || !zone || !bilan || !cas.length) return;
   var el = IT.el;
-  var demande = new URLSearchParams(location.search).get("cas");
+  var recherche = new URLSearchParams(location.search);
+  var demande = recherche.get("cas");
+  var depuis = recherche.get("depuis") || "";
+  if (!/^[a-z][a-z0-9-]{0,40}$/.test(depuis)) depuis = "";
   var actif = cas.find(function (c) { return c.id === demande; }) || cas[0];
   var cle = "permanence." + actif.id;
+  var cleBrouillon = "permanence-note." + actif.id;
+  var variantes = window.IT_PERMANENCE_VARIANTES || {};
+  var brouillon;
+  try { brouillon = JSON.parse(IT.store.get(cleBrouillon) || "null"); } catch (e) { brouillon = null; }
+  if (!brouillon || typeof brouillon !== "object" || Array.isArray(brouillon)) brouillon = {};
   var etats = {};
 
   function choixValide(valeur, options) {
@@ -26,7 +34,7 @@
   });
   var etat = etats[actif.id];
 
-  function href(c) { return "permanence.html?cas=" + c.id + "#dossier"; }
+  function href(c) { return "permanence.html?cas=" + c.id + (depuis ? "&depuis=" + encodeURIComponent(depuis) : "") + "#dossier"; }
   function score(c) {
     var st = etats[c.id];
     return Number(st.question === c.choixQuestion) + Number(st.action === c.choixAction);
@@ -79,6 +87,53 @@
     return form;
   }
 
+  function redigerTicket() {
+    var zoneTicket = el("section", { "class": "permanence-ticket", "aria-labelledby": "permanence-ticket-section" });
+    zoneTicket.appendChild(el("h4", { id: "permanence-ticket-section" }, "Rédiger le ticket"));
+    zoneTicket.appendChild(el("p", null, actif.redaction));
+    zoneTicket.appendChild(el("p", { "class": "permanence-aide", id: "permanence-ticket-aide" },
+      "Note uniquement des faits fictifs. Le brouillon reste dans ce navigateur et voyage avec ton fichier de progression. Il n’est ni envoyé ni noté."));
+    var statut = el("p", { "class": "permanence-aide", role: "status" });
+    [["titre", "Résumé du ticket", "Un symptôme et un périmètre, en une ligne.", 120],
+     ["interne", "Note interne", "Faits observés, hypothèse si utile et prochaine action à vérifier.", 1200],
+     ["publique", "Message à l’appelant", "La suite que tu peux annoncer, sans promesse de délai non confirmé.", 500]]
+      .forEach(function (champ) {
+        var id = "permanence-ticket-" + champ[0];
+        var label = el("label", { "for": id }, champ[1]);
+        var input = el(champ[0] === "titre" ? "input" : "textarea", {
+          id: id, maxlength: String(champ[3]), placeholder: champ[2], "aria-describedby": "permanence-ticket-aide"
+        });
+        if (champ[0] !== "titre") input.rows = 3;
+        else input.type = "text";
+        input.value = typeof brouillon[champ[0]] === "string" ? brouillon[champ[0]].slice(0, champ[3]) : "";
+        input.addEventListener("input", function () {
+          brouillon[champ[0]] = input.value;
+          statut.textContent = IT.store.set(cleBrouillon, JSON.stringify(brouillon)) ? "Brouillon enregistré sur cet appareil." :
+            "Impossible d’enregistrer le brouillon. Copie ton texte ailleurs avant de quitter.";
+        });
+        var ligne = el("div");
+        ligne.appendChild(label);
+        ligne.appendChild(input);
+        zoneTicket.appendChild(ligne);
+      });
+    zoneTicket.appendChild(statut);
+    return zoneTicket;
+  }
+
+  function exerciceVariante() {
+    var donnees = variantes[actif.id];
+    if (!donnees) return null;
+    var zoneVariante = el("section", { "class": "permanence-variante", "aria-labelledby": "permanence-variante-titre" });
+    zoneVariante.appendChild(el("h4", { id: "permanence-variante-titre" }, "Et si la situation changeait ?"));
+    zoneVariante.appendChild(el("p", { "class": "permanence-reponse" }, donnees[0]));
+    zoneVariante.appendChild(el("p", null, "Dis ou écris quelle décision tu changes, quel fait tu ajoutes au ticket et ce qui reste à vérifier."));
+    var details = el("details", { "class": "correction" });
+    details.appendChild(el("summary", null, "Voir le raisonnement de la variante"));
+    details.appendChild(el("p", null, donnees[1]));
+    zoneVariante.appendChild(details);
+    return zoneVariante;
+  }
+
   function rendre(focus) {
     rendreFile();
     zone.textContent = "";
@@ -96,7 +151,7 @@
       article.appendChild(el("p", { "class": "permanence-reponse" }, actif.questions[etat.question][1]));
       cible = titreReponse;
       if (etat.action === null) {
-        article.appendChild(el("p", null, actif.redaction + " Tu peux garder ta réponse sur papier."));
+        article.appendChild(el("p", null, "Après cette décision, tu pourras rédiger ton ticket avant d’ouvrir le corrigé."));
         article.appendChild(formulaire("Quelle suite choisis-tu ?", actif.actions,
           "Terminer le dossier", function (i) { etat.action = i; }));
       } else {
@@ -105,10 +160,17 @@
           n + " / 2 · " + (n === 2 ? "Tes deux décisions conviennent." : n === 1 ? "Une décision à retravailler." : "Deux décisions à retravailler."));
         article.appendChild(scoreTexte);
         cible = scoreTexte;
+        article.appendChild(redigerTicket());
         var corrige = el("details", { "class": "correction" });
         corrige.appendChild(el("summary", null, "Comparer ma réponse et ma transmission"));
         var liste = el("ul");
         liste.appendChild(el("li", null, "Question attendue — " + actif.questions[actif.choixQuestion][0]));
+        if (etat.question !== actif.choixQuestion) {
+          liste.appendChild(el("li", null, "Ce que cette question aurait révélé — " + actif.questions[actif.choixQuestion][1]));
+        }
+        if (etat.action !== actif.choixAction) {
+          liste.appendChild(el("li", null, "Suite choisie — " + actif.actions[etat.action]));
+        }
         liste.appendChild(el("li", null, "Suite attendue — " + actif.actions[actif.choixAction]));
         liste.appendChild(el("li", null, "Exemple de transmission — " + actif.attendu));
         corrige.appendChild(liste);
@@ -118,6 +180,8 @@
         revoir.appendChild(el("a", { href: actif.cours }, actif.lecture));
         corrige.appendChild(revoir);
         article.appendChild(corrige);
+        var variante = exerciceVariante();
+        if (variante) article.appendChild(variante);
 
         var actions = el("div", { "class": "mission-actions" });
         var prochain = cas.find(function (c) { return c !== actif && etats[c.id].action === null; });
@@ -129,6 +193,7 @@
           rendre(true);
         });
         actions.appendChild(refaire);
+        actions.appendChild(el("a", { "class": "btn ghost", href: "../parcours.html" + (depuis ? "#unite-" + depuis : "") }, "Retour à Jouer"));
         article.appendChild(actions);
       }
     }

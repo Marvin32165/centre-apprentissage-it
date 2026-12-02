@@ -166,7 +166,7 @@
         d.addEventListener("toggle", function () { if (d.open && !fait1) { fait1 = true; d.appendChild(chemin(EU, prochaine)); } });
         sec.appendChild(d);
       }
-      if (u.epreuves.length) sec.appendChild(epreuves(u.epreuves));
+      if (u.epreuves.length) sec.appendChild(epreuves(u.epreuves, u.id));
       box.appendChild(sec);
     });
 
@@ -242,14 +242,14 @@
     return w;
   }
 
-  function epreuves(liste) {
+  function epreuves(liste, origine) {
     var w = el("div", { "class": "az-epreuves" });
     w.appendChild(el("h3", null, "Épreuves pratiques (conseillées)"));
     var ul = el("ul");
     liste.forEach(function (e) {
       var fait = etatEpreuve(e), li = el("li", { "class": fait ? "faite" : "" });
       li.appendChild(el("span", { "class": "az-coche", "aria-hidden": "true" }, fait ? "✓" : "○"));
-      var href = e.type === "permanence" ? "stage/permanence.html?cas=" + e.cas + "#dossier" : e.href;
+      var href = e.type === "permanence" ? "stage/permanence.html?cas=" + e.cas + (origine ? "&depuis=" + encodeURIComponent(origine) : "") + "#dossier" : e.href;
       li.appendChild(el("a", { href: href }, e.titre));
       if (fait) li.appendChild(el("span", { "class": "sr-only" }, " (faite)"));
       ul.appendChild(li);
