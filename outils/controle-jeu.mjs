@@ -4,12 +4,12 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const ctx = { window: {} };
-const fichiers = ["prepa", "modules-quiz", "cours-data", "parcours-az-data", "jeu-cas", "jeu-questions"];
+const fichiers = ["prepa", "modules-quiz", "cours-data", "parcours-az-data", "jeu-cas", "jeu-questions", "permanence-data"];
 for (const fichier of fichiers) {
   runInNewContext(readFileSync(new URL("../assets/" + fichier + ".js", import.meta.url), "utf8"), ctx, { filename: fichier + ".js" });
 }
 
-const { IT_CAS_JEU: cas, IT_COURS: cours, IT_AZ: az, IT_QUESTIONS_JEU: banque } = ctx.window;
+const { IT_CAS_JEU: cas, IT_COURS: cours, IT_AZ: az, IT_QUESTIONS_JEU: banque, IT_PERMANENCE: permanence } = ctx.window;
 const parId = new Map(cours.map(c => [c.id, c]));
 const ids = new Set();
 const texte = new Set();
@@ -62,3 +62,26 @@ const final = az.unites.map(u => u.cours.map(id => parId.get(id)));
 final.push([{ id: "final", quiz: az.final.quiz, page: "stage/j10.html" }]);
 verifier(final, 22, "final");
 console.log(decisions + " décisions fictives dans " + cours.length + " cours ; trois premiers tirages distincts pour chaque épreuve.");
+
+const idsAppel = new Set();
+const nonVide = v => typeof v === "string" && v.trim().length > 0;
+for (const d of permanence) {
+  assert.match(d.id, /^[a-z0-9-]+$/);
+  assert.ok(!idsAppel.has(d.id), "Identifiant de permanence en double : " + d.id);
+  idsAppel.add(d.id);
+  assert.ok([d.titre, d.appel, d.redaction, d.attendu, d.retour, d.lecture].every(nonVide), "Dossier incomplet : " + d.id);
+  assert.equal(new Set(d.questions.map(q => q[0])).size, 3, "Questions non distinctes : " + d.id);
+  assert.ok(d.questions.every(q => q.length === 2 && q.every(nonVide)), "Réponse d’appelant manquante : " + d.id);
+  assert.equal(new Set(d.actions).size, 3, "Actions non distinctes : " + d.id);
+  assert.ok(d.actions.every(nonVide), "Action vide : " + d.id);
+  assert.ok(Number.isInteger(d.choixQuestion) && d.questions[d.choixQuestion], "Question hors limite : " + d.id);
+  assert.ok(Number.isInteger(d.choixAction) && d.actions[d.choixAction], "Action hors limite : " + d.id);
+  assert.match(d.cours, /^j[1-9]\d?\.html#[a-z0-9-]+$/);
+  const [page, ancre] = d.cours.split("#");
+  const html = readFileSync(new URL("../stage/" + page, import.meta.url), "utf8");
+  assert.ok(html.includes('id="' + ancre + '"'), "Renvoi de permanence absent : " + d.id + " → " + d.cours);
+}
+for (const e of az.unites.flatMap(u => u.epreuves)) {
+  if (e.type === "permanence") assert.ok(idsAppel.has(e.cas), "Épreuve sans dossier de permanence : " + e.cas);
+}
+console.log(permanence.length + " appels de permanence vérifiés (identifiants, choix et renvois).");

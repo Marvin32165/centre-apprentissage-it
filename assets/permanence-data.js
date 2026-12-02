@@ -119,5 +119,377 @@ window.IT_PERMANENCE = [
     attendu: "Un PC de la salle sans image, voyant allumé, écran « Aucun signal », poste voisin utilisable. Vérifier l’entrée choisie et le raccordement de l’écran avant d’aller plus loin. Noter le résultat de chaque vérification.",
     retour: "Commence par un test visible et réversible. La panne ne se localise pas au seul voyant du PC.",
     cours: "j9.html#composants", lecture: "Composants et premiers constats"
+  },
+  {
+    id: "portail-etudiant",
+    titre: "Portail et webmail refusés",
+    appel: "« MyUMONS refuse ma connexion. J’ai besoin de mon horaire dans vingt minutes. »",
+    questions: [
+      [
+        "Quel est le message exact, et le webmail accepte-t-il le même compte ?",
+        "Le portail indique « connexion refusée ». Le webmail aussi. Une autre étudiante peut ouvrir le portail."
+      ],
+      [
+        "Avez-vous essayé de retrouver l’horaire sur un autre navigateur ?",
+        "Non. Je n’ai pas encore testé les autres services avec ce compte."
+      ],
+      [
+        "À quelle heure commence le cours ?",
+        "Dans vingt minutes. Je ne sais pas si mon compte fonctionne ailleurs."
+      ]
+    ],
+    choixQuestion: 0,
+    actions: [
+      "Qualifier le dossier comme un problème d’affichage de l’horaire et le transmettre uniquement à la scolarité.",
+      "Vérifier l’identité selon la procédure avant toute action sur le compte, noter les deux échecs et orienter vers le canal officiel pour l’horaire.",
+      "Demander un nouveau test sur le même portail, puis déclarer une panne générale s’il échoue."
+    ],
+    choixAction: 1,
+    redaction: "Écris un titre, deux faits observés et une phrase publique qui distingue le compte de l’urgence de l’horaire.",
+    attendu: "Accès MyUMONS et webmail refusé pour un même compte. Une autre étudiante accède au portail. Pas de panne générale établie. Vérification d’identité et voie de récupération à vérifier sur place. Pour l’horaire, proposer un canal officiel si disponible, sans promettre de délai.",
+    retour: "L’horaire explique l’urgence, pas la cause. L’échec sur deux services oriente l’enquête vers le compte ou l’authentification sans prouver un verrouillage. Si tu as seulement établi le délai, commence par obtenir le message et le périmètre avant d’agir.",
+    cours: "j2.html#identite",
+    lecture: "Vérifier une identité pendant un appel"
+  },
+  {
+    id: "salle-debut-cours",
+    titre: "Salle indisponible avant un cours",
+    appel: "« Quatre postes sont inutilisables et le cours commence dans dix minutes. »",
+    questions: [
+      [
+        "Depuis quand le problème existe-t-il ?",
+        "Découvert à l’ouverture de la salle. Je n’ai encore testé que les quatre postes du fond."
+      ],
+      [
+        "Qu’est-ce qui échoue, combien de places restent disponibles et une autre salle est-elle utilisable ?",
+        "Les quatre postes du fond n’ont plus accès aux ressources du cours. Les autres fonctionnent mais il manque quatre places. L’enseignant ne connaît pas de salle libre."
+      ],
+      [
+        "Quel est le numéro d’inventaire d’un poste ?",
+        "Je peux le relever. Les quatre postes concernés sont dans la même rangée."
+      ]
+    ],
+    choixQuestion: 1,
+    actions: [
+      "Regrouper sous un incident de salle, préciser l’impact et le délai, puis faire vérifier une solution de repli selon les règles locales.",
+      "Ouvrir quatre incidents sans les relier et attendre le diagnostic du premier poste.",
+      "Déclarer tous les cours du bâtiment bloqués et demander une intervention générale."
+    ],
+    choixAction: 0,
+    redaction: "Rédige une transmission qui explique l’urgence, le périmètre et la décision à prendre.",
+    attendu: "Salle fictive : quatre places inutilisables sur une même rangée, autres places occupées, début dans dix minutes. Pas de salle de repli confirmée. Orienter selon le circuit à vérifier sur place et demander qui vérifie la capacité de remplacement.",
+    retour: "Quatre postes ne veulent pas dire tout le bâtiment. L’heure de début et les places manquantes motivent la prise en charge ; le niveau exact dépend de la procédure locale.",
+    cours: "j1.html#priorite",
+    lecture: "Distinguer impact et urgence"
+  },
+  {
+    id: "tiers-presse",
+    titre: "Un tiers appelle pour un accès",
+    appel: "« Ma collègue est absente. Pouvez-vous me donner accès à son espace juste pour cet après-midi ? »",
+    questions: [
+      [
+        "Pouvez-vous me communiquer l’adresse de votre collègue ?",
+        "Je l’ai, mais je ne sais pas si l’accès a déjà été approuvé."
+      ],
+      [
+        "Quel dossier vous faut-il, pour quel besoin, et une demande d’accès approuvée existe-t-elle ?",
+        "Seulement le dossier de l’événement. Je n’ai pas de validation ; j’en ai besoin avant 15 h."
+      ],
+      [
+        "Vous voulez un accès temporaire ou permanent ?",
+        "Temporaire. Je n’ai pas demandé d’approbation."
+      ]
+    ],
+    choixQuestion: 1,
+    actions: [
+      "Accorder un accès temporaire au dossier dès qu’un second collègue confirme verbalement le besoin.",
+      "Demander à la personne de récupérer le compte auprès de sa collègue absente.",
+      "Consigner le besoin et son délai, puis orienter vers la demande d’accès autorisée sans modifier les droits."
+    ],
+    choixAction: 2,
+    redaction: "Écris ce que tu notes dans le ticket puis ce que tu annonces à la personne.",
+    attendu: "Accès demandé pour un dossier précis avant 15 h ; validation non fournie. Orienter vers la demande prévue, responsable d’approbation et vérification d’identité à vérifier sur place. Expliquer qu’aucun accès ne sera changé à ce stade.",
+    retour: "Réduire le périmètre à un dossier aide à formuler la demande. Même temporaire, un accès ne remplace ni l’autorisation ni la vérification requise.",
+    cours: "j6.html#actes",
+    lecture: "Qualifier une demande de droits"
+  },
+  {
+    id: "partage-refuse",
+    titre: "Un lecteur partagé refuse l’accès",
+    appel: "« Je vois le lecteur du service, mais le dossier d’équipe affiche « accès refusé ». »",
+    questions: [
+      [
+        "Les autres services répondent-ils, quel dossier est visé et cet accès a-t-il déjà fonctionné pour vous ?",
+        "Les autres services répondent. C’est le dossier d’équipe. Je viens d’arriver et je ne l’ai jamais ouvert."
+      ],
+      [
+        "Avez-vous reconnecté le câble réseau ?",
+        "Non. Le lecteur apparaît et le dossier affiche toujours le refus."
+      ],
+      [
+        "Quel navigateur ouvrez-vous le plus souvent ?",
+        "Ce n’est pas dans le navigateur : c’est dans l’explorateur de fichiers."
+      ]
+    ],
+    choixQuestion: 0,
+    actions: [
+      "Reclasser le signalement comme une panne générale de partage sans autre vérification.",
+      "Vérifier le chemin et qualifier une demande d’accès possible, sans ajouter de droit avant validation.",
+      "Demander systématiquement la réinstallation du client réseau sur le poste."
+    ],
+    choixAction: 1,
+    redaction: "Écris une note qui sépare le message, la portée et l’hypothèse.",
+    attendu: "Lecteur visible, accès refusé au dossier, aucun accès confirmé auparavant. Autres services utilisables. Vérifier le chemin et le circuit d’habilitation. L’accès non accordé est une hypothèse ; pas de panne générale établie.",
+    retour: "« Ça ne marche pas » peut signaler une panne ou un accès jamais accordé. L’historique change le tri, mais ne permet pas de déduire à lui seul quels droits sont nécessaires.",
+    cours: "j5.html#lecteurs",
+    lecture: "Diagnostiquer un lecteur partagé"
+  },
+  {
+    id: "profil-session",
+    titre: "Session Windows sans les fichiers habituels",
+    appel: "« Depuis ma connexion, mon bureau est vide. J’ai peur d’avoir perdu mes documents. »",
+    questions: [
+      [
+        "Avez-vous remarqué que le fond d’écran avait changé ?",
+        "Oui, il est différent, mais je ne sais pas si les fichiers ont disparu."
+      ],
+      [
+        "Pouvez-vous recréer un document pour voir ?",
+        "Je préfère d’abord retrouver mon travail."
+      ],
+      [
+        "Quel message est apparu à la connexion, et les documents sont-ils visibles dans l’emplacement habituel ou autorisé ?",
+        "Windows a affiché un message sur un profil temporaire. Je n’ai pas encore vérifié l’emplacement habituel."
+      ]
+    ],
+    choixQuestion: 2,
+    actions: [
+      "Ne pas utiliser ce bureau comme unique lieu de sauvegarde ; noter le message, vérifier l’emplacement autorisé et préserver les données avant toute réparation.",
+      "Supprimer l’ancien profil pour laisser Windows en recréer un avant de vérifier les fichiers.",
+      "Conclure que les fichiers ont été effacés parce que le bureau est vide."
+    ],
+    choixAction: 0,
+    redaction: "Rédige une phrase rassurante qui ne promet pas que les données sont intactes.",
+    attendu: "Le bureau affiché a changé et Windows signale un profil temporaire. Cela ne permet pas de conclure à une perte. Vérifier l’emplacement des données et la sauvegarde autorisée avant toute modification du profil.",
+    retour: "Un bureau différent est un symptôme, pas la preuve que les documents ont disparu. Le message exact et l’emplacement des fichiers doivent guider le diagnostic.",
+    cours: "j4.html#profils",
+    lecture: "Comparer session et profil utilisateur"
+  },
+  {
+    id: "wifi-visiteur",
+    titre: "Un réseau invité manque au téléphone",
+    appel: "« Je suis en visite et je ne vois aucun réseau qui ressemble à un Wi-Fi invité. »",
+    questions: [
+      [
+        "Quelle est la marque du téléphone ?",
+        "Un téléphone personnel. Je suis dans le hall, le Wi-Fi est activé."
+      ],
+      [
+        "Dans quel bâtiment êtes-vous, quels réseaux voyez-vous et vous a-t-on communiqué un accès officiel ?",
+        "Dans le hall. Deux réseaux apparaissent mais aucun nom ne m’a été communiqué et je n’ai pas d’identifiant institutionnel."
+      ],
+      [
+        "Avez-vous installé un profil Wi-Fi récemment ?",
+        "Non. Je ne connais pas le nom de réseau recommandé."
+      ]
+    ],
+    choixQuestion: 1,
+    actions: [
+      "Vérifier par le canal officiel si un accès invité est prévu dans ce lieu et donner uniquement les instructions validées.",
+      "Supposer que le réseau le plus puissant est prévu pour les visiteurs.",
+      "Envoyer la procédure eduroam comme si tout visiteur disposait déjà d’un compte compatible."
+    ],
+    choixAction: 0,
+    redaction: "Formule la réponse à donner sans inventer le nom du réseau ni la procédure locale.",
+    attendu: "Visiteur dans le hall, Wi-Fi actif, accès officiel non communiqué. Vérifier sur place la couverture et le circuit d’accès invité. Donner les instructions officielles si elles existent ; ne recommander aucun réseau sur son seul nom.",
+    retour: "Voir des réseaux ne garantit pas qu’ils sont prévus pour ce visiteur. Une procédure destinée à des personnes disposant d’identifiants compatibles ne s’applique pas automatiquement.",
+    cours: "j5.html#eduroam",
+    lecture: "Distinguer accès invité et eduroam"
+  },
+  {
+    id: "distance-interrompue",
+    titre: "La prise en main s’arrête",
+    appel: "« L’assistance à distance s’est coupée juste au moment où vous regardiez mon poste. »",
+    questions: [
+      [
+        "Pouvez-vous relancer dès que je vous envoie un autre code ?",
+        "Le poste est devant moi, mais j’ai ouvert un dossier contenant des informations sensibles."
+      ],
+      [
+        "Votre ordinateur s’est-il éteint ?",
+        "Non, il fonctionne encore. J’avais ouvert un dossier sensible pendant l’intervention."
+      ],
+      [
+        "Avez-vous encore la main, avez-vous fermé ce qui est sensible et souhaitez-vous reprendre ?",
+        "J’ai la main. Le dossier sensible est toujours ouvert ; je veux le fermer avant de reprendre."
+      ]
+    ],
+    choixQuestion: 2,
+    actions: [
+      "Traiter la coupure comme un accord de reprise et demander aussitôt une nouvelle autorisation dans l’outil.",
+      "Laisser fermer le dossier, redire l’action prévue et obtenir un accord explicite avant de reprendre avec l’outil autorisé.",
+      "Demander que le dossier reste affiché pour confirmer visuellement ce qu’il contient."
+    ],
+    choixAction: 1,
+    redaction: "Écris la phrase qui permet une reprise consentie sans demander ce que contient le dossier.",
+    attendu: "Session interrompue ; la personne a repris la main. « Fermez ce que vous ne souhaitez pas partager. Quand vous serez prêt, puis-je reprendre uniquement pour vérifier le symptôme annoncé ? » Outil et règle locale à vérifier sur place.",
+    retour: "La coupure est un bon point d’arrêt. Un nouveau code ne remplace pas un accord compris, et tu n’as pas besoin de connaître le contenu du dossier sensible.",
+    cours: "j8.html#consentement",
+    lecture: "Cadrer une assistance à distance"
+  },
+  {
+    id: "bitlocker",
+    titre: "Écran de récupération au démarrage",
+    appel: "« Le poste affiche une demande de clé BitLocker. J’ai un dossier à remettre demain. »",
+    questions: [
+      [
+        "Que dit l’écran et de quel poste s’agit-il ? Ne lisez ni ne transmettez la clé.",
+        "L’écran demande une clé de récupération. C’est un poste géré que je peux identifier par son étiquette."
+      ],
+      [
+        "Pouvez-vous réessayer après un arrêt complet ?",
+        "Je peux, mais je ne sais pas pourquoi l’écran est apparu."
+      ],
+      [
+        "Le dossier sur le poste est-il volumineux ?",
+        "Je ne sais pas. Je peux donner la référence d’inventaire du poste."
+      ]
+    ],
+    choixQuestion: 0,
+    actions: [
+      "Faire réinstaller Windows dès maintenant sans vérifier les données.",
+      "Demander à la personne de communiquer une éventuelle clé dans le ticket.",
+      "Identifier le poste et le demandeur par le canal prévu, documenter le message et faire suivre vers la procédure de récupération autorisée."
+    ],
+    choixAction: 2,
+    redaction: "Rédige une transmission qui conserve les observations sans inclure de secret.",
+    attendu: "Poste géré identifié par son inventaire, écran de récupération BitLocker, cause inconnue. Aucun changement effectué. Vérifier l’identité, les droits et le circuit autorisé de récupération ; ne mettre aucune clé dans le ticket.",
+    retour: "L’écran prouve qu’une récupération est demandée, pas pourquoi. Le droit d’accéder à une clé et le circuit de récupération se vérifient sur place.",
+    cours: "j9.html#demarrage",
+    lecture: "Relire le démarrage et la récupération BitLocker"
+  },
+  {
+    id: "deploiement-salle",
+    titre: "Poste de salle non prêt",
+    appel: "« Un poste installé hier démarre, mais l’enseignant ne peut pas commencer sa séance dessus. »",
+    questions: [
+      [
+        "Voulez-vous que je planifie déjà une réinstallation ?",
+        "Je préférerais savoir ce qui manque. Le poste voisin fonctionne."
+      ],
+      [
+        "Quel usage échoue, sur quel poste, et le même usage fonctionne-t-il sur un poste comparable ?",
+        "Le logiciel prévu est absent sur ce poste. Il s’ouvre sur le voisin avec le même compte."
+      ],
+      [
+        "Combien de séances sont prévues cette semaine ?",
+        "Celle-ci d’abord. Nous avons un poste de repli."
+      ]
+    ],
+    choixQuestion: 1,
+    actions: [
+      "Proposer le poste de repli, relever l’inventaire et comparer le poste à la liste de recette avant de le déclarer prêt.",
+      "Déclarer le poste conforme car il démarre et laisser l’enseignant chercher seul.",
+      "Installer une copie trouvée en ligne pour rendre le poste disponible plus vite."
+    ],
+    choixAction: 0,
+    redaction: "Rédige le constat de recette et précise si le cours peut avancer.",
+    attendu: "Poste démarré mais logiciel attendu absent ; même compte et logiciel fonctionnels sur le poste voisin. Repli disponible. Le poste n’est pas validé pour cet usage ; comparer la recette et l’installation autorisée.",
+    retour: "Le repli débloque la séance sans rendre le poste conforme. Le même usage sur un poste comparable fournit un point de référence.",
+    cours: "j9.html#salles",
+    lecture: "Valider un poste en salle"
+  },
+  {
+    id: "dock-reseau",
+    titre: "Poste connecté, station sans réseau",
+    appel: "« Le portable a Internet en Wi-Fi, mais pas via la station du bureau. »",
+    questions: [
+      [
+        "Pouvez-vous oublier le réseau Wi-Fi ?",
+        "Le Wi-Fi fonctionne. C’est en branchant la station que j’ai remarqué le problème."
+      ],
+      [
+        "Quand le bureau a-t-il été attribué ?",
+        "Aujourd’hui. Je n’ai pas encore testé la station avec un autre poste."
+      ],
+      [
+        "Le problème suit-il le portable, la station ou cette prise ? Existe-t-il un ensemble de référence autorisé ?",
+        "Le portable fonctionne avec une autre station. Personne n’a encore testé cette prise et cette station séparément."
+      ]
+    ],
+    choixQuestion: 2,
+    actions: [
+      "Remplacer d’emblée la carte réseau du portable.",
+      "Comparer un élément à la fois sur un ensemble autorisé et noter quel changement fait réapparaître le réseau.",
+      "Modifier en même temps le câble, le port et les réglages réseau pour faire aboutir le test."
+    ],
+    choixAction: 1,
+    redaction: "Propose deux essais successifs qui changent chacun un seul élément.",
+    attendu: "Portable opérationnel sur autre station. En suivant la procédure, comparer d’abord un câble de référence sur la même installation, puis une station ou une prise de référence en gardant les autres éléments constants. Consigner chaque résultat ; le Wi-Fi est un repli si autorisé.",
+    retour: "Le portable fonctionne dans une autre configuration. Cela rend utile un test comparatif, mais ne désigne encore ni le câble, ni la prise, ni la station.",
+    cours: "j5.html#methode",
+    lecture: "Comparer un élément à la fois"
+  },
+  {
+    id: "collecte-poste",
+    titre: "Un portable doit quitter le service",
+    appel: "« On récupère le portable cet après-midi. Puis-je le remettre à zéro avant le passage ? »",
+    questions: [
+      [
+        "Quel est l’objectif de la collecte, et la sauvegarde et l’effacement ont-ils été validés ?",
+        "Le poste est rendu au parc. Je ne sais pas si les fichiers doivent être repris ni qui a demandé l’effacement."
+      ],
+      [
+        "Pouvez-vous le brancher et le laisser allumé ?",
+        "Le portable démarre. Je n’ai pas de consigne sur les données."
+      ],
+      [
+        "Est-ce que l’ancien utilisateur a nettoyé son bureau ?",
+        "Je ne sais pas. Le poste a encore son étiquette."
+      ]
+    ],
+    choixQuestion: 0,
+    actions: [
+      "Lancer la remise à zéro parce que le poste quitte son utilisateur actuel.",
+      "Demander qu’on copie les dossiers vers un espace personnel avant de l’effacer.",
+      "Tracer la collecte et suspendre l’effacement tant que la destination des données et l’autorisation ne sont pas confirmées."
+    ],
+    choixAction: 2,
+    redaction: "Rédige une note de prise en charge qui nomme ce qui doit être confirmé avant effacement.",
+    attendu: "Retour au parc, matériel repéré, aucun effacement lancé. À vérifier sur place : personne habilitée, sort des données, sauvegarde autorisée et méthode d’effacement éventuellement requise.",
+    retour: "Prendre en charge le poste et autoriser son effacement sont deux décisions distinctes. La collecte peut être documentée sans modifier le disque.",
+    cours: "j9.html#salles",
+    lecture: "Revoir réception, parc et effacement"
+  },
+  {
+    id: "incident-deja-signale",
+    titre: "Un nouvel appel pour un incident connu",
+    appel: "« Je rappelle pour le portail. Maintenant l’accueil a le même problème que moi. »",
+    questions: [
+      [
+        "Quel mot de passe avez-vous utilisé depuis le dernier appel ?",
+        "Je ne vais pas le communiquer. Nous avons les mêmes erreurs à l’accueil."
+      ],
+      [
+        "Avez-vous la référence du ticket, le message exact et les postes touchés depuis le dernier point ?",
+        "La référence est disponible. L’accueil voit le même message sur deux postes depuis dix minutes ; le premier signalement venait d’un autre local."
+      ],
+      [
+        "Préférez-vous qu’on vous rappelle plutôt que de noter l’information ?",
+        "Oui si possible, mais l’accueil doit continuer de recevoir les visiteurs."
+      ]
+    ],
+    choixQuestion: 1,
+    actions: [
+      "Vérifier que les observations concordent, rattacher l’information à l’incident et mettre à jour le périmètre et la suite annoncée.",
+      "Clôturer le premier ticket puisqu’un second appel remplace le premier.",
+      "Ouvrir trois incidents isolés et annoncer un délai de réparation à chaque personne."
+    ],
+    choixAction: 0,
+    redaction: "Écris une mise à jour destinée à l’équipe et une phrase distincte destinée au demandeur.",
+    attendu: "Interne : deux postes de l’accueil reproduisent le même message que le premier signalement, depuis dix minutes ; périmètre à réévaluer. Public : « J’ai ajouté l’information à l’incident en cours. Voici la prochaine étape que je peux vous confirmer. » Ne pas promettre un délai inconnu.",
+    retour: "Un deuxième signalement rend le périmètre plus clair. Le rapprochement se fait sur les faits concordants, pas simplement sur le mot « portail ». Vérifier le circuit local et séparer note interne et réponse publique.",
+    cours: "j3.html#commentaires",
+    lecture: "Distinguer la note interne et la réponse publique"
   }
 ];

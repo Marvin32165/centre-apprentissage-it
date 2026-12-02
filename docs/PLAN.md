@@ -775,3 +775,16 @@ Reste : rien pour ce lot.
   Fait : exercices et évaluations vérifiés sur serveur et en fichier local, avec conflit d’onglets, rechargement, transfert vers le profil mobile et rappel le lendemain. Pages Jouer, Pratique et Suivi auditées à 320, 390 et 1280 px dans les deux thèmes.
 
 Reste : fusion du lot après audit GitHub et autorisation.
+
+## Lot 60 — Dix-huit appels à traiter avant le stage
+
+Complément au lot 59 : les dossiers sur pièces font travailler l’analyse écrite ; la permanence fait travailler la première question, la décision après une réponse et la transmission sans connaître les éléments à l’avance.
+
+- [x] 60.1 Étendre la file de six à dix-huit appels fictifs sans modifier les dossiers existants.
+  Fait : douze scénarios supplémentaires avec décisions, transmission et renvoi au cours : accès étudiant, salle bloquée, habilitation, lecteur partagé, profil, Wi-Fi, assistance interrompue, BitLocker, recette, station réseau, retour de poste et incident connu.
+- [x] 60.2 Intégrer un tirage de dossier inédit et une grille d’autoévaluation au plan d’étude.
+  Fait : tirage parmi les appels non commencés, protocole court avec formulation à voix haute, grille de transmission dans chaque corrigé, accès à l’appel MyUMONS le vendredi et au tirage le dimanche. Sept nouvelles épreuves de permanence accessibles depuis les unités de Jouer, sans déblocage obligatoire.
+- [x] 60.3 Vérifier le parcours, la compatibilité des anciens dossiers et l’index de recherche.
+  Fait : garde-fous sur les 18 identifiants, les choix et les renvois, recherche régénérée. Les parcours historique et MyUMONS ont réussi sur serveur et en `file://` (390 px, recharge, corrigé au clavier, tirage et liens). Audit serveur des 49 pages et audit en fichier local des quatre pages concernées, à 390 et 1280 px dans les deux thèmes : 0 problème, 0 avertissement.
+
+Reste : audit complet GitHub sur le dernier commit et relecture croisée avant fusion.
