@@ -26,6 +26,9 @@
     }).length;
     document.querySelector("[data-suivi-permanence]").textContent = dossiers + " / " + permanence.length + " dossiers";
 
+    var jeu = document.querySelector("[data-suivi-jeu]");
+    var etatJeu = window.IT_JEUX.etat;
+    jeu.replaceChildren(window.IT_JEU_SUIVI.panneau(etatJeu.lire(), window.IT_COURS, etatJeu.auj, true));
     zone.textContent = "";
     data.stage.jours.forEach(function (j) {
       var id = "stage-j" + j.n;

@@ -15,16 +15,22 @@
     var AZ = window.IT_AZ, unite = null;
     if (params.u && AZ) {
       AZ.unites.forEach(function (u) { if (u.id === params.u) unite = u; });
+      if (params.u === "carnet" && params.ch === "erreurs") unite = { id: "carnet", cours: [AZ.unites[0].cours[0]] };
       if (!unite && params.u === "final") unite = { id: "final", titre: AZ.final.titre, cours: [AZ.unites[0].cours[0]], quiz: AZ.final.quiz, examen: 12 };
     }
     var cours = unite ? window.IT_JEU.cours(unite.cours[0]) : window.IT_JEU.cours(params.c || params.m);
     if (!cours) return false;
     var suffixe = params.date ? "&date=" + params.date : "";
     // Venu du parcours A à Z : on y revient (ancre de l'étape), au lieu de la carte du cours.
-    var retourAZ = params.az === "1" || unite ? "../parcours.html" + (params.date ? "?date=" + params.date : "") + "#" + (unite ? "unite-" + unite.id : "etape-" + cours.id + "-" + (params.ch || "")) : null;
+    var pageAZ = "../parcours.html" + (params.date ? "?date=" + params.date : "");
+    var ancreAZ = unite ? "#unite-" + unite.id : "#etape-" + cours.id + "-" + (params.ch || "");
+    var retourAZ = params.az === "1" || unite ? pageAZ + (unite && unite.id === "carnet" ? "" : ancreAZ) : null;
     var urlPratique = "pratique.html?c=" + cours.id + suffixe;
     var urlCours = retourAZ || urlPratique;
     var urlActuelle = location.pathname.split("/").pop() + location.search;
+    var suivi = window.IT_JEU_SUIVI, route = suivi.route(params);
+
+    function reprendre(st) { return suivi.reprise(st, route); }
 
     function etat() { var st = api.lire(); st.chap = st.chap || {}; st.controle = st.controle || {}; st.erreursCours = st.erreursCours || {}; st.vu = st.vu || {}; st.unites = st.unites || {}; return st; }
     function niv(st, ch) { return st.chap[cours.id + "#" + ch.id] || 0; }
@@ -70,8 +76,8 @@
         t.appendChild(el("p", { "class": "pratique-aide" }, ch.cartes.length + " carte" + (ch.cartes.length > 1 ? "s" : "") + " · " + ch.exercices.length + " exercice" + (ch.exercices.length > 1 ? "s" : "")));
         if (ok) {
           var p = el("p", { "class": "pratique-mod-actions" });
-          p.appendChild(el("a", { "class": "btn" + (n ? " ghost" : ""), href: urlCours + "&ch=" + ch.id }, n ? (n >= NIV_MAX ? "Revoir" : "Réviser (niveau " + (n + 1) + ")") : "Apprendre"));
-          if (n) p.appendChild(el("a", { href: urlCours + "&ch=" + ch.id + "&relire=1" }, "Relire les cartes"));
+          p.appendChild(el("a", { "class": "btn" + (n ? " ghost" : ""), href: urlPratique + (retourAZ ? "&az=1" : "") + "&ch=" + ch.id }, n ? (n >= NIV_MAX ? "Revoir" : "Réviser (niveau " + (n + 1) + ")") : "Apprendre"));
+          if (n) p.appendChild(el("a", { href: urlPratique + (retourAZ ? "&az=1" : "") + "&ch=" + ch.id + "&relire=1" }, "Relire les cartes"));
           t.appendChild(p);
         }
         if (n) t.appendChild(el("span", { "class": "jeu-tampon", "aria-hidden": "true" }, "Acquis"));
@@ -84,12 +90,12 @@
       hq.appendChild(el("span", { "class": "jeu-etat" }, best != null ? "Meilleur score : " + Math.round(best * 100) + " %" : quizOk(st) ? "Ouvert" : "Après tous les chapitres"));
       tq.appendChild(hq);
       tq.appendChild(el("p", { "class": "jeu-ch-titre" }, "Contrôle du module : le quiz, sans aide (80 % pour valider)"));
-      if (quizOk(st)) { var pq = el("p", { "class": "pratique-mod-actions" }); pq.appendChild(el("a", { "class": "btn", href: urlCours + "&ch=controle" }, best != null ? "Repasser le contrôle" : "Passer le contrôle")); tq.appendChild(pq); }
+      if (quizOk(st)) { var pq = el("p", { "class": "pratique-mod-actions" }); pq.appendChild(el("a", { "class": "btn", href: urlPratique + (retourAZ ? "&az=1" : "") + "&ch=controle" }, best != null ? "Repasser le contrôle" : "Passer le contrôle")); tq.appendChild(pq); }
       if (best != null && best >= SEUIL) tq.appendChild(el("span", { "class": "jeu-tampon", "aria-hidden": "true" }, "Validé"));
       lq.appendChild(tq); ol.appendChild(lq);
       box.appendChild(ol);
       var bas = el("p", { "class": "pratique-mod-actions" });
-      var nbErr = Object.keys(st.erreursCours).filter(function (k) { return k.indexOf(cours.id + "#") === 0 && (trouver(k) || questionsFermees.get(k)); }).length;
+      var nbErr = Object.keys(st.erreursCours).filter(function (k) { return k.indexOf(cours.id + "#") === 0 && suivi.disponible(st.erreursCours[k], api.auj) && (trouver(k) || questionsFermees.get(k)); }).length;
       if (nbErr) bas.appendChild(el("a", { "class": "btn", href: urlPratique + "&ch=erreurs" }, "Rejouer mes erreurs (" + nbErr + ")"));
       if (B.dossiers(cours).length) bas.appendChild(el("a", { "class": "btn ghost", href: urlPratique + "&ch=mission" }, "Jouer une mise en situation"));
       if ((window.IT_PRATIQUE || []).some(function (x) { return x.id === cours.id; })) bas.appendChild(el("a", { "class": "btn ghost", href: "pratique.html?r=" + cours.id + suffixe }, "Révision rapide (mélange)"));
@@ -97,8 +103,9 @@
       bas.appendChild(el("a", { href: "pratique.html" + (params.date ? "?date=" + params.date : "") }, "Tous les modules"));
       box.appendChild(bas);
     }
-    function trouver(k) {
-      for (var i = 0; i < cours.chapitres.length; i++) for (var j = 0; j < cours.chapitres[i].exercices.length; j++) if (cours.chapitres[i].exercices[j].k === k) return { ch: cours.chapitres[i], ex: cours.chapitres[i].exercices[j] };
+    function trouver(k, crs) {
+      var chapitres = (crs || cours).chapitres || [];
+      for (var i = 0; i < chapitres.length; i++) for (var j = 0; j < chapitres[i].exercices.length; j++) if (chapitres[i].exercices[j].k === k) return { ch: chapitres[i], ex: chapitres[i].exercices[j] };
       return null;
     }
 
@@ -110,8 +117,10 @@
     }
 
     function retenir(st, cle, liste) {
-      st.tirages[cle] = B.clefsVues(historique(st, cle), liste);
-      api.ecrire(st);
+      if (!reprendre(st)) {
+        st.tirages[cle] = B.clefsVues(historique(st, cle), liste);
+        api.ecrire(st);
+      }
       return liste.map(function (q) { return { q: q }; });
     }
 
@@ -192,9 +201,31 @@
     var COEUR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2 0 3.4 1.1 4.2 2.4h2.4c.8-1.3 2.2-2.4 4.2-2.4 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>';
     function seance(etapes, opts) {
       // etapes : [{ carte }, { q }] ; opts : { titre, vies, fin(st, bilan), sansRejeu, sources, umons, nouveau, revision, coffre }
-      var st = etat(), file = etapes.map(function (e) { return { e: e, rejoue: false }; });
-      var nbQ = etapes.filter(function (e) { return e.q; }).length, vies = opts.vies, justes = 0, erreurs = 0, faits = 0, combo = 0, comboMax = 0, bonusSerie = 0;
-      var corrections = [], echecsRepris = 0;
+      var st = etat(), ancien = reprendre(st);
+      etapes = ancien ? ancien.plan : etapes.map(function (e) {
+        return e.carte ? { carte: e.carte, ch: { titre: e.ch.titre } } : e;
+      });
+      var dernier = ancien ? ancien.bilan : { vies: opts.vies, justes: 0, erreurs: 0, faits: 0, combo: 0, comboMax: 0, bonusSerie: 0, echecs: 0 };
+      var file = ancien ? ancien.file.slice() : etapes.map(function (e, i) { return { i: i, rejoue: false }; });
+      var nbQ = etapes.filter(function (e) { return e.q; }).length, vies = dernier.vies;
+      var justes = dernier.justes, erreurs = dernier.erreurs, faits = dernier.faits, combo = dernier.combo, comboMax = dernier.comboMax, bonusSerie = dernier.bonusSerie;
+      var corrections = ancien ? ancien.corrections.slice() : [], echecsRepris = dernier.echecs;
+      var id = ancien ? ancien.id : String(Date.now()) + "-" + Math.random().toString(36).slice(2);
+      var tour = ancien ? ancien.tour : 0, sauvegarde = !!route;
+      if (!ancien) enregistrer();
+      function enregistrer() {
+        if (sauvegarde) {
+          st.seances[route.cle] = {
+            v: suivi.V, id: id, date: Date.now(), titre: opts.titre, params: route.params,
+            plan: etapes, file: file, corrections: corrections, tour: ++tour,
+            bilan: { vies: vies, justes: justes, erreurs: erreurs, faits: faits, combo: combo, comboMax: comboMax, bonusSerie: bonusSerie, echecs: echecsRepris }
+          };
+          // Garder les douze séances les plus récentes pour borner le poids du fichier exporté.
+          suivi.liste(st).slice(12).forEach(function (s) { delete st.seances[s.cle]; });
+        }
+        var ecrit = api.ecrire(st);
+        if (ecrit === false) sauvegarde = false;
+      }
       document.body.classList.add("jeu-focus");
       box.textContent = "";
       var tete = el("div", { "class": "pratique-tete jeu-tete-lecon" });
@@ -202,10 +233,21 @@
       bq.addEventListener("click", function () {
         if (box.querySelector(".jeu-quitter")) return;
         var pq = el("div", { "class": "jeu-quitter", role: "alertdialog", "aria-label": "Quitter la séance ?" });
-        pq.appendChild(el("p", null, "Quitter ? La séance en cours ne sera pas comptée."));
-        var oui = el("a", { "class": "btn", href: urlCours }, "Quitter"), non = el("button", { type: "button", "class": "btn ghost" }, "Continuer la séance");
+        pq.appendChild(el("p", null, sauvegarde ? "Tes réponses validées et ton tirage sont sauvegardés." : "Le navigateur n’a pas pu sauvegarder cette séance."));
+        var oui = el("a", { "class": "btn", href: urlCours }, sauvegarde ? "Mettre en pause" : "Quitter"), non = el("button", { type: "button", "class": "btn ghost" }, "Continuer la séance");
         non.addEventListener("click", function () { pq.parentNode.removeChild(pq); bq.focus(); });
-        var pa = el("p", { "class": "pratique-mod-actions" }); pa.appendChild(oui); pa.appendChild(non); pq.appendChild(pa);
+        var pa = el("p", { "class": "pratique-mod-actions" }); pa.appendChild(oui); pa.appendChild(non);
+        if (sauvegarde) {
+          var abandonner = el("button", { type: "button", "class": "btn ghost" }, "Effacer cette séance");
+          abandonner.addEventListener("click", function () {
+            if (!actualiser()) return;
+            delete st.seances[route.cle];
+            api.ecrire(st);
+            location.assign(urlCours);
+          });
+          pa.appendChild(abandonner);
+        }
+        pq.appendChild(pa);
         tete.parentNode.insertBefore(pq, tete.nextSibling); non.focus();
       });
       tete.appendChild(bq);
@@ -223,6 +265,23 @@
       var zone = el("div", { "class": "pratique-zone" }); box.appendChild(zone);
       var fb = el("div", { "class": "pratique-retour jeu-verdict", role: "status", "aria-live": "polite" }); box.appendChild(fb);
       var question = null;
+      function actualiser() {
+        st = etat();
+        if (!sauvegarde) return true;
+        var active = reprendre(st);
+        if (active && active.id === id && active.tour === tour) return true;
+        document.removeEventListener("keydown", touches);
+        fermerVerdict();
+        var quitter = box.querySelector(".jeu-quitter");
+        if (quitter) quitter.remove();
+        zone.textContent = "";
+        var conflit = el("div", { "class": "callout attention", role: "status", tabindex: "-1" });
+        conflit.appendChild(el("p", null, "Cette séance a changé dans un autre onglet. Recharge-la pour retrouver l’avancement enregistré."));
+        conflit.appendChild(el("a", { href: urlActuelle, "class": "btn" }, "Recharger la séance"));
+        zone.appendChild(conflit);
+        conflit.focus();
+        return false;
+      }
       function maj() {
         rempli.style.width = Math.round(faits / etapes.length * 100) + "%"; barre.setAttribute("aria-valuenow", String(faits));
         vie.innerHTML = COEUR; vie.appendChild(document.createTextNode(" " + vies)); vie.setAttribute("aria-label", vies + (vies > 1 ? " vies restantes" : " vie restante"));
@@ -233,16 +292,23 @@
       function fermerVerdict() { fb.textContent = ""; fb.className = "pratique-retour jeu-verdict"; document.body.classList.remove("verdict-ouvert"); }
       function retour(ok, cur, bonne, expl, lien, choixDonne) {
         var x = cur.e.q;
-        st = etat();
-        if (opts.examen || (!ok && !cur.rejoue)) corrections.push({ q: x, juste: ok, reponse: choixDonne, attendue: bonne, explication: expl });
+        if (!actualiser()) return;
+        if (opts.examen || (!ok && !cur.rejoue)) corrections.push({ i: cur.i, juste: ok, reponse: choixDonne, attendue: bonne, explication: expl });
         if (!ok && cur.rejoue) echecsRepris++;
-        if (ok) { if (!cur.rejoue) { justes++; combo++; comboMax = Math.max(comboMax, combo); if (combo >= 5) bonusSerie++; } delete st.erreursCours[x.k]; faits++; }
+        if (ok) {
+          if (!cur.rejoue) {
+            justes++; combo++; comboMax = Math.max(comboMax, combo);
+            if (combo >= 5) bonusSerie++;
+            if (suivi.disponible(st.erreursCours[x.k], api.auj)) delete st.erreursCours[x.k];
+          } else st.erreursCours[x.k] = { du: window.IT_JEUX.etat.decale(api.auj, 1) };
+          faits++;
+        }
         else {
           erreurs++; combo = 0; if (vies < 99) vies--; st.erreursCours[x.k] = 1;
-          if (!cur.rejoue && !opts.sansRejeu) file.push({ e: cur.e, rejoue: true }); else faits++;
+          if (!cur.rejoue && !opts.sansRejeu) file.push({ i: cur.i, rejoue: true }); else faits++;
         }
         if (REC) REC.reponse(st, ok, combo);
-        api.ecrire(st); maj();
+        enregistrer(); maj();
         // Effets dosés : tampon et son pour une réponse, plus pour une série (docs/recherche-jeu.md).
         if (FX && !opts.examen) {
           if (ok) {
@@ -268,7 +334,7 @@
         var b = el("button", { type: "button", "class": "btn" }, vies <= 0 ? "Voir le bilan" : "Continuer");
         b.addEventListener("click", function () { fermerVerdict(); suivant(); });
         pl.appendChild(b);
-        if (lien && !opts.examen) pl.appendChild(el("a", { href: lien }, "Revoir dans le cours"));
+        if (suivi.lienCours(lien) && !opts.examen) pl.appendChild(el("a", { href: lien }, "Revoir dans le cours"));
         fb.appendChild(pl);
         if (FX) FX.apparition(fb);
         b.focus({ preventScroll: true });
@@ -405,10 +471,14 @@
         zone.textContent = ""; question = null;
         if (vies <= 0 || !file.length) return bilan();
         var cur = file.shift();
+        cur.e = etapes[cur.i];
         if (cur.e.carte) {
           var d = rendreCarte(cur.e.ch, cur.e.carte, zone);
-          var b = el("button", { type: "button", "class": "btn pratique-verifier" }, file.length && file[0].e.carte ? "J’ai lu, carte suivante" : "J’ai lu, je m’entraîne");
-          b.addEventListener("click", function () { faits++; maj(); FX && FX.son("clic"); suivant(); });
+          var b = el("button", { type: "button", "class": "btn pratique-verifier" }, file.length && etapes[file[0].i].carte ? "J’ai lu, carte suivante" : "J’ai lu, je m’entraîne");
+          b.addEventListener("click", function () {
+            if (!actualiser()) return;
+            faits++; enregistrer(); maj(); FX && FX.son("clic"); suivant();
+          });
           d.appendChild(b); b.focus({ preventScroll: true }); window.scrollTo(0, 0);
           return;
         }
@@ -432,15 +502,16 @@
       }
       document.addEventListener("keydown", touches);
       function bilan() {
+        if (!actualiser()) return;
         document.removeEventListener("keydown", touches);
         zone.textContent = ""; fermerVerdict(); rempli.style.width = "100%"; barre.setAttribute("aria-valuenow", String(etapes.length));
         var reussi = vies > 0 && (!opts.exigerCorrection || echecsRepris === 0);
-        st = etat();
         var res = opts.fin(st, { reussi: reussi, vies: vies, justes: justes, erreurs: erreurs, nbQ: nbQ });
         if (res.ok === false) reussi = false;
         var gain = res.gain + (reussi ? bonusSerie : 0);
         st.xp += gain; st.jours[api.auj] = (st.jours[api.auj] || 0) + gain;
         var rec = REC ? REC.seance(st, { gain: gain, reussi: reussi, erreurs: erreurs, nouveau: opts.nouveau && reussi, revision: opts.revision && reussi }) : null;
+        if (sauvegarde) delete st.seances[route.cle];
         api.ecrire(st);
         var b = el("div", { "class": "pratique-bilan jeu-bilan" + (reussi ? " reussi" : "") });
         b.appendChild(el("h2", { id: "bilan", tabindex: "-1" }, res.titre));
@@ -461,13 +532,14 @@
           corrige.appendChild(el("summary", null, opts.examen ? "Voir le corrigé des " + corrections.length + " questions" : "Revoir les réponses à reprendre"));
           var liste = el("ol");
           corrections.forEach(function (r) {
-            var item = el("li");
-            if (r.q.dossier) item.appendChild(el("p", { "class": "kicker" }, r.q.dossier));
-            item.appendChild(riche(el("p", { "class": "jeu-corrige-question" }), r.q.dossier ? r.q.consigne : r.q.enonce || r.q.consigne));
+            var item = el("li"), q = etapes[r.i].q;
+            if (q.dossier) item.appendChild(el("p", { "class": "kicker" }, q.dossier));
+            item.appendChild(riche(el("p", { "class": "jeu-corrige-question" }), q.dossier ? q.consigne : q.enonce || q.consigne));
             if (r.reponse) item.appendChild(riche(el("p"), "Ta réponse : " + r.reponse));
             if (r.attendue && !r.juste) item.appendChild(riche(el("p"), "Réponse attendue : " + r.attendue));
             if (r.explication) item.appendChild(riche(el("p"), r.explication));
-            if (r.q.lien) item.appendChild(el("a", { href: r.q.lien }, "Revoir dans le cours"));
+            var lien = suivi.lienCours(q.lien);
+            if (lien) item.appendChild(el("a", { href: lien }, "Revoir dans le cours"));
             liste.appendChild(item);
           });
           corrige.appendChild(liste);
@@ -519,8 +591,46 @@
       maj(); suivant();
     }
 
+    function erreursDuCours(st, crs) {
+      var banque = crs === cours ? banqueCours : B.banque(crs);
+      var fermes = crs === cours ? questionsFermees : new Map(banque.rappel.concat(banque.pratique).map(function (q) { return [q.k, q]; }));
+      return Object.keys(st.erreursCours).flatMap(function (k) {
+        if (!k.startsWith(crs.id + "#") || !suivi.disponible(st.erreursCours[k], api.auj)) return [];
+        var t = trouver(k, crs);
+        var q = fermes.get(k);
+        return (t ? questions(t.ex, t.ch, crs) : q ? [q] : []).slice(0, 1).map(function (question) { return { q: question }; });
+      });
+    }
+
+    function reprendreErreurs(st, groupes) {
+      var files = melange(groupes).map(melange).filter(function (g) { return g.length; });
+      var items = [];
+      while (files.length && items.length < 10) {
+        var g = files.shift();
+        items.push(g.shift());
+        if (g.length) files.push(g);
+      }
+      if (!items.length && !reprendre(st)) {
+        if (unite) location.replace(urlCours); else carte();
+        return;
+      }
+      seance(items, { titre: "Erreurs à reprendre", vies: 3, exigerCorrection: true, fin: function (st, b) {
+        return {
+          titre: b.reussi ? "Erreurs reprises" : "Erreurs à retravailler",
+          gain: b.justes + (b.reussi ? 5 : 0),
+          texte: "Une réponse retrouvée après correction revient le lendemain."
+        };
+      } });
+    }
+
     /* ---------- Séances d'unité (parcours A à Z) ---------- */
     if (unite) {
+      if (params.ch === "erreurs" && (unite.id === "final" || unite.id === "carnet")) {
+        var stF = etat(), finale = { id: "final", quiz: AZ.final.quiz, page: "stage/j10.html" };
+        var coursCibles = unite.id === "carnet" ? C.concat([finale]) : [finale];
+        reprendreErreurs(stF, coursCibles.map(function (c) { return erreursDuCours(stF, c); }));
+        return true;
+      }
       var crsU = unite.cours.map(function (id) { return window.IT_JEU.cours(id); }).filter(Boolean);
       if (params.ch === "revision") {
         // Révision d'unité : exercices tirés de tous les chapitres déjà acquis de l'unité, mélangés.
@@ -532,7 +642,7 @@
             casR = casR.concat(B.situation(c, d));
           });
         }); });
-        if (!poolR.length) { location.replace(retourAZ); return true; }
+        if (!poolR.length && !reprendre(stR)) { location.replace(retourAZ); return true; }
         var casChoisis = B.ordonner(casR, historique(stR, cleRevision), melange).slice(0, 4);
         var revision = melange(melange(poolR).slice(0, 12 - casChoisis.length).concat(retenir(stR, cleRevision, casChoisis)));
         seance(revision, { titre: "Révision d’unité · " + unite.titre, vies: 3, coffre: true, revision: true, fin: function (st, b) {
@@ -545,7 +655,11 @@
         return true;
       }
       if (params.ch === "examen" || params.ch === "saut") {
-        var saut = params.ch === "saut";
+        var saut = params.ch === "saut", stE = etat();
+        if (unite.id === "final" && (saut || !AZ.unites.every(function (u) { return suivi.uniteValidee(stE, u.id); }))) {
+          location.replace(retourAZ);
+          return true;
+        }
         var groupes = crsU.map(function (c) { return [c]; });
         var taille = crsU.length === 1 ? 6 : 12;
         if (unite.id === "final") {
@@ -553,21 +667,14 @@
           groupes.push([{ id: "final", quiz: unite.quiz, page: "stage/j10.html" }]);
           taille = groupes.length * 2;
         }
-        lancerExamen(etat(), "u:" + unite.id + ":" + params.ch, groupes, taille, {
+        lancerExamen(stE, "u:" + unite.id + ":" + params.ch, groupes, taille, {
           titre: unite.id === "final" ? unite.titre : (saut ? "Test de positionnement · " : "Examen d’unité · ") + unite.titre,
           vies: 99, sansRejeu: true, examen: true, coffre: true, fin: function (st, b) {
             var score = b.nbQ ? b.justes / b.nbQ : 0, ok = score >= SEUIL;
             var u = st.unites[unite.id] = st.unites[unite.id] || {};
             u.examen = Math.max(u.examen || 0, score);
             if (ok && unite.id === "final") u.fini = u.fini || api.auj;
-            if (ok && saut) {
-              // Valide les unités précédentes sans toucher aux niveaux des chapitres.
-              for (var i = 0; i < AZ.unites.length; i++) {
-                var x = st.unites[AZ.unites[i].id] = st.unites[AZ.unites[i].id] || {};
-                x.saute = true;
-                if (AZ.unites[i].id === unite.id) break;
-              }
-            }
+            if (ok && saut) u.saute = true;
             return { ok: ok, titre: ok ? (unite.id === "final" ? "Examen final réussi" : saut ? "Unité validée d’avance" : "Unité validée") : "Pas encore validée", tampon: ok ? "Validé" : "", gain: ok ? 30 : 5,
               texte: "Score : " + Math.round(score * 100) + " % (80 % pour valider)." + (ok ? "" : " Ouvre le corrigé et reprends les décisions qui t’ont fait hésiter."),
               suite: ["Retour au parcours A à Z", retourAZ] };
@@ -611,19 +718,7 @@
       return true;
     }
     if (ch === "erreurs") {
-      var items = [];
-      Object.keys(st0.erreursCours).forEach(function (k) {
-        var t = trouver(k);
-        if (t) questions(t.ex, t.ch).forEach(function (q) { items.push({ q: q }); });
-        else {
-          var q = questionsFermees.get(k);
-          if (q) items.push({ q: q });
-        }
-      });
-      if (!items.length) { carte(); return true; }
-      seance(melange(items).slice(0, 10), { titre: "Parcours · tes erreurs à reprendre", vies: 3, fin: function (st, b) {
-        return { titre: b.reussi ? "Erreurs reprises" : "Plus de vies", gain: b.justes + (b.reussi ? 5 : 0) };
-      } });
+      reprendreErreurs(st0, [erreursDuCours(st0, cours)]);
       return true;
     }
     var idx = -1;

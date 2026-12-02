@@ -762,3 +762,16 @@ Reste : mises en situation « mini-appel » par chapitre (à bâtir à partir de
   Fait : prochaine étape et dossier en haut du parcours, contexte et décisions séparés dans la leçon. Essais à 320, 390 et 1280 px, examen final jusqu’au certificat et transfert de l’historique PC vers mobile. L’audit GitHub Actions n° 66 a réussi les parcours, l’impression, le clavier, les contrastes et les audits serveur et fichiers locaux.
 
 Reste : rien pour ce lot.
+
+## Lot 58 — Reprendre une séance et retravailler ses erreurs
+
+- [x] 58.1 Sauvegarder la séance à chaque carte franchie ou réponse validée. Reprendre le même tirage après interruption et transfert, avec protection contre la double validation.
+  Fait : état du tirage et des réponses validées sauvegardé, reprise après rechargement et import, détection d’un onglet en retard.
+- [x] 58.2 Rendre les séances et les erreurs accessibles depuis Jouer et Suivi. Reprogrammer les erreurs corrigées le lendemain et conserver les tirages existants.
+  Fait : liste des séances et des rappels par cours, révision mêlée de dix erreurs au maximum, rappel le lendemain après rejeu réussi et compteurs de chapitres réellement acquis.
+- [x] 58.3 Aligner le positionnement et l’examen final sur les compétences effectivement évaluées.
+  Fait : un positionnement vaut pour l’unité testée. L’examen final vérifie la validation des dix unités à son ouverture.
+- [x] 58.4 Vérifier les interruptions, la reprise entre appareils, la correction différée et le parcours au clavier et sur mobile.
+  Fait : exercices et évaluations vérifiés sur serveur et en fichier local, avec conflit d’onglets, rechargement, transfert vers le profil mobile et rappel le lendemain. Pages Jouer, Pratique et Suivi auditées à 320, 390 et 1280 px dans les deux thèmes.
+
+Reste : fusion du lot après audit GitHub et autorisation.
