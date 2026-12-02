@@ -314,7 +314,7 @@ for(const mode of ['serveur','file']){
  await test(mode+' permanence simulée : reprise, retour et dossier suivant',async()=>{
   await p.goto(base+'stage/permanence.html?cas=reseau#dossier');
   const dossier=p.locator('[data-permanence-cas]');
-  assert.equal(await p.locator('.permanence-file a').count(),6);
+  assert.equal(await p.locator('.permanence-file a').count(),18);
   assert.equal(await dossier.getByRole('heading',{name:'Site inaccessible'}).count(),1);
   await dossier.locator('input[value="2"]').check();
   await dossier.getByRole('button',{name:'Poser la question'}).click();
@@ -324,7 +324,7 @@ for(const mode of ['serveur','file']){
   await dossier.locator('input[value="0"]').check();
   await dossier.getByRole('button',{name:'Terminer le dossier'}).click();
   assert.match(await dossier.locator('.permanence-score').innerText(),/^1 \/ 2/);
-  assert.match(await p.locator('[data-permanence-bilan]').innerText(),/1 dossier traité sur 6/);
+  assert.match(await p.locator('[data-permanence-bilan]').innerText(),/1 dossier traité sur 18/);
   assert.equal(await dossier.locator('details[open]').count(),0);
   await dossier.locator('details summary').click();
   assert.equal(await dossier.getByRole('link',{name:'La méthode de diagnostic réseau'}).getAttribute('href'),'j5.html#methode');
@@ -335,7 +335,42 @@ for(const mode of ['serveur','file']){
   await p.locator('.permanence-file').getByRole('link',{name:/Site inaccessible/}).click();
   await dossier.getByRole('button',{name:'Rejouer ce dossier'}).click();
   assert.equal(await dossier.getByRole('button',{name:'Poser la question'}).count(),1);
-  assert.match(await p.locator('[data-permanence-bilan]').innerText(),/0 dossiers traités sur 6/);
+  assert.match(await p.locator('[data-permanence-bilan]').innerText(),/0 dossiers traités sur 18/);
+ });
+ await test(mode+' permanence à 390 px : dossier inédit et transmission',async()=>{
+  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
+  try {
+   const m=await mobile.newPage();
+   await m.goto(base+'stage/plan-etude.html');
+   await m.locator('#essentiel-vendredi summary').click();
+   await m.getByRole('link',{name:'Joue l’appel MyUMONS'}).click();
+   const dossier=m.locator('[data-permanence-cas]');
+   assert.equal(await dossier.getByRole('heading',{name:'Portail et webmail refusés'}).count(),1);
+   const tirage=m.getByRole('link',{name:'Tirer un appel non commencé'});
+   assert.doesNotMatch(await tirage.getAttribute('href'),/cas=portail-etudiant/);
+   await dossier.locator('input[value="0"]').check();
+   await dossier.getByRole('button',{name:'Poser la question'}).click();
+   assert.match(await dossier.locator('.permanence-reponse').innerText(),/webmail aussi/);
+   await m.reload();
+   await dossier.locator('input[value="1"]').check();
+   await dossier.getByRole('button',{name:'Terminer le dossier'}).click();
+   assert.match(await dossier.locator('.permanence-score').innerText(),/^2 \/ 2/);
+   assert.equal(await dossier.getByText('Exemple de transmission', {exact:false}).isVisible(),false);
+   await dossier.locator('details summary').focus();
+   await m.keyboard.press('Enter');
+   assert.match(await dossier.locator('details[open]').innerText(),/hypothèse en certitude/);
+   const liens=await m.evaluate(()=>IT_PERMANENCE.map(c=>c.cours));
+   for (const lien of new Set(liens)) {
+    await m.goto(base+'stage/'+lien);
+    assert.ok(await m.evaluate(()=>!!document.getElementById(location.hash.slice(1))),lien);
+   }
+   await m.goto(base+'stage/permanence.html?cas=portail-etudiant#dossier');
+   assert.match(await dossier.locator('.permanence-score').innerText(),/^2 \/ 2/);
+   assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+   await tirage.click();
+   assert.doesNotMatch(m.url(),/cas=portail-etudiant/);
+   assert.equal(await dossier.getByRole('button',{name:'Poser la question'}).count(),1);
+  } finally { await mobile.close(); }
  });
  await test(mode+' chaque destination de la recherche',async()=>{
   await p.goto(base+'index.html');await p.locator('[data-recherche]').click();await p.waitForFunction(()=>Array.isArray(window.IT_RECHERCHE));const entries=await p.evaluate(()=>[...new Map(window.IT_RECHERCHE.map(e=>[e.u,e])).values()]);
