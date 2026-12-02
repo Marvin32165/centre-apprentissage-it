@@ -451,6 +451,76 @@ for(const mode of ['serveur','file']){
    await m.waitForFunction(()=>/rien n'a été modifié/.test(document.querySelector('.pied-statut').textContent));
   } finally { await mobile.close(); }
  });
+ await test(mode+' transfert : annuler un import, copie locale et stockage refusé',async()=>{
+  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
+  try {
+   const m=await mobile.newPage();
+   await m.goto(base+'suivi.html');
+   const zone=m.locator('[data-transfert]'), apercu=zone.locator('.transfert-apercu');
+   const fichier=zone.locator('input[type=file]');
+   const retour=zone.getByRole('button',{name:'Annuler le dernier import',exact:true});
+   const importer=zone.getByRole('button',{name:'Importer ce fichier',exact:true});
+   const relire=cle=>m.evaluate(k=>localStorage.getItem(k),cle);
+   const donnees=(cles,version=2)=>({name:'progression.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'apprentissage-it',version,cles}))});
+   const charger=async (cles,version)=>{await fichier.setInputFiles(donnees(cles,version)); await apercu.waitFor();};
+   const valider=async btn=>{await Promise.all([m.waitForEvent('load'),btn.click()]);};
+   assert.equal(await retour.isVisible(),false);
+   await m.evaluate(()=>{
+    localStorage.setItem('it.done.stage-j4','1');
+    localStorage.setItem('it.permanence.reseau','{"question":2}');
+    localStorage.setItem('autre.cle','intacte');
+   });
+   await charger({'it.done.stage-j2':'1','it.transfert-avant':'copie étrangère'});
+   assert.match(await apercu.innerText(),/historiques ne sont pas fusionnés/);
+   await valider(importer);
+   assert.equal(await relire('it.done.stage-j4'),null);
+   assert.equal(await relire('it.done.stage-j2'),'1');
+   await retour.focus();
+   await m.keyboard.press('Enter');
+   assert.match(await apercu.innerText(),/progrès faits depuis l’import/);
+   await apercu.getByRole('button',{name:'Annuler',exact:true}).click();
+   assert.equal(await relire('it.done.stage-j2'),'1');
+   const [dl]=await Promise.all([m.waitForEvent('download'),zone.getByRole('button',{name:'Exporter ma progression'}).click()]);
+   assert.equal(JSON.parse(await readFile(await dl.path(),'utf8')).cles['it.transfert-avant'],undefined);
+   await retour.click();
+   await valider(apercu.getByRole('button',{name:'Restaurer la copie locale'}));
+   assert.equal(await relire('it.done.stage-j2'),null);
+   assert.equal(await relire('it.done.stage-j4'),'1');
+   assert.equal(await relire('it.permanence.reseau'),'{"question":2}');
+   assert.equal(await relire('autre.cle'),'intacte');
+   assert.equal(await retour.isVisible(),false);
+   assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+
+   await charger({'it.done.stage-j2':'1'},1);
+   await valider(importer);
+   assert.equal(await relire('it.done.stage-j4'),'1');
+   assert.equal(await relire('it.done.stage-j2'),'1');
+   const copie=await relire('it.transfert-avant');
+   assert.ok(copie);
+   await m.evaluate(()=>{
+    const ecrire=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){if(k==='it.transfert-avant')throw new Error('stockage plein'); ecrire.call(this,k,v);};
+   });
+   await charger({'it.done.stage-j5':'1'});
+   await importer.click();
+   assert.match(await zone.locator('[role=status]').innerText(),/Rien n’a été importé/);
+   assert.equal(await relire('it.done.stage-j4'),'1');
+   assert.equal(await relire('it.done.stage-j5'),null);
+   assert.equal(await relire('it.transfert-avant'),copie);
+   await m.reload();
+   await m.evaluate(()=>{
+    const ecrire=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){if(k==='it.indisponible')throw new Error('écriture interrompue'); ecrire.call(this,k,v);};
+   });
+   await charger({'it.done.stage-j5':'1','it.indisponible':'x'});
+   await importer.click();
+   assert.match(await zone.locator('[role=status]').innerText(),/progression précédente a été restaurée/);
+   assert.equal(await relire('it.done.stage-j2'),'1');
+   assert.equal(await relire('it.done.stage-j4'),'1');
+   assert.equal(await relire('it.done.stage-j5'),null);
+   assert.equal(await relire('it.transfert-avant'),copie);
+  } finally { await mobile.close(); }
+ });
  for(const m of ['support-windows','reseau-base','ad-support','itil','materiel-pc','depannage-distance','m365-messagerie','imprimantes-peripheriques','sous-reseaux'])await test(mode+` impression module ${m} : fiche sur une page A4`,async()=>{await p.goto(base+`modules/${m}.html`);await p.emulateMedia({media:'print'});const pdf=await p.pdf({format:'A4',printBackground:true});const count=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;assert.equal(count,1);await p.emulateMedia({media:'screen'})});
  for(let i=1;i<=9;i++)await test(mode+` impression J${i} : une page A4`,async()=>{await p.goto(base+`stage/j${i}.html`);await p.emulateMedia({media:'print'});const pdf=await p.pdf({format:'A4',printBackground:true});const count=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;assert.equal(count,1);await p.emulateMedia({media:'screen'})});
  await test(mode+' console',async()=>assert.deepEqual(errors,[]));await ctx.close();

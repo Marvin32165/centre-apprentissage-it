@@ -188,14 +188,74 @@
     var bImport = el("button", { type: "button", "class": dedie ? "btn ghost" : classe }, "Importer");
     var fichier = el("input", { type: "file", accept: "application/json,.json", hidden: "", "aria-label": "Fichier de progression à importer" });
     var apercu = el("div", { "class": "transfert-apercu", hidden: "" });
+    var retour = el("button", { type: "button", "class": "btn ghost", hidden: "" }, "Annuler le dernier import");
+    var cleRetour = "it.transfert-avant";
     var lecture = 0;
+    var termine = false;
+
+    function cleProgression(k) { return k && k.indexOf(PREFIX) === 0 && k !== cleRetour; }
+    function objet(v) { return v && typeof v === "object" && !Array.isArray(v); }
+    function clesValides(v) {
+      return Object.keys(v).filter(function (k) { return cleProgression(k) && typeof v[k] === "string"; });
+    }
+    function dateLisible(d) {
+      var date = new Date(d || "");
+      return Number.isFinite(date.getTime()) ? " du " + date.toLocaleString("fr-BE") : "";
+    }
+    function lireRetour() {
+      try {
+        var brut = localStorage.getItem(cleRetour);
+        var point = brut ? JSON.parse(brut) : null;
+        return point && point.version === 1 && objet(point.cles) &&
+          clesValides(point.cles).length === Object.keys(point.cles).length ? point : null;
+      } catch (e) { return null; }
+    }
+    function majRetour() { retour.hidden = !dedie || !lireRetour(); }
+    function nouvelApercu() {
+      apercu.hidden = true;
+      apercu.textContent = "";
+      statut.textContent = "";
+      return ++lecture;
+    }
+    function ouvrirApercu(libelle, texte, action, origine) {
+      if (texte) apercu.appendChild(el("p", null, texte));
+      var valider = el("button", { type: "button", "class": classe }, libelle);
+      var annuler = el("button", { type: "button", "class": dedie ? "btn ghost" : classe }, "Annuler");
+      var commandes = el("div", { "class": "transfert-actions" });
+      commandes.appendChild(valider);
+      commandes.appendChild(annuler);
+      apercu.appendChild(commandes);
+      apercu.hidden = false;
+      annuler.addEventListener("click", function () { nouvelApercu(); origine.focus(); });
+      valider.addEventListener("click", action);
+      valider.focus();
+    }
+    function appliquer(depart, cible) {
+      try {
+        Object.keys(depart).forEach(function (k) {
+          if (!Object.prototype.hasOwnProperty.call(cible, k)) localStorage.removeItem(k);
+        });
+        Object.keys(cible).forEach(function (k) {
+          if (depart[k] !== cible[k]) localStorage.setItem(k, cible[k]);
+        });
+        return true;
+      } catch (e) { return false; }
+    }
+    function recharger(message) {
+      termine = true;
+      ++lecture;
+      apercu.hidden = true;
+      statut.textContent = message + " Actualisation de la page…";
+      Array.prototype.forEach.call(actions.querySelectorAll("button"), function (b) { b.disabled = true; });
+      setTimeout(function () { location.reload(); }, 650);
+    }
 
     function cles() {
       var out = {};
       try {
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
-          if (k && k.indexOf(PREFIX) === 0) out[k] = localStorage.getItem(k);
+          if (cleProgression(k)) out[k] = localStorage.getItem(k);
         }
       } catch (e) { return null; }
       return out;
@@ -233,15 +293,25 @@
       actions.appendChild(partager);
     }
     actions.appendChild(bImport);
-    bImport.addEventListener("click", function () { fichier.click(); });
+    if (dedie) {
+      actions.appendChild(retour);
+      majRetour();
+      window.addEventListener("storage", function (e) { if (!e.key || e.key === cleRetour) majRetour(); });
+      retour.addEventListener("click", function () {
+        if (termine) return;
+        nouvelApercu();
+        var point = lireRetour();
+        if (!point) { majRetour(); statut.textContent = "Aucune copie avant import n’est disponible."; return; }
+        apercu.appendChild(el("p", null, "Copie locale avant l’import" + dateLisible(point.date) + " · " + Object.keys(point.cles).length + " éléments."));
+        ouvrirApercu("Restaurer la copie locale", "La restauration remplace les progrès faits depuis l’import. Pour les garder, exporte-les avant de valider.", function () { restaurer(point); }, retour);
+      });
+    }
+    bImport.addEventListener("click", function () { if (!termine) fichier.click(); });
     fichier.addEventListener("change", function () {
       var f = fichier.files && fichier.files[0];
-      if (!f) return;
+      if (!f || termine) return;
       fichier.value = "";
-      apercu.hidden = true;
-      apercu.textContent = "";
-      var numero = ++lecture;
-      statut.textContent = "";
+      var numero = nouvelApercu();
       if (f.size > 2 * 1024 * 1024) { statut.textContent = "Ce fichier est trop volumineux pour une sauvegarde de progression."; return; }
       var lecteur = new FileReader();
       lecteur.onerror = function () { if (numero === lecture) statut.textContent = "Impossible de lire ce fichier."; };
@@ -249,59 +319,75 @@
         if (numero !== lecture) return;
         var d;
         try { d = JSON.parse(lecteur.result); } catch (e) { d = null; }
-        if (!d || d.format !== "apprentissage-it" || (d.version !== 1 && d.version !== 2) ||
-            !d.cles || typeof d.cles !== "object" || Array.isArray(d.cles)) {
+        if (!d || d.format !== "apprentissage-it" || (d.version !== 1 && d.version !== 2) || !objet(d.cles)) {
           statut.textContent = "Ce fichier n'est pas un export de progression de ce site : rien n'a été modifié.";
           return;
         }
-        var entrants = Object.keys(d.cles).filter(function (k) { return k.indexOf(PREFIX) === 0 && typeof d.cles[k] === "string"; });
-        var avant = cles();
-        if (!avant) { statut.textContent = "Le stockage du navigateur est inaccessible."; return; }
-        var date = new Date(d.date), evoque = Number.isFinite(date.getTime()) ? " du " + date.toLocaleString("fr-BE") : "";
-        var remplace = d.version === 2;
-        statut.textContent = "";
-        apercu.appendChild(el("p", null, "Sauvegarde" + evoque + " · " + entrants.length + " éléments."));
-        if (remplace && Object.keys(avant).length) {
-          apercu.appendChild(el("p", null, "Cette sauvegarde va remplacer la progression de ce navigateur. Exporte d’abord la progression locale si tu veux en garder une copie."));
-        } else if (!remplace) {
-          apercu.appendChild(el("p", null, "Ancien format. Les données du fichier remplacent uniquement les éléments correspondants."));
+        var entrants = clesValides(d.cles);
+        if (!entrants.length && Object.keys(d.cles).length) {
+          statut.textContent = "La sauvegarde ne contient aucune entrée de progression lisible : rien n’a été modifié.";
+          return;
         }
-        var valider = el("button", { type: "button", "class": classe }, "Importer ce fichier");
-        var annuler = el("button", { type: "button", "class": dedie ? "btn ghost" : classe }, "Annuler");
-        var commandes = el("div", { "class": "transfert-actions" });
-        commandes.appendChild(valider);
-        commandes.appendChild(annuler);
-        apercu.appendChild(commandes);
-        apercu.hidden = false;
-        annuler.addEventListener("click", function () {
-          apercu.hidden = true;
-          bImport.focus();
-        });
-        valider.addEventListener("click", function () { importer(d.cles, entrants, remplace); });
-        valider.focus();
+        var remplace = d.version === 2;
+        apercu.appendChild(el("p", null, "Sauvegarde" + dateLisible(d.date) + " · " + entrants.length + " éléments."));
+        var effet = remplace ? "Le fichier remplace la progression de ce navigateur. Les deux historiques ne sont pas fusionnés." :
+          "Ancien format : seules les entrées présentes dans le fichier sont mises à jour.";
+        ouvrirApercu("Importer ce fichier", effet + " Une copie locale de l’état précédent sera conservée jusqu’au prochain import.",
+          function () { importer(d.cles, entrants, remplace); }, bImport);
       };
       lecteur.readAsText(f);
     });
 
     function importer(donnees, entrants, remplace) {
+      if (termine) return;
       var avant = cles();
       if (!avant) { statut.textContent = "Le stockage du navigateur est inaccessible."; return; }
+      var cible = remplace ? {} : Object.assign({}, avant);
+      entrants.forEach(function (k) { cible[k] = donnees[k]; });
+      var ancienneCopie;
       try {
-        if (remplace) Object.keys(avant).forEach(function (k) { localStorage.removeItem(k); });
-        entrants.forEach(function (k) { localStorage.setItem(k, donnees[k]); });
+        ancienneCopie = localStorage.getItem(cleRetour);
+        localStorage.setItem(cleRetour, JSON.stringify({ version: 1, date: new Date().toISOString(), cles: avant }));
       } catch (e) {
-        try {
-          entrants.forEach(function (k) { localStorage.removeItem(k); });
-          Object.keys(avant).forEach(function (k) { localStorage.setItem(k, avant[k]); });
-          statut.textContent = "Import annulé. La progression précédente a été restaurée.";
-        } catch (e2) { statut.textContent = "Le stockage a refusé l’import et la restauration. Garde ton fichier pour réessayer."; }
+        statut.textContent = "Impossible de créer la copie locale. Rien n’a été importé. Exporte ta progression pour en garder une copie.";
+        return;
+      }
+      if (!appliquer(avant, cible)) {
+        var ok = appliquer(cible, avant);
+        if (ok) {
+          try {
+            if (ancienneCopie !== null) localStorage.setItem(cleRetour, ancienneCopie);
+            else localStorage.removeItem(cleRetour);
+          } catch (e) { /* La copie de cet essai reste utilisable. */ }
+        }
+        majRetour();
         apercu.hidden = true;
+        statut.textContent = ok ? "Import annulé. La progression précédente a été restaurée." :
+          "Le stockage a interrompu l’import et la restauration. Garde ton fichier et utilise la copie locale depuis « Suivi ».";
         bImport.focus();
         return;
       }
-      apercu.hidden = true;
-      statut.textContent = "Progression importée. Actualisation de la page…";
-      setTimeout(function () { location.reload(); }, 650);
+      recharger("Progression importée.");
+    }
+    function restaurer(point) {
+      if (termine) return;
+      var courant = lireRetour();
+      if (!courant || JSON.stringify(courant) !== JSON.stringify(point)) {
+        nouvelApercu();
+        majRetour();
+        statut.textContent = "La copie a changé dans un autre onglet. Rouvre son aperçu.";
+        return;
+      }
+      var avant = cles();
+      if (!avant) { statut.textContent = "Le stockage du navigateur est inaccessible."; return; }
+      if (!appliquer(avant, point.cles)) {
+        var ok = appliquer(point.cles, avant);
+        statut.textContent = ok ? "Restauration annulée. La progression actuelle est intacte." :
+          "Le stockage a interrompu la restauration. La copie locale reste disponible.";
+        return;
+      }
+      try { localStorage.removeItem(cleRetour); } catch (e) { /* La copie reste disponible si elle ne peut pas être effacée. */ }
+      recharger("Progression précédente restaurée.");
     }
 
     bloc.appendChild(actions);

@@ -1703,6 +1703,7 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
 .suivi-etat, .suivi-quiz { color: var(--ink-soft); }
 .transfert-progression { max-width: 46rem; }
 .transfert-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.transfert-actions > [hidden] { display: none; }
 .transfert-apercu { margin-top: var(--s3); padding: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); }
 .transfert-apercu > p { margin: 0 0 var(--s2); }
 .pied-progression .transfert-apercu { background: transparent; border-color: currentColor; }
