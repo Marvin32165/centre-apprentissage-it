@@ -794,6 +794,7 @@ Reste : relecture croisée éditoriale ; audit GitHub n° 82 et fusion vérifié
 
 - [x] 61.1 Créer une copie locale avant import, permettre son rétablissement dans Suivi et séparer copie locale et fichier portable.
   Fait : aperçu et validation des deux opérations, dernier état conservé hors export, refus de l’import si la copie ne peut pas être créée. Les formats existants restent compatibles ; aucune fusion automatique des historiques.
-- [ ] 61.2 Vérifier le transfert et la restauration sur mobile, sur serveur et en fichier local, y compris les refus d’écriture.
+- [x] 61.2 Vérifier le transfert et la restauration sur mobile, sur serveur et en fichier local, y compris les refus d’écriture.
+  Fait : quatre parcours à 390 px (serveur et fichier local) validant le changement de navigateur, les formats 1 et 2, l’export sans copie locale, le retour arrière, l’annulation de l’aperçu et le refus ou l’interruption d’une écriture. Audit `file://` de Suivi à 320, 390 et 1280 px dans les deux thèmes : 0 problème, 0 avertissement.
 
-Reste : tests du transfert et audit GitHub.
+Reste : audit GitHub du lot et publication après validation.
