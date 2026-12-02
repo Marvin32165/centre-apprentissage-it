@@ -43,6 +43,7 @@ sections("stage/plan-etude.html", "Prépa · plan d’étude", "page");
 sections("stage/outils.html", "Prépa · boîte à outils", "outils");
 sections("stage/revision.html", "Prépa · révision express", "page");
 sections("stage/permanence.html", "Prépa · permanence simulée", "page");
+sections("stage/dossiers.html", "Prépa · dossiers pratiques de support IT", "exercice");
 for (const cas of W.IT_PERMANENCE) {
   ajoute("Notions", "exercice", cas.titre, "Prépa · dossier de permanence", `stage/permanence.html?cas=${cas.id}#dossier`, cas.appel);
 }
