@@ -1680,6 +1680,9 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
 .dossier-permanence > h3 { margin-top: 0; }
 .dossier-permanence :is(h3, h4, .permanence-score) { scroll-margin-top: 6rem; }
 .permanence-reponse { padding: var(--s3); border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.permanence-filtre:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.permanence-filtre select { min-height: 44px; max-width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--ink-soft); border-radius: var(--r-s); padding-inline: var(--s2); }
+
 .permanence-ticket, .permanence-variante { margin-block: var(--s4); }
 .permanence-ticket { padding: clamp(0.75rem, 3vw, 1.25rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); }
 .permanence-ticket > h4 { margin-top: 0; }
@@ -1712,6 +1715,7 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
 .suivi-fait, .suivi-etat, .suivi-quiz { font: 500 0.875rem var(--font-ui); }
 .suivi-fait { color: var(--green); }
 .suivi-etat, .suivi-quiz { color: var(--ink-soft); }
+.suivi-jours a.suivi-quiz { flex: 0 0 auto; font-size: 0.875rem; font-weight: 500; }
 .transfert-progression { max-width: 46rem; }
 .transfert-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
 .transfert-actions > [hidden] { display: none; }
@@ -1807,9 +1811,9 @@ details.rabat > summary { min-height: 44px; display: flex; align-items: center; 
 .az-prochaine { margin: var(--s5) 0; padding: var(--s4); background: var(--surface); border: 2px solid var(--accent); border-radius: var(--r-l); }
 .az-prochaine h2 { margin-top: 0; }
 .az-prochaine-titre { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; margin: 0; }
-.az-revisions { padding-left: 1.2em; font-family: var(--font-ui); }
-.az-revisions li { margin: var(--s2) 0; }
-.az-revisions a { min-height: 44px; display: inline-flex; align-items: center; }
+.az-revisions, .az-liens-liste { padding-left: 1.2em; font-family: var(--font-ui); }
+.az-revisions li, .az-liens-liste li { margin: var(--s2) 0; }
+.az-revisions a, .az-liens-liste a { min-height: 44px; display: inline-flex; align-items: center; }
 .az-unite { position: relative; margin: var(--s5) 0; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--paper); overflow: hidden; }
 .az-unite.en-cours { border: 2px solid var(--accent); }
 .az-unite.validee { border-color: var(--green); }
@@ -1901,7 +1905,7 @@ body.jeu-focus.verdict-ouvert main.page { padding-bottom: 260px; }
 .az-pastille.en-cours { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .az-pastille.validee { border-color: var(--green); background: var(--green); color: var(--paper); }
 .az-carte { position: relative; width: 300px; max-width: 100%; margin: var(--s4) auto var(--s2); }
-.az-trace { position: absolute; left: 0; top: 0; overflow: visible; }
+.az-trace { pointer-events: none; position: absolute; left: 0; top: 0; overflow: visible; }
 .az-trace path { fill: none; stroke-width: 6; stroke-linecap: round; }
 .az-trace-reste { stroke: var(--line); stroke-dasharray: 2 12; }
 .az-trace-fait { stroke: var(--green); opacity: 0.55; }
@@ -2016,7 +2020,7 @@ body.jeu-focus.verdict-ouvert main.page { padding-bottom: min(57dvh, 26rem); }
   .az-tableau { grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); align-items: start; }
 }
 @media print {
-  .az-tableau, .az-defis, .az-unites-nav, .az > [data-parcours-az] .jeu-badges { display: none; }
+  .az-tableau, .az-defis, .az-navigation-secondaire, .az-unites-nav, .az > [data-parcours-az] .jeu-badges { display: none; }
 }
 
 /* ===== Lot 58 — Reprise et révision des erreurs ===== */

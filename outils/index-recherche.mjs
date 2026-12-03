@@ -17,7 +17,7 @@ for (const f of ["assets/data.js", "assets/modules.js", "assets/atelier-data.js"
 const W = ctx.window, D = W.IT_DATA, M = W.IT_MODULES, A = W.IT_ATELIER;
 
 const entrees = [];
-const ajoute = (g, tag, titre, origine, url, mots = "") => entrees.push({ g, tag, t: titre, o: origine, u: url, m: mots.slice(0, 220) });
+const ajoute = (g, tag, titre, origine, url, mots = "", limite = 220) => entrees.push({ g, tag, t: titre, o: origine, u: url, m: mots.slice(0, limite) });
 
 // Sections (h2 avec id) des pages de contenu, avec les h3 et le début du texte comme mots-clés
 function sections(fichier, origine, tag, groupe = "Notions") {
@@ -40,19 +40,22 @@ sections("docs/composants.html", "Guide · composants", "page");
 D.stage.jours.forEach((j) => sections(j.href, `Prépa · jour ${j.n} · ${j.court}`, "jour"));
 sections("stage/index.html", "Prépa · programme et entraînement", "page");
 sections("stage/plan-etude.html", "Prépa · plan d’étude", "page");
+sections("stage/fiche-terrain.html", "Prépa · Carnet de terrain", "page");
 sections("stage/outils.html", "Prépa · boîte à outils", "outils");
 sections("stage/revision.html", "Prépa · révision express", "page");
 sections("stage/permanence.html", "Prépa · permanence simulée", "page");
 for (const cas of W.IT_PERMANENCE) {
-  ajoute("Notions", "exercice", cas.titre, "Prépa · dossier de permanence", `stage/permanence.html?cas=${cas.id}#dossier`, cas.appel);
+  const variante = W.IT_PERMANENCE_VARIANTES?.[cas.id]?.[0] || "";
+  ajoute("Exercices", "exercice", cas.titre, "Prépa · dossier de permanence", `stage/permanence.html?cas=${cas.id}#dossier`,
+    `appel simulé ${cas.appel} ${variante}`, 440);
 }
 sections("stage/tickets.html", "Prépa · entraînement aux tickets", "page");
 sections("stage/glossaire.html", "Prépa · glossaire", "page");
 sections("modules/pratique.html", "Modules · pratique express", "page");
 sections("parcours.html", "Parcours complet de A à Z", "page");
-ajoute("Notions", "exercice", "Parcours IT de A à Z : tout apprendre en jouant", "Parcours complet", "parcours.html", "parcours complet a à z de a à z apprendre tout jeu duolingo unités chapitres examen certificat");
-ajoute("Notions", "exercice", "Pratique express : leçons de 5 minutes (style Duolingo)", "Modules · pratique express", "modules/pratique.html", "duolingo leçon entraînement série XP vies exercices quotidien");
-for (const m of W.IT_MODULES.modules) ajoute("Notions", "exercice", `Pratique express : ${m.titre.split(" : ")[0]}`, "Modules · pratique express", `modules/pratique.html?m=${m.id}`, "duolingo leçon entraînement exercices " + m.titre);
+ajoute("Exercices", "exercice", "Parcours IT de A à Z : tout apprendre en jouant", "Parcours complet", "parcours.html", "parcours complet a à z de a à z apprendre tout jeu duolingo unités chapitres examen certificat");
+ajoute("Exercices", "exercice", "Pratique express : leçons de 5 minutes (style Duolingo)", "Modules · pratique express", "modules/pratique.html", "duolingo leçon entraînement série XP vies exercices quotidien");
+for (const m of W.IT_MODULES.modules) ajoute("Exercices", "exercice", `Pratique express : ${m.titre.split(" : ")[0]}`, "Modules · pratique express", `modules/pratique.html?m=${m.id}`, "duolingo leçon entraînement exercices " + m.titre);
 M.modules.forEach((mo) => sections(`modules/${mo.id}.html`, `Module · ${mo.titre.split(" : ")[0]}`, "module"));
 
 // Commandes de la boîte à outils (chaque ligne des blocs de code de la section « Commandes »)

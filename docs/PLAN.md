@@ -818,3 +818,58 @@ Reste : rien pour ce lot ; audit GitHub n° 87 et publication vérifiés.
   Fait : parcours Jouer → ticket → transfert → Suivi → éditeur → unité d’origine testé sur serveur et en `file://` ; anciens brouillons conservés, entrées vides masquées et aucun texte du ticket affiché dans Suivi.
 
 Reste : audit GitHub avant fusion.
+
+
+## Lot 68 — Vingt-trois améliorations de la préparation et de Jouer
+
+Ce lot rassemble quatre chantiers indépendants et les changements transversaux. Les situations sont fictives ; ni les contenus des tickets ni les données du stage ne sont envoyés.
+
+### Prépa : cinq fiches du Carnet de terrain
+
+- [x] 01. Fiche d’observation en quatre lignes, sans données personnelles.
+- [x] 02. Exercice sur les limites d’autorisation, avec deux phrases à dire au demandeur.
+- [x] 03. Reconstruction de la chronologie d’un ticket à partir de notes en désordre.
+- [x] 04. Comparaison d’une note interne et d’un message au demandeur avant clôture.
+- [x] 05. Bilan de la journée transformé en test de rappel pour le lendemain.
+
+Fait : carnet accessible depuis Prépa, la dernière journée et le plan d’étude. Chaque fiche a une production attendue et un corrigé replié.
+
+### Jouer : cinq façons de retrouver une activité
+
+- [x] 06. Sommaire des dix unités par nom, état et nombre d’étapes terminées.
+- [x] 07. Liste compacte par unité, avec accès aux étapes ouvertes sans déplacer la progression.
+- [x] 08. Accès aux révisions dues au-delà des cinq premières.
+- [x] 09. Catalogue des épreuves pratiques filtré par type, accessible sans ouvrir les unités.
+- [x] 10. Première étape manquante expliquée pour les unités verrouillées ; indication des unités restant à valider avant le final.
+
+Fait : tests de navigation, de révision avec état enregistré et de déblocage, sans changer les règles d’acquisition.
+
+### Suivi : cinq choix fondés sur la progression réelle
+
+- [x] 11. Recommandation qui privilégie la séance en pause, les rappels dus, un ticket incomplet ou la séance courte suivante.
+- [x] 12. Filtre des journées à terminer, terminées ou sans score, avec décompte.
+- [x] 13. Filtre des brouillons complets ou à compléter, sans exposer leur texte.
+- [x] 14. Raccourci direct vers la première séance de 30 minutes non cochée.
+- [x] 15. Accès direct au quiz d’une journée, avec son dernier score quand il existe.
+
+Fait : recommandation et états vides vérifiés ; les filtres n’affectent ni le stockage ni la progression.
+
+### Permanence : cinq aides avant et après la décision
+
+- [x] 16. Filtre de file par état, avec décompte des appels affichés.
+- [x] 17. Reprise directe du dernier appel entamé, compatible avec les anciens dossiers sauvegardés.
+- [x] 18. Deux indices repliés par appel, distincts selon la question ou la décision de suite.
+- [x] 19. Grille de relecture du ticket à ouvrir sans voir le corrigé.
+- [x] 20. Verdict distinct pour la question et l’action ; le score ne juge pas le texte du ticket.
+
+Fait : les 18 appels restent jouables ; les garde-fous vérifient qu’aucun indice ne manque.
+
+### Recherche et mobile
+
+- [x] 21. Les exercices sont regroupés séparément de la théorie dans la recherche rapide.
+- [x] 22. Une expression tirée d’une variante permet de retrouver son appel, sans indexer le corrigé.
+- [x] 23. Le trait décoratif du parcours n’intercepte plus les pressions sur les commandes en dessous.
+
+Fait : index régénéré, huit parcours d’intégration réussis sur serveur et en `file://`, dont les filtres et la navigation au clavier à 390 px. Couverture des anciens parcours conservée.
+
+Reste : audit complet GitHub sur le dernier commit avant fusion.

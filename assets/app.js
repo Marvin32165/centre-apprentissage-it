@@ -985,8 +985,8 @@
   /* ---------- Recherche rapide (/, Ctrl+K, bouton de l'en-tête) ----------
      Index : assets/recherche.js (généré par outils/index-recherche.mjs), chargé à la première ouverture. */
   var R = null;
-  var GROUPES = ["Commandes", "Notions", "Glossaire", "Modules", "Atelier"];
-  var EXEMPLES = ["dns", "mot de passe", "bips", "gpupdate", "priorité"];
+  var GROUPES = ["Commandes", "Exercices", "Notions", "Glossaire", "Modules", "Atelier"];
+  var EXEMPLES = ["dns", "mot de passe", "bips", "gpupdate", "priorité", "appel simulé"];
   function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[‘’ʼ]/g, "'"); } // apostrophe typographique = apostrophe droite
   function chargerIndex(cb) {
     if (window.IT_RECHERCHE) return cb(true);
@@ -1000,8 +1000,8 @@
     var dlg = el("div", { "class": "rech", role: "dialog", "aria-modal": "true", "aria-label": "Rechercher dans la plateforme" });
     var champ = el("div", { "class": "rech-champ" });
     champ.appendChild(icon("search"));
-    var lab = el("label", { "class": "sr-only", "for": "rech-q" }, "Rechercher une commande, une notion, un module ou une panne");
-    var input = el("input", { id: "rech-q", type: "search", role: "combobox", "aria-expanded": "true", "aria-controls": "rech-res", "aria-autocomplete": "list", autocomplete: "off", spellcheck: "false", placeholder: "Une commande, une notion, une panne…" });
+    var lab = el("label", { "class": "sr-only", "for": "rech-q" }, "Rechercher une commande, une notion, un module, un exercice ou une panne");
+    var input = el("input", { id: "rech-q", type: "search", role: "combobox", "aria-expanded": "true", "aria-controls": "rech-res", "aria-autocomplete": "list", autocomplete: "off", spellcheck: "false", placeholder: "Une commande, une notion, un exercice…" });
     var fermer = el("button", { type: "button", "class": "rech-fermer", "aria-label": "Fermer la recherche" }, "Échap");
     champ.appendChild(lab); champ.appendChild(input); champ.appendChild(fermer);
     var res = el("div", { "class": "rech-res", id: "rech-res", role: "listbox", "aria-label": "Résultats" });
@@ -1044,7 +1044,7 @@
     R.res.textContent = ""; R.options = []; R.actif = -1;
     if (!q) {
       var vide = el("div", { "class": "rech-vide" });
-      vide.appendChild(el("p", null, "Tape une commande, une notion, un module ou une panne. Par exemple :"));
+      vide.appendChild(el("p", null, "Tape une commande, une notion, un exercice ou une panne. Par exemple :"));
       var ex = el("p", { "class": "rech-exemples" });
       EXEMPLES.forEach(function (x) {
         var b = el("button", { type: "button", "class": "rech-ex" }, x);

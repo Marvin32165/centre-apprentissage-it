@@ -515,3 +515,25 @@ window.IT_PERMANENCE_VARIANTES = {
   "collecte-poste": ["La sauvegarde est confirmée, mais une consigne demande de conserver le poste intact pour l’instant.", "La sauvegarde ne vaut pas autorisation d’effacer. Trace la consigne de conservation et indique qui doit autoriser la suite ; ne modifie pas le poste."],
   "incident-deja-signale": ["Le second appel évoque le même portail, mais l’erreur est différente et seule une fonctionnalité est touchée.", "Ne rattache pas automatiquement les deux appels. Compare message, heure et périmètre. Note le lien comme hypothèse ou crée un suivi distinct conformément aux règles locales."]
 };
+
+/* Indices de méthode : guider le raisonnement sans donner le choix attendu. */
+window.IT_PERMANENCE_INDICES = {
+  impression: ["Compare le périmètre, pas seulement le poste de la personne.", "Sépare la reprise de son travail du traitement de la panne collective."],
+  compte: ["Demande ce qui a changé juste avant le premier blocage.", "Une action qui lève un blocage ne dit pas ce qui le déclenche."],
+  reseau: ["Cherche un élément qui permette de comparer ce qui fonctionne et ce qui échoue.", "Le symptôme rapporté permet de cadrer un premier contrôle, pas d’annoncer la cause."],
+  messagerie: ["Précise ce que la personne essaie de faire, indépendamment de l’outil.", "Distingue le besoin immédiat de la réparation de l’application."],
+  securite: ["Établis ce que la personne a fait au moment de la notification.", "Le ticket doit rester exploitable sans recueillir de secret."],
+  materiel: ["Vérifie ce que la personne voit sur chaque élément, sans déduire aussitôt lequel est en panne.", "Un changement à la fois facilite l’interprétation du résultat."],
+  "portail-etudiant": ["Recherche un point de comparaison avec le même compte.", "Deux urgences peuvent coexister : retrouver une information et investiguer l’accès."],
+  "salle-debut-cours": ["Cherche combien de personnes ou de postes sont concernés et ce qui se passe bientôt.", "Un poste disponible ne constitue un repli que s’il convient à l’activité prévue."],
+  "tiers-presse": ["N’évalue pas seulement l’urgence : vérifie aussi le périmètre de la demande.", "Quel élément autorise réellement à agir ?"],
+  "partage-refuse": ["Demande si l’accès a déjà fonctionné et dans quelles conditions.", "Distingue une demande individuelle d’un incident partagé."],
+  "profil-session": ["Si l’écran ne correspond pas à l’habitude, recueille d’abord les faits visibles.", "L’apparence du bureau ne suffit pas à conclure sur l’état des fichiers."],
+  "wifi-visiteur": ["Précise quel service l’appelant essaie d’utiliser et où il se trouve.", "Le succès ou l’échec d’une autre personne est un indice, pas une autorisation à utiliser son accès."],
+  "distance-interrompue": ["Clarifie l’état actuel de la session et ce que la personne accepte.", "Ne confonds pas le droit de poursuivre et la possibilité technique de poursuivre."],
+  bitlocker: ["Relève le message exact et les informations nécessaires pour identifier le matériel.", "L’identité du matériel et l’autorisation importent autant que l’urgence ressentie."],
+  "deploiement-salle": ["Distingue le démarrage du poste de l’usage que la salle doit permettre.", "La recette porte sur un usage vérifié, pas uniquement sur un écran qui s’affiche."],
+  "dock-reseau": ["Recherche ce qui diffère entre une configuration fonctionnelle et celle signalée.", "Formule un test dont le résultat sera interprétable sans changer plusieurs éléments à la fois."],
+  "collecte-poste": ["Distingue l’état du travail en cours de la date de collecte.", "Une échéance ne remplace ni une vérification ni une autorisation."],
+  "incident-deja-signale": ["Cherche les détails qui permettraient de comparer les deux appels.", "Un même nom de service ne suffit pas à démontrer qu’il s’agit du même incident."]
+};
