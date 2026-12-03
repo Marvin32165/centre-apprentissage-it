@@ -79,6 +79,44 @@ for(const mode of ['serveur','file']){
   await ouvrir('2026-12-07');
   assert.match(await mission.locator('h1').innerText(),/stage.*commencé/i);
  });
+ await test(mode+' accueil du stage, de la veille au bilan final',async()=>{
+  for(const width of [390,1280]){
+   await p.setViewportSize({width,height:900});
+   const mission=p.locator('[data-mission]');
+   const etat=p.locator('.ticket-etat');
+   const ouvre=async(date)=>p.goto(base+'index.html?date='+date,{waitUntil:'domcontentloaded'});
+   const attentes=[
+    ['2026-12-07',/Premier jour/,/En cours/,'stage/j10.html#checklist','stage/fiche-terrain.html#observer'],
+    ['2026-12-18',/Stage en cours/,/En cours/,'stage/plan-etude.html#semaine-2','stage/fiche-terrain.html#bilan'],
+    ['2026-12-19',/Pause de stage/,/En pause/,'stage/revision.html','stage/plan-etude.html#semaines'],
+    ['2026-12-25',/Pause de stage/,/En pause/,'stage/revision.html','stage/plan-etude.html#semaines'],
+    ['2027-01-03',/Pause de stage/,/En pause/,'stage/revision.html','stage/plan-etude.html#semaines'],
+    ['2027-01-04',/Reprise du stage/,/En cours/,'stage/plan-etude.html#semaine-3','stage/fiche-terrain.html#bilan'],
+    ['2027-01-11',/Stage en cours/,/En cours/,'stage/plan-etude.html#semaine-4','stage/fiche-terrain.html#bilan'],
+    ['2027-02-05',/Dernier jour/,/En cours/,'stage/plan-etude.html#semaine-7','stage/fiche-terrain.html#bilan'],
+    ['2027-02-06',/Stage terminé/,/Résolu/,'stage/plan-etude.html#semaine-7','stage/outils.html']
+   ];
+   await ouvre('2026-12-06');
+   assert.ok(await mission.locator('a[href="stage/j10.html#checklist"]').first().isVisible());
+   for(const [date,kicker,statut,primaire,secondaire] of attentes){
+    await ouvre(date);
+    assert.match(await mission.locator('.kicker').textContent(),kicker,date);
+    assert.match(await etat.textContent(),statut,date);
+    assert.deepEqual(await mission.locator('.mission-actions a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),[primaire,secondaire],date);
+    const hauteurs=await mission.locator('.mission-actions a').evaluateAll(as=>as.map(a=>a.getBoundingClientRect().height));
+    assert.ok(hauteurs.every(h=>h>=44),date+' à '+width+' px : hauteurs '+hauteurs);
+    const largeur=await p.evaluate(()=>document.documentElement.scrollWidth);
+    assert.ok(largeur<=width+1,date+' à '+width+' px : débordement à '+largeur);
+    if(date==='2027-01-03')assert.equal(await p.locator('.ticket-lbl').textContent(),'jour avant la reprise');
+    if(date==='2026-12-07'||date==='2027-01-04'){
+     await mission.locator('.mission-actions a').first().click();
+     const ancre=new URL(p.url()).hash;
+     assert.equal(ancre,'#'+primaire.split('#')[1]);
+     assert.equal(await p.locator(ancre).count(),1);
+    }
+   }
+  }
+ });
  await test(mode+' progression et tampon',async()=>{await p.goto(base+'stage/j1.html');await p.evaluate(()=>{localStorage.setItem('it.done.stage-j1','1')});await p.reload({waitUntil:'load'});await p.waitForSelector('.cloture button[aria-pressed="true"]',{timeout:5000});assert.equal(await p.locator('.cloture button').getAttribute('aria-pressed'),'true');assert.ok(await p.locator('.tampon-mot').textContent()==='RÉSOLU');await p.locator('.cloture button').click();assert.equal(await p.evaluate(()=>localStorage.getItem('it.done.stage-j1')),null);await p.locator('.cloture button').click();await p.reload();assert.equal(await p.locator('.cloture button').getAttribute('aria-pressed'),'true')});
  await test(mode+' minuteur, pause, bloc suivant et reprise',async()=>{const go=p.locator('.seance-go');await go.click();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('it.seance.j1')).marche),true);await go.click();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('it.seance.j1')).marche),false);await p.locator('.seance-next').click();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('it.seance.j1')).bloc),1);await p.reload();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('it.seance.j1')).bloc),1)});
  await test(mode+' quiz et correction cachée',async()=>{const qs=await p.evaluate(()=>window.IT_QUIZZES['stage-j1'].questions.map(q=>q.reponse));for(let i=0;i<qs.length;i++)await p.locator(`.quiz input[name=q${i}][value="${qs[i]}"]`).check();await p.locator('.quiz button[type=submit]').click();assert.match(await p.locator('.quiz .score').innerText(),new RegExp(qs.length+' / '+qs.length));assert.ok(await p.locator('.quiz details').count()>0);assert.equal(await p.locator('.quiz details[open]').count(),0);await p.getByRole('button',{name:'Recommencer',exact:true}).click();const wrong=await p.evaluate(()=>window.IT_QUIZZES['stage-j1'].questions.map(q=>(q.reponse+1)%q.options.length));for(let i=0;i<wrong.length;i++)await p.locator(`.quiz input[name=q${i}][value="${wrong[i]}"]`).check();await p.locator('.quiz button[type=submit]').click();assert.equal(await p.locator('.quiz .opt.bon').count(),0);assert.equal(await p.locator('.quiz details[open]').count(),0);assert.equal(await p.locator('.quiz details').count(),wrong.length)});

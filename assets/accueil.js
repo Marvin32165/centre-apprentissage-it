@@ -12,10 +12,24 @@
   function html(node, s) { node.innerHTML = s; return node; } // textes internes de data.js uniquement
 
   var force = /[?&]date=(\d{4}-\d{2}-\d{2})(?:&|$)/.exec(location.search);
-  var now = force && iso(parse(force[1])) === force[1] ? parse(force[1]) : new Date();
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var dateAuj = iso(today);
+  var aujourdHuiEnBelgique = new Intl.DateTimeFormat("fr-CA", {
+    timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date()).reduce(function (champs, p) {
+    champs[p.type] = p.value;
+    return champs;
+  }, {});
+  var dateAuj = force && iso(parse(force[1])) === force[1] ? force[1]
+    : aujourdHuiEnBelgique.year + "-" + aujourdHuiEnBelgique.month + "-" + aujourdHuiEnBelgique.day;
+  var today = parse(dateAuj);
   var debutPrepa = parse(S.prepaDebut), debutStage = parse(S.debut), finStage = parse(S.fin);
+  var enPause = dateAuj > S.finPremierBloc && dateAuj < S.reprise;
+  var checklist = "stage/j10.html#checklist";
+  var bilan = "stage/fiche-terrain.html#bilan";
+  var planStage = "stage/plan-etude.html#semaines";
+  function ecartJours(a, b) { return Math.round((a - b) / 86400000); }
+  var semaine = dateAuj < S.reprise ? 1 + Math.floor(ecartJours(today, debutStage) / 7)
+    : 3 + Math.floor(ecartJours(today, parse(S.reprise)) / 7);
+  var objectif = "stage/plan-etude.html#semaine-" + semaine;
   var J = S.jours;
   var parDate = {};
   J.forEach(function (j) {
@@ -46,12 +60,33 @@
         h1 = "Prépare ton <em>stage au service desk</em>.";
         chapeau = "Commence par le service desk et le téléphone. Compte 3 h 30 pour la première séance, exercices et quiz compris. Aucun matériel n’est nécessaire : une feuille et un stylo suffisent.";
         actions = [actionJour(J[0], true), ["Voir le programme", "stage/index.html#programme"]];
-      } else if (today >= debutStage) {
-        kicker = jourLong(today) + (today <= finStage ? " · Stage en cours" : " · Stage terminé");
-        h1 = today <= finStage ? "Ton <em>stage</em> a commencé." : "Ton <em>stage</em> est terminé.";
-        chapeau = "Service desk à la DSI de l'UMONS, " + S.periodes + ".";
-        actions = [["Boîte à outils", "stage/outils.html", true], ["Révision express", "stage/revision.html"]];
-        if (retard) infos.push(el("a", { href: destination(retard) }, "Continuer la prépa avec J" + retard.n + " · " + retard.court));
+      } else if (dateAuj === S.debut) {
+        kicker = jourLong(today) + " · Premier jour de stage";
+        h1 = "Ton <em>stage</em> a commencé.";
+        chapeau = "Vérifie les détails de ton arrivée dans ta convocation, puis choisis une chose à observer pendant ton premier appel ou ticket.";
+        actions = [["Check-list du premier jour", checklist, true], ["Fiche d’observation", "stage/fiche-terrain.html#observer"]];
+        infos.push(el("a", { href: objectif }, "Objectif de la semaine 1"));
+      } else if (enPause) {
+        kicker = jourLong(today) + " · Pause de stage";
+        h1 = "Ton <em>stage</em> est en pause.";
+        chapeau = "Reprise le " + jourLong(parse(S.reprise)).toLowerCase() + ". Si tu veux réviser, reprends un exercice à ton rythme.";
+        actions = [["Révision express", "stage/revision.html", true], ["Voir le plan des semaines", planStage]];
+      } else if (dateAuj === S.reprise) {
+        kicker = jourLong(today) + " · Reprise du stage";
+        h1 = "Ton <em>stage</em> reprend aujourd’hui.";
+        chapeau = "Cette semaine, reprends la méthode de diagnostic : un symptôme, une hypothèse et un test à la fois.";
+        actions = [["Objectif de la semaine " + semaine, objectif, true], ["Bilan en cinq minutes", bilan]];
+      } else if (dateAuj > S.fin) {
+        kicker = jourLong(today) + " · Stage terminé";
+        h1 = "Ton <em>stage</em> est terminé.";
+        chapeau = "Note ce que tu sais refaire seul et choisis un geste à retravailler.";
+        actions = [["Faire le bilan du stage", "stage/plan-etude.html#semaine-7", true], ["Boîte à outils", "stage/outils.html"]];
+      } else if (dateAuj > S.debut) {
+        kicker = jourLong(today) + (dateAuj === S.fin ? " · Dernier jour de stage" : " · Stage en cours");
+        h1 = dateAuj === S.fin ? "Dernier jour de <em>stage</em>." : "Ton <em>objectif</em> de la semaine.";
+        chapeau = "Choisis un geste à observer ou à refaire, puis note ton bilan sans données personnelles.";
+        actions = [["Objectif de la semaine " + semaine, objectif, true], ["Bilan en cinq minutes", bilan]];
+        infos.push(el("a", { href: "stage/outils.html" }, "Boîte à outils"));
       } else if (retard) {
         kicker = jourLong(today) + " · Jour " + retard.n + " à reprendre";
         h1 = "Reprends " + retard.sujet + ".";
@@ -93,6 +128,12 @@
         chapeau = "Relis une fiche mémo et vérifie ta check-list du premier jour.";
         actions = [["Révision express", "stage/revision.html", true], ["Voir le programme", "stage/index.html#programme"]];
       }
+      if (ecartJours(debutStage, today) === 1 && actions.every(function (a) { return a[1] !== checklist; })) {
+        infos.push(el("a", { href: checklist }, "Check-list du premier jour"));
+      }
+      if (dateAuj >= S.debut && retard) {
+        infos.push(el("a", { href: destination(retard) }, "Continuer la prépa avec J" + retard.n + " · " + retard.court));
+      }
       m.textContent = "";
       var k = el("p", { "class": "kicker point" }, kicker);
       m.appendChild(k);
@@ -119,14 +160,18 @@
     /* ---------- Carte-ticket ---------- */
     var t = document.querySelector("[data-ticket]");
     if (t) {
-      var n = Math.round((debutStage - today) / 86400000);
+      var n = ecartJours(debutStage, today);
       var num = t.querySelector(".ticket-num"), lbl = t.querySelector(".ticket-lbl"), etat = t.querySelector(".ticket-etat");
       if (n > 0) {
         num.textContent = String(n);
         lbl.textContent = (n === 1 ? "jour" : "jours") + " avant le premier appel";
+      } else if (enPause) {
+        num.textContent = String(ecartJours(parse(S.reprise), today));
+        lbl.textContent = (num.textContent === "1" ? "jour" : "jours") + " avant la reprise";
+        etat.textContent = "● En pause";
       } else if (today <= finStage) {
-        num.textContent = "J+" + (-n);
-        lbl.textContent = "le stage a commencé le lundi 7 décembre";
+        num.textContent = "S" + semaine;
+        lbl.textContent = dateAuj === S.fin ? "dernier jour de stage" : "semaine " + semaine + " du stage";
         etat.textContent = "● En cours";
       } else {
         num.textContent = "✓";
