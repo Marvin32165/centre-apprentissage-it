@@ -401,12 +401,25 @@ for(const mode of ['serveur','file']){
    await ticket.keyboard.press('Enter');
    assert.equal(await variante.getByText(/Réduis le périmètre/).isVisible(),true);
    await ticket.goto(base+'suivi.html');
+   await ticket.evaluate(()=>{
+    localStorage.setItem('it.permanence-note.impression', JSON.stringify({interne:'Note fictive ancienne'}));
+    localStorage.setItem('it.permanence-note.compte', JSON.stringify({titre:'   '}));
+   });
+   await ticket.reload();
+   assert.deepEqual(await ticket.locator('[data-suivi-tickets] a').allTextContents(),['Portail et webmail refusés','Imprimante partagée']);
+   assert.match(await ticket.locator('[data-suivi-tickets] li').nth(1).innerText(),/Décisions à rejouer/);
+   assert.match(await ticket.locator('[data-suivi-tickets] li').nth(1).locator('a').getAttribute('href'),/#dossier$/);
+   assert.doesNotMatch(await ticket.locator('[data-suivi-tickets]').innerText(),/Note fictive ancienne/);
    const [dl]=await Promise.all([ticket.waitForEvent('download'),ticket.getByRole('button',{name:'Exporter ma progression'}).click()]);
    const m=await mobile.newPage();
    await m.goto(base+'suivi.html');
+   const suiviTickets=m.locator('[data-suivi-tickets]');
+   assert.match(await suiviTickets.innerText(),/Aucun brouillon enregistré/);
    await m.locator('[data-transfert] input[type=file]').setInputFiles(await dl.path());
    await Promise.all([m.waitForEvent('load'),m.getByRole('button',{name:'Importer ce fichier',exact:true}).click()]);
-   await m.goto(base+'stage/permanence.html?cas=portail-etudiant&depuis=telephone#dossier');
+   assert.match(await suiviTickets.innerText(),/3 \/ 3 champs rédigés/);
+   await suiviTickets.getByRole('link',{name:'Portail et webmail refusés'}).click();
+   assert.ok(m.url().endsWith('&depuis=telephone#permanence-ticket-section'));
    assert.match(await m.getByRole('textbox',{name:'Message à l’appelant'}).inputValue(),/canal officiel/);
    assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
    await m.getByRole('link',{name:'Retour à Jouer'}).click();
@@ -483,7 +496,7 @@ for(const mode of ['serveur','file']){
    assert.equal(await m.evaluate(()=>localStorage.getItem('it.done.stage-j4')),null);
    assert.equal(await m.evaluate(()=>localStorage.getItem('autre.cle')),'autre appareil');
    assert.equal(await m.locator('[data-suivi-reprise]').getAttribute('href'),'stage/j3.html#rediger');
-   assert.match(await m.locator('.suivi-jours li').nth(1).innerText(),/Quiz 7 \/ 8/);
+   assert.match(await m.locator('[data-suivi-jours] li').nth(1).innerText(),/Quiz 7 \/ 8/);
    await fichier.setInputFiles({name:'historique.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'apprentissage-it',version:1,cles:{'it.done.stage-j5':'1'}}))});
    await Promise.all([m.waitForEvent('load'),m.getByRole('button',{name:'Importer ce fichier',exact:true}).click()]);
    assert.equal(await m.evaluate(()=>localStorage.getItem('it.done.stage-j5')),'1');

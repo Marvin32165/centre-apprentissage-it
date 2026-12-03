@@ -797,7 +797,7 @@ Reste : relecture croisée éditoriale ; audit GitHub n° 82 et fusion vérifié
 - [x] 61.2 Vérifier le transfert et la restauration sur mobile, sur serveur et en fichier local, y compris les refus d’écriture.
   Fait : quatre parcours à 390 px (serveur et fichier local) validant le changement de navigateur, les formats 1 et 2, l’export sans copie locale, le retour arrière, l’annulation de l’aperçu et le refus ou l’interruption d’une écriture. Audit `file://` de Suivi à 320, 390 et 1280 px dans les deux thèmes : 0 problème, 0 avertissement.
 
-Reste : audit GitHub du lot et publication après validation.
+Reste : rien pour ce lot ; audit GitHub n° 85 et publication vérifiés.
 
 
 ## Lot 62 — Faire un ticket à la fin de chaque appel
@@ -807,4 +807,14 @@ Reste : audit GitHub du lot et publication après validation.
 - [x] 62.2 Vérifier la saisie, le rechargement, le transfert et la reprise depuis Jouer.
   Fait : six parcours navigateur réussis sur serveur et en `file://`, dont rédaction, conservation après rechargement, export PC et import à 390 px, lecture de la variante au clavier et retour à l’unité d’origine. Garde-fous sur les 18 variantes et leurs identifiants.
 
-Reste : audit complet GitHub sur le lot avant fusion.
+Reste : rien pour ce lot ; audit GitHub n° 87 et publication vérifiés.
+
+
+## Lot 63 — Reprendre un brouillon depuis Suivi
+
+- [x] 63.1 Afficher les brouillons de permanence sans exposer leur texte, et retrouver le bon point de reprise.
+  Fait : tri des brouillons par dernière modification, anciens brouillons conservés, accès direct au ticket ou aux décisions si l’appel a été rejoué.
+- [x] 63.2 Vérifier le retour à l’éditeur après transfert sur téléphone et l’état vide.
+  Fait : parcours Jouer → ticket → transfert → Suivi → éditeur → unité d’origine testé sur serveur et en `file://` ; anciens brouillons conservés, entrées vides masquées et aucun texte du ticket affiché dans Suivi.
+
+Reste : audit GitHub avant fusion.
