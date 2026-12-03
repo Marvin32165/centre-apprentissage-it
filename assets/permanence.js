@@ -5,6 +5,10 @@
   var queue = document.querySelector("[data-permanence-file]");
   var zone = document.querySelector("[data-permanence-cas]");
   var bilan = document.querySelector("[data-permanence-bilan]");
+  var reprise = document.querySelector("[data-permanence-reprise]");
+  var filtre = document.querySelector("[data-permanence-filtre]");
+  var select = document.getElementById("permanence-filtre-etat");
+  var visibles = document.querySelector("[data-permanence-visibles]");
   var surprise = document.querySelector("[data-permanence-surprise]");
   if (!IT || !queue || !zone || !bilan || !cas.length) return;
   var el = IT.el;
@@ -15,6 +19,7 @@
   var actif = cas.find(function (c) { return c.id === demande; }) || cas[0];
   var cle = "permanence." + actif.id;
   var cleBrouillon = "permanence-note." + actif.id;
+  var indices = window.IT_PERMANENCE_INDICES || {};
   var variantes = window.IT_PERMANENCE_VARIANTES || {};
   var brouillon;
   try { brouillon = JSON.parse(IT.store.get(cleBrouillon) || "null"); } catch (e) { brouillon = null; }
@@ -29,7 +34,7 @@
     var st;
     try { st = JSON.parse(IT.store.get("permanence." + c.id) || "null"); } catch (e) { st = null; }
     etats[c.id] = st && choixValide(st.question, c.questions)
-      ? { question: st.question, action: choixValide(st.action, c.actions) ? st.action : null }
+      ? { question: st.question, action: choixValide(st.action, c.actions) ? st.action : null, entame: Number.isFinite(st.entame) ? st.entame : 0 }
       : { question: null, action: null };
   });
   var etat = etats[actif.id];
@@ -39,9 +44,33 @@
     var st = etats[c.id];
     return Number(st.question === c.choixQuestion) + Number(st.action === c.choixAction);
   }
+  function etatDossier(c) {
+    var st = etats[c.id];
+    return st.action !== null ? "termine" : st.question !== null ? "encours" : "nouveau";
+  }
+  function filtrerFile() {
+    var filtreActif = select ? select.value : "tous";
+    var nombre = 0;
+    Array.prototype.forEach.call(queue.children, function (li) {
+      li.hidden = filtreActif !== "tous" && li.dataset.etat !== filtreActif;
+      if (!li.hidden) nombre++;
+    });
+    if (visibles) visibles.textContent = !nombre ? "Aucun appel dans cet état." :
+      nombre + (nombre === 1 ? " appel affiché" : " appels affichés");
+  }
+
   function rendreFile() {
     var resolus = cas.filter(function (c) { return etats[c.id].action !== null; }).length;
     bilan.textContent = resolus + " dossier" + (resolus === 1 ? "" : "s") + " traité" + (resolus === 1 ? "" : "s") + " sur " + cas.length;
+    if (reprise) {
+      var commencés = cas.filter(function (c) { return etatDossier(c) === "encours"; })
+        .sort(function (a, b) { return (etats[b.id].entame || 0) - (etats[a.id].entame || 0); });
+      reprise.textContent = "";
+      reprise.hidden = !commencés.length;
+      if (commencés.length) {
+        reprise.appendChild(el("a", { "class": "btn", href: href(commencés[0]) }, "Reprendre l’appel en cours : " + commencés[0].titre));
+      }
+    }
     if (surprise) {
       var nouveaux = cas.filter(function (c) { return etats[c.id].question === null; });
       var autres = nouveaux.filter(function (c) { return c !== actif; });
@@ -55,7 +84,7 @@
     }
     queue.textContent = "";
     cas.forEach(function (c) {
-      var li = el("li");
+      var li = el("li", { "data-etat": etatDossier(c) });
       var a = el("a", { href: href(c) }, c.titre);
       if (c === actif) a.setAttribute("aria-current", "page");
       var st = etats[c.id];
@@ -64,6 +93,7 @@
       li.appendChild(a);
       queue.appendChild(li);
     });
+    filtrerFile();
   }
 
   function formulaire(legende, options, bouton, terminer) {
@@ -85,6 +115,28 @@
       rendre(true);
     });
     return form;
+  }
+
+  function indice(phase) {
+    var texte = (indices[actif.id] || [])[phase];
+    if (!texte) return null;
+    var piste = el("details", { "class": "correction" });
+    piste.appendChild(el("summary", null, phase === 0 ? "Un indice pour choisir ma question" : "Un indice pour décider de la suite"));
+    piste.appendChild(el("p", null, texte));
+    return piste;
+  }
+
+  function relireTicket() {
+    var relire = el("details", { "class": "correction" });
+    relire.appendChild(el("summary", null, "Relire mon ticket avant le corrigé"));
+    var liste = el("ul");
+    ["Mon titre dit ce qui ne fonctionne pas et pour qui.",
+     "Ma note distingue ce que la personne a dit, ce que j’ai vérifié et ce qui reste une hypothèse.",
+     "La prochaine action et son responsable sont clairs, ou j’indique ce qu’il reste à confirmer.",
+     "Mon message public annonce la suite sans secret ni délai non confirmé."]
+      .forEach(function (texte) { liste.appendChild(el("li", null, texte)); });
+    relire.appendChild(liste);
+    return relire;
   }
 
   function redigerTicket() {
@@ -119,6 +171,7 @@
         zoneTicket.appendChild(ligne);
       });
     zoneTicket.appendChild(statut);
+    zoneTicket.appendChild(relireTicket());
     return zoneTicket;
   }
 
@@ -145,14 +198,18 @@
     article.appendChild(el("p", { "class": "tk-appel" }, actif.appel));
     var cible = titre;
     if (etat.question === null) {
+      var pisteQuestion = indice(0);
+      if (pisteQuestion) article.appendChild(pisteQuestion);
       article.appendChild(formulaire("Quelle question poses-tu d’abord ?", actif.questions.map(function (q) { return q[0]; }),
-        "Poser la question", function (i) { etat.question = i; }));
+        "Poser la question", function (i) { etat.question = i; etat.entame = Date.now(); }));
     } else {
       var titreReponse = el("h4", { tabindex: "-1" }, "Réponse de l’appelant");
       article.appendChild(titreReponse);
       article.appendChild(el("p", { "class": "permanence-reponse" }, actif.questions[etat.question][1]));
       cible = titreReponse;
       if (etat.action === null) {
+        var pisteAction = indice(1);
+        if (pisteAction) article.appendChild(pisteAction);
         article.appendChild(el("p", null, "Après cette décision, tu pourras rédiger ton ticket avant d’ouvrir le corrigé."));
         article.appendChild(formulaire("Quelle suite choisis-tu ?", actif.actions,
           "Terminer le dossier", function (i) { etat.action = i; }));
@@ -162,6 +219,9 @@
           n + " / 2 · " + (n === 2 ? "Tes deux décisions conviennent." : n === 1 ? "Une décision à retravailler." : "Deux décisions à retravailler."));
         article.appendChild(scoreTexte);
         cible = scoreTexte;
+        article.appendChild(el("p", { "class": "permanence-aide" },
+          "Première question : " + (etat.question === actif.choixQuestion ? "pertinente" : "à revoir") +
+          " · Suite proposée : " + (etat.action === actif.choixAction ? "pertinente" : "à revoir") + ". Le score ne note pas le ticket."));
         article.appendChild(redigerTicket());
         var corrige = el("details", { "class": "correction" });
         corrige.appendChild(el("summary", null, "Comparer ma réponse et ma transmission"));
@@ -191,6 +251,7 @@
         var refaire = el("button", { "class": "btn ghost", type: "button" }, "Rejouer ce dossier");
         refaire.addEventListener("click", function () {
           etat.question = etat.action = null;
+          etat.entame = 0;
           IT.store.del(cle);
           rendre(true);
         });
@@ -204,5 +265,7 @@
     if (focus) cible.focus();
   }
 
+  if (filtre) filtre.hidden = false;
+  if (select) select.addEventListener("change", filtrerFile);
   rendre(false);
 })();

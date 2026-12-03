@@ -55,6 +55,77 @@
   }
   var serie = E.serie;
 
+  function raccourci(href, texte) {
+    return el("a", { "class": "btn ghost", href: href }, texte);
+  }
+
+  function detail(texte) {
+    var d = el("details", { "class": "az-detail" });
+    d.appendChild(el("summary", null, texte));
+    return d;
+  }
+
+  function listeEtapes(EU) {
+    var liste = el("ol", { "class": "az-liens-liste" });
+    EU.forEach(function (e) {
+      var ligne = el("li");
+      if (e.ouvert) ligne.appendChild(el("a", { href: e.href }, e.titre));
+      else ligne.appendChild(el("span", null, e.titre));
+      ligne.appendChild(document.createTextNode(" · " + (e.fait ? "Terminée" : e.ouvert ? "Disponible" : "Verrouillée")));
+      liste.appendChild(ligne);
+    });
+    return liste;
+  }
+
+  function hrefEpreuve(e, origine) {
+    return e.type === "permanence" ? "stage/permanence.html?cas=" + e.cas +
+      (origine ? "&depuis=" + encodeURIComponent(origine) : "") + "#dossier" : e.href;
+  }
+
+  function cataloguePratique() {
+    var liste = [];
+    AZ.unites.forEach(function (u) {
+      u.epreuves.forEach(function (e) { liste.push({ e: e, unite: u.titre, id: u.id }); });
+    });
+    AZ.final.epreuves.forEach(function (e) { liste.push({ e: e, unite: "Répétition générale", id: "final" }); });
+    var bloc = detail("Trouver une épreuve pratique (" + liste.length + ")");
+    bloc.classList.add("az-navigation-secondaire");
+    var filtre = el("select", { id: "az-type-pratique", "class": "btn ghost" });
+    var categories = [
+      ["toutes", "Toutes les épreuves"], ["appels", "Appels simulés"], ["tickets", "Tickets à qualifier"],
+      ["atelier", "Atelier hardware"], ["autres", "Autres exercices guidés"]
+    ];
+    categories.forEach(function (c) { filtre.appendChild(el("option", { value: c[0] }, c[1])); });
+    var controles = el("p", { "class": "pratique-mod-actions" });
+    controles.appendChild(el("label", { "for": "az-type-pratique" }, "Type d’épreuve"));
+    controles.appendChild(filtre);
+    bloc.appendChild(controles);
+    bloc.appendChild(el("p", { "class": "pratique-aide" }, "Tu peux faire ces exercices sans ouvrir les unités correspondantes."));
+    var resultat = el("p", { "class": "pratique-aide", role: "status" });
+    var liens = el("ul", { "class": "az-liens-liste" });
+    bloc.appendChild(resultat);
+    bloc.appendChild(liens);
+    function afficher() {
+      liens.textContent = "";
+      var n = 0;
+      liste.forEach(function (item) {
+        var e = item.e;
+        var type = e.type === "permanence" || e.href === "stage/j10.html#appels" ? "appels" : e.type === "tickets" ? "tickets" :
+          e.href && e.href.indexOf("atelier/") === 0 ? "atelier" : "autres";
+        if (filtre.value !== "toutes" && filtre.value !== type) return;
+        var li = el("li");
+        li.appendChild(el("a", { href: hrefEpreuve(e, item.id) }, e.titre));
+        li.appendChild(document.createTextNode(" · " + item.unite + (etatEpreuve(e) ? " · Terminée" : "")));
+        liens.appendChild(li);
+        n++;
+      });
+      resultat.textContent = n + (n === 1 ? " épreuve affichée" : " épreuves affichées");
+    }
+    filtre.addEventListener("change", afficher);
+    afficher();
+    return bloc;
+  }
+
   /* ---------- Rendu ---------- */
   function rendre() {
     var st = lire(), E = etapes(st), prochaine = null;
@@ -80,7 +151,7 @@
     resume.appendChild(el("p", { "class": "pratique-aide" }, acquis + (acquis > 1 ? " chapitres acquis" : " chapitre acquis") + " sur " + nbCh.length + " · " + AZ.unites.length + " unités · " + C.length + " cours."));
 
     // Prochaine étape et révisions du jour
-    var next = el("section", { "class": "az-prochaine", "aria-labelledby": "az-prochaine-titre" });
+    var next = el("section", { "class": "az-prochaine", id: "az-prochaine", "aria-labelledby": "az-prochaine-titre" });
     next.appendChild(el("h2", { id: "az-prochaine-titre" }, "Ta prochaine étape"));
     if (prochaine) {
       next.appendChild(el("p", { "class": "kicker" }, "Unité " + (prochaine.iu + 1) + " · " + prochaine.u.titre));
@@ -107,13 +178,21 @@
     if (dues.length) {
       next.appendChild(el("h3", null, "À réviser aujourd’hui (" + dues.length + ")"));
       var ul = el("ul", { "class": "az-revisions" });
-      dues.slice(0, 5).forEach(function (d) {
+      function ajouterRevision(liste, d) {
         var li = el("li");
         li.appendChild(el("a", { href: P + "c=" + d.c.id + "&ch=" + d.ch.id + "&az=1" + suffixe }, d.ch.titre));
         li.appendChild(document.createTextNode(" · " + court(d.c.titre) + " · niveau " + d.n + "/3"));
-        ul.appendChild(li);
-      });
+        liste.appendChild(li);
+      }
+      dues.slice(0, 5).forEach(function (d) { ajouterRevision(ul, d); });
       next.appendChild(ul);
+      if (dues.length > 5) {
+        var plus = detail(dues.length === 6 ? "Afficher la révision restante" : "Afficher les " + (dues.length - 5) + " révisions restantes");
+        var autres = el("ul", { "class": "az-revisions" });
+        dues.slice(5).forEach(function (d) { ajouterRevision(autres, d); });
+        plus.appendChild(autres);
+        next.appendChild(plus);
+      }
       next.appendChild(el("p", { "class": "pratique-aide" }, "Un chapitre revient après 1, 3 puis 7 jours : réviser au bon moment fixe la mémoire."));
     }
     tableau.appendChild(next);
@@ -129,13 +208,26 @@
     }
 
     // Sélecteur d'unités (pastilles) : saute à une unité
-    var sel = el("nav", { "class": "az-unites-nav", "aria-label": "Unités du parcours" });
+    var sel = el("nav", { id: "az-unites", "class": "az-unites-nav", "aria-label": "Unités du parcours" });
+    var sommaire = detail("Afficher les unités par nom");
+    sommaire.classList.add("az-navigation-secondaire");
+    var listeUnites = el("ol", { "class": "az-liens-liste" });
     AZ.unites.forEach(function (u, iu) {
-      var x = st.unites[u.id] || {}, v = ok(u), en = !v && E.filter(function (e) { return e.u === u; })[0].ouvert;
-      var a = el("a", { href: "#unite-" + u.id, "class": "az-pastille" + (v ? " validee" : en ? " en-cours" : ""), "aria-label": "Unité " + (iu + 1) + " : " + u.titre + (v ? ", validée" : en ? ", en cours" : "") }, String(iu + 1));
+      var EU = E.filter(function (e) { return e.u === u; });
+      var faits = EU.filter(function (e) { return e.fait; }).length;
+      var v = ok(u), en = !v && EU[0].ouvert;
+      var etat = v ? "validée" : en ? "disponible" : "verrouillée";
+      var a = el("a", { href: "#unite-" + u.id, "class": "az-pastille" + (v ? " validee" : en ? " en-cours" : ""), "aria-label": "Unité " + (iu + 1) + " : " + u.titre + ", " + etat }, String(iu + 1));
       sel.appendChild(a);
+      var li = el("li");
+      li.appendChild(el("a", { href: "#unite-" + u.id }, u.titre));
+      li.appendChild(document.createTextNode(" · " + etat + " · " + faits + "/" + EU.length + " étapes"));
+      listeUnites.appendChild(li);
     });
+    sommaire.appendChild(listeUnites);
     box.appendChild(sel);
+    box.appendChild(sommaire);
+    box.appendChild(cataloguePratique());
 
     // Les unités : la carte en chemin est dessinée pour l'unité en cours ; les autres la montrent sur demande.
     AZ.unites.forEach(function (u, iu) {
@@ -157,7 +249,16 @@
         ps.appendChild(el("a", { "class": "btn ghost", href: P + "u=" + u.id + "&ch=saut" + suffixe }, "Je connais déjà : test de positionnement"));
         sec.appendChild(ps);
         sec.appendChild(el("p", { "class": "pratique-aide" }, "Réussis le test à 80 % pour valider cette unité d’avance. Chaque unité a son propre test."));
+        if (prochaine) {
+          var blocage = el("p", { "class": "pratique-mod-actions" });
+          blocage.appendChild(raccourci("#az-prochaine", "Reprendre la première étape manquante"));
+          sec.appendChild(el("p", { "class": "pratique-aide" }, "Pour avancer dans l’ordre : " + prochaine.u.titre + " · " + prochaine.titre + "."));
+          sec.appendChild(blocage);
+        }
       }
+      var compacte = detail("Voir les étapes en liste compacte");
+      compacte.appendChild(listeEtapes(EU));
+      sec.appendChild(compacte);
       if (enCours) sec.appendChild(chemin(EU, prochaine));
       else {
         var d = el("details", { "class": "az-detail" });
@@ -178,7 +279,11 @@
     sf.appendChild(el("p", null, "22 questions sur les dix unités et la répétition générale. Il faut 80 % pour valider."));
     var pf = el("p", { "class": "pratique-mod-actions" });
     if (tousOk) pf.appendChild(el("a", { "class": "btn", href: P + "u=final&ch=examen" + suffixe }, fin.examen >= SEUIL ? "Repasser l’examen final" : "Passer l’examen final"));
-    else pf.appendChild(el("span", { "class": "pratique-aide" }, "S’ouvre quand les " + AZ.unites.length + " unités sont validées."));
+    else {
+      var restantes = AZ.unites.filter(function (u) { return !ok(u); });
+      pf.appendChild(el("span", { "class": "pratique-aide" }, restantes.length === 1 ? "Il reste une unité à valider." : "Il reste " + restantes.length + " unités à valider."));
+      pf.appendChild(raccourci("#unite-" + restantes[0].id, "Voir la première unité à valider"));
+    }
     sf.appendChild(pf);
     sf.appendChild(epreuves(AZ.final.epreuves));
     if (fin.examen >= SEUIL) {
@@ -249,8 +354,7 @@
     liste.forEach(function (e) {
       var fait = etatEpreuve(e), li = el("li", { "class": fait ? "faite" : "" });
       li.appendChild(el("span", { "class": "az-coche", "aria-hidden": "true" }, fait ? "✓" : "○"));
-      var href = e.type === "permanence" ? "stage/permanence.html?cas=" + e.cas + (origine ? "&depuis=" + encodeURIComponent(origine) : "") + "#dossier" : e.href;
-      li.appendChild(el("a", { href: href }, e.titre));
+      li.appendChild(el("a", { href: hrefEpreuve(e, origine) }, e.titre));
       if (fait) li.appendChild(el("span", { "class": "sr-only" }, " (faite)"));
       ul.appendChild(li);
     });

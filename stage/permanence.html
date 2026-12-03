@@ -37,8 +37,19 @@
 
 <h2 id="file">La file d’appels</h2>
 <p class="permanence-bilan" role="status" data-permanence-bilan></p>
+<p data-permanence-reprise hidden></p>
 <p data-permanence-surprise hidden></p>
-<nav aria-label="Choisir un dossier de permanence"><ul class="permanence-file" data-permanence-file></ul></nav>
+<div class="permanence-filtre" data-permanence-filtre hidden>
+  <label for="permanence-filtre-etat">Afficher les appels</label>
+  <select id="permanence-filtre-etat" aria-controls="permanence-file">
+    <option value="tous">Tous</option>
+    <option value="nouveau">Non commencés</option>
+    <option value="encours">En cours</option>
+    <option value="termine">Traités</option>
+  </select>
+  <span role="status" data-permanence-visibles></span>
+</div>
+<nav aria-label="Choisir un dossier de permanence"><ul id="permanence-file" class="permanence-file" data-permanence-file></ul></nav>
 
 <h2 id="dossier">Traiter un appel</h2>
 <div data-permanence-cas></div>

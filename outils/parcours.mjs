@@ -426,6 +426,98 @@ for(const mode of ['serveur','file']){
    assert.ok(m.url().endsWith('parcours.html#unite-telephone'));
   } finally { await mobile.close(); await pc.close(); }
  });
+ await test(mode+' permanence : reprendre, filtrer, demander un indice et relire le ticket',async()=>{
+  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
+  try {
+   const m=await mobile.newPage();
+   await m.goto(base+'stage/permanence.html?cas=portail-etudiant#dossier');
+   const cas=m.locator('[data-permanence-cas]'), filtre=m.getByLabel('Afficher les appels');
+   const premier=cas.getByText('Un indice pour choisir ma question',{exact:true});
+   assert.equal(await cas.locator('details[open]').count(),0);
+   await premier.focus(); await m.keyboard.press('Enter');
+   assert.equal(await cas.locator('details[open]').count(),1);
+   await cas.locator('input[value="1"]').check();
+   await cas.getByRole('button',{name:'Poser la question'}).click();
+   const aide=cas.getByText('Un indice pour décider de la suite',{exact:true});
+   assert.equal(await aide.count(),1);
+   await filtre.selectOption('encours');
+   assert.equal(await m.locator('[data-permanence-file] a:visible').count(),1);
+   assert.match(await m.locator('[data-permanence-visibles]').innerText(),/1 appel affiché/);
+   await m.goto(base+'stage/permanence.html');
+   await m.getByRole('link',{name:/Reprendre l’appel en cours/}).click();
+   assert.equal(await aide.count(),1);
+   await cas.locator('input[value="1"]').check();
+   await cas.getByRole('button',{name:'Terminer le dossier'}).click();
+   assert.match(await cas.innerText(),/Première question : à revoir · Suite proposée : pertinente/);
+   const auto=cas.getByText('Relire mon ticket avant le corrigé',{exact:true});
+   await auto.click();
+   assert.match(await cas.locator('details[open]').innerText(),/responsable sont clairs/);
+   await filtre.selectOption('encours');
+   assert.match(await m.locator('[data-permanence-visibles]').innerText(),/Aucun appel/);
+   await filtre.selectOption('termine');
+   assert.equal(await m.locator('[data-permanence-file] a:visible').count(),1);
+  } finally { await mobile.close(); }
+ });
+ await test(mode+' recherche : les exercices et les indices de situation sont trouvables',async()=>{
+  await p.goto(base+'index.html');
+  await p.locator('[data-recherche]').click();
+  await p.locator('#rech-q').fill('navigation privée');
+  const groupe=p.getByRole('group',{name:'Exercices'});
+  assert.match(await groupe.innerText(),/Portail et webmail refusés/);
+  await groupe.locator('a').filter({hasText:'Portail et webmail refusés'}).click();
+  assert.ok(p.url().includes('cas=portail-etudiant#dossier'));
+ });
+ await test(mode+' prépa et Jouer : carnet, exercices filtrés et liste compacte',async()=>{
+  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
+  try {
+   const m=await mobile.newPage();
+   await m.goto(base+'stage/index.html');
+   await m.getByRole('link',{name:/carnet de terrain/i}).first().click();
+   assert.ok(m.url().includes('fiche-terrain.html'));
+   assert.equal(await m.locator('main h2').count(),5);
+   assert.equal(await m.locator('main details.correction[open]').count(),0);
+   await m.getByText('Voir une chronologie exploitable',{exact:true}).focus();
+   await m.keyboard.press('Enter');
+   assert.match(await m.locator('main details.correction[open]').innerText(),/contournement, pas une remise en service/);
+   await m.goto(base+'parcours.html');
+   await m.getByText('Afficher les unités par nom',{exact:true}).click();
+   await m.locator('details[open]').getByRole('link',{name:/téléphone et l’utilisateur/i}).click();
+   assert.ok(m.url().endsWith('#unite-telephone'));
+   const telephone=m.locator('#unite-telephone');
+   await telephone.getByText('Voir les étapes en liste compacte',{exact:true}).click();
+   assert.match(await telephone.locator('details[open]').innerText(),/Verrouillée/);
+   await m.getByText(/^Trouver une épreuve pratique/).click();
+   await m.getByLabel('Type d’épreuve').selectOption('appels');
+   const catalogue=m.locator('details').filter({has:m.getByLabel('Type d’épreuve')});
+   assert.equal(await catalogue.getByRole('link',{name:/Permanence : accès au portail étudiant/}).count(),1);
+   assert.equal(await catalogue.getByRole('link',{name:/Atelier/}).count(),0);
+   assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+  } finally { await mobile.close(); }
+ });
+ await test(mode+' suivi : recommandation, filtres et quiz directs',async()=>{
+  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
+  try {
+   const m=await mobile.newPage();
+   await m.goto(base+'suivi.html');
+   assert.match(await m.locator('[data-suivi-action]').innerText(),/prochaine séance courte/);
+   await m.evaluate(()=>{
+    localStorage.setItem('it.done.essentiel-mardi','1');
+    localStorage.setItem('it.done.stage-j1','1');
+    localStorage.setItem('it.quiz.stage-j1','8 / 8');
+    localStorage.setItem('it.permanence.reseau','{"question":2,"action":2}');
+    localStorage.setItem('it.permanence-note.reseau','{"titre":"Un portail ne répond pas"}');
+   });
+   await m.reload();
+   assert.match(await m.locator('[data-suivi-action]').innerText(),/Compléter mon ticket/);
+   assert.match(await m.locator('[data-suivi-courte-suite]').getAttribute('href'),/#essentiel-mercredi$/);
+   await m.getByLabel('Filtrer les brouillons').selectOption('complets');
+   assert.match(await m.locator('[data-suivi-tickets]').innerText(),/Aucun brouillon pour ce filtre/);
+   await m.getByLabel('Filtrer les jours').selectOption('termines');
+   assert.equal(await m.locator('[data-suivi-jours] li').count(),1);
+   await m.getByRole('link',{name:/Rejouer le quiz de J1/}).click();
+   assert.ok(m.url().endsWith('stage/j1.html#quiz'));
+  } finally { await mobile.close(); }
+ });
  await test(mode+' chaque destination de la recherche',async()=>{
   await p.goto(base+'index.html');await p.locator('[data-recherche]').click();await p.waitForFunction(()=>Array.isArray(window.IT_RECHERCHE));const entries=await p.evaluate(()=>[...new Map(window.IT_RECHERCHE.map(e=>[e.u,e])).values()]);
   for(const e of entries){

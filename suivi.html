@@ -29,11 +29,18 @@
   <p class="lead">Retrouve tes séances de Jouer, tes brouillons de tickets et ta dernière lecture.</p>
   <p><a class="btn" href="stage/j1.html" data-suivi-reprise>Commencer J1 · Service desk</a> <a class="btn ghost" href="#changer-appareil">Changer d’appareil</a></p>
 
+  <section class="bloc" aria-labelledby="suivi-prochaine-action">
+    <h2 id="suivi-prochaine-action">Que travailler maintenant ?</h2>
+    <p data-suivi-action-raison>Commence par le parcours correspondant à ton objectif.</p>
+    <a class="btn" href="parcours.html" data-suivi-action>Ouvrir Jouer</a>
+  </section>
+
   <div data-suivi-jeu></div>
 
   <section aria-labelledby="brouillons-tickets">
     <h2 id="brouillons-tickets">Brouillons de tickets</h2>
     <p>Les derniers brouillons modifiés apparaissent en premier. Choisis un appel pour reprendre ta rédaction.</p>
+    <div data-suivi-filtre-tickets></div>
     <div data-suivi-tickets></div>
   </section>
 
@@ -54,13 +61,15 @@
       <article class="bloc"><h3>Prépa stage</h3><div class="progress" data-progress="stage" data-progress-format="{d} / {t} jours terminés"></div><p><a href="stage/index.html#programme">Voir le programme</a></p></article>
       <article class="bloc"><h3>Modules</h3><div class="progress" data-progress="modules" data-progress-format="{d} / {t} modules terminés"></div><p><a href="modules/index.html">Ouvrir les modules</a></p></article>
       <article class="bloc"><h3>Atelier hardware</h3><div class="progress" data-progress="atelier" data-progress-format="{d} / {t} activités terminées"></div><p><a href="atelier/index.html">Ouvrir l’atelier</a></p></article>
-      <article class="bloc"><h3>Séances de 30 minutes</h3><p data-suivi-court></p><p><a href="stage/plan-etude.html#trente-minutes">Voir les séances courtes</a></p></article>
+      <article class="bloc"><h3>Séances de 30 minutes</h3><p data-suivi-court></p><p><a href="stage/plan-etude.html#trente-minutes" data-suivi-courte-suite>Voir les séances courtes</a></p></article>
       <article class="bloc"><h3>Permanence simulée</h3><p data-suivi-permanence></p><p><a href="stage/permanence.html">Ouvrir la file d’appels</a></p></article>
     </div>
   </section>
 
   <section aria-labelledby="suivi-jours">
     <h2 id="suivi-jours">Prépa et scores des quiz</h2>
+    <div data-suivi-filtre-jours></div>
+    <p role="status" data-suivi-jours-total></p>
     <ul class="suivi-jours" data-suivi-jours></ul>
   </section>
 </main>
