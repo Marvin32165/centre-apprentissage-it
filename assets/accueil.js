@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var IT = window.IT, DATA = window.IT_DATA, S = DATA.stage;
-  if (!IT || !S || !S.jours) return;
+  if (!IT || !S || !S.jours || !S.prepa.length) return;
   var el = IT.el;
 
   function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
@@ -21,7 +21,7 @@
   var dateAuj = force && iso(parse(force[1])) === force[1] ? force[1]
     : aujourdHuiEnBelgique.year + "-" + aujourdHuiEnBelgique.month + "-" + aujourdHuiEnBelgique.day;
   var today = parse(dateAuj);
-  var debutPrepa = parse(S.prepaDebut), debutStage = parse(S.debut), finStage = parse(S.fin);
+  var debutPrepa = parse(S.prepa[0].date), debutStage = parse(S.debut), finStage = parse(S.fin);
   var enPause = dateAuj > S.finPremierBloc && dateAuj < S.reprise;
   var checklist = "stage/j10.html#checklist";
   var bilan = "stage/fiche-terrain.html#bilan";
@@ -31,35 +31,23 @@
     : 3 + Math.floor(ecartJours(today, parse(S.reprise)) / 7);
   var objectif = "stage/plan-etude.html#semaine-" + semaine;
   var J = S.jours;
-  var parDate = {};
-  J.forEach(function (j) {
-    if (!parDate[j.date]) parDate[j.date] = [];
-    parDate[j.date].push(j);
-  });
-  var joursDuJour = parDate[dateAuj] || [];
-  var prochain = J.find(function (j) { return j.date > dateAuj; });
-  function estTermine(j) { return IT.isDone("stage-j" + j.n); }
+  var parDate = Object.create(null);
+  S.prepa.forEach(function (s) { parDate[s.date] = s; });
+  var seanceDuJour = parDate[dateAuj];
+  function lienSeance(s) { return "stage/plan-etude.html#essentiel-" + s.id; }
+  function estTerminee(s) { return IT.isDone("weekend-" + s.id); }
   function rendreAccueil() {
-    var faits = J.filter(estTermine).length;
+    var faits = J.filter(function (j) { return IT.isDone("stage-j" + j.n); }).length;
     var reprise = IT.repriseStage();
-    var retard = J.find(function (j) { return j.date < dateAuj && !estTermine(j); });
-    function destination(j) {
-      return reprise && reprise.jour === j.n ? reprise.url : j.href;
-    }
-    function actionJour(j, principal) {
-      var verbe = estTermine(j) ? "Revoir" : reprise && reprise.jour === j.n ? "Reprendre" : "Commencer";
-      return [verbe + " J" + j.n + " · " + j.court, destination(j), principal];
-    }
 
     var m = document.querySelector("[data-mission]");
     if (m) {
       var kicker, h1, chapeau, actions = [], infos = [];
-      var enCours = joursDuJour.find(function (j) { return !estTermine(j); });
       if (today < debutPrepa) {
         kicker = "La prépa commence le " + jourLong(debutPrepa).toLowerCase();
         h1 = "Prépare ton <em>stage au service desk</em>.";
-        chapeau = "Commence par le service desk et le téléphone. Compte 3 h 30 pour la première séance, exercices et quiz compris. Aucun matériel n’est nécessaire : une feuille et un stylo suffisent.";
-        actions = [actionJour(J[0], true), ["Voir le programme", "stage/index.html#programme"]];
+        chapeau = "Trois jours pour travailler l’appel, le diagnostic et la simulation. Commence par 30 minutes essentielles par jour.";
+        actions = [["Ouvrir le programme", "stage/plan-etude.html#trente-minutes", true], ["Voir les cours", "stage/index.html#cours-reference"]];
       } else if (dateAuj === S.debut) {
         kicker = jourLong(today) + " · Premier jour de stage";
         h1 = "Ton <em>stage</em> a commencé.";
@@ -87,52 +75,22 @@
         chapeau = "Choisis un geste à observer ou à refaire, puis note ton bilan sans données personnelles.";
         actions = [["Objectif de la semaine " + semaine, objectif, true], ["Bilan en cinq minutes", bilan]];
         infos.push(el("a", { href: "stage/outils.html" }, "Boîte à outils"));
-      } else if (retard) {
-        kicker = jourLong(today) + " · Jour " + retard.n + " à reprendre";
-        h1 = "Reprends " + retard.sujet + ".";
-        chapeau = retard.chapeau;
-        actions = [actionJour(retard, true)];
-        if (enCours) actions.push(["Séance prévue aujourd’hui", enCours.href]);
-        else actions.push(["Voir le programme", "stage/index.html#programme"]);
-      } else if (!enCours && joursDuJour.length) {
-        kicker = jourLong(today) + " · Séance terminée";
-        h1 = "Ta <em>séance</em> est terminée.";
-        chapeau = prochain ? "Prochaine séance le " + jourLong(parse(prochain.date)).toLowerCase() + ", avec " + prochain.court + "." : "Vérifie ta check-list et reprends les sujets que tu veux consolider avant le premier jour.";
-        actions = [["Révision express", "stage/revision.html", true], prochain ? actionJour(prochain, false) : ["Check-list du premier jour", "stage/j10.html#checklist"]];
-      } else if (joursDuJour.length > 1) {
-        var numeros = joursDuJour.map(function (j) { return j.n; }).join(" et ");
-        kicker = jourLong(today) + " · Séance double";
-        var titresDoubles = {
-          1: "<em>Service desk</em> et téléphone",
-          4: "<em>Windows</em> et réseau côté poste",
-          6: "<em>Active Directory</em> et Microsoft 365",
-          8: "<em>Dépannage à distance</em> et matériel"
-        };
-        h1 = (titresDoubles[joursDuJour[0].n] || "Aujourd’hui, <em>jours " + numeros + "</em>") + ".";
-        chapeau = joursDuJour[0].n === 1
-          ? "Apprends à qualifier une demande, puis entraîne-toi à conduire et documenter un appel."
-          : joursDuJour.map(function (j) { return j.chapeau; }).join(" ");
-        actions = [actionJour(enCours, true)].concat(joursDuJour.filter(function (j) { return j !== enCours; }).map(function (j) {
-          return actionJour(j, false);
-        }));
-        infos.push("Jours " + numeros + " · " + joursDuJour.map(function (j) { return j.duree.replace("≈ ", ""); }).join(" + "));
-      } else if (enCours) {
-        kicker = jourLong(today) + " · Jour " + enCours.n + " sur " + J.length;
-        h1 = "Aujourd’hui, " + enCours.sujet + ".";
-        chapeau = enCours.chapeau;
-        actions = [actionJour(enCours, true), ["Voir le plan du jour", enCours.href + "#plan"]];
-        infos.push(enCours.blocs + " blocs · " + enCours.duree);
+      } else if (seanceDuJour) {
+        var faite = estTerminee(seanceDuJour);
+        kicker = jourLong(today) + (faite ? " · Essentiel terminé" : " · Prépa stage");
+        h1 = seanceDuJour.titre + ".";
+        chapeau = seanceDuJour.chapeau;
+        actions = [[faite ? "Revoir la séance" : "Ouvrir la séance du jour", lienSeance(seanceDuJour), true],
+          dateAuj === S.prepa[S.prepa.length - 1].date ? ["Check-list du premier jour", checklist] : ["Voir les trois jours", "stage/plan-etude.html#trente-minutes"]];
+        infos.push("30 min essentielles · " + seanceDuJour.duree + " avec les approfondissements");
       } else {
         kicker = jourLong(today) + " · Prépa stage";
-        h1 = "Aujourd’hui, on <em>révise</em>.";
-        chapeau = "Relis une fiche mémo et vérifie ta check-list du premier jour.";
-        actions = [["Révision express", "stage/revision.html", true], ["Voir le programme", "stage/index.html#programme"]];
+        h1 = "Retrouve ton <em>programme</em>.";
+        chapeau = "Commence par la séance courte qui correspond à ce que tu veux pratiquer.";
+        actions = [["Voir les trois jours", "stage/plan-etude.html#trente-minutes", true], ["Révision express", "stage/revision.html"]];
       }
       if (ecartJours(debutStage, today) === 1 && actions.every(function (a) { return a[1] !== checklist; })) {
         infos.push(el("a", { href: checklist }, "Check-list du premier jour"));
-      }
-      if (dateAuj >= S.debut && retard) {
-        infos.push(el("a", { href: destination(retard) }, "Continuer la prépa avec J" + retard.n + " · " + retard.court));
       }
       m.textContent = "";
       var k = el("p", { "class": "kicker point" }, kicker);
@@ -185,25 +143,19 @@
     if (f) {
       f.textContent = "";
       for (var d = new Date(debutPrepa); d <= debutStage; d.setDate(d.getDate() + 1)) {
-        var cle = iso(d), jours = parDate[cle];
+        var cle = iso(d), seance = parDate[cle];
         var jj = d.toLocaleDateString("fr-BE", { weekday: "short" }).replace(".", "") + " " + d.getDate();
         var li = el("li");
         var estAuj = cle === dateAuj;
         var node, cls = "case";
-        if (jours) {
-          var suivant = jours.find(function (j) { return !estTermine(j); });
-          var fait = !suivant;
-          node = el("a", { href: (suivant || jours[0]).href });
-          cls += (estAuj ? " auj" : "") + (fait ? " fait" : "") + (jours.length > 1 ? " case-double" : "");
-          var noms = jours.map(function (j) { return "J" + j.n; }).join(" + ");
-          var sujets = jours.map(function (j) { return j.court; }).join(" et ");
-          var description = jours.map(function (j) {
-            return "jour " + j.n + ", " + j.court + (estTermine(j) ? ", terminé" : "");
-          }).join(" ; ");
+        if (seance) {
+          var fait = estTerminee(seance);
+          node = el("a", { href: lienSeance(seance) });
+          cls += (estAuj ? " auj" : "") + (fait ? " fait" : "");
           node.appendChild(el("span", { "class": "case-date" }, jj));
-          node.appendChild(el("span", { "class": "case-n" }, noms + (fait ? " ✓" : "")));
-          node.appendChild(el("span", { "class": "case-sujet" }, sujets));
-          node.setAttribute("aria-label", jj + " : " + description + (estAuj ? ", aujourd'hui" : ""));
+          node.appendChild(el("span", { "class": "case-n" }, "Prépa" + (fait ? " ✓" : "")));
+          node.appendChild(el("span", { "class": "case-sujet" }, seance.titre));
+          if (fait) node.setAttribute("aria-label", jj + " : " + seance.titre + ", essentiel terminé");
         } else if (cle === S.debut) {
           node = el("a", { href: "stage/j10.html#checklist" });
           cls += " stage" + (estAuj ? " auj" : "");
@@ -225,7 +177,7 @@
     }
 
     var court = document.querySelector("[data-plan-court]");
-    if (court && joursDuJour.length) court.href = "stage/plan-etude.html#essentiel-" + jourLong(today).split(" ")[0].toLowerCase();
+    if (court && seanceDuJour) court.href = lienSeance(seanceDuJour);
 
     /* ---------- Compteurs des rubriques ---------- */
     var M = window.IT_MODULES;

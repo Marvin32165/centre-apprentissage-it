@@ -47,18 +47,13 @@ Mêmes couleurs, même logo, mêmes règles (HTML/CSS/JS natifs, sans build, loc
 ## 2. Plateforme « Poste de garde »
 
 ### 2.1 Accueil = tableau de mission (`index.html`)
-- Calculer le **jour du jour** d'après la date. Six séances (lot 52, décision de Marvin du 1/12), week-end compris : J1 et J2 le 1/12, J3 le 2/12, J4 et J5 le 3/12, J6 et J7 le 4/12, J8 et J9 le 5/12, J10 le 6/12. Avant : « Commencer la prépa » ; entre la fin de la prépa et le stage (s'il reste un jour) : « Réviser » ; à la veille du stage, ajouter la check-list du premier jour. Pendant le stage, proposer l’outil du moment : check-list et observation le premier jour, objectif de la semaine et bilan court ensuite, révision facultative pendant la pause.
-- Colonne gauche : titre du travail du jour, boutons nommés par cours, accès au plan ou à la dernière section lue (`it.reprise`). Avant le stage, un jour en retard passe en premier et la séance prévue reste accessible. Une séance terminée propose de réviser.
+- Afficher la séance du jour du vendredi 4 au dimanche 6 décembre : appel et ticket, diagnostic et accès, simulation et premier jour. L’essentiel de chaque séance tient en 30 minutes ; les approfondissements sont facultatifs. Les dix cours restent accessibles comme références, sans dates imposées ni retard affiché.
+- Colonne gauche : séance du jour et raccourci vers le programme sur trois jours ou la check-list le dimanche. Pendant le stage, proposer l’outil du moment : check-list et observation le premier jour, objectif de la semaine et bilan court ensuite, révision facultative pendant la pause.
 - Colonne droite : **carte-ticket sombre** « Ticket STAGE-0712 · ● Ouvert » :
   - le décompte en mono 96 px rouille clair avant le premier appel et avant la reprise ; le numéro de la semaine pendant le stage ;
   - une grille 2×2 : Où / Poste / Début / Horaires ;
   - la progression de la prépa.
-- **Calendrier** du 1/12 au 7/12 (7 cases, grille de 2, 4 ou 7 colonnes selon la largeur) :
-  - jour courant plein rouille ;
-  - jours faits avec ✓ ;
-  - séance double dans une seule case, avec un lien vers le premier jour à terminer et un ✓ quand les deux sont faits ;
-  - jours sans séance hachurés « Repos » (aucun dans le calendrier actuel) ;
-  - 7/12 en case sombre « Stage ».
+- **Calendrier** du 4/12 au 7/12 (4 cases, grille de 2 ou 4 colonnes) : jour courant plein rouille, essentiel terminé avec ✓, premier jour du stage en case sombre.
 - « Toute la plateforme » : 4 cartes (Prépa, Modules, Thèmes, Atelier) avec leur compteur réel. La carte Atelier a le fond « papier ligné » et le titre en italique *Le Livre du montage*.
 - « Comment on apprend ici » : trois colonnes numérotées en chiffres romains italiques rouille.
 

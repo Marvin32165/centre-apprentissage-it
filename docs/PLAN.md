@@ -884,3 +884,14 @@ Reste : audit complet GitHub sur le dernier commit avant fusion.
   Fait : dix dates vérifiées à 390 et 1280 px dans Chromium sur serveur et en `file://`.
 
 Reste : audit GitHub avant fusion et contrôle de l’accueil publié.
+
+## Lot 70 — Préparer le stage du vendredi au dimanche
+
+- [x] 70.1 Réécrire le programme du 4 au 6 décembre : appel et ticket, diagnostic et accès, simulation et premier jour.
+  Fait : 30 minutes essentielles par jour, avec des blocs facultatifs portant le total à 2 h 30, 2 h 30 et 1 h 45 hors pauses.
+- [x] 70.2 Aligner l’accueil, la frise, la page Prépa et le Suivi sur ces trois jours.
+  Fait : les dix cours et leur progression restent accessibles, indépendamment des nouvelles cases à cocher ; liens historiques de mardi à jeudi conservés.
+- [x] 70.3 Vérifier le calendrier, les ancres, les durées, la mémorisation et le Suivi.
+  Fait : huit parcours ciblés dans Chromium (HTTP et `file://`), index régénéré et garde-fous sans problème.
+
+Reste : audit GitHub avant fusion et contrôle du programme publié.

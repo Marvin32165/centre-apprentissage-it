@@ -617,7 +617,6 @@
     });
     var ul = document.querySelector("main ul.plan-jours"), J = DATA.stage && DATA.stage.jours;
     if (ul && J) {
-      var d = new Date(), auj = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
       ul.classList.add("programme");
       Array.prototype.forEach.call(ul.children, function (li) {
         var a = li.querySelector("a"), m = a && /j(\d+)\.html/.exec(a.getAttribute("href"));
@@ -634,10 +633,7 @@
         li.appendChild(corps);
         var meta = el("span", { "class": "prog-meta" });
         if (j) {
-          var dt = j.date.split("-"), date = new Date(+dt[0], +dt[1] - 1, +dt[2]);
-          meta.appendChild(el("span", { "class": "prog-date" }, date.toLocaleDateString("fr-BE", { weekday: "short", day: "numeric", month: "numeric" }).replace(".", "")));
           meta.appendChild(el("span", { "class": "prog-duree" }, j.duree));
-          if (j.date === auj) li.classList.add("auj");
         }
         if (fait) meta.appendChild(fait);
         li.appendChild(meta);
@@ -1132,7 +1128,11 @@
     if (!seances.length) return;
     function ouvrir(ancre) {
       var seance = seances.find(function (s) { return "#" + s.id === ancre; });
-      if (seance) seance.open = true;
+      if (seance) {
+        var archives = seance.closest("[data-archives]");
+        if (archives) archives.open = true;
+        seance.open = true;
+      }
     }
     if (location.hash && location.hash !== "#trente-minutes") ouvrir(location.hash);
     else {

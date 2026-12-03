@@ -5,11 +5,7 @@
   var zone = document.querySelector("[data-suivi-jours]");
   if (!IT || !data || !zone) return;
   var el = IT.el;
-  var COURTES = [
-    ["mardi", "Service desk et téléphone"], ["mercredi", "Jira et rédaction"],
-    ["jeudi", "Windows et réseau côté poste"], ["vendredi", "Comptes et messagerie"],
-    ["samedi", "Assistance à distance et matériel"], ["dimanche", "Répétition générale"]
-  ];
+  var COURTES = data.stage.prepa.map(function (s) { return [s.id, s.titre]; });
 
   function filtre(ancre, titre, options, changer) {
     var racine = document.querySelector(ancre);
@@ -145,7 +141,7 @@
     bouton.textContent = reprise ? "Reprendre J" + reprise.jour + " " + reprise.titre
       : prochain ? "Commencer J" + prochain.n + " · " + prochain.court : "Ouvrir la révision express";
 
-    var courtesRestantes = COURTES.filter(function (jour) { return !IT.isDone("essentiel-" + jour[0]); });
+    var courtesRestantes = COURTES.filter(function (jour) { return !IT.isDone("weekend-" + jour[0]); });
     var suiteCourte = document.querySelector("[data-suivi-courte-suite]");
     document.querySelector("[data-suivi-court]").textContent = COURTES.length - courtesRestantes.length + " / " + COURTES.length + " séances";
     if (courtesRestantes.length) {
