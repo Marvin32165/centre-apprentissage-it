@@ -89,7 +89,7 @@
 
   function redigerTicket() {
     var zoneTicket = el("section", { "class": "permanence-ticket", "aria-labelledby": "permanence-ticket-section" });
-    zoneTicket.appendChild(el("h4", { id: "permanence-ticket-section" }, "Rédiger le ticket"));
+    zoneTicket.appendChild(el("h4", { id: "permanence-ticket-section", tabindex: "-1" }, "Rédiger le ticket"));
     zoneTicket.appendChild(el("p", null, actif.redaction));
     zoneTicket.appendChild(el("p", { "class": "permanence-aide", id: "permanence-ticket-aide" },
       "Note uniquement des faits fictifs. Le brouillon reste dans ce navigateur et voyage avec ton fichier de progression. Il n’est ni envoyé ni noté."));
@@ -108,6 +108,8 @@
         input.value = typeof brouillon[champ[0]] === "string" ? brouillon[champ[0]].slice(0, champ[3]) : "";
         input.addEventListener("input", function () {
           brouillon[champ[0]] = input.value;
+          brouillon.modifie = Date.now();
+          if (depuis) brouillon.depuis = depuis;
           statut.textContent = IT.store.set(cleBrouillon, JSON.stringify(brouillon)) ? "Brouillon enregistré sur cet appareil." :
             "Impossible d’enregistrer le brouillon. Copie ton texte ailleurs avant de quitter.";
         });
