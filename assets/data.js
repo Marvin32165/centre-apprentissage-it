@@ -3,6 +3,8 @@
 window.IT_DATA = {
   stage: {
     debut: "2026-12-07",
+    finPremierBloc: "2026-12-18",
+    reprise: "2027-01-04",
     fin: "2027-02-05",
     periodes: "du 7 au 18 décembre 2026, puis du 4 janvier au 5 février 2027, de 8 h 30 à 16 h",
     /* Prépa (lot 52) : six séances, du mardi 1/12 au dimanche 6/12, dont quatre doubles : J1 + J2, J4 + J5, J6 + J7, J8 + J9. Pas de labo physique. */

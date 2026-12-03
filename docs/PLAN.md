@@ -873,3 +873,14 @@ Fait : les 18 appels restent jouables ; les garde-fous vérifient qu’aucun ind
 Fait : index régénéré, huit parcours d’intégration réussis sur serveur et en `file://`, dont les filtres et la navigation au clavier à 390 px. Couverture des anciens parcours conservée.
 
 Reste : audit complet GitHub sur le dernier commit avant fusion.
+
+## Lot 69 — Un accueil qui suit le stage
+
+- [x] 69.1 Afficher la bonne phase du stage dans la mission et la carte-ticket.
+  Fait : calendrier calé sur la date belge, pause du 19 décembre au 3 janvier, décompte de reprise, semaine du stage et clôture distinctes.
+- [x] 69.2 Proposer la check-list la veille et le premier jour, puis l’objectif de la semaine et le carnet.
+  Fait : liens vers les ressources existantes, révision facultative pendant la pause et bilan à la fin.
+- [x] 69.3 Tester les frontières de dates, les liens du premier jour et de la reprise, et la largeur des boutons.
+  Fait : dix dates vérifiées à 390 et 1280 px dans Chromium sur serveur et en `file://`.
+
+Reste : audit GitHub avant fusion et contrôle de l’accueil publié.
