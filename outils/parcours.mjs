@@ -354,9 +354,8 @@ for(const mode of ['serveur','file']){
   const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
   try {
    const m=await mobile.newPage();
-   await m.goto(base+'stage/plan-etude.html');
-   await m.locator('#essentiel-vendredi summary').click();
-   await m.getByRole('link',{name:'Joue l’appel MyUMONS'}).click();
+   await m.goto(base+'stage/plan-etude.html#essentiel-samedi');
+   await m.locator('#essentiel-samedi').getByRole('link',{name:'joue l’appel MyUMONS'}).click();
    const dossier=m.locator('[data-permanence-cas]');
    assert.equal(await dossier.getByRole('heading',{name:'Portail et webmail refusés'}).count(),1);
    const tirage=m.getByRole('link',{name:'Tirer un appel non commencé'});
