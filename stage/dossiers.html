@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossiers pratiques de support · Prépa stage</title>
+<meta name="description" content="Neuf dossiers de support IT sur pièces et une relève de garde, avec preuves à interpréter et exemples de tickets corrigés.">
+<meta property="og:title" content="Dossiers pratiques de support · Prépa stage">
+<meta property="og:description" content="Neuf dossiers de support IT sur pièces et une relève de garde, avec preuves à interpréter et exemples de tickets corrigés.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('it.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/dossiers.js" defer></script>
+</head>
+<body data-root="../" data-nav="stage">
+<main id="contenu" class="wrap page">
+<div class="prose dossiers-stage">
+<p class="kicker">Prépa stage · Entraînement sur pièces</p>
+<h1>Les <em>dossiers pratiques</em> du support IT</h1>
+<p class="lead">Un appel, deux ou trois pièces à comparer et une décision à transmettre. Entraîne-toi à expliquer ce que tu as vérifié, à choisir le prochain test et à dire à l’utilisateur quand il aura des nouvelles.</p>
+<p>Tout est fictif et faisable sur papier ou sur téléphone. Prévois 10 à 15 minutes par dossier. Les outils, droits d’intervention, canaux d’escalade et règles de priorité sont à vérifier sur place à l’UMONS.</p>
+
+<p>Ne colle pas de ticket réel ni d’identifiant. Tu peux saisir tes réponses fictives sur la page. Elles restent dans ce navigateur et suivent le <a href="../suivi.html#changer-appareil">fichier de progression</a> si tu changes d’appareil.</p>
+
+<h2 id="dossiers">Choisir un dossier</h2>
+<nav aria-label="Sommaire des dossiers pratiques">
+  <ol class="permanence-file">
+    <li><a href="#impression">Impression · file bloquée <span>Exemple</span></a></li>
+    <li><a href="#reseau">Réseau · une rangée isolée <span>Guidé</span></a></li>
+    <li><a href="#outlook">Outlook · départ bloqué <span>Guidé</span></a></li>
+    <li><a href="#annuaire">Annuaire · compte reverrouillé <span>Autonome</span></a></li>
+    <li><a href="#mfa">Sécurité · demandes MFA <span>Autonome</span></a></li>
+    <li><a href="#restauration">OneDrive · version à récupérer <span>Autonome</span></a></li>
+    <li><a href="#ecran">Salle informatique · écran noir <span>Autonome</span></a></li>
+    <li><a href="#reception">Réception · colis incohérent <span>Autonome</span></a></li>
+    <li><a href="#linux">Linux · dépôt en échec <span>Autonome</span></a></li>
+    <li><a href="#releve">Relève · trois dossiers ouverts <span>Synthèse</span></a></li>
+  </ol>
+</nav>
+<aside class="callout retenir">
+  <p><strong>Ta grille de relecture.</strong> Ton collègue doit retrouver le périmètre, un indice observé, le prochain geste et son critère de réussite. Quand tu écris à l’utilisateur, indique ce qu’il peut faire maintenant et à quel moment tu le recontactes. Reste au conditionnel pour les causes encore à vérifier.</p>
+</aside>
+
+<section aria-labelledby="impression">
+<h2 id="impression">Impression · la file reste bloquée</h2>
+<p>À 09 h 10, deux personnes signalent que leurs documents ne sortent pas de l’imprimante de la salle A. L’une doit distribuer des exemplaires à 09 h 25.</p>
+<div class="bloc">
+  <h3>Pièces du ticket</h3>
+  <ul>
+    <li><strong>File de la salle A.</strong> Trois travaux en attente. Le plus ancien est en erreur depuis 09 h 04.</li>
+    <li><strong>Comparaison.</strong> Une page de test est sortie dans la salle B. Personne n’a encore tenté d’y imprimer le document urgent.</li>
+  </ul>
+</div>
+<p><strong>Je montre.</strong> Avant de lire la correction, dis à voix haute ce que tu ferais pour l’échéance de 09 h 25 et ce que tu laisserais à ton collègue.</p>
+<details class="correction">
+  <summary>Voir le raisonnement et le ticket modèle</summary>
+  <ol>
+    <li><strong>Observer.</strong> Deux personnes ont le même symptôme sur la même file. Le plus ancien travail en erreur donne une piste, sans établir la cause matérielle ou logicielle.</li>
+    <li><strong>Rétablir l’usage.</strong> Proposer la salle B après avoir vérifié qu’elle convient au document. Demander à l’utilisateur de confirmer qu’il récupère son exemplaire. Garder la salle A en diagnostic.</li>
+    <li><strong>Tracer.</strong> Identifier le travail en erreur et son propriétaire avec les droits disponibles. Vérifier la procédure avant toute annulation ou purge qui pourrait toucher les autres utilisateurs. Retester la salle A avec une courte page de test.</li>
+  </ol>
+  <p><strong>Titre.</strong> Salle A · travaux bloqués dans la file pour deux personnes.</p>
+  <p><strong>Note interne.</strong> 09 h 10, deux signalements sur la salle A, trois travaux en attente, premier en erreur depuis 09 h 04. Page de test sortie en salle B. Document urgent encore à valider sur cette imprimante. Prochaine étape sur A : vérifier le premier travail puis lancer une page de test selon la procédure autorisée.</p>
+  <p><strong>Message public.</strong> « Pour vos exemplaires de 09 h 25, essayons l’imprimante de la salle B. Pouvez-vous me confirmer que le document est bien sorti ? Je vous rappelle avant 09 h 25. Je laisse le ticket ouvert pour la salle A. »</p>
+  <p><strong>À varier.</strong> Si la salle B échoue aussi, recadre le périmètre et vérifie si les deux salles partagent la même file ou le même service d’impression.</p>
+  <aside class="callout source"><p><a href="https://support.microsoft.com/en-us/windows/hardware/printer/fix-print-job-stuck-in-queue-errors-in-windows">Microsoft Support · Travaux bloqués dans la file</a> · <a href="https://support.atlassian.com/jira-service-management-cloud/docs/talk-to-the-customer-or-team-members-from-the-new-issue-view/">Atlassian · Réponse au client et note interne</a></p></aside>
+</details>
+<p><a href="../modules/imprimantes-peripheriques.html#methode-impression">Revoir la méthode de dépannage de l’impression</a></p>
+</section>
+
+<section aria-labelledby="reseau">
+<h2 id="reseau">Réseau · une rangée de postes est isolée</h2>
+<p>À 08 h 55, une formatrice pense que « le Wi-Fi est en panne ». Elle branche ses postes en Ethernet pour le cours de 09 h 15.</p>
+<div class="bloc">
+  <h3>Pièces du ticket</h3>
+  <ul>
+    <li><strong>Postes A-04 et A-05.</strong> DHCP activé, IPv4 <code>169.254.18.42</code> et <code>169.254.24.57</code>, aucune passerelle IPv4. Les deux postes sont sur la même rangée.</li>
+    <li><strong>Poste A-11.</strong> Sur une autre rangée, il a l’adresse <code>192.168.30.24</code> et la passerelle <code>192.168.30.1</code>. Le portail du cours s’ouvre.</li>
+    <li><strong>Salle voisine.</strong> Quatre postes fonctionnent et sont disponibles pour le début du cours.</li>
+  </ul>
+</div>
+<p><strong>À produire.</strong> Reformule l’incident en une phrase, choisis une comparaison de câblage qui isolerait une piste et écris une note interne. Explique ce qui ferait monter le périmètre de l’incident.</p>
+<details class="plus-tard">
+  <summary>Indice pour démarrer</summary>
+  <p>Identifie l’interface réellement utilisée. Compare ensuite une variable à la fois sur un poste touché et un poste fonctionnel.</p>
+</details>
+<div data-brouillon="reseau"></div>
+<details class="correction">
+  <summary>Voir le diagnostic et la transmission</summary>
+  <p><strong>Décision.</strong> Les deux résultats sur la rangée orientent vers un problème d’obtention de configuration IPv4 par DHCP sur l’Ethernet. Le poste A-11 montre qu’au moins un autre chemin fonctionne. On ignore encore si le problème est le câble, une prise, le chemin réseau ou le service DHCP.</p>
+  <p><strong>Test.</strong> Avec autorisation, reprendre A-04 et changer un seul élément, par exemple son câble pour un câble connu fonctionnel sur la même prise. Relever à nouveau l’IPv4 et la passerelle, puis tester le portail si le poste obtient la configuration attendue. Si le test échoue, comparer avec une prise autorisée connue fonctionnelle en gardant le même câble. Des relevés semblables sur d’autres rangées ou salles élargiraient le périmètre.</p>
+  <p><strong>Note interne.</strong> À 08 h 55, A-04 et A-05 filaires en IPv4 lien local, sans passerelle. A-11 atteint le portail. Début de cours à 09 h 15, quatre places de secours en salle voisine. Prochain relevé sur A-04 après essai d’un câble connu fonctionnel, sur la même prise.</p>
+  <p><strong>À varier.</strong> Si les deux postes ont une configuration IPv4 attendue et que seul le nom du portail ne se résout pas, relever le résultat d’une requête DNS et comparer avec un poste sain. Le constat initial change.</p>
+  <aside class="callout source"><p><a href="https://www.rfc-editor.org/rfc/rfc3927.html">IETF · Adresses IPv4 lien local</a> · <a href="https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-server">Microsoft Learn · Relever la configuration IP et tester la résolution de noms</a></p></aside>
+</details>
+<p><a href="../modules/reseau-base.html#dhcp">Revoir le rôle du DHCP</a></p>
+</section>
+
+<section aria-labelledby="outlook">
+<h2 id="outlook">Outlook · un message attend dans la boîte d’envoi</h2>
+<p>À 10 h 05, un utilisateur doit envoyer un document avant 10 h 30. Il dit que « la messagerie est tombée ».</p>
+<div class="bloc">
+  <h3>Pièces du ticket</h3>
+  <ul>
+    <li><strong>Outlook classique.</strong> Le document apparaît dans la boîte d’envoi. La barre d’état indique « Travail hors connexion ».</li>
+    <li><strong>Outlook sur le web.</strong> Sur le même poste, l’utilisateur reçoit un message récent et fait partir un message de test qui arrive chez un collègue.</li>
+    <li><strong>Périmètre.</strong> Un autre utilisateur expédie des messages normalement. Le document urgent est toujours dans la boîte d’envoi du premier poste.</li>
+  </ul>
+</div>
+<p><strong>À produire.</strong> Propose une première action côté client et un moyen de confirmer l’envoi à temps. Écris ton message public et une note interne courte. Précise comment tu évites un doublon.</p>
+<details class="plus-tard">
+  <summary>Indice pour démarrer</summary>
+  <p>Un test web a déjà abouti. Retrouve dans les pièces la différence observable dans Outlook classique et le message précis qui doit être suivi.</p>
+</details>
+<div data-brouillon="outlook"></div>
+<details class="correction">
+  <summary>Voir le diagnostic et les deux messages</summary>
+  <p><strong>Décision.</strong> Sur Outlook classique, désactiver « Travailler hors connexion » dans l’onglet « Envoyer/Recevoir ». Vérifier le retour en ligne, puis suivre le message original dans les éléments envoyés et demander une confirmation de réception si possible. Le succès du message de test web ne valide pas l’original.</p>
+  <p><strong>Message public.</strong> « Votre boîte fonctionne dans le navigateur. Je vais vous aider à remettre Outlook en ligne et à vérifier le départ du document. Si l’envoi reste bloqué, je vous rappelle avant 10 h 30 pour organiser un envoi unique via le web. »</p>
+  <p><strong>Note interne.</strong> 10 h 05, Outlook classique hors connexion, un message en boîte d’envoi. Envoi de test web reçu par un collègue. Si le web sert de contournement, d’abord s’assurer que l’original est encore en attente et empêcher son départ automatique avant de renvoyer. Vérifier ensuite une seule réception si possible.</p>
+  <p><strong>À varier.</strong> Si le web échoue également pour le même compte, recueillir le message d’erreur exact et vérifier si d’autres comptes échouent. Le seul indice « hors connexion » ne suffit plus à expliquer le dossier.</p>
+  <aside class="callout source"><p><a href="https://support.microsoft.com/en-us/outlook/getstarted/how-to-work-offline-in-outlook-for-windows">Microsoft Support · Travailler hors connexion dans Outlook pour Windows</a></p></aside>
+</details>
+<p><a href="../modules/m365-messagerie.html#deux-outlook">Revoir les versions d’Outlook pour Windows</a></p>
+</section>
+
+<section aria-labelledby="annuaire">
+<h2 id="annuaire">Annuaire · le compte se reverrouille</h2>
+<p>Un utilisateur change son mot de passe à 08 h 40. Après un premier déverrouillage, il rouvre sa session sur son portable. À 08 h 55, son compte est à nouveau verrouillé.</p>
+<div class="bloc">
+  <h3>Pièces du ticket</h3>
+  <ul>
+    <li><strong>Journal de sécurité AD DS, 08 h 55.</strong> Événement <code>4740</code> pour le compte concerné. Champ « Caller Computer Name » : <code>POSTE-ARCHIVES</code>.</li>
+    <li><strong>Inventaire fictif.</strong> Le portable de l’utilisateur porte le nom <code>PORTABLE-12</code>. Le poste des archives est une autre machine allumée.</li>
+    <li><strong>Déclaration.</strong> L’utilisateur a ouvert une session sur le poste des archives la veille. Il ignore si elle est encore active.</li>
+  </ul>
+</div>
+<p><strong>À produire.</strong> Distingue trois faits et une hypothèse. Rédige une demande d’investigation qui permet au collègue de retrouver la machine et la fenêtre horaire. Dis ce qui permettrait de constater une résolution durable.</p>
+<div data-brouillon="annuaire"></div>
+<details class="correction">
+  <summary>Voir la note d’investigation</summary>
+  <p><strong>Lecture.</strong> Le verrouillage est enregistré à 08 h 55 et le journal désigne <code>POSTE-ARCHIVES</code> comme ordinateur appelant. Le portable a un autre nom et une ancienne session sur le poste des archives est plausible. Le journal ne désigne ni un processus précis, ni une personne à l’origine du verrouillage.</p>
+  <p><strong>Note interne.</strong> Rechute à 08 h 55 après connexion réussie sur PORTABLE-12. Événement 4740 : POSTE-ARCHIVES. Merci de vérifier sur la période 08 h 40–08 h 55 les tentatives associées et les sessions ou applications de ce poste susceptibles d’utiliser d’anciens identifiants. Vérification d’identité et intervention selon la procédure du service.</p>
+  <p><strong>Critère.</strong> Après traitement autorisé de la source présumée, faire confirmer une connexion et convenir d’une période de surveillance sans nouveau verrouillage. Une réinitialisation répétée ne valide pas la disparition de la source.</p>
+  <p><strong>À varier.</strong> Si le champ est vide, transmettre l’heure exacte et le compte par le canal interne prévu. La dernière machine utilisée reste une piste à vérifier.</p>
+  <aside class="callout source"><p><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4740">Microsoft Learn · Événement 4740 et ordinateur appelant</a></p></aside>
+</details>
+<p><a href="../modules/ad-support.html#comptes">Revoir l’état d’un compte dans Active Directory</a></p>
+</section>
+
+<section aria-labelledby="mfa">
+<h2 id="mfa">Sécurité · deux demandes MFA inattendues</h2>
+<p>Une personne appelle après deux notifications Microsoft Authenticator inattendues. Un autre appelant, se présentant comme le support, lui a dit d’en approuver une pour « fermer l’alerte ».</p>
+<div class="bloc">
+  <h3>Pièces du ticket</h3>
+  <ul>
+    <li><strong>Chronologie.</strong> Notifications à 11 h 02 et 11 h 04. À 11 h 05, elle dit n’avoir ouvert aucune session récemment et n’avoir rien approuvé.</li>
+    <li><strong>Origine.</strong> L’appel a été reçu sur son téléphone. L’identité de l’appelant est inconnue.</li>
+    <li><strong>Effet observé.</strong> Sa messagerie reste accessible. Tu n’as pas accès aux journaux de connexion.</li>
+  </ul>
+</div>
+<p><strong>À produire.</strong> Donne ta consigne immédiate à l’utilisateur. Écris une note d’escalade qui distingue ce qui est déclaré de ce qui reste à confirmer et donne une suite si l’utilisateur t’apprend qu’il a finalement approuvé.</p>
+<div data-brouillon="mfa"></div>
+<details class="correction">
+  <summary>Voir la consigne et le signalement</summary>
+  <p><strong>Message public.</strong> « Refusez la demande si elle apparaît à nouveau et ne partagez aucun code. Coupez l’appel entrant et poursuivons via le canal officiel du support. Si l’application propose de signaler la demande comme suspecte, utilisez cette option. Dites-moi immédiatement si une demande a été approuvée ou si un code a été communiqué. »</p>
+  <p><strong>Note d’escalade.</strong> Deux demandes MFA non initiées, 11 h 02 et 11 h 04 selon l’utilisateur. Appel non authentifié invitant à valider. Aucune approbation déclarée à 11 h 05. Journaux non consultés. Transmettre via le canal sécurité autorisé pour vérification des événements et prise en charge.</p>
+  <p><strong>Si une demande a été approuvée.</strong> Actualiser immédiatement le signalement avec l’heure et l’action déclarées afin que l’équipe habilitée puisse décider des mesures de protection. L’accès normal à la messagerie ne prouve pas l’absence d’accès par un tiers.</p>
+  <aside class="callout source"><p><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-mfasettings">Microsoft Learn · Signalement des demandes MFA suspectes</a></p></aside>
+</details>
+<p><a href="../modules/securite-poste.html#compromis">Revoir la prise en charge d’un compte potentiellement compromis</a></p>
+</section>
+
+<section aria-labelledby="restauration">
+<h2 id="restauration">OneDrive · récupérer une version sans perdre le travail récent</h2>
+<p>À 10 h 40, quelqu’un demande de « remettre le dossier d’hier ». Le problème signalé concerne en réalité l’onglet « Totaux » d’un seul classeur partagé.</p>
+<div class="bloc">
+  <h3>Pièces du ticket</h3>
+  <ul>
+    <li><strong>Historique du classeur.</strong> Version d’hier à 16 h 30 avec les totaux attendus selon le demandeur. Versions aujourd’hui à 09 h 20 et 10 h 10.</li>
+    <li><strong>Deuxième personne.</strong> Elle a saisi de nouvelles lignes à 10 h 10 dans un autre onglet et doit les conserver.</li>
+    <li><strong>État actuel.</strong> Le fichier s’ouvre sur le web et reste accessible aux collègues.</li>
+  </ul>
+</div>
+<p><strong>À produire.</strong> Écris la question qui confirme le périmètre, la proposition de récupération et ses deux critères de validation. Explique ce que tu évites de restaurer directement.</p>
+<div data-brouillon="restauration"></div>
+<details class="correction">
+  <summary>Voir le plan de récupération</summary>
+  <p><strong>Périmètre.</strong> « Faut-il récupérer les totaux d’hier dans ce classeur tout en conservant les lignes de 10 h 10 ? Qui peut valider les deux onglets avant tout changement ? »</p>
+  <p><strong>Plan.</strong> Faire conserver une copie de la version actuelle dans un emplacement autorisé. Examiner la version de 16 h 30 et préparer une copie de travail qui intègre les seules données ou formules demandées, avec l’accord du propriétaire. La restauration d’une version OneDrive la rend actuelle pour le fichier, ce qui déplacerait l’ensemble du classeur au moment choisi.</p>
+  <p><strong>Note interne.</strong> Totaux attendus dans la version d’hier 16 h 30, lignes de 10 h 10 à préserver. Validation avant remplacement : vérifier les totaux avec le demandeur et pointer les lignes de 10 h 10 avec l’autre contributrice. Aucun remplacement demandé pour les autres fichiers.</p>
+  <p><strong>À varier.</strong> Si la version de 16 h 30 est introuvable, relever le chemin, le type d’emplacement et la dernière version disponible. Demander au responsable de la sauvegarde quelles options sont autorisées pour ce fichier.</p>
+  <aside class="callout source"><p><a href="https://support.microsoft.com/en-us/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive">Microsoft Support · Historique des versions OneDrive</a></p></aside>
+</details>
+<p><a href="../modules/sauvegarde-restauration.html#onedrive">Revoir les scénarios de récupération OneDrive</a></p>
+</section>
+
+<section aria-labelledby="ecran">
+<h2 id="ecran">Salle informatique · pas de signal à travers la station</h2>
+<p>Une présentation commence dans douze minutes. Un portable Windows affiche bien le diaporama sur son propre écran. L’écran externe indique « Aucun signal ».</p>
+<div class="bloc">
+  <h3>Pièces du ticket</h3>
+  <ul>
+    <li><strong>Avec la station.</strong> Portable → station → câble HDMI → entrée HDMI 1. Pas d’image. Le clavier USB relié à la station répond.</li>
+    <li><strong>En direct.</strong> Le même portable, le même câble HDMI et la même entrée affichent le bureau en mode étendu.</li>
+    <li><strong>État.</strong> Aucun essai avec une seconde station. Le diaporama n’a pas encore été lancé sur l’écran externe.</li>
+  </ul>
+</div>
+<p><strong>À produire.</strong> Propose un contournement immédiat, un test à faire en dehors de la présentation et la note qu’il faut laisser. Dis quelle conclusion serait trop rapide à partir du clavier USB.</p>
+<div data-brouillon="ecran"></div>
+<details class="correction">
+  <summary>Voir les tests et le message</summary>
+  <p><strong>Contournement.</strong> Garder la connexion HDMI directe. Avec la personne qui présente, choisir le mode d’affichage adapté au diaporama et vérifier une diapositive sur l’écran externe avant le début.</p>
+  <p><strong>Diagnostic différé.</strong> La comparaison oriente vers la chaîne qui passe par la station, où plusieurs éléments ont changé par rapport au branchement direct. Le clavier montre qu’un périphérique USB fonctionne via la station. Cela ne valide pas la sortie vidéo. Tester une station compatible connue fonctionnelle en conservant portable, écran et câble HDMI.</p>
+  <p><strong>Note interne.</strong> HDMI direct : bureau visible sur HDMI 1. Via station : aucun signal sur la même entrée. Clavier USB OK via station. Priorité utilisateur : valider une diapositive maintenant en direct. Après la présentation, comparer avec une station compatible et relever le modèle, l’alimentation et le résultat vidéo.</p>
+  <p><strong>À varier.</strong> Si le branchement direct perd aussi le signal, revalider l’entrée sélectionnée, le câble et le mode d’affichage avant de décider que la station est la piste principale.</p>
+  <aside class="callout source"><p><a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/troubleshoot-external-monitor-connections-in-windows">Microsoft Support · Dépannage des écrans externes sous Windows</a></p></aside>
+</details>
+<p><a href="../modules/materiel-pc.html#connectique">Revoir la chaîne port, câble, station et écran</a></p>
+</section>
+
+<section aria-labelledby="reception">
+<h2 id="reception">Réception · le bon et l’étiquette divergent</h2>
+<p>Trois portables doivent partir en préparation. Une étiquette du troisième colis est difficile à lire. Dans cet exercice, la règle de réception demande de relever tout écart avant de valider l’entrée en stock.</p>
+<div class="bloc">
+  <h3>Pièces du ticket</h3>
+  <ul>
+    <li><strong>Bon de livraison fictif.</strong> Modèle P14, série <code>FICT-041</code>, <code>FICT-042</code> et <code>FICT-043</code>.</li>
+    <li><strong>Relevé des emballages.</strong> Deux séries concordent. La dernière étiquette semble indiquer <code>FICT-048</code> et le coin du carton est comprimé.</li>
+    <li><strong>État.</strong> Colis fermé. Aucun contrôle du numéro sur l’appareil ni du contenu n’a encore été fait.</li>
+  </ul>
+</div>
+<p><strong>À produire.</strong> Rédige une ligne de réception pour le troisième colis et la demande à transmettre au responsable. Donne le résultat qui permettrait de lever la réserve de l’exercice.</p>
+<div data-brouillon="reception"></div>
+<details class="correction">
+  <summary>Voir le relevé et le suivi d’écart</summary>
+  <p><strong>Ligne de réception.</strong> 3e colis · modèle P14 attendu · série du bon FICT-043 · étiquette lue FICT-048 à confirmer · coin du carton comprimé · contenu non contrôlé · en attente de vérification.</p>
+  <p><strong>Transmission.</strong> Deux colis concordent. Je laisse le troisième en attente selon la règle de cet exercice. Qui est habilité à l’ouvrir, à confirmer le modèle et la série physique, à contrôler l’état et à décider si le bon doit être corrigé ?</p>
+  <p><strong>Critère.</strong> L’écart est documenté et le responsable valide la correspondance avec le bon, ou enregistre la correction, puis décide du statut du matériel d’après le contrôle d’état.</p>
+  <p><strong>À varier.</strong> Si la série physique est bien FICT-043 mais que l’appareil est endommagé, l’écart de série est levé. Le suivi du dommage reste ouvert.</p>
+</details>
+<p><a href="j9.html#salles">Revoir la réception des colis et l’inventaire</a></p>
+</section>
+
+<section aria-labelledby="linux">
+<h2 id="linux">Linux · le dépôt échoue alors que le service est actif</h2>
+<p>À 14 h 12, deux utilisateurs peuvent ouvrir le portail interne, mais leurs dépôts de documents échouent.</p>
+<div class="bloc">
+  <h3>Pièces du ticket</h3>
+  <ul>
+    <li><strong>État du service.</strong> <code>systemctl status depot.service</code> affiche <code>active (running)</code>.</li>
+    <li><strong>Journal de l’application à 14 h 12.</strong> <code>No space left on device</code> lors d’une écriture sous <code>/srv/depot</code>.</li>
+    <li><strong>Sortie simplifiée de <code>df -h</code>.</strong> Point de montage <code>/</code> utilisé à 38 %, <code>/srv/depot</code> utilisé à 100 % et 0 disponible d’après le relevé.</li>
+  </ul>
+</div>
+<p><strong>À produire.</strong> Explique quelle ligne décrit la fonction en échec. Indique une commande de vérification en lecture seule et écris une transmission avec un test de fin. Tu disposes d’un accès de diagnostic en lecture.</p>
+<div data-brouillon="linux"></div>
+<details class="correction">
+  <summary>Voir la lecture des relevés et la transmission</summary>
+  <p><strong>Lecture.</strong> Le service est actif, mais son journal donne une erreur sur l’écriture. La ligne /srv/depot renseigne l’espace du système de fichiers où l’application écrit. La réserve d’espace affichée pour / ne répond pas à cette question.</p>
+  <p><strong>Prochain relevé.</strong> <code>df -h /srv/depot</code> cible le système de fichiers contenant le chemin. Transmettre les relevés à l’équipe habilitée avant toute suppression ou modification.</p>
+  <p><strong>Note interne.</strong> À 14 h 12, deux échecs de dépôt. Portail accessible, depot.service actif, journal en erreur d’espace sous /srv/depot. Montage à 100 %, 0 disponible selon df. Demande : traitement de la capacité selon la procédure. Après intervention, vérifier un dépôt de test approuvé et confirmer qu’il reste accessible.</p>
+  <p><strong>À varier.</strong> Si <code>df -h /srv/depot</code> montre de l’espace disponible mais que la même erreur persiste, <code>df -i /srv/depot</code> permet de vérifier les inodes. Transmettre la sortie et garder la cause ouverte.</p>
+  <aside class="callout source"><p><a href="https://manpages.debian.org/trixie/coreutils/df.1.en.html">Debian · df(1), espace et inodes</a> · <a href="https://manpages.debian.org/trixie/systemd/systemctl.1.en.html">Debian · systemctl(1), état du service</a></p></aside>
+</details>
+<p><a href="../modules/linux-support.html#disque-reseau">Revoir la lecture de l’espace disque sous Linux</a></p>
+</section>
+
+<section aria-labelledby="releve">
+<h2 id="releve">Relève · trois dossiers ouverts à transmettre</h2>
+<p>À 11 h 06, tu passes la main. Tu as le temps de faire un bref signalement et d’écrire trois lignes de relève.</p>
+<div class="bloc">
+  <h3>Ce qui a changé</h3>
+  <ul>
+    <li><strong>Authentification.</strong> La personne te rappelle : elle a peut-être appuyé sur « Approuver » à 11 h 04. L’équipe sécurité n’a pas encore reçu le signalement.</li>
+    <li><strong>Écran.</strong> La diapositive s’affiche en HDMI direct. La présentation est en cours. Aucun essai supplémentaire via station depuis le début.</li>
+    <li><strong>Classeur.</strong> La version à 16 h 30 est confirmée, mais la personne qui doit valider les lignes récentes sera disponible à 12 h 00.</li>
+  </ul>
+</div>
+<p><strong>À produire.</strong> Fais un signalement immédiat et rédige trois lignes de relève. Dans chacune, donne un fait avec son degré de certitude, un prochain geste et son responsable ou son point de décision.</p>
+<div data-brouillon="releve"></div>
+<details class="correction">
+  <summary>Voir un exemple de relève et s’autoévaluer</summary>
+  <p><strong>Signalement immédiat.</strong> Prévenir l’équipe sécurité par le canal officiel. Mentionner que l’approbation à 11 h 04 est possible d’après le rappel, toujours à vérifier dans les journaux. Utiliser le point de contact et l’ordre de priorité validés par le service.</p>
+  <ol>
+    <li><strong>MFA.</strong> Approbation possible à 11 h 04. À l’équipe habilitée de vérifier les événements et de dicter la conduite à tenir. Au support de garder le contact avec l’utilisateur.</li>
+    <li><strong>Écran.</strong> Présentation en cours en HDMI direct, diapositive vérifiée. Après la séance, le support compare avec une station compatible.</li>
+    <li><strong>Classeur.</strong> Version cible confirmée. Point de décision à 12 h 00 avec la personne qui valide les lignes récentes. Le propriétaire valide la copie avant toute modification du fichier partagé.</li>
+  </ol>
+  <p><strong>À vérifier dans ta relève.</strong> Le risque de sécurité est parti vers le bon canal. Le contournement de l’écran ne clôt pas le diagnostic. La validation du classeur reste à venir. Chaque ligne donne au collègue de quoi agir.</p>
+  <p><strong>À varier.</strong> Rejoue la relève si le HDMI direct tombe pendant la présentation. Ajoute l’impact immédiat et cherche avec le collègue un autre moyen de présenter pendant le traitement du signalement MFA.</p>
+</details>
+<p><a href="j3.html#commentaires">Revoir les notes internes du J3</a></p>
+</section>
+
+<template id="modele-brouillon">
+  <label class="dossier-reponse">Ma réponse
+    <textarea rows="5" maxlength="3500" spellcheck="true"></textarea>
+  </label>
+  <p class="dossier-sauvegarde" role="status"></p>
+</template>
+
+<nav class="jours-nav" aria-label="Poursuivre la prépa">
+  <a class="btn ghost" href="#dossiers">Revenir au sommaire</a>
+  <a class="btn ghost" href="permanence.html">Jouer un appel simulé</a>
+</nav>
+</div>
+</main>
+</body>
+</html>

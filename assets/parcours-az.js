@@ -227,6 +227,7 @@
     sommaire.appendChild(listeUnites);
     box.appendChild(sel);
     box.appendChild(sommaire);
+    box.appendChild(el("a", { "class": "az-dossiers", href: "stage/dossiers.html" }, "Rédiger un ticket sur pièces"));
     box.appendChild(cataloguePratique());
 
     // Les unités : la carte en chemin est dessinée pour l'unité en cours ; les autres la montrent sur demande.

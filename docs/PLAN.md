@@ -895,3 +895,14 @@ Reste : audit GitHub avant fusion et contrôle de l’accueil publié.
   Fait : huit parcours ciblés dans Chromium (HTTP et `file://`), index régénéré et garde-fous sans problème.
 
 Reste : audit GitHub avant fusion et contrôle du programme publié.
+
+## Lot 71 — Dossiers sur pièces et relève de garde
+
+- [x] 71.1 Reprendre les neuf dossiers et la relève du brouillon du lot 59 sans fusionner son ancienne branche.
+  Fait : exercices fictifs, correction repliée, brouillon local par dossier et rappel de ne pas saisir de données réelles.
+- [x] 71.2 Relier la page au site actuel sans changer les séances du week-end.
+  Fait : accès depuis Prépa, Jouer, Permanence, Suivi et la recherche régénérée.
+- [x] 71.3 Contrôler l’usage sur téléphone et les sauvegardes.
+  Fait : depuis Jouer, création d’un brouillon, indice au clavier, correction, export PC et reprise à 390 px en HTTP et en `file://`.
+
+Reste : audit GitHub avant fusion et contrôle du site publié.
