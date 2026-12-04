@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relève de garde · Prépa stage</title>
+<meta name="description" content="Trois simulations de relève informatique : prioriser, documenter et transmettre des tickets fictifs.">
+<meta property="og:title" content="Relève de garde · Prépa stage">
+<meta property="og:description" content="Trois simulations de relève informatique : prioriser, documenter et transmettre des tickets fictifs.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('it.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/releve.js" defer></script>
+</head>
+<body data-root="../" data-nav="stage">
+<main id="contenu" class="wrap page">
+<div class="prose">
+<p class="kicker">Prépa stage · Atelier de relève</p>
+<h1>Passer la main <em>sans perdre le fil</em></h1>
+<p class="lead">Trois mises en situation de 8 à 12 minutes. Choisis quel dossier traiter d’abord, puis écris pour la personne qui prend la suite.</p>
+<aside class="callout retenir"><p><strong>Une ligne utile :</strong> le fait et son degré de certitude → l’action suivante et son responsable → l’heure ou le critère du prochain point. Un contournement peut remettre le service en route sans résoudre la cause.</p></aside>
+<p>Situations fictives uniquement : ne colle ni ticket réel, ni nom, ni identifiant. Les règles de priorité, les autorisations et les canaux d’escalade sont à vérifier sur place à l’UMONS. Les brouillons restent dans ton navigateur et suivent le <a href="../suivi.html#changer-appareil">fichier de progression</a> si tu l’exportes.</p>
+<nav class="prepa-raccourcis" aria-label="Choisir une simulation">
+  <a href="#ouverture">Avant le premier cours</a>
+  <a href="#signalement">Deux urgences en même temps</a>
+  <a href="#retour">Le contournement ne tient plus</a>
+</nav>
+<noscript><p>Tu peux faire les exercices sur papier et ouvrir les corrigés. La vérification du choix et la sauvegarde nécessitent JavaScript.</p></noscript>
+
+<section aria-labelledby="ouverture">
+<h2 id="ouverture">Avant le premier cours</h2>
+<p>08 h 48. La collègue qui arrive peut commencer un seul dossier tout de suite ; tu peux lui en confier d’autres avec une heure de reprise.</p>
+<ul class="bloc">
+  <li><strong>L’imprimante.</strong> L’imprimante de l’accueil laisse des pages blanches. Le même fichier s’imprime sur celle du couloir. L’accueil confirme qu’il peut utiliser cette solution.</li>
+  <li><strong>La salle de cours.</strong> Douze postes de la même salle n’accèdent pas à l’exercice. La salle témoin y accède. Le cours commence à 09 h 00 et aucun déplacement n’est confirmé.</li>
+  <li><strong>Le compte invité.</strong> Une intervenante demande un compte pour demain. L’approbation du responsable est toujours en attente.</li>
+</ul>
+<form class="quiz" data-releve="ouverture" novalidate>
+  <fieldset>
+    <legend>Quel dossier traites-tu en premier ?</legend>
+    <label class="opt"><input type="radio" name="priorite-ouverture" value="0"> L’imprimante</label>
+    <label class="opt"><input type="radio" name="priorite-ouverture" value="1"> La salle de cours</label>
+    <label class="opt"><input type="radio" name="priorite-ouverture" value="2"> Le compte invité</label>
+  </fieldset>
+  <p>Pour chaque dossier, laisse une note courte : fait vérifié ou incertain, action suivante, responsable et prochain point.</p>
+  <label class="dossier-reponse">L’imprimante<textarea data-ligne rows="2" maxlength="600"></textarea></label>
+  <label class="dossier-reponse">La salle de cours<textarea data-ligne rows="2" maxlength="600"></textarea></label>
+  <label class="dossier-reponse">Le compte invité<textarea data-ligne rows="2" maxlength="600"></textarea></label>
+  <p class="dossier-sauvegarde" role="status" data-sauvegarde></p>
+  <p data-commandes hidden><button class="btn" type="submit" data-valider>Vérifier ma priorité</button></p>
+  <p role="status" data-verdict></p>
+</form>
+<details class="correction" data-priorite="1">
+  <summary>Voir le corrigé et comparer mes trois lignes</summary>
+  <p data-raison><strong>Priorité proposée :</strong> La salle de cours. Le cours commence dans douze minutes, plusieurs personnes sont touchées et la solution de secours n’est pas confirmée.</p>
+  <ul>
+    <li><strong>L’imprimante.</strong> Garder le ticket ouvert : la solution du couloir rend le service, mais ne résout pas la panne. La personne du support qui reprend compare les deux files après l’affluence.</li>
+    <li><strong>La salle de cours.</strong> Priorité au blocage collectif sans contournement confirmé. Le support vérifie le périmètre et alerte la personne responsable de la salle ; donner un point d’étape avant 09 h 00.</li>
+    <li><strong>Le compte invité.</strong> Laisser en attente d’approbation : identifier qui doit valider et à quel moment relancer, sans créer le compte à l’avance.</li>
+  </ul>
+  <p><strong>Relis tes lignes :</strong> le collègue sait-il quoi faire, quand et avec quelle autorisation ? As-tu séparé le fait, l’hypothèse et le contournement ?</p>
+  <p><strong>Rejouer avec un fait différent.</strong> La salle voisine confirme qu’elle peut accueillir tout le groupe. Qu’est-ce que tu annonces maintenant, et que laisses-tu en cours de diagnostic ?</p>
+</details>
+</section>
+
+<section aria-labelledby="signalement">
+<h2 id="signalement">Deux urgences en même temps</h2>
+<p>11 h 06. Un collègue peut démarrer un diagnostic pendant que tu passes un signalement court. Décide du premier geste à lancer, puis attribue la suite.</p>
+<ul class="bloc">
+  <li><strong>La projection.</strong> Une présentation commence à 11 h 15. L’écran de la salle est noir via la station. Le câble direct n’a pas été essayé.</li>
+  <li><strong>Le classeur.</strong> La bonne version est repérée. Une collègue vérifie les lignes récentes à midi. Le fichier actuel est accessible.</li>
+  <li><strong>La demande MFA.</strong> Une personne signale une demande de validation qu’elle n’a pas initiée. Elle pense avoir appuyé sur « Approuver », sans en être sûre.</li>
+</ul>
+<form class="quiz" data-releve="signalement" novalidate>
+  <fieldset>
+    <legend>Quel dossier traites-tu en premier ?</legend>
+    <label class="opt"><input type="radio" name="priorite-signalement" value="0"> La projection</label>
+    <label class="opt"><input type="radio" name="priorite-signalement" value="1"> Le classeur</label>
+    <label class="opt"><input type="radio" name="priorite-signalement" value="2"> La demande MFA</label>
+  </fieldset>
+  <p>Pour chaque dossier, laisse une note courte : fait vérifié ou incertain, action suivante, responsable et prochain point.</p>
+  <label class="dossier-reponse">La projection<textarea data-ligne rows="2" maxlength="600"></textarea></label>
+  <label class="dossier-reponse">Le classeur<textarea data-ligne rows="2" maxlength="600"></textarea></label>
+  <label class="dossier-reponse">La demande MFA<textarea data-ligne rows="2" maxlength="600"></textarea></label>
+  <p class="dossier-sauvegarde" role="status" data-sauvegarde></p>
+  <p data-commandes hidden><button class="btn" type="submit" data-valider>Vérifier ma priorité</button></p>
+  <p role="status" data-verdict></p>
+</form>
+<details class="correction" data-priorite="2">
+  <summary>Voir le corrigé et comparer mes trois lignes</summary>
+  <p data-raison><strong>Priorité proposée :</strong> La demande MFA. Le signalement ne doit pas attendre que le diagnostic de la salle soit terminé. L’approbation est possible, pas confirmée : transmets cette nuance.</p>
+  <ul>
+    <li><strong>La projection.</strong> Confier la salle au collègue dès le signalement. Lui passer les essais déjà faits et prévoir un point avant le début de la présentation ; ne pas déclarer de contournement avant essai.</li>
+    <li><strong>Le classeur.</strong> À midi, faire valider les lignes récentes avant toute restauration. Noter que le fichier reste utilisable et nommer la personne qui décide.</li>
+    <li><strong>La demande MFA.</strong> Signaler le risque immédiatement au canal habilité du service. Écrire « approbation possible, non confirmée » ; ne pas conclure que le compte est compromis. Maintenir le contact selon la procédure.</li>
+  </ul>
+  <p><strong>Relis tes lignes :</strong> le collègue sait-il quoi faire, quand et avec quelle autorisation ? As-tu séparé le fait, l’hypothèse et le contournement ?</p>
+  <p><strong>Rejouer avec un fait différent.</strong> La personne confirme qu’elle a refusé la demande. Comment actualises-tu la note sans effacer le signalement ni retenir le collègue qui gère la salle ?</p>
+</details>
+</section>
+
+<section aria-labelledby="retour">
+<h2 id="retour">Le contournement ne tient plus</h2>
+<p>15 h 42. Tu passes la main avant la fermeture de l’accueil à 16 h. Trois dossiers sont ouverts et chaque utilisateur attend une suite.</p>
+<ul class="bloc">
+  <li><strong>Le poste d’accueil.</strong> Le poste d’accueil redémarre avant la validation des demandes. Le poste de secours bloque aussi ; trois dossiers attendent à la fermeture.</li>
+  <li><strong>Le partage du service.</strong> Une personne ne peut plus accéder à un dossier partagé. Une collègue y accède et le responsable confirme qu’aucun document n’est attendu aujourd’hui.</li>
+  <li><strong>La station d’accueil.</strong> La projection a été vérifiée en HDMI direct. La salle n’est pas utilisée avant demain. La station n’a pas été retestée.</li>
+</ul>
+<form class="quiz" data-releve="retour" novalidate>
+  <fieldset>
+    <legend>Quel dossier traites-tu en premier ?</legend>
+    <label class="opt"><input type="radio" name="priorite-retour" value="0"> Le poste d’accueil</label>
+    <label class="opt"><input type="radio" name="priorite-retour" value="1"> Le partage du service</label>
+    <label class="opt"><input type="radio" name="priorite-retour" value="2"> La station d’accueil</label>
+  </fieldset>
+  <p>Pour chaque dossier, laisse une note courte : fait vérifié ou incertain, action suivante, responsable et prochain point.</p>
+  <label class="dossier-reponse">Le poste d’accueil<textarea data-ligne rows="2" maxlength="600"></textarea></label>
+  <label class="dossier-reponse">Le partage du service<textarea data-ligne rows="2" maxlength="600"></textarea></label>
+  <label class="dossier-reponse">La station d’accueil<textarea data-ligne rows="2" maxlength="600"></textarea></label>
+  <p class="dossier-sauvegarde" role="status" data-sauvegarde></p>
+  <p data-commandes hidden><button class="btn" type="submit" data-valider>Vérifier ma priorité</button></p>
+  <p role="status" data-verdict></p>
+</form>
+<details class="correction" data-priorite="0">
+  <summary>Voir le corrigé et comparer mes trois lignes</summary>
+  <p data-raison><strong>Priorité proposée :</strong> Le poste d’accueil. Le poste de secours n’est plus un contournement et des demandes sont bloquées avant la fermeture. Le propriétaire du service doit être informé.</p>
+  <ul>
+    <li><strong>Le poste d’accueil.</strong> Alerter la personne responsable de l’accueil et rechercher une solution autorisée avant 16 h. L’équipe support vérifie les deux postes et confirme comment traiter les trois dossiers.</li>
+    <li><strong>Le partage du service.</strong> Conserver le dossier pour vérifier accès et périmètre, sans ajouter de droit. Transmettre à qui confirme les autorisations et donner un délai de retour.</li>
+    <li><strong>La station d’accueil.</strong> Laisser ouvert pour vérifier la station avant la prochaine réservation. Noter le contournement confirmé et le test restant.</li>
+  </ul>
+  <p><strong>Relis tes lignes :</strong> le collègue sait-il quoi faire, quand et avec quelle autorisation ? As-tu séparé le fait, l’hypothèse et le contournement ?</p>
+  <p><strong>Rejouer avec un fait différent.</strong> Le poste de secours refonctionne. Quel contrôle te permet de dire que l’accueil a repris, sans clôturer trop tôt le dossier du premier poste ?</p>
+</details>
+</section>
+<nav class="jours-nav" aria-label="Poursuivre l’entraînement">
+  <a class="btn ghost" href="dossiers.html#releve">Retour aux dossiers sur pièces</a>
+  <a class="btn ghost" href="j1.html#escalade">Revoir quand passer la main</a>
+</nav>
+</div>
+</main>
+</body>
+</html>
