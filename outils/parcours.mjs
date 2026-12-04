@@ -530,6 +530,47 @@ for(const mode of ['serveur','file']){
    assert.ok(m.url().endsWith('stage/j1.html#quiz'));
   } finally { await mobile.close(); }
  });
+ await test(mode+' dossiers pratiques : rédiger, corriger et reprendre sur téléphone',async()=>{
+  await p.goto(base+'parcours.html');
+  await p.getByRole('link',{name:'Rédiger un ticket sur pièces'}).click();
+  assert.equal(await p.locator('.dossiers-stage .permanence-file a').count(),10);
+  await p.getByRole('link',{name:/une rangée isolée/}).click();
+  const reseau=p.locator('section[aria-labelledby="reseau"]');
+  const brouillon=reseau.getByRole('textbox',{name:/Ma réponse/});
+  const reponse='Deux postes filaires sans passerelle. Comparer les relevés après un essai de câble.';
+  assert.equal(await reseau.locator('details[open]').count(),0);
+  await brouillon.fill(reponse);
+  assert.equal(await reseau.getByRole('status').innerText(),'Brouillon enregistré.');
+  await reseau.getByText('Indice pour démarrer',{exact:true}).focus();
+  await p.keyboard.press('Enter');
+  assert.equal(await reseau.locator('details.plus-tard[open]').count(),1);
+  assert.equal(await reseau.locator('details.correction[open]').count(),0);
+  await reseau.locator('details.correction summary').click();
+  assert.match(await reseau.locator('details.correction').innerText(),/Note interne/);
+  await p.reload();
+  assert.equal(await brouillon.inputValue(),reponse);
+  assert.equal(await reseau.locator('details[open]').count(),0);
+  assert.equal(await p.locator('[data-brouillon="outlook"] textarea').inputValue(),'');
+
+  await p.goto(base+'suivi.html');
+  const telechargement=p.waitForEvent('download');
+  await p.locator('[data-transfert]').getByRole('button',{name:'Exporter ma progression'}).click();
+  const contenu=await readFile(await (await telechargement).path());
+  const mobile=await browser.newContext({viewport:{width:390,height:844},colorScheme:'dark'});
+  try {
+   const m=await mobile.newPage();
+   await m.goto(base+'suivi.html#changer-appareil');
+   const transfert=m.locator('[data-transfert]');
+   await transfert.locator('input[type=file]').setInputFiles({name:'progression-it.json',mimeType:'application/json',buffer:contenu});
+   await Promise.all([m.waitForEvent('load'),transfert.getByRole('button',{name:'Importer ce fichier'}).click()]);
+   await m.goto(base+'stage/dossiers.html#reseau');
+   assert.equal(await m.locator('[data-brouillon="reseau"] textarea').inputValue(),reponse);
+   assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth),390);
+  } finally {
+   await mobile.close();
+   await p.evaluate(()=>IT.store.del('dossiers.reseau'));
+  }
+ });
  await test(mode+' chaque destination de la recherche',async()=>{
   await p.goto(base+'index.html');await p.locator('[data-recherche]').click();await p.waitForFunction(()=>Array.isArray(window.IT_RECHERCHE));const entries=await p.evaluate(()=>[...new Map(window.IT_RECHERCHE.map(e=>[e.u,e])).values()]);
   for(const e of entries){
