@@ -571,6 +571,42 @@ for(const mode of ['serveur','file']){
    await p.evaluate(()=>IT.store.del('dossiers.reseau'));
   }
  });
+ await test(mode+' atelier de relève : trois priorités, brouillons et mobile',async()=>{
+  const tel=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
+  try {
+   const m=await tel.newPage();
+   await m.goto(base+'stage/dossiers.html#releve');
+   await m.getByRole('link',{name:'Jouer les trois simulations de relève'}).click();
+   assert.equal(await m.locator('[data-releve]').count(),3);
+   for(const [id,bon] of [['ouverture',1],['signalement',2],['retour',0]]){
+    const s=m.locator('section[aria-labelledby="'+id+'"]');
+    const f=s.locator('form');
+    const b=f.getByRole('button',{name:'Vérifier ma priorité'});
+    const radios=f.getByRole('radio');
+    const note=f.getByRole('textbox').first();
+    await b.click();
+    assert.match(await f.locator('[data-verdict]').textContent(),/Choisis le dossier/);
+    assert.ok(await radios.first().evaluate(e=>e===document.activeElement));
+    await radios.nth((bon+1)%3).check();
+    await b.click();
+    assert.match(await f.locator('[data-verdict]').textContent(),/Reconsidère/);
+    await radios.nth(bon).check();
+    await note.fill('Fait fictif, prochaine action et responsable : '+id);
+    await b.click();
+    assert.match(await f.locator('[data-verdict]').textContent(),/correspond à la priorité/);
+    assert.equal(await s.locator('details[open]').count(),0);
+    assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await s.locator('summary').focus();
+    await m.keyboard.press('Enter');
+    assert.equal(await s.locator('details[open]').count(),1);
+   }
+   await m.reload({waitUntil:'domcontentloaded'});
+   for(const id of ['ouverture','signalement','retour']){
+    assert.match(await m.locator('[data-releve="'+id+'"]').getByRole('textbox').first().inputValue(),new RegExp(id));
+   }
+   assert.equal(await m.locator('details.correction[open]').count(),0);
+  } finally { await tel.close(); }
+ });
  await test(mode+' chaque destination de la recherche',async()=>{
   await p.goto(base+'index.html');await p.locator('[data-recherche]').click();await p.waitForFunction(()=>Array.isArray(window.IT_RECHERCHE));const entries=await p.evaluate(()=>[...new Map(window.IT_RECHERCHE.map(e=>[e.u,e])).values()]);
   for(const e of entries){

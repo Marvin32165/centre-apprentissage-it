@@ -906,3 +906,14 @@ Reste : audit GitHub avant fusion et contrôle du programme publié.
   Fait : depuis Jouer, création d’un brouillon, indice au clavier, correction, export PC et reprise à 390 px en HTTP et en `file://`.
 
 Reste : audit GitHub avant fusion et contrôle du site publié.
+
+## Lot 72 — Trois simulations de relève de garde
+
+- [x] 72.1 Transformer la relève sur pièces en trois exercices distincts, accessibles depuis les dossiers.
+  Fait : déblocage avant un cours, suspicion MFA pendant une autre urgence, perte d’un contournement avant fermeture ; chaque cas contient un fait à changer pour rejouer.
+- [x] 72.2 Aider à transmettre sans donner la solution d’emblée.
+  Fait : choix de la priorité, trois notes indépendantes mémorisées, retour sur la priorité uniquement, modèles et grille repliés. En HTML seul, exercices et corrigés restent accessibles.
+- [x] 72.3 Vérifier le clavier, les brouillons, la correction et les petits écrans.
+  Fait : parcours de trois cas à 390 px en HTTP et en `file://` ; contrôle sans JavaScript à quatre largeurs et dans les deux thèmes.
+
+Reste : audit GitHub avant fusion et contrôle de l’atelier publié.

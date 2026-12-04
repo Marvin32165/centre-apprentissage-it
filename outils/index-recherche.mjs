@@ -45,6 +45,7 @@ sections("stage/outils.html", "Prépa · boîte à outils", "outils");
 sections("stage/revision.html", "Prépa · révision express", "page");
 sections("stage/permanence.html", "Prépa · permanence simulée", "page");
 sections("stage/dossiers.html", "Prépa · dossiers pratiques de support IT", "exercice");
+sections("stage/releve.html", "Prépa · atelier de relève", "exercice");
 for (const cas of W.IT_PERMANENCE) {
   const variante = W.IT_PERMANENCE_VARIANTES?.[cas.id]?.[0] || "";
   ajoute("Exercices", "exercice", cas.titre, "Prépa · dossier de permanence", `stage/permanence.html?cas=${cas.id}#dossier`,
