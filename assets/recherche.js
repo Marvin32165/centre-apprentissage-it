@@ -6,6 +6,7 @@ window.IT_RECHERCHE = [{"g":"Notions","tag":"page","t":"Tout apprendre, de A à 
 {"g":"Notions","tag":"page","t":"Comment on apprend ici","o":"Accueil","u":"index.html#meth-titre","m":"Je montre · On fait ensemble · Tu fais seul Une théorie courte, qui cite sa source officielle."},
 {"g":"Notions","tag":"page","t":"Que travailler maintenant ?","o":"Suivi général","u":"suivi.html#suivi-prochaine-action","m":" "},
 {"g":"Notions","tag":"page","t":"Brouillons de tickets","o":"Suivi général","u":"suivi.html#brouillons-tickets","m":" Les derniers brouillons modifiés apparaissent en premier. Choisis un appel pour reprendre ta rédaction."},
+{"g":"Notions","tag":"page","t":"Brouillons de relève","o":"Suivi général","u":"suivi.html#brouillons-releve","m":" Reprends une simulation là où tu l’as laissée. Suivi indique les notes rédigées, sans afficher leur texte."},
 {"g":"Notions","tag":"page","t":"Passer du PC au téléphone et inversement","o":"Suivi général","u":"suivi.html#changer-appareil","m":" L’import ne fusionne pas deux historiques. Si tu as travaillé sur les deux appareils, exporte chacun avant le transfert. Le bouton « Annuler le dernier import » restaure le dernier état de ce navigateur, sans transférer"},
 {"g":"Notions","tag":"page","t":"Progression par rubrique","o":"Suivi général","u":"suivi.html#progression-generale","m":"Prépa stage · Modules · Atelier hardware · Séances de 30 minutes · Permanence simulée Voir le programme"},
 {"g":"Notions","tag":"page","t":"Prépa et scores des quiz","o":"Suivi général","u":"suivi.html#suivi-jours","m":" "},

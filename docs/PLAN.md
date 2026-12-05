@@ -917,3 +917,14 @@ Reste : audit GitHub avant fusion et contrôle du site publié.
   Fait : parcours de trois cas à 390 px en HTTP et en `file://` ; contrôle sans JavaScript à quatre largeurs et dans les deux thèmes.
 
 Reste : audit GitHub avant fusion et contrôle de l’atelier publié.
+
+## Lot 73 — Reprendre une relève sur téléphone et préparer le premier jour hors connexion
+
+- [x] 73.1 Afficher dans Suivi les scénarios commencés et le nombre de notes, sans montrer leur contenu.
+  Fait : trois liens directs, choix de priorité visible, et reprise proposée pour le premier scénario incomplet. Les anciens brouillons restent lisibles ; la Permanence conserve sa liste.
+- [x] 73.2 Ajouter à J10 un mémo de poche distinct de la Boîte à outils et du programme du week-end.
+  Fait : PDF d’une page vérifié à 390 px ; convocation, trois questions au tuteur et modèle de relève. Pas de procédure locale présumée.
+- [x] 73.3 Vérifier l’export PC, l’import sur un téléphone vierge, le retour au scénario et le téléchargement du mémo.
+  Fait : tests dans Chromium en HTTP et en `file://`, dont priorité seule, brouillon vide et ticket de Permanence.
+
+Reste : audit GitHub avant fusion et vérification de la version publiée.

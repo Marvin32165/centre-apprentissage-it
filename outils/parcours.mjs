@@ -686,6 +686,47 @@ for(const mode of ['serveur','file']){
    await m.waitForFunction(()=>/rien n'a été modifié/.test(document.querySelector('.pied-statut').textContent));
   } finally { await mobile.close(); }
  });
+ await test(mode+' mémo du premier jour téléchargeable dans la check-list',async()=>{
+  await p.goto(base+'stage/j10.html#checklist');
+  const lien=p.getByRole('link',{name:'Télécharger le mémo du premier jour (PDF)'});
+  const [fichier]=await Promise.all([p.waitForEvent('download'),lien.click()]);
+  assert.equal(fichier.suggestedFilename(),'memo-premier-jour.pdf');
+  assert.match((await readFile(await fichier.path())).subarray(0,8).toString('ascii'),/^%PDF-/);
+ });
+ await test(mode+' transfert : reprendre une relève depuis Suivi sans afficher les notes',async()=>{
+  const pc=await browser.newContext({viewport:{width:1280,height:900}});
+  const tel=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+  try {
+   const source=await pc.newPage(), cible=await tel.newPage();
+   await source.goto(base+'stage/releve.html');
+   const ouverture=source.locator('[data-releve="ouverture"]');
+   await ouverture.getByRole('radio').nth(1).check();
+   await ouverture.getByRole('textbox').first().fill('Transmission fictive à ne pas afficher.');
+   await source.locator('[data-releve="signalement"]').getByRole('radio').nth(2).check();
+   await source.evaluate(()=>{
+    IT.store.set('releve.retour', JSON.stringify({priorite:'faux',lignes:['  ','','']}));
+    IT.store.set('permanence-note.reseau', JSON.stringify({titre:'Témoin fictif de permanence'}));
+   });
+   await source.goto(base+'suivi.html');
+   const [fichier]=await Promise.all([source.waitForEvent('download'),source.getByRole('button',{name:'Exporter ma progression'}).click()]);
+   await cible.goto(base+'suivi.html');
+   const releves=cible.locator('[data-suivi-releves]');
+   assert.match(await releves.innerText(),/Aucun brouillon de relève/);
+   await cible.locator('[data-transfert] input[type=file]').setInputFiles(await fichier.path());
+   await Promise.all([cible.waitForEvent('load'),cible.getByRole('button',{name:'Importer ce fichier',exact:true}).click()]);
+   assert.deepEqual(await releves.getByRole('link').allTextContents(),['Avant le premier cours','Deux urgences en même temps']);
+   assert.match(await releves.locator('li').first().innerText(),/1 \/ 3 notes · priorité choisie/);
+   assert.match(await releves.locator('li').nth(1).innerText(),/0 \/ 3 notes · priorité choisie/);
+   assert.doesNotMatch(await releves.innerText(),/Transmission fictive/);
+   assert.equal(await cible.locator('[data-suivi-tickets] a[href*="cas=reseau"]').count(),1);
+   assert.equal(await cible.locator('[data-suivi-action]').getAttribute('href'),'stage/releve.html#ouverture');
+   await releves.getByRole('link',{name:'Avant le premier cours'}).click();
+   await cible.waitForURL(base+'stage/releve.html#ouverture');
+   const repris=cible.locator('[data-releve="ouverture"]');
+   assert.equal(await repris.getByRole('textbox').first().inputValue(),'Transmission fictive à ne pas afficher.');
+   assert.equal(await repris.getByRole('radio').nth(1).isChecked(),true);
+  } finally { await Promise.all([pc.close(),tel.close()]); }
+ });
  await test(mode+' transfert : annuler un import, copie locale et stockage refusé',async()=>{
   const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
   try {

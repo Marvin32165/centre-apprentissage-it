@@ -55,6 +55,42 @@
     }).filter(Boolean).sort(function (a, b) { return b.date - a.date || a.rang - b.rang; });
   }
 
+  var RELEVES = [
+    ["ouverture", "Avant le premier cours"],
+    ["signalement", "Deux urgences en même temps"],
+    ["retour", "Le contournement ne tient plus"]
+  ];
+
+  function lireReleves() {
+    return RELEVES.map(function (cas) {
+      var note = lireObjet("releve." + cas[0]);
+      if (!note) return null;
+      var remplis = Array.isArray(note.lignes) ? note.lignes.slice(0, 3).filter(function (ligne) {
+        return typeof ligne === "string" && ligne.trim();
+      }).length : 0;
+      var priorite = ["0", "1", "2"].indexOf(note.priorite) !== -1;
+      if (!remplis && !priorite) return null;
+      return { titre: cas[1], href: "stage/releve.html#" + cas[0], remplis: remplis, priorite: priorite,
+        etat: remplis + " / 3 notes · " + (priorite ? "priorité choisie" : "priorité à choisir") };
+    }).filter(Boolean);
+  }
+
+  function afficherReleves(brouillons) {
+    var zoneReleves = document.querySelector("[data-suivi-releves]");
+    if (!brouillons.length) {
+      zoneReleves.replaceChildren(el("p", null, "Aucun brouillon de relève enregistré."));
+      return;
+    }
+    var liste = el("ul", { "class": "suivi-jours" });
+    brouillons.forEach(function (b) {
+      var ligne = el("li");
+      ligne.appendChild(el("a", { href: b.href }, b.titre));
+      ligne.appendChild(el("span", { "class": "suivi-etat" }, b.etat));
+      liste.appendChild(ligne);
+    });
+    zoneReleves.replaceChildren(liste);
+  }
+
   var bilanTickets = el("p", { role: "status" });
   filtreTickets.parentElement.after(bilanTickets);
 
@@ -89,18 +125,20 @@
     zoneTickets.appendChild(liste);
   }
 
-  function afficherAction(st, etatJeu, courte) {
+  function afficherAction(st, etatJeu, courte, releves) {
     var seance = window.IT_JEU_SUIVI.liste(st)[0];
     var idsCours = new Set(window.IT_COURS.map(function (c) { return c.id; }).concat("final"));
     var rappel = Object.entries(st.erreursCours || {}).some(function (e) {
       return e[0].includes("#") && idsCours.has(e[0].split("#")[0]) && window.IT_JEU_SUIVI.disponible(e[1], etatJeu.auj);
     });
     var ticket = lireTickets().find(function (b) { return b.decisions && b.remplis < 3; });
+    var releve = releves.find(function (b) { return !b.priorite || b.remplis < 3; });
     var action = document.querySelector("[data-suivi-action]");
     var choix;
     if (seance) choix = [seance.href, "Reprendre la séance en pause", "La dernière séance en pause : " + seance.titre + " (" + seance.faits + " / " + seance.total + " étapes)."];
     else if (rappel) choix = ["#jeu-reprise-titre", "Ouvrir mes rappels", "Tu as des erreurs prêtes à être retravaillées dans Jouer."];
     else if (ticket) choix = [lienTicket(ticket), "Compléter mon ticket", ticket.cas.titre + " : " + ticket.remplis + " / 3 champs rédigés."];
+    else if (releve) choix = [releve.href, "Reprendre ma relève", releve.titre + " : " + releve.etat + "."];
     else if (courte) choix = ["stage/plan-etude.html#essentiel-" + courte[0], "Faire la prochaine séance courte", "La première séance courte non cochée : « " + courte[1] + " » (30 minutes)."];
     else choix = ["parcours.html", "Continuer dans Jouer", "Aucune séance en pause ni aucun rappel dû. Choisis la prochaine étape de Jouer."];
     action.href = choix[0];
@@ -155,11 +193,13 @@
     document.querySelector("[data-suivi-permanence]").textContent = dossiers + " / " + permanence.length + " dossiers";
 
     afficherTickets();
+    var releves = lireReleves();
+    afficherReleves(releves);
     var jeu = document.querySelector("[data-suivi-jeu]");
     var etatJeu = window.IT_JEUX.etat;
     var st = etatJeu.lire();
     jeu.replaceChildren(window.IT_JEU_SUIVI.panneau(st, window.IT_COURS, etatJeu.auj, true));
-    afficherAction(st, etatJeu, courtesRestantes[0]);
+    afficherAction(st, etatJeu, courtesRestantes[0], releves);
     afficherJours();
   }
   afficher();
