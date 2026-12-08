@@ -506,11 +506,45 @@ for(const mode of ['serveur','file']){
    assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
   } finally { await mobile.close(); }
  });
+ await test(mode+' suivi : phases de stage et minuit à Bruxelles',async()=>{
+  for(const width of [390,1280]){
+   const contexte=await browser.newContext({viewport:{width,height:844},timezoneId:'America/New_York'});
+   try {
+    const m=await contexte.newPage();
+    const action=m.locator('[data-suivi-action]');
+    const prepa=m.locator('[data-suivi-courte-suite]');
+    for(const [date,href] of [
+     ['2026-12-03','stage/plan-etude.html#trente-minutes'],
+     ['2026-12-06','stage/plan-etude.html#essentiel-dimanche'],
+     ['2026-12-07','stage/j10.html#checklist'],
+     ['2026-12-08','stage/plan-etude.html#semaine-1'],
+     ['2026-12-14','stage/plan-etude.html#semaine-2'],
+     ['2026-12-19','stage/revision.html'],
+     ['2027-01-03','stage/revision.html'],
+     ['2027-01-04','stage/plan-etude.html#semaine-3'],
+     ['2027-02-05','stage/plan-etude.html#semaine-7'],
+     ['2027-02-06','stage/plan-etude.html#semaine-7']
+    ]){
+     await m.goto(base+'suivi.html?date='+date);
+     assert.equal(await action.getAttribute('href'),href,date);
+     if(date>'2026-12-06')assert.equal(await prepa.getAttribute('href'),'stage/plan-etude.html#trente-minutes');
+     assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),date);
+    }
+    assert.equal(await action.textContent(),'Faire le bilan du stage');
+    await m.clock.setFixedTime(new Date('2027-01-03T22:59:59Z'));
+    await m.goto(base+'suivi.html');
+    assert.equal(await action.getAttribute('href'),'stage/revision.html');
+    await m.clock.setFixedTime(new Date('2027-01-03T23:00:00Z'));
+    await m.reload();
+    assert.equal(await action.getAttribute('href'),'stage/plan-etude.html#semaine-3');
+   } finally { await contexte.close(); }
+  }
+ });
  await test(mode+' suivi : recommandation, filtres et quiz directs',async()=>{
   const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
   try {
    const m=await mobile.newPage();
-   await m.goto(base+'suivi.html');
+   await m.goto(base+'suivi.html?date=2026-12-05');
    assert.match(await m.locator('[data-suivi-action]').innerText(),/prochaine séance courte/);
    await m.evaluate(()=>{
     localStorage.setItem('it.done.weekend-vendredi','1');
@@ -552,6 +586,7 @@ for(const mode of ['serveur','file']){
   assert.equal(await reseau.locator('details[open]').count(),0);
   assert.equal(await p.locator('[data-brouillon="outlook"] textarea').inputValue(),'');
 
+  await p.evaluate(()=>IT.store.set('dossiers.outlook','   '));
   await p.goto(base+'suivi.html');
   const telechargement=p.waitForEvent('download');
   await p.locator('[data-transfert]').getByRole('button',{name:'Exporter ma progression'}).click();
@@ -563,12 +598,16 @@ for(const mode of ['serveur','file']){
    const transfert=m.locator('[data-transfert]');
    await transfert.locator('input[type=file]').setInputFiles({name:'progression-it.json',mimeType:'application/json',buffer:contenu});
    await Promise.all([m.waitForEvent('load'),transfert.getByRole('button',{name:'Importer ce fichier'}).click()]);
-   await m.goto(base+'stage/dossiers.html#reseau');
+   const repris=m.locator('[data-suivi-dossiers]');
+   assert.deepEqual(await repris.getByRole('link').allTextContents(),['Réseau · une rangée de postes est isolée']);
+   assert.ok(!(await repris.innerText()).includes(reponse));
+   await repris.getByRole('link').click();
+   await m.waitForURL(base+'stage/dossiers.html#reseau');
    assert.equal(await m.locator('[data-brouillon="reseau"] textarea').inputValue(),reponse);
    assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth),390);
   } finally {
    await mobile.close();
-   await p.evaluate(()=>IT.store.del('dossiers.reseau'));
+   await p.evaluate(()=>{IT.store.del('dossiers.reseau');IT.store.del('dossiers.outlook');});
   }
  });
  await test(mode+' atelier de relève : trois priorités, brouillons et mobile',async()=>{

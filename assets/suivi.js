@@ -5,7 +5,18 @@
   var zone = document.querySelector("[data-suivi-jours]");
   if (!IT || !data || !zone) return;
   var el = IT.el;
-  var COURTES = data.stage.prepa.map(function (s) { return [s.id, s.titre]; });
+  var COURTES = data.stage.prepa;
+  var DOSSIERS = [
+    ["reseau", "Réseau · une rangée de postes est isolée"],
+    ["outlook", "Outlook · un message attend dans la boîte d’envoi"],
+    ["annuaire", "Annuaire · le compte se reverrouille"],
+    ["mfa", "Sécurité · deux demandes MFA inattendues"],
+    ["restauration", "OneDrive · récupérer une version sans perdre le travail récent"],
+    ["ecran", "Salle informatique · pas de signal à travers la station"],
+    ["reception", "Réception · le bon et l’étiquette divergent"],
+    ["linux", "Linux · le dépôt échoue alors que le service est actif"],
+    ["releve", "Relève · trois dossiers ouverts à transmettre"]
+  ];
 
   function filtre(ancre, titre, options, changer) {
     var racine = document.querySelector(ancre);
@@ -125,7 +136,20 @@
     zoneTickets.appendChild(liste);
   }
 
-  function afficherAction(st, etatJeu, courte, releves) {
+  function afficherDossiers() {
+    var zoneDossiers = document.querySelector("[data-suivi-dossiers]");
+    var liste = el("ul", { "class": "suivi-jours" });
+    DOSSIERS.forEach(function (cas) {
+      var note = IT.store.get("dossiers." + cas[0]);
+      if (typeof note !== "string" || !note.trim()) return;
+      var ligne = el("li");
+      ligne.appendChild(el("a", { href: "stage/dossiers.html#" + cas[0] }, cas[1]));
+      liste.appendChild(ligne);
+    });
+    zoneDossiers.replaceChildren(liste.children.length ? liste : el("p", null, "Aucun brouillon de dossier enregistré."));
+  }
+
+  function afficherAction(st, etatJeu, courte, releves, situation) {
     var seance = window.IT_JEU_SUIVI.liste(st)[0];
     var idsCours = new Set(window.IT_COURS.map(function (c) { return c.id; }).concat("final"));
     var rappel = Object.entries(st.erreursCours || {}).some(function (e) {
@@ -139,7 +163,12 @@
     else if (rappel) choix = ["#jeu-reprise-titre", "Ouvrir mes rappels", "Tu as des erreurs prêtes à être retravaillées dans Jouer."];
     else if (ticket) choix = [lienTicket(ticket), "Compléter mon ticket", ticket.cas.titre + " : " + ticket.remplis + " / 3 champs rédigés."];
     else if (releve) choix = [releve.href, "Reprendre ma relève", releve.titre + " : " + releve.etat + "."];
-    else if (courte) choix = ["stage/plan-etude.html#essentiel-" + courte[0], "Faire la prochaine séance courte", "La première séance courte non cochée : « " + courte[1] + " » (30 minutes)."];
+    else if (courte) choix = ["stage/plan-etude.html#essentiel-" + courte.id, "Faire la prochaine séance courte", "Séance de préparation : « " + courte.titre + " » (30 minutes)."];
+    else if (situation.phase === "avant-prepa") choix = ["stage/plan-etude.html#trente-minutes", "Voir le programme de préparation", "Retrouve les trois séances essentielles et leurs approfondissements."];
+    else if (situation.phase === "premier-jour") choix = ["stage/j10.html#checklist", "Ouvrir la check-list du premier jour", "Vérifie les détails de ton arrivée dans ta convocation."];
+    else if (situation.phase === "pause") choix = ["stage/revision.html", "Faire une révision express", "La révision est facultative pendant la pause."];
+    else if (situation.phase === "termine") choix = [situation.objectif, "Faire le bilan du stage", "Choisis ce que tu sais refaire seul et ce que tu veux retravailler."];
+    else if (situation.phase === "stage" || situation.phase === "reprise") choix = [situation.objectif, "Objectif de la semaine " + situation.semaine, "Choisis un geste à observer ou à refaire cette semaine."];
     else choix = ["parcours.html", "Continuer dans Jouer", "Aucune séance en pause ni aucun rappel dû. Choisis la prochaine étape de Jouer."];
     action.href = choix[0];
     action.textContent = choix[1];
@@ -179,15 +208,18 @@
     bouton.textContent = reprise ? "Reprendre J" + reprise.jour + " " + reprise.titre
       : prochain ? "Commencer J" + prochain.n + " · " + prochain.court : "Ouvrir la révision express";
 
-    var courtesRestantes = COURTES.filter(function (jour) { return !IT.isDone("weekend-" + jour[0]); });
+    var situation = window.IT_CALENDRIER_STAGE.situation();
+    var courtesRestantes = COURTES.filter(function (jour) { return !IT.isDone("weekend-" + jour.id); });
+    var courte = situation.phase === "prepa" ? courtesRestantes.find(function (jour) { return jour.date === situation.date; })
+      || courtesRestantes.find(function (jour) { return jour.date < situation.date; }) : null;
     var suiteCourte = document.querySelector("[data-suivi-courte-suite]");
     document.querySelector("[data-suivi-court]").textContent = COURTES.length - courtesRestantes.length + " / " + COURTES.length + " séances";
-    if (courtesRestantes.length) {
-      suiteCourte.href = "stage/plan-etude.html#essentiel-" + courtesRestantes[0][0];
-      suiteCourte.textContent = "Prochaine : " + courtesRestantes[0][1];
+    if (courte) {
+      suiteCourte.href = "stage/plan-etude.html#essentiel-" + courte.id;
+      suiteCourte.textContent = "À faire : " + courte.titre;
     } else {
       suiteCourte.href = "stage/plan-etude.html#trente-minutes";
-      suiteCourte.textContent = "Revoir les séances courtes";
+      suiteCourte.textContent = "Voir les séances de préparation";
     }
     var dossiers = permanence.filter(function (cas) { return decisionsValides(lireObjet("permanence." + cas.id), cas); }).length;
     document.querySelector("[data-suivi-permanence]").textContent = dossiers + " / " + permanence.length + " dossiers";
@@ -195,11 +227,12 @@
     afficherTickets();
     var releves = lireReleves();
     afficherReleves(releves);
+    afficherDossiers();
     var jeu = document.querySelector("[data-suivi-jeu]");
     var etatJeu = window.IT_JEUX.etat;
     var st = etatJeu.lire();
     jeu.replaceChildren(window.IT_JEU_SUIVI.panneau(st, window.IT_COURS, etatJeu.auj, true));
-    afficherAction(st, etatJeu, courtesRestantes[0], releves);
+    afficherAction(st, etatJeu, courte, releves, situation);
     afficherJours();
   }
   afficher();

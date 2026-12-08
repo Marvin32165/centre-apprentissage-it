@@ -928,3 +928,14 @@ Reste : audit GitHub avant fusion et contrôle de l’atelier publié.
   Fait : tests dans Chromium en HTTP et en `file://`, dont priorité seule, brouillon vide et ticket de Permanence.
 
 Reste : audit GitHub avant fusion et vérification de la version publiée.
+
+## Lot 74 — Suivi pendant le stage et reprise des dossiers pratiques
+
+- [x] 74.1 Partager le calendrier civil belge entre Accueil et Suivi.
+  Fait : le conseil de Suivi suit la phase et la semaine après la préparation ; les priorités de reprise et le programme des trois jours restent accessibles.
+- [x] 74.2 Rouvrir les réponses sauvegardées des dossiers pratiques.
+  Fait : liens vers les seuls dossiers contenant une réponse, sans afficher le texte ni modifier le format de stockage.
+- [x] 74.3 Tester les dates et le transfert sur téléphone.
+  Fait : limites de phase et minuit belge depuis un autre fuseau, export PC et reprise directe après import, en HTTP et en `file://`.
+
+Reste : audit GitHub avant fusion et contrôle de la version publiée.
