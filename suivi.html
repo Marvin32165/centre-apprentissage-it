@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/data.js" defer></script>
+<script src="assets/calendrier-stage.js" defer></script>
 <script src="assets/permanence-data.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/cours-data.js" defer></script>
@@ -26,7 +27,7 @@
 <main id="contenu" class="wrap page suivi">
   <p class="kicker">Apprentissage IT</p>
   <h1>Ton <em>suivi général</em></h1>
-  <p class="lead">Retrouve tes séances de Jouer, tes brouillons de tickets et de relève, et ta dernière lecture.</p>
+  <p class="lead">Retrouve tes séances de Jouer, tes brouillons d’exercices et ta dernière lecture.</p>
   <p><a class="btn" href="stage/j1.html" data-suivi-reprise>Commencer J1 · Service desk</a> <a class="btn ghost" href="#changer-appareil">Changer d’appareil</a></p>
 
   <section class="bloc" aria-labelledby="suivi-prochaine-action">
@@ -51,11 +52,18 @@
     <p><a class="btn ghost" href="stage/releve.html">Ouvrir l’atelier de relève</a></p>
   </section>
 
+  <section aria-labelledby="brouillons-dossiers">
+    <h2 id="brouillons-dossiers">Brouillons de dossiers pratiques</h2>
+    <p>Rouvre un dossier commencé. Le texte de tes réponses reste dans l’exercice.</p>
+    <div data-suivi-dossiers></div>
+    <p><a class="btn ghost" href="stage/dossiers.html">Voir tous les dossiers</a></p>
+  </section>
+
   <section aria-labelledby="changer-appareil">
     <h2 id="changer-appareil">Passer du PC au téléphone et inversement</h2>
     <ol class="suivi-etapes">
       <li>Sur l’appareil où tu viens de travailler, exporte le fichier de progression. Enregistre-le dans un dossier accessible depuis les deux appareils, comme iCloud Drive ou Google Drive.</li>
-      <li>Sur l’autre appareil, ouvre cette page, choisis « Importer », puis sélectionne ce fichier et valide. La dernière section lue et les séances de Jouer apparaissent dans le suivi. Retrouve aussi tes <a href="#brouillons-releve">brouillons de relève</a> ci-dessus. Les réponses aux <a href="stage/dossiers.html">dossiers pratiques</a> restent accessibles depuis leurs exercices.</li>
+      <li>Sur l’autre appareil, ouvre cette page, choisis « Importer », puis sélectionne ce fichier et valide. La dernière section lue et les séances de Jouer apparaissent dans le suivi. Retrouve aussi tes <a href="#brouillons-releve">brouillons de relève</a> ci-dessus. Tes <a href="#brouillons-dossiers">dossiers pratiques commencés</a> s’affichent aussi ici.</li>
       <li>Pour revenir au premier appareil, refais le transfert avec le fichier de la dernière séance.</li>
     </ol>
     <p>L’import ne fusionne pas deux historiques. Si tu as travaillé sur les deux appareils, exporte chacun avant le transfert. Le bouton « Annuler le dernier import » restaure le dernier état de ce navigateur, sans transférer cette copie sur l’autre appareil.</p>

@@ -6,30 +6,18 @@
   if (!IT || !S || !S.jours || !S.prepa.length) return;
   var el = IT.el;
 
-  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
-  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  var calendrier = window.IT_CALENDRIER_STAGE, situation = calendrier.situation();
+  var parse = calendrier.parse, iso = calendrier.iso, ecartJours = calendrier.ecartJours;
   function jourLong(d) { var t = d.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" }); return t.charAt(0).toUpperCase() + t.slice(1); }
   function html(node, s) { node.innerHTML = s; return node; } // textes internes de data.js uniquement
 
-  var force = /[?&]date=(\d{4}-\d{2}-\d{2})(?:&|$)/.exec(location.search);
-  var aujourdHuiEnBelgique = new Intl.DateTimeFormat("fr-CA", {
-    timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit"
-  }).formatToParts(new Date()).reduce(function (champs, p) {
-    champs[p.type] = p.value;
-    return champs;
-  }, {});
-  var dateAuj = force && iso(parse(force[1])) === force[1] ? force[1]
-    : aujourdHuiEnBelgique.year + "-" + aujourdHuiEnBelgique.month + "-" + aujourdHuiEnBelgique.day;
-  var today = parse(dateAuj);
+  var dateAuj = situation.date, today = situation.jour, phase = situation.phase;
   var debutPrepa = parse(S.prepa[0].date), debutStage = parse(S.debut), finStage = parse(S.fin);
-  var enPause = dateAuj > S.finPremierBloc && dateAuj < S.reprise;
+  var enPause = phase === "pause";
   var checklist = "stage/j10.html#checklist";
   var bilan = "stage/fiche-terrain.html#bilan";
   var planStage = "stage/plan-etude.html#semaines";
-  function ecartJours(a, b) { return Math.round((a - b) / 86400000); }
-  var semaine = dateAuj < S.reprise ? 1 + Math.floor(ecartJours(today, debutStage) / 7)
-    : 3 + Math.floor(ecartJours(today, parse(S.reprise)) / 7);
-  var objectif = "stage/plan-etude.html#semaine-" + semaine;
+  var semaine = situation.semaine, objectif = situation.objectif;
   var J = S.jours;
   var parDate = Object.create(null);
   S.prepa.forEach(function (s) { parDate[s.date] = s; });
@@ -43,12 +31,12 @@
     var m = document.querySelector("[data-mission]");
     if (m) {
       var kicker, h1, chapeau, actions = [], infos = [];
-      if (today < debutPrepa) {
+      if (phase === "avant-prepa") {
         kicker = "La prépa commence le " + jourLong(debutPrepa).toLowerCase();
         h1 = "Prépare ton <em>stage au service desk</em>.";
         chapeau = "Trois jours pour travailler l’appel, le diagnostic et la simulation. Commence par 30 minutes essentielles par jour.";
         actions = [["Ouvrir le programme", "stage/plan-etude.html#trente-minutes", true], ["Voir les cours", "stage/index.html#cours-reference"]];
-      } else if (dateAuj === S.debut) {
+      } else if (phase === "premier-jour") {
         kicker = jourLong(today) + " · Premier jour de stage";
         h1 = "Ton <em>stage</em> a commencé.";
         chapeau = "Vérifie les détails de ton arrivée dans ta convocation, puis choisis une chose à observer pendant ton premier appel ou ticket.";
@@ -59,17 +47,17 @@
         h1 = "Ton <em>stage</em> est en pause.";
         chapeau = "Reprise le " + jourLong(parse(S.reprise)).toLowerCase() + ". Si tu veux réviser, reprends un exercice à ton rythme.";
         actions = [["Révision express", "stage/revision.html", true], ["Voir le plan des semaines", planStage]];
-      } else if (dateAuj === S.reprise) {
+      } else if (phase === "reprise") {
         kicker = jourLong(today) + " · Reprise du stage";
         h1 = "Ton <em>stage</em> reprend aujourd’hui.";
         chapeau = "Cette semaine, reprends la méthode de diagnostic : un symptôme, une hypothèse et un test à la fois.";
         actions = [["Objectif de la semaine " + semaine, objectif, true], ["Bilan en cinq minutes", bilan]];
-      } else if (dateAuj > S.fin) {
+      } else if (phase === "termine") {
         kicker = jourLong(today) + " · Stage terminé";
         h1 = "Ton <em>stage</em> est terminé.";
         chapeau = "Note ce que tu sais refaire seul et choisis un geste à retravailler.";
         actions = [["Faire le bilan du stage", "stage/plan-etude.html#semaine-7", true], ["Boîte à outils", "stage/outils.html"]];
-      } else if (dateAuj > S.debut) {
+      } else if (phase === "stage") {
         kicker = jourLong(today) + (dateAuj === S.fin ? " · Dernier jour de stage" : " · Stage en cours");
         h1 = dateAuj === S.fin ? "Dernier jour de <em>stage</em>." : "Ton <em>objectif</em> de la semaine.";
         chapeau = "Choisis un geste à observer ou à refaire, puis note ton bilan sans données personnelles.";
