@@ -230,6 +230,12 @@
       valider.addEventListener("click", action);
       valider.focus();
     }
+    function memeProgression(a, b) {
+      var noms = Object.keys(a);
+      return noms.length === Object.keys(b).length && noms.every(function (k) {
+        return Object.prototype.hasOwnProperty.call(b, k) && a[k] === b[k];
+      });
+    }
     function appliquer(depart, cible) {
       try {
         Object.keys(depart).forEach(function (k) {
@@ -332,7 +338,8 @@
         apercu.appendChild(el("p", null, "Sauvegarde" + dateLisible(d.date) + " · " + entrants.length + " éléments."));
         var effet = remplace ? "Le fichier remplace la progression de ce navigateur. Les deux historiques ne sont pas fusionnés." :
           "Ancien format : seules les entrées présentes dans le fichier sont mises à jour.";
-        ouvrirApercu("Importer ce fichier", effet + " Une copie locale de l’état précédent sera conservée jusqu’au prochain import.",
+        if (remplace && !entrants.length) effet += " Ce fichier est vide : valider efface toute progression présente sur cet appareil.";
+        ouvrirApercu("Importer ce fichier", effet + " Si la progression change, une copie de l’état précédent sera conservée jusqu’au prochain import qui la modifie.",
           function () { importer(d.cles, entrants, remplace); }, bImport);
       };
       lecteur.readAsText(f);
@@ -344,6 +351,13 @@
       if (!avant) { statut.textContent = "Le stockage du navigateur est inaccessible."; return; }
       var cible = remplace ? {} : Object.assign({}, avant);
       entrants.forEach(function (k) { cible[k] = donnees[k]; });
+      if (memeProgression(avant, cible)) {
+        nouvelApercu();
+        majRetour();
+        statut.textContent = "Ce fichier correspond déjà à la progression de cet appareil. Rien n’a été modifié.";
+        bImport.focus();
+        return;
+      }
       var ancienneCopie;
       try {
         ancienneCopie = localStorage.getItem(cleRetour);

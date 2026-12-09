@@ -766,6 +766,51 @@ for(const mode of ['serveur','file']){
    assert.equal(await repris.getByRole('radio').nth(1).isChecked(),true);
   } finally { await Promise.all([pc.close(),tel.close()]); }
  });
+ await test(mode+' transfert : un import identique conserve le point de retour',async()=>{
+  for(const [width,page,version] of [[390,'suivi.html',2],[1280,'index.html',1]]){
+   const navigateur=await browser.newContext({viewport:{width,height:844}});
+   try{
+    const m=await navigateur.newPage();
+    await m.goto(base+page);
+    const zone=m.getByRole('button',{name:'Importer',exact:true}).locator('../..');
+    const apercu=zone.locator('.transfert-apercu');
+    const fichier=zone.locator('input[type=file]');
+    const importer=zone.getByRole('button',{name:'Importer ce fichier',exact:true});
+    const note='Réponse fictive réseau déjà présente';
+    await m.evaluate(note=>{
+     IT.store.set('dossiers.reseau',note);
+     IT.store.set('done.stage-j4','1');
+    },note);
+    const lire=cle=>m.evaluate(k=>localStorage.getItem('it.'+k),cle);
+    const charger=(cles,v)=>fichier.setInputFiles({name:'progression.json',mimeType:'application/json',
+     buffer:Buffer.from(JSON.stringify({format:'apprentissage-it',version:v,cles}))});
+    const cible={'it.done.stage-j1':'1','it.done.stage-j2':'1'};
+    await charger(cible,2);
+    await Promise.all([m.waitForEvent('load'),importer.click()]);
+    const copie=await lire('transfert-avant');
+    assert.equal(JSON.parse(copie).cles['it.dossiers.reseau'],note);
+    assert.equal(await lire('dossiers.reseau'),null);
+    if(version===2){
+     await charger({},2);
+     assert.match(await apercu.innerText(),/fichier est vide.*efface toute progression/);
+     await apercu.getByRole('button',{name:'Annuler',exact:true}).click();
+     await charger({'it.done.stage-j2':'1','it.done.stage-j1':'1','it.transfert-avant':'ignorée'},2);
+    }else await charger({'it.done.stage-j1':'1'},1);
+    await importer.click();
+    assert.match(await zone.locator('.pied-statut').textContent(),/correspond déjà à la progression/);
+    assert.equal(await lire('transfert-avant'),copie);
+    assert.equal(await lire('done.stage-j2'),'1');
+    assert.equal(await apercu.isVisible(),false);
+    assert.ok(await zone.getByRole('button',{name:'Importer',exact:true}).evaluate(e=>e===document.activeElement));
+    await m.goto(base+'suivi.html');
+    await m.getByRole('button',{name:'Annuler le dernier import'}).click();
+    await Promise.all([m.waitForEvent('load'),m.getByRole('button',{name:'Restaurer la copie locale'}).click()]);
+    assert.equal(await lire('dossiers.reseau'),note);
+    assert.equal(await lire('done.stage-j4'),'1');
+    assert.equal(await lire('done.stage-j1'),null);
+   }finally{await navigateur.close();}
+  }
+ });
  await test(mode+' transfert : annuler un import, copie locale et stockage refusé',async()=>{
   const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
   try {
