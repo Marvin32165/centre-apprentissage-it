@@ -939,3 +939,14 @@ Reste : audit GitHub avant fusion et vérification de la version publiée.
   Fait : limites de phase et minuit belge depuis un autre fuseau, export PC et reprise directe après import, en HTTP et en `file://`.
 
 Reste : audit GitHub avant fusion et contrôle de la version publiée.
+
+## Lot 75 — Préserver la copie locale lors d’un réimport
+
+- [x] 75.1 Ne pas remplacer le point de retour lorsque le fichier ne change aucune entrée.
+  Fait : comparaison des clés et valeurs au moment de valider, pour les deux formats et sans écrire ni recharger si l’état est déjà identique.
+- [x] 75.2 Rendre visible l’effet d’un fichier vide.
+  Fait : l’aperçu indique explicitement que valider efface la progression locale ; l’import reste confirmé par l’utilisateur.
+- [x] 75.3 Vérifier le retour au brouillon d’origine.
+  Fait : réimport v2 depuis Suivi et v1 depuis le pied de page, point de retour inchangé puis restauration du brouillon et du jour coché, en HTTP et en `file://`.
+
+Reste : audit GitHub avant fusion et contrôle de la version publiée.
