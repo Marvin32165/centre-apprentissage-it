@@ -950,3 +950,12 @@ Reste : audit GitHub avant fusion et contrôle de la version publiée.
   Fait : réimport v2 depuis Suivi et v1 depuis le pied de page, point de retour inchangé puis restauration du brouillon et du jour coché, en HTTP et en `file://`.
 
 Reste : audit GitHub avant fusion et contrôle de la version publiée.
+
+## Lot 76 — Rejouer un geste observé en stage
+
+- [x] 76.1 Relier le bilan du carnet à des cas existants et à une question à poser au tuteur.
+  Fait : trois parcours (appel, transfert réseau, remise d’un poste), chacun avec un fait à changer et une phrase à faire relire. Aucune saisie ni modification de la progression.
+- [x] 76.2 Vérifier les raccourcis et les cibles au clavier et sur téléphone.
+  Fait : 32 navigations clavier sur les quatre liens en HTTP et en `file://`, à 390 et 1280 px dans les deux thèmes, sans JavaScript.
+
+Reste : audit GitHub avant fusion et contrôle du carnet publié.
