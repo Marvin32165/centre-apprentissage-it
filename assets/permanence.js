@@ -179,7 +179,7 @@
     var donnees = variantes[actif.id];
     if (!donnees) return null;
     var zoneVariante = el("section", { "class": "permanence-variante", "aria-labelledby": "permanence-variante-titre" });
-    zoneVariante.appendChild(el("h4", { id: "permanence-variante-titre" }, "Et si la situation changeait ?"));
+    zoneVariante.appendChild(el("h4", { id: "permanence-variante-titre", tabindex: "-1" }, "Et si la situation changeait ?"));
     zoneVariante.appendChild(el("p", { "class": "permanence-reponse" }, donnees[0]));
     zoneVariante.appendChild(el("p", null, "Dis ou écris quelle décision tu changes, quel fait tu ajoutes au ticket et ce qui reste à vérifier."));
     var details = el("details", { "class": "correction" });
@@ -222,6 +222,18 @@
         article.appendChild(el("p", { "class": "permanence-aide" },
           "Première question : " + (etat.question === actif.choixQuestion ? "pertinente" : "à revoir") +
           " · Suite proposée : " + (etat.action === actif.choixAction ? "pertinente" : "à revoir") + ". Le score ne note pas le ticket."));
+        var variante = exerciceVariante();
+        if (variante) {
+          var raccourci = el("div", { "class": "mission-actions" });
+          var rejouer = el("button", { "class": "btn", type: "button" }, "Rejouer avec un fait différent");
+          rejouer.addEventListener("click", function () {
+            var titreVariante = variante.querySelector("h4");
+            titreVariante.focus({ preventScroll: true });
+            titreVariante.scrollIntoView({ block: "start", behavior: "instant" });
+          });
+          raccourci.appendChild(rejouer);
+          article.appendChild(raccourci);
+        }
         article.appendChild(redigerTicket());
         var corrige = el("details", { "class": "correction" });
         corrige.appendChild(el("summary", null, "Comparer ma réponse et ma transmission"));
@@ -242,13 +254,15 @@
         revoir.appendChild(el("a", { href: actif.cours }, actif.lecture));
         corrige.appendChild(revoir);
         article.appendChild(corrige);
-        var variante = exerciceVariante();
         if (variante) article.appendChild(variante);
 
         var actions = el("div", { "class": "mission-actions" });
         var prochain = cas.find(function (c) { return c !== actif && etats[c.id].action === null; });
         if (prochain) actions.appendChild(el("a", { "class": "btn", href: href(prochain) }, "Dossier suivant"));
-        var refaire = el("button", { "class": "btn ghost", type: "button" }, "Rejouer ce dossier");
+        article.appendChild(el("p", { "class": "permanence-aide", id: "permanence-restart-aide" },
+          "Reprendre à zéro remet le score et les décisions à zéro, sans effacer le brouillon enregistré."));
+        var refaire = el("button", { "class": "btn ghost", type: "button", "aria-describedby": "permanence-restart-aide" },
+          "Reprendre le cas d’origine à zéro");
         refaire.addEventListener("click", function () {
           etat.question = etat.action = null;
           etat.entame = 0;

@@ -346,7 +346,7 @@ for(const mode of ['serveur','file']){
   await dossier.getByRole('link',{name:'Dossier suivant'}).click();
   assert.match(await p.locator('#permanence-titre').innerText(),/Imprimante/);
   await p.locator('.permanence-file').getByRole('link',{name:/Site inaccessible/}).click();
-  await dossier.getByRole('button',{name:'Rejouer ce dossier'}).click();
+  await dossier.getByRole('button',{name:'Reprendre le cas d’origine à zéro'}).click();
   assert.equal(await dossier.getByRole('button',{name:'Poser la question'}).count(),1);
   assert.match(await p.locator('[data-permanence-bilan]').innerText(),/0 dossiers traités sur 18/);
  });
@@ -357,7 +357,7 @@ for(const mode of ['serveur','file']){
    await m.goto(base+'stage/plan-etude.html#essentiel-samedi');
    await m.locator('#essentiel-samedi').getByRole('link',{name:'joue l’appel MyUMONS'}).click();
    const dossier=m.locator('[data-permanence-cas]');
-   assert.equal(await dossier.getByRole('heading',{name:'Portail et webmail refusés'}).count(),1);
+   await dossier.getByRole('heading',{name:'Portail et webmail refusés'}).waitFor();
    const tirage=m.getByRole('link',{name:'Tirer un appel non commencé'});
    assert.doesNotMatch(await tirage.getAttribute('href'),/cas=portail-etudiant/);
    await dossier.locator('input[value="0"]').check();
@@ -381,7 +381,7 @@ for(const mode of ['serveur','file']){
    assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
    await tirage.click();
    assert.doesNotMatch(m.url(),/cas=portail-etudiant/);
-   assert.equal(await dossier.getByRole('button',{name:'Poser la question'}).count(),1);
+   await dossier.getByRole('button',{name:'Poser la question'}).waitFor();
   } finally { await mobile.close(); }
  });
  await test(mode+' Jouer : écrire le ticket et transférer le brouillon',async()=>{
@@ -432,6 +432,37 @@ for(const mode of ['serveur','file']){
    assert.match(await suiviTickets.innerText(),/3 \/ 3 champs rédigés/);
    await suiviTickets.getByRole('link',{name:'Portail et webmail refusés'}).click();
    assert.ok(m.url().endsWith('&depuis=telephone#permanence-ticket-section'));
+   assert.match(await m.getByRole('textbox',{name:'Message à l’appelant'}).inputValue(),/canal officiel/);
+   const bilan=m.locator('[data-permanence-bilan]');
+   assert.match(await bilan.innerText(),/1 dossier traité/);
+   const reprise=()=>m.evaluate(()=>[
+    localStorage.getItem('it.permanence.portail-etudiant'),
+    localStorage.getItem('it.permanence-note.portail-etudiant')
+   ]);
+   const avant=await reprise();
+   assert.ok(avant[0] && avant[1]);
+   const score=await m.locator('.permanence-score').innerText();
+   const raccourci=m.getByRole('button',{name:'Rejouer avec un fait différent'});
+   const boite=await raccourci.boundingBox();
+   assert.ok(boite.height >= 44 && boite.width >= 44);
+   await raccourci.focus();
+   await m.keyboard.press('Enter');
+   const titreVariante=m.locator('#permanence-variante-titre');
+   assert.ok(await titreVariante.evaluate(e=>e===document.activeElement && e.getBoundingClientRect().top>=0 && e.getBoundingClientRect().bottom<=innerHeight));
+   assert.equal(await m.locator('[data-permanence-cas] details[open]').count(),0);
+   assert.equal(await m.locator('.permanence-score').innerText(),score);
+   assert.match(await bilan.innerText(),/1 dossier traité/);
+   assert.deepEqual(await reprise(),avant);
+   const reprendre=m.getByRole('button',{name:'Reprendre le cas d’origine à zéro'});
+   assert.match(await reprendre.evaluate(e=>document.getElementById(e.getAttribute('aria-describedby')).textContent),/sans effacer le brouillon enregistré/);
+   await reprendre.click();
+   assert.match(await bilan.innerText(),/0 dossiers traités/);
+   assert.deepEqual(await reprise(),[null,avant[1]]);
+   const casMobile=m.locator('[data-permanence-cas]');
+   await casMobile.locator('input[value="1"]').check();
+   await casMobile.getByRole('button',{name:'Poser la question'}).click();
+   await casMobile.locator('input[value="1"]').check();
+   await casMobile.getByRole('button',{name:'Terminer le dossier'}).click();
    assert.match(await m.getByRole('textbox',{name:'Message à l’appelant'}).inputValue(),/canal officiel/);
    assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
    await m.getByRole('link',{name:'Retour à Jouer'}).click();
