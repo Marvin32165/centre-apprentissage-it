@@ -959,3 +959,12 @@ Reste : audit GitHub avant fusion et contrôle de la version publiée.
   Fait : 32 navigations clavier sur les quatre liens en HTTP et en `file://`, à 390 et 1280 px dans les deux thèmes, sans JavaScript.
 
 Reste : audit GitHub avant fusion et contrôle du carnet publié.
+
+## Lot 77 — Rejouer les appels de la Permanence avec un fait différent
+
+- [x] 77.1 Mettre la variante de chaque appel à portée du résultat.
+  Fait : raccourci tactile et clavier vers les 18 variantes existantes ; le corrigé reste replié. La reprise du cas d’origine reste distincte et précise que le brouillon enregistré n’est pas effacé.
+- [x] 77.2 Vérifier résultat, brouillon et retour depuis Suivi.
+  Fait : huit parcours ciblés sous Chromium en HTTP et en `file://`, dont export PC, reprise mobile, comparaison du stockage avant/après la variante et conservation de la note après reprise à zéro. Les 18 raccourcis ont aussi été activés au toucher à 390 px.
+
+Reste : audit GitHub avant fusion et contrôle du résultat publié.
