@@ -968,3 +968,12 @@ Reste : audit GitHub avant fusion et contrôle du carnet publié.
   Fait : huit parcours ciblés sous Chromium en HTTP et en `file://`, dont export PC, reprise mobile, comparaison du stockage avant/après la variante et conservation de la note après reprise à zéro. Les 18 raccourcis ont aussi été activés au toucher à 390 px.
 
 Reste : audit GitHub avant fusion et contrôle du résultat publié.
+
+## Lot 78 — Rédiger puis réviser un ticket en deuxième semaine
+
+- [x] 78.1 Relier l’objectif de rédaction à un exercice et à son brouillon.
+  Fait : le plan ouvre l’appel fictif « Imprimante partagée » puis les brouillons dans Suivi, propose une question au tuteur et garde le jour 3 comme référence. Auto-relecture possible sans retour du tuteur.
+- [x] 78.2 Vérifier le parcours complet sans modifier le calendrier ni la progression.
+  Fait : clavier à 390 px en HTTP et en `file://`, du plan à la note fictive puis à la même note dans Suivi. La variante et le rechargement conservent la phrase révisée. Calendrier et accueil testés.
+
+Reste : audit GitHub avant fusion et contrôle du programme publié.
