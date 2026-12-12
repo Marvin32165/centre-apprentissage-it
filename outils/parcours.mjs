@@ -324,6 +324,50 @@ for(const mode of ['serveur','file']){
    await p.evaluate(()=>localStorage.removeItem('it.pratique'));
   }
  });
+ await test(mode+' semaine 2 : rédiger puis réviser un même brouillon',async()=>{
+  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'});
+  try {
+   const m=await mobile.newPage();
+   const clavier=async lien=>{await lien.focus();await m.keyboard.press('Enter');};
+   await m.goto(base+'stage/plan-etude.html#semaine-2');
+   await clavier(m.locator('#semaine-2').getByRole('link'));
+   await m.waitForURL(/#ticket-a-relire$/);
+   const atelier=m.getByRole('region',{name:'Semaine 2 : un ticket à faire relire'});
+   assert.ok(await atelier.getByRole('heading').isVisible());
+   assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+   for (const nom of ['Jouer l’appel fictif','Retrouver mon brouillon']) {
+    const cadre=await atelier.getByRole('link',{name:nom}).boundingBox();
+    assert.ok(cadre.height>=44 && cadre.width>=44);
+   }
+   await clavier(atelier.getByRole('link',{name:'Jouer l’appel fictif'}));
+   await m.waitForURL(/cas=impression#dossier$/);
+   const dossier=m.locator('[data-permanence-cas]');
+   await dossier.getByRole('heading',{name:'Imprimante partagée'}).waitFor();
+   await dossier.locator('input[value="0"]').check();
+   await dossier.getByRole('button',{name:'Poser la question'}).click();
+   await dossier.locator('input[value="0"]').check();
+   await dossier.getByRole('button',{name:'Terminer le dossier'}).click();
+   const note=m.getByRole('textbox',{name:'Note interne'});
+   const avant='Autre imprimante disponible. Vérifier le résultat.';
+   const apres='Une page test est blanche. Vérifier si une autre imprimante est disponible.';
+   await note.fill(avant);
+   await dossier.getByText('Relire mon ticket avant le corrigé',{exact:true}).click();
+   assert.match(await dossier.locator('details[open]').innerText(),/prochaine action/);
+   await m.goBack();
+   await clavier(atelier.getByRole('link',{name:'Retrouver mon brouillon'}));
+   await m.waitForURL(/suivi.html#brouillons-tickets$/);
+   const liste=m.locator('[data-suivi-tickets]');
+   await clavier(liste.getByRole('link',{name:'Imprimante partagée'}));
+   await m.waitForURL(/cas=impression.*#permanence-ticket-section$/);
+   assert.equal(await note.inputValue(),avant);
+   await note.fill(apres);
+   await clavier(dossier.getByRole('button',{name:'Rejouer avec un fait différent'}));
+   assert.ok(await dossier.locator('#permanence-variante-titre').evaluate(e=>e===document.activeElement));
+   assert.equal(await note.inputValue(),apres);
+   await m.reload();
+   assert.equal(await note.inputValue(),apres);
+  } finally { await mobile.close(); }
+ });
  await test(mode+' permanence simulée : reprise, retour et dossier suivant',async()=>{
   await p.goto(base+'stage/permanence.html?cas=reseau#dossier');
   const dossier=p.locator('[data-permanence-cas]');
