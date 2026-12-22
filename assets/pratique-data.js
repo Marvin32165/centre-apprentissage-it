@@ -1285,5 +1285,290 @@ window.IT_PRATIQUE = [
     "def": "Sépare la partie réseau de la partie hôte d'une adresse (ex. 255.255.255.0 = /24)."
    }
   ]
+ },
+ {
+  "id": "powershell",
+  "titre": "PowerShell pour l'administration : chercher, filtrer, exporter, simuler",
+  "memo": [
+   {
+    "k": "trouver",
+    "terme": "Trouver",
+    "def": "`Get-Command *mot*` · `Get-Help commande` · `| Get-Member`."
+   },
+   {
+    "k": "lire-ou-agir",
+    "terme": "Lire ou agir",
+    "def": "`Get` lit ; `Set`, `Stop`, `Restart`, `Remove` agissent."
+   },
+   {
+    "k": "filtrer",
+    "terme": "Filtrer",
+    "def": "`Where-Object Status -eq 'Stopped'` · `Sort-Object` · `Select-Object`."
+   },
+   {
+    "k": "exporter",
+    "terme": "Exporter",
+    "def": "`Export-Csv -NoTypeInformation -UseCulture`, jamais après `Format-Table`."
+   },
+   {
+    "k": "journaux",
+    "terme": "Journaux",
+    "def": "`Get-WinEvent -FilterHashtable @{…}`."
+   },
+   {
+    "k": "script-bloque",
+    "terme": "Script bloqué",
+    "def": "on demande, on ne contourne pas."
+   }
+  ],
+  "tables": [
+   {
+    "k": "commande-ce-qu-elle-t-apprend-commandes",
+    "entetes": [
+     "Commande",
+     "Ce qu'elle t'apprend"
+    ],
+    "ancre": "commandes",
+    "lignes": [
+     [
+      "`Get-Command`",
+      "les commandes installées sur la machine"
+     ],
+     [
+      "`Get-Help Get-Service`",
+      "le mode d'emploi d'une commande"
+     ],
+     [
+      "`Get-Service | Get-Member`",
+      "les propriétés et méthodes de ce que la commande renvoie"
+     ],
+     [
+      "`Get-Verb`",
+      "les verbes admis et leur sens"
+     ]
+    ]
+   },
+   {
+    "k": "strategie-effet-scripts",
+    "entetes": [
+     "Stratégie",
+     "Effet"
+    ],
+    "ancre": "scripts",
+    "lignes": [
+     [
+      "`Restricted`",
+      "défaut sur un Windows client : commandes permises, scripts refusés"
+     ],
+     [
+      "`RemoteSigned`",
+      "défaut sur Windows Server : un script téléchargé doit être signé, un script local non"
+     ],
+     [
+      "`AllSigned`",
+      "tout script doit être signé par un éditeur approuvé"
+     ]
+    ]
+   }
+  ],
+  "glossaire": []
+ },
+ {
+  "id": "windows-server",
+  "titre": "Windows Server : rôles de base, du symptôme au bon service",
+  "memo": [
+   {
+    "k": "ad-ds",
+    "terme": "AD DS",
+    "def": "comptes, connexion, stratégies."
+   },
+   {
+    "k": "dns",
+    "terme": "DNS",
+    "def": "noms, et contrôleur de domaine."
+   },
+   {
+    "k": "dhcp",
+    "terme": "DHCP",
+    "def": "adresse, masque, passerelle, DNS, pour la durée du bail."
+   },
+   {
+    "k": "fichiers-smb",
+    "terme": "Fichiers (SMB)",
+    "def": "nom, puis connexion, puis droits."
+   },
+   {
+    "k": "server-core",
+    "terme": "Server Core",
+    "def": "pas de bureau, c'est voulu."
+   },
+   {
+    "k": "preuves",
+    "terme": "Preuves",
+    "def": "`ipconfig /all`, `gpresult /r`, message exact, heure, un poste ou plusieurs."
+   }
+  ],
+  "tables": [
+   {
+    "k": "message-maillon-a-examiner-fichiers",
+    "entetes": [
+     "Message",
+     "Maillon à examiner"
+    ],
+    "ancre": "fichiers",
+    "lignes": [
+     [
+      "le chemin réseau est introuvable",
+      "nom ou réseau"
+     ],
+     [
+      "demande d'identifiants répétée",
+      "compte, mot de passe"
+     ],
+     [
+      "accès refusé",
+      "droits du compte sur ce dossier"
+     ]
+    ]
+   }
+  ],
+  "glossaire": []
+ },
+ {
+  "id": "hyper-v",
+  "titre": "Hyper-V : créer et dépanner des machines virtuelles",
+  "memo": [
+   {
+    "k": "prerequis",
+    "terme": "Prérequis",
+    "def": "Windows Pro ou Entreprise, SLAT, virtualisation activée, mémoire."
+   },
+   {
+    "k": "generation",
+    "terme": "Génération",
+    "def": "2 par défaut ; définitive ; obligatoire pour Windows 11."
+   },
+   {
+    "k": "commutateur",
+    "terme": "Commutateur",
+    "def": "externe = réseau ; interne = hôte ; privé = machines entre elles."
+   },
+   {
+    "k": "memoire",
+    "terme": "Mémoire",
+    "def": "l'installation n'utilise que la mémoire de démarrage."
+   },
+   {
+    "k": "point-de-controle",
+    "terme": "Point de contrôle",
+    "def": "retour en arrière, pas sauvegarde ; jamais d'`.avhdx` effacé à la main."
+   }
+  ],
+  "tables": [],
+  "glossaire": []
+ },
+ {
+  "id": "docker",
+  "titre": "Conteneurs Docker : images, ports, données et Compose",
+  "memo": [
+   {
+    "k": "image",
+    "terme": "Image",
+    "def": "modèle en lecture seule."
+   },
+   {
+    "k": "conteneur",
+    "terme": "Conteneur",
+    "def": "image qui tourne."
+   },
+   {
+    "k": "etat",
+    "terme": "État",
+    "def": "`docker ps -a`"
+   },
+   {
+    "k": "cause",
+    "terme": "cause",
+    "def": "`docker logs nom`."
+   },
+   {
+    "k": "port",
+    "terme": "Port",
+    "def": "hôte à gauche, conteneur à droite ; `127.0.0.1:` pour rester local."
+   },
+   {
+    "k": "donnees",
+    "terme": "Données",
+    "def": "volume ou montage, sinon perdues avec `docker rm`."
+   },
+   {
+    "k": "compose",
+    "terme": "Compose",
+    "def": "`up -d`, `ps`, `logs`, `down` ; `--volumes` efface les données."
+   }
+  ],
+  "tables": [
+   {
+    "k": "commande-effet-cycle",
+    "entetes": [
+     "Commande",
+     "Effet"
+    ],
+    "ancre": "cycle",
+    "lignes": [
+     [
+      "`docker ps`",
+      "conteneurs en marche"
+     ],
+     [
+      "`docker ps -a`",
+      "tous, y compris les arrêtés (« Exited »)"
+     ],
+     [
+      "`docker logs web`",
+      "ce que l'application a écrit"
+     ],
+     [
+      "`docker exec -it web sh`",
+      "ouvre un terminal dans le conteneur"
+     ],
+     [
+      "`docker stop web`",
+      "arrête, sans rien effacer"
+     ],
+     [
+      "`docker rm web`",
+      "supprime le conteneur et ce qu'il a écrit"
+     ]
+    ]
+   },
+   {
+    "k": "valeur-de-restart-comportement-compose",
+    "entetes": [
+     "Valeur de `restart`",
+     "Comportement"
+    ],
+    "ancre": "compose",
+    "lignes": [
+     [
+      "`no`",
+      "ne redémarre pas (défaut)"
+     ],
+     [
+      "`on-failure`",
+      "redémarre après une erreur"
+     ],
+     [
+      "`always`",
+      "redémarre toujours"
+     ],
+     [
+      "`unless-stopped`",
+      "comme `always`, sauf si on l'a arrêté soi-même"
+     ]
+    ]
+   }
+  ],
+  "glossaire": []
  }
 ];

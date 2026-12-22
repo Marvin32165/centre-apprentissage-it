@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Server : rôles de base — Modules · Apprentissage IT</title>
+<meta name="description" content="Windows Server vu du support : éditions et interface, rôles AD DS, DNS, DHCP et fichiers, stratégies de groupe, et comment relier un symptôme au bon rôle.">
+<meta property="og:title" content="Windows Server : rôles de base — Modules · Apprentissage IT">
+<meta property="og:description" content="Windows Server vu du support : éditions et interface, rôles AD DS, DNS, DHCP et fichiers, stratégies de groupe, et comment relier un symptôme au bon rôle.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('it.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/data.js" defer></script>
+<script src="../assets/modules.js" defer></script>
+<script src="../assets/modules-quiz.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/modules-ui.js" defer></script>
+</head>
+<body data-root="../" data-nav="modules">
+<main id="contenu" class="wrap page">
+<div class="prose">
+<p class="kicker">Module · Windows et annuaire</p>
+<h1>Windows Server, <em>rôles de base</em></h1>
+<p class="lead">Tu n'administreras pas de serveur au service desk, mais presque chaque ticket en touche un : ouvrir une session, trouver un nom, recevoir une adresse, atteindre un partage. Ce module relie chaque symptôme au rôle qui rend le service, pour transmettre un ticket utile à la bonne équipe.</p>
+<div data-module-meta="windows-server"></div>
+
+<h2 id="objectifs">À la fin de ce module, tu sauras</h2>
+<ul class="objectifs">
+  <li>dire ce qu'est un rôle, et ce que change une installation sans bureau ;</li>
+  <li>expliquer ce que font AD DS, DNS, DHCP et le serveur de fichiers ;</li>
+  <li>relier un symptôme au rôle le plus probable ;</li>
+  <li>relever sur le poste les preuves utiles, sans toucher au serveur ;</li>
+  <li>lire une liste de rôles installés.</li>
+</ul>
+<aside class="callout umons"><p>Les noms des serveurs, leurs rôles et leur répartition à l'UMONS n'ont rien à faire dans un dépôt public. Demande à ton tuteur ce que le service desk doit en connaître.</p></aside>
+
+<span class="phase">Je montre</span>
+
+<h2 id="role">1. Un serveur, des rôles</h2>
+<p>Un <strong>rôle</strong> est un service que le serveur rend au réseau : annuaire, noms, adresses, fichiers. On n'installe que ce dont on a besoin. À l'installation, on choisit aussi l'interface :</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Server Core</th><th>Avec Expérience de bureau</th></tr></thead>
+<tbody>
+<tr><td>Interface</td><td>ligne de commande</td><td>bureau Windows complet</td></tr>
+<tr><td>Gérer les rôles sur place</td><td>PowerShell</td><td>Gestionnaire de serveur ou PowerShell</td></tr>
+<tr><td>Gestion à distance</td><td>oui</td><td>oui</td></tr>
+<tr><td>Surface d'attaque</td><td>réduite</td><td>complète</td></tr>
+</tbody></table></div>
+<p>Microsoft recommande Server Core sauf besoin particulier, et on ne passe pas de l'un à l'autre après coup : il faut réinstaller. Un écran noir avec une console n'est donc pas un serveur en panne.</p>
+<p>Le <strong>Gestionnaire de serveur</strong> gère plusieurs serveurs depuis une seule console, sans ouvrir de session sur chacun. En PowerShell, <code>Get-WindowsFeature</code> liste les rôles et <code>Install-WindowsFeature</code> en ajoute.</p>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/get-started/install-options-server-core-desktop-experience">Server Core vs Server with Desktop Experience</a> (comparaison, pas de conversion), <a href="https://learn.microsoft.com/en-us/windows-server/administration/server-manager/server-manager">Server Manager</a>, <a href="https://learn.microsoft.com/en-us/windows-server/administration/server-manager/add-remove-roles-features">Add or remove roles and features</a> (cmdlets).</p></aside>
+
+<h2 id="annuaire">2. AD DS : l'annuaire</h2>
+<p><strong>Active Directory Domain Services</strong> conserve les comptes, les ordinateurs, les groupes et les imprimantes, et vérifie les connexions. Le serveur qui porte ce rôle est un <strong>contrôleur de domaine</strong>.</p>
+<p>Les contrôleurs d'un domaine se copient l'annuaire entre eux : une modification faite sur l'un arrive sur les autres, mais pas à la même seconde. C'est une piste quand un mot de passe tout juste changé est accepté ici et refusé là.</p>
+<p>Les <strong>stratégies de groupe</strong> (GPO) y sont liées : des réglages pour les ordinateurs ou pour les utilisateurs, appliqués au démarrage et à l'ouverture de session. <code>gpresult /r</code> montre celles reçues par le poste.</p>
+<aside class="callout astuce"><p>Le module <a href="ad-support.html">Active Directory côté support</a> détaille comptes, groupes et verrouillages.</p></aside>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview">AD DS overview</a> (annuaire, réplication), <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview">Group Policy overview</a>, <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult">gpresult</a>.</p></aside>
+
+<h2 id="dns">3. DNS : les noms</h2>
+<p>DNS traduit un nom en adresse. Dans un domaine, il fait plus : c'est en l'interrogeant que le poste <strong>trouve un contrôleur de domaine</strong>. Un poste réglé sur un DNS extérieur peut donc naviguer sur le web et ne pas trouver son domaine.</p>
+<p>Le rôle DNS s'installe avec AD DS quand on crée une nouvelle forêt. Le poste garde les réponses en mémoire : <code>ipconfig /displaydns</code> les montre, <code>ipconfig /flushdns</code> les efface.</p>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview">What is DNS?</a> (localisation du contrôleur de domaine), <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig">ipconfig</a> (displaydns, flushdns).</p></aside>
+
+<h2 id="dhcp">4. DHCP : les adresses</h2>
+<p>DHCP prête une adresse au poste pour une durée limitée, le <strong>bail</strong>, avec le masque et des <strong>options</strong> : passerelle, serveurs DNS, nom de domaine.</p>
+<ul>
+  <li><strong>Étendue</strong> : la réserve d'adresses à distribuer sur un réseau.</li>
+  <li><strong>Réservation</strong> : toujours la même adresse pour un appareil donné, une imprimante par exemple.</li>
+  <li><strong>Relais</strong> : transmet les demandes d'un réseau qui n'a pas de serveur DHCP.</li>
+  <li><strong>Basculement</strong> : deux serveurs partagent la même étendue et ses baux.</li>
+</ul>
+<aside class="callout retenir"><p>Un serveur DHCP Windows doit être autorisé dans Active Directory. Un petit routeur branché dans un bureau ne l'est pas, mais il peut quand même répondre avant : plusieurs postes du même endroit reçoivent alors des adresses étranges.</p></aside>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top">What is DHCP Server?</a> (bail, options, réservation, relais, autorisation), <a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover">DHCP failover</a> (deux serveurs).</p></aside>
+<aside class="callout astuce"><p>Le cas du petit routeur est une situation classique de terrain, pas un exemple de Microsoft : relève l'adresse du serveur DHCP avec <code>ipconfig /all</code> avant de conclure.</p></aside>
+
+<h2 id="fichiers">5. Serveur de fichiers : les partages</h2>
+<p>Un partage se joint par un chemin <code>\\serveur\partage</code>, avec le protocole <strong>SMB</strong>. Trois maillons doivent tenir : le nom du serveur (DNS), la connexion au serveur, puis les droits du compte.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Message</th><th>Maillon à examiner</th></tr></thead>
+<tbody>
+<tr><td>le chemin réseau est introuvable</td><td>nom ou réseau</td></tr>
+<tr><td>demande d'identifiants répétée</td><td>compte, mot de passe</td></tr>
+<tr><td>accès refusé</td><td>droits du compte sur ce dossier</td></tr>
+</tbody></table></div>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview">SMB file sharing overview</a> (protocole de partage de fichiers).</p></aside>
+<aside class="callout astuce"><p>Le tableau est un ordre de recherche, pas une règle : note le message exact, il vaut plus que l'interprétation.</p></aside>
+
+<span class="phase">On fait ensemble</span>
+
+<h2 id="labo">Labo : voir les rôles depuis un poste</h2>
+<p>Pas de serveur ici : ton propre PC montre déjà deux de ces services, et une sortie à lire sur papier montre le reste.</p>
+<ol>
+  <li>Lance <code>ipconfig /all</code>. Note l'adresse IPv4, le serveur DHCP, la date de fin du bail et les serveurs DNS.</li>
+  <li>Lance <code>ipconfig /displaydns</code> : reconnais-tu des sites visités ?</li>
+  <li>Chez toi, quel appareil joue le rôle de serveur DHCP ?</li>
+  <li>Lis la sortie ci-dessous (inventée pour l'exercice, au format de la commande). Quels rôles ce serveur porte-t-il ? Lequel est disponible mais absent ?</li>
+</ol>
+<pre data-copy data-langage="Sortie d'exemple"><code>PS C:\&gt; Get-WindowsFeature AD-Domain-Services, DNS, DHCP, FS-FileServer, Hyper-V
+
+Display Name                              Name                 Install State
+------------                              ----                 -------------
+[X] Active Directory Domain Services      AD-Domain-Services       Installed
+[ ] DHCP Server                           DHCP                     Available
+[X] DNS Server                            DNS                      Installed
+    [X] File Server                       FS-FileServer            Installed
+[ ] Hyper-V                               Hyper-V                  Available</code></pre>
+<details class="correction"><summary>Voir ce que tu dois constater</summary>
+<ul>
+  <li><code>ipconfig /all</code> affiche ces valeurs pour chaque carte. Une carte sans serveur DHCP a une adresse fixe, ou n'est pas connectée.</li>
+  <li>Le cache contient les noms résolus récemment, et parfois ceux du fichier hosts.</li>
+  <li>Le plus souvent la box de ton opérateur : compare l'adresse du serveur DHCP avec la passerelle.</li>
+  <li>Annuaire, DNS et fichiers sont installés. DHCP et Hyper-V sont disponibles, pas installés : si les postes n'ont plus d'adresse, ce serveur n'est pas en cause.</li>
+</ul>
+</details>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig">ipconfig</a> (all, displaydns), <a href="https://learn.microsoft.com/en-us/windows-server/administration/server-manager/add-remove-roles-features">Add or remove roles and features</a> (Get-WindowsFeature).</p></aside>
+
+<span class="phase">Tu fais seul</span>
+
+<h2 id="cas">Mises en situation</h2>
+<h3>1. « Internet marche, mais pas ma session »</h3>
+<p>Un portable navigue sur le web, mais ne trouve pas le domaine. <code>ipconfig /all</code> montre un serveur DNS qui n'est pas celui des autres postes. Quel rôle, et que transmets-tu ?</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>Le DNS : le poste demande à un serveur qui ne connaît pas le domaine, donc il ne trouve pas de contrôleur. Tu notes l'adresse DNS relevée, celle d'un poste voisin qui marche, et si l'adresse a été reçue par DHCP ou saisie à la main.</p>
+</details>
+<h3>2. « Toute la salle est tombée »</h3>
+<p>Dans une salle, les postes allumés depuis ce matin marchent. Ceux qu'on allume maintenant n'ont pas d'adresse.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>Les premiers ont encore leur bail, les suivants n'en obtiennent pas : le DHCP est la première piste (étendue pleine, serveur ou relais injoignable). C'est collectif : tu regroupes les appels, tu donnes l'heure du premier cas et la salle, et tu transmets à l'équipe réseau ou serveurs.</p>
+</details>
+<h3>3. « Tu peux installer le rôle ? »</h3>
+<p>Un collègue pressé te donne la commande <code>Install-WindowsFeature DHCP</code> à lancer sur un serveur.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>Non. Ajouter un rôle change le service rendu à tout le réseau, et un second serveur DHCP mal réglé peut distribuer de mauvaises adresses. C'est un changement : il passe par l'équipe responsable, avec une demande et un retour arrière prévu.</p>
+</details>
+<aside class="callout source"><p>Corrections fondées sur les sources des sections. Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview">What is DNS?</a>, <a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top">What is DHCP Server?</a>.</p></aside>
+
+<h2 id="quiz">Quiz</h2>
+<div data-quiz="module-windows-server"></div>
+
+<h2 id="memo">Fiche mémo</h2>
+<div class="bloc">
+<ul>
+  <li><strong>AD DS</strong> : comptes, connexion, stratégies.</li>
+  <li><strong>DNS</strong> : noms, et contrôleur de domaine.</li>
+  <li><strong>DHCP</strong> : adresse, masque, passerelle, DNS, pour la durée du bail.</li>
+  <li><strong>Fichiers (SMB)</strong> : nom, puis connexion, puis droits.</li>
+  <li><strong>Server Core</strong> : pas de bureau, c'est voulu.</li>
+  <li><strong>Preuves</strong> : <code>ipconfig /all</code>, <code>gpresult /r</code>, message exact, heure, un poste ou plusieurs.</li>
+</ul>
+</div>
+<aside class="callout umons" data-titre="Questions pour ton tuteur — à vérifier sur place">
+<ul>
+  <li>Quelles équipes gèrent l'annuaire, le réseau et les fichiers ?</li>
+  <li>Quelles informations veulent-elles trouver dans un ticket transmis ?</li>
+  <li>Le service desk a-t-il une console d'administration, et pour quoi faire ?</li>
+</ul>
+</aside>
+
+<p><label class="done"><input type="checkbox" data-done="module-windows-server"> Module terminé</label></p>
+<div data-module-suite="windows-server"></div>
+</div>
+</main>
+</body>
+</html>
