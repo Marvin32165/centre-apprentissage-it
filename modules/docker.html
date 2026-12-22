@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conteneurs Docker : les bases — Modules · Apprentissage IT</title>
+<meta name="description" content="Docker pour débuter : image et conteneur, ports, volumes, journaux, politique de redémarrage et Docker Compose, avec la lecture de docker ps et les pannes courantes.">
+<meta property="og:title" content="Conteneurs Docker : les bases — Modules · Apprentissage IT">
+<meta property="og:description" content="Docker pour débuter : image et conteneur, ports, volumes, journaux, politique de redémarrage et Docker Compose, avec la lecture de docker ps et les pannes courantes.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('it.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/data.js" defer></script>
+<script src="../assets/modules.js" defer></script>
+<script src="../assets/modules-quiz.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/modules-ui.js" defer></script>
+</head>
+<body data-root="../" data-nav="modules">
+<main id="contenu" class="wrap page">
+<div class="prose">
+<p class="kicker">Module · Virtualisation et conteneurs</p>
+<h1>Conteneurs <em>Docker</em></h1>
+<p class="lead">Un conteneur lance une application avec tout ce qu'il lui faut, sans installer de système complet. Beaucoup de services internes tournent ainsi. Ce module t'apprend à lire l'état d'un conteneur, à comprendre où vont ses données, et à ne pas les effacer par erreur.</p>
+<div data-module-meta="docker"></div>
+
+<h2 id="objectifs">À la fin de ce module, tu sauras</h2>
+<ul class="objectifs">
+  <li>distinguer une image, un conteneur et une machine virtuelle ;</li>
+  <li>lire <code>docker ps</code> et <code>docker logs</code> ;</li>
+  <li>expliquer la publication d'un port et son risque ;</li>
+  <li>dire où vont les données, et ce qui les efface ;</li>
+  <li>lire un fichier <code>compose.yaml</code> simple.</li>
+</ul>
+<aside class="callout umons"><p>L'usage de Docker à la DSI, et les serveurs concernés : à vérifier sur place.</p></aside>
+
+<span class="phase">Je montre</span>
+
+<h2 id="image-conteneur">1. Image, conteneur, machine virtuelle</h2>
+<p>Une <strong>image</strong> est un paquet en lecture seule : l'application et tout ce dont elle a besoin. Un <strong>conteneur</strong> est une image en cours d'exécution. Les images viennent d'un <strong>registre</strong> ; sans précision, Docker utilise Docker Hub.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Machine virtuelle</th><th>Conteneur</th></tr></thead>
+<tbody>
+<tr><td>Noyau</td><td>le sien</td><td>celui de l'hôte</td></tr>
+<tr><td>Contenu</td><td>un système complet</td><td>une application et ses dépendances</td></tr>
+<tr><td>Démarrage</td><td>celui d'un ordinateur</td><td>environ une seconde</td></tr>
+</tbody></table></div>
+<p>Le nom d'une image se termine par une <strong>étiquette</strong> : <code>nginx:1.27</code>. Sans étiquette, Docker prend <code>latest</code>. Mieux vaut écrire une version : on sait alors ce qui tourne.</p>
+<aside class="callout source"><p>Docker Docs : <a href="https://docs.docker.com/learn/content/what-is-a-container/">What is a container?</a> (noyau partagé, image, registre), <a href="https://docs.docker.com/learn/content/run-your-first-container/">Run your first container</a> (étiquette latest).</p></aside>
+
+<h2 id="cycle">2. Lancer, regarder, arrêter</h2>
+<pre data-copy data-langage="Terminal"><code>docker run -d --name web -p 127.0.0.1:8080:80 nginx</code></pre>
+<p><code>-d</code> lance en arrière-plan, <code>--name</code> donne un nom, <code>-p</code> publie un port. Ensuite :</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td><code>docker ps</code></td><td>conteneurs en marche</td></tr>
+<tr><td><code>docker ps -a</code></td><td>tous, y compris les arrêtés (« Exited »)</td></tr>
+<tr><td><code>docker logs web</code></td><td>ce que l'application a écrit</td></tr>
+<tr><td><code>docker exec -it web sh</code></td><td>ouvre un terminal dans le conteneur</td></tr>
+<tr><td><code>docker stop web</code></td><td>arrête, sans rien effacer</td></tr>
+<tr><td><code>docker rm web</code></td><td>supprime le conteneur et ce qu'il a écrit</td></tr>
+</tbody></table></div>
+<aside class="callout source"><p>Docker Docs : <a href="https://docs.docker.com/learn/content/run-your-first-container/">Run your first container</a> (options et commandes).</p></aside>
+
+<h2 id="ports">3. Publier un port</h2>
+<p>Dans <code>-p 8080:80</code>, le premier nombre est le port de l'<strong>hôte</strong>, le second celui du <strong>conteneur</strong>. Deux conteneurs peuvent écouter chacun sur leur port 80, mais pas prendre le même port de l'hôte.</p>
+<aside class="callout attention"><p>Par défaut, un port publié est ouvert à tout le réseau, pas seulement à l'hôte. Avec <code>-p 127.0.0.1:8080:80</code>, seul l'hôte y accède (sur une version 28 ou plus récente ; avant, des machines du même réseau local pouvaient encore l'atteindre).</p></aside>
+<aside class="callout source"><p>Docker Docs : <a href="https://docs.docker.com/engine/network/port-publishing/">Port publishing and mapping</a> (risque par défaut, 127.0.0.1).</p></aside>
+
+<h2 id="donnees">4. Où vont les données</h2>
+<p>Ce qu'un conteneur écrit va dans une couche qui lui est propre, <strong>effacée avec lui</strong>. Pour garder des données, on les range dehors :</p>
+<ul>
+  <li><strong>Volume</strong> : espace géré par Docker, qui survit au conteneur.</li>
+  <li><strong>Montage lié</strong> : un dossier de l'hôte, visible des deux côtés.</li>
+  <li><strong>tmpfs</strong> : en mémoire seulement, perdu à l'arrêt.</li>
+</ul>
+<aside class="callout retenir"><p>Avant un <code>docker rm</code>, une seule question : où sont les données ? Si personne ne sait répondre, on ne supprime pas.</p></aside>
+<aside class="callout source"><p>Docker Docs : <a href="https://docs.docker.com/engine/storage/">Storage</a> (couche d'écriture, volumes, montages, tmpfs).</p></aside>
+
+<h2 id="compose">5. Plusieurs conteneurs : Compose</h2>
+<p>Docker Compose décrit les conteneurs d'une application dans un fichier <code>compose.yaml</code>. Chaque conteneur y est un <strong>service</strong>.</p>
+<pre data-copy data-langage="compose.yaml"><code>services:
+  site:
+    image: nginx:1.27
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - pages:/usr/share/nginx/html
+    restart: unless-stopped
+
+volumes:
+  pages:</code></pre>
+<p><code>docker compose up -d</code> crée et lance tout ; <code>docker compose ps</code> et <code>docker compose logs</code> montrent l'état ; <code>docker compose down</code> supprime conteneurs et réseaux, mais garde les volumes nommés. Avec <code>--volumes</code>, il les efface aussi.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Valeur de <code>restart</code></th><th>Comportement</th></tr></thead>
+<tbody>
+<tr><td><code>no</code></td><td>ne redémarre pas (défaut)</td></tr>
+<tr><td><code>on-failure</code></td><td>redémarre après une erreur</td></tr>
+<tr><td><code>always</code></td><td>redémarre toujours</td></tr>
+<tr><td><code>unless-stopped</code></td><td>comme <code>always</code>, sauf si on l'a arrêté soi-même</td></tr>
+</tbody></table></div>
+<aside class="callout source"><p>Docker Docs : <a href="https://docs.docker.com/compose/intro/compose-application-model/">How Compose works</a> (services, réseaux, volumes), <a href="https://docs.docker.com/reference/cli/docker/compose/down/">docker compose down</a> (ce qui est supprimé), <a href="https://docs.docker.com/engine/containers/start-containers-automatically/">Start containers automatically</a> (politiques de redémarrage).</p></aside>
+
+<span class="phase">On fait ensemble</span>
+
+<h2 id="labo">Labo : lire un serveur sans y toucher</h2>
+<p>Docker Desktop demande 8 Go de mémoire sous Windows. Le labo se fait donc sur papier, avec une sortie inventée pour l'exercice, au format de Docker.</p>
+<pre data-copy data-langage="Sortie d'exemple"><code>$ docker ps -a
+CONTAINER ID   IMAGE            COMMAND                  CREATED       STATUS                     PORTS                    NAMES
+3f1c9a7be210   nginx:1.27       "/docker-entrypoint.…"   3 weeks ago   Up 3 weeks                 0.0.0.0:8080-&gt;80/tcp     site
+b82d40e6c917   inventaire:2.1   "python app.py"          2 days ago    Exited (1) 4 minutes ago                            inventaire
+$ docker logs --tail 3 inventaire
+Connexion a la base...
+Erreur : fichier /data/inventaire.db introuvable
+Arret.</code></pre>
+<ol>
+  <li>Quel conteneur tourne ? Depuis quand ?</li>
+  <li>Qui peut atteindre le port 8080 ?</li>
+  <li>Pourquoi <code>inventaire</code> est-il arrêté ? Quelle ligne le prouve ?</li>
+  <li>Le fichier manquant est dans <code>/data</code>. Quelle question poses-tu à l'équipe ?</li>
+  <li>Que notes-tu dans le ticket ?</li>
+</ol>
+<details class="correction"><summary>Voir ce que tu dois constater</summary>
+<ul>
+  <li><code>site</code>, depuis trois semaines.</li>
+  <li>Tout le réseau qui atteint le serveur : <code>0.0.0.0</code> veut dire toutes les adresses de l'hôte.</li>
+  <li>Il s'est terminé avec le code 1, donc sur une erreur. La ligne « fichier … introuvable » donne la cause.</li>
+  <li>« <code>/data</code> est-il un volume, et est-il bien monté ? » Le conteneur a été créé il y a deux jours : il a peut-être été recréé sans son volume. C'est une hypothèse à vérifier.</li>
+  <li>Serveur, nom du conteneur, image et version, état, code de sortie, heure, lignes du journal, effet pour les utilisateurs. Tu ne supprimes et ne recrées rien.</li>
+</ul>
+</details>
+<aside class="callout source"><p>Docker Docs : <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Install Docker Desktop on Windows</a> (mémoire demandée), <a href="https://docs.docker.com/engine/storage/">Storage</a> (volumes et couche d'écriture).</p></aside>
+
+<span class="phase">Tu fais seul</span>
+
+<h2 id="cas">Mises en situation</h2>
+<h3>1. « Supprime-le et recrée-le, ça ira mieux »</h3>
+<p>Un conteneur de base de données est lent. On te conseille <code>docker rm -f</code>, puis <code>docker run</code>.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>Si la base écrit dans la couche du conteneur, tout est perdu. On vérifie d'abord les montages et l'existence d'une sauvegarde. <code>docker stop</code> puis <code>docker start</code>, si l'équipe est d'accord, ne supprime rien.</p>
+</details>
+<h3>2. « Le port est déjà pris »</h3>
+<p>Un second conteneur refuse de démarrer avec <code>-p 8080:80</code> : le port est déjà utilisé.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>Le conflit porte sur le port de l'hôte, 8080, pas sur le 80 du conteneur. <code>docker ps</code> montre qui l'occupe. On choisit un autre port d'hôte, par exemple <code>-p 8081:80</code>.</p>
+</details>
+<h3>3. « C'est juste un test, il n'est pas sur Internet »</h3>
+<p>Un collègue lance un outil d'administration sans mot de passe avec <code>-p 9000:9000</code> sur un serveur.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>Le port est ouvert à tous ceux qui atteignent le serveur. Pour un test, il publie sur <code>127.0.0.1:9000:9000</code>. Tu le lui signales tout de suite, et si le port est resté ouvert, tu suis la procédure de signalement.</p>
+</details>
+<aside class="callout source"><p>Corrections fondées sur les sources des sections. Docker Docs : <a href="https://docs.docker.com/engine/network/port-publishing/">Port publishing and mapping</a>, <a href="https://docs.docker.com/learn/content/run-your-first-container/">Run your first container</a> (stop, start, rm).</p></aside>
+
+<h2 id="quiz">Quiz</h2>
+<div data-quiz="module-docker"></div>
+
+<h2 id="memo">Fiche mémo</h2>
+<div class="bloc">
+<ul>
+  <li><strong>Image</strong> : modèle en lecture seule. <strong>Conteneur</strong> : image qui tourne.</li>
+  <li><strong>État</strong> : <code>docker ps -a</code> ; <strong>cause</strong> : <code>docker logs nom</code>.</li>
+  <li><strong>Port</strong> : hôte à gauche, conteneur à droite ; <code>127.0.0.1:</code> pour rester local.</li>
+  <li><strong>Données</strong> : volume ou montage, sinon perdues avec <code>docker rm</code>.</li>
+  <li><strong>Compose</strong> : <code>up -d</code>, <code>ps</code>, <code>logs</code>, <code>down</code> ; <code>--volumes</code> efface les données.</li>
+</ul>
+</div>
+<aside class="callout umons" data-titre="Questions pour ton tuteur — à vérifier sur place">
+<ul>
+  <li>Des services internes tournent-ils en conteneurs ?</li>
+  <li>Qui les gère, et que doit contenir un ticket à leur sujet ?</li>
+  <li>Docker Desktop est-il permis sur les postes ? (Son usage est payant pour les grandes organisations.)</li>
+</ul>
+</aside>
+
+<p><label class="done"><input type="checkbox" data-done="module-docker"> Module terminé</label></p>
+<div data-module-suite="docker"></div>
+</div>
+</main>
+</body>
+</html>

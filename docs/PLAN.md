@@ -164,6 +164,16 @@ Idées reprises du dépôt `claude-tools` (chef, evidence-reviewer, hooks, skill
 
 Reste : rien pour ce lot ; une fois par clone, `npm run hooks`. Prochain lot conseillé : module « Dépannage à distance » avec `/nouveau-module` (ou la procédure dans ChatGPT), relu par l'autre outil.
 
+## Lot 79 — README et quatre modules (PowerShell, Windows Server, Hyper-V, Docker)
+
+- [x] 79.1 Pages `modules/powershell.html`, `windows-server.html`, `hyper-v.html`, `docker.html`.
+  Fait : trame du gabarit, labos en lecture sans machine virtuelle, sorties d'exemple signalées comme inventées ; sources Microsoft Learn et Docker Docs ouvertes le 22/12/2026. Aucune commande n'a été exécutée pour écrire ces pages.
+- [x] 79.2 Données : `modules.js` (sujets retirés de `aVenir`), quatre quiz de 6 questions, unités, index.
+- [x] 79.3 `README.md` avec captures.
+- [x] 79.4 Contrôles et fusion.
+
+Reste : relecture croisée (N.3) par un agent qui n'a pas écrit les pages ; ajout éventuel au parcours Jouer (`outils/cours-manifeste.mjs`, `assets/jeu-cas.js`).
+
 ## Ensuite — plan des lots 16 à 25
 Rédigé le 24/11/2026. Un lot = une conversation. Ordre fixé par l'échéance du **7/12** : les lots 16 à 20 passent avant le stage, les suivants pendant (le site sert alors de référence au poste).
 

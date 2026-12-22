@@ -295,3 +295,87 @@ window.IT_QUIZZES["module-linux-support"] = { titre: "Quiz : bases de Linux pour
     options: ["Parce que sudo est payant", "Parce que sudo exécute la commande en tant que root (ou un autre utilisateur), avec des effets sur tout le système", "Parce que sudo efface l'historique", "Parce que sudo ne marche qu'en SSH"], reponse: 1,
     explication: "sudo permet à un utilisateur autorisé d'exécuter une commande en tant que superutilisateur ou autre utilisateur, selon la politique de sécurité (sudo(8), Debian) : jamais sans procédure." }
 ] };
+
+window.IT_QUIZZES["module-powershell"] = { titre: "Quiz : PowerShell pour l'administration", questions: [
+  { q: "Quelle commande liste ce qui touche aux imprimantes ?",
+    options: ["Get-Help printer", "Get-Command *printer*", "Set-Printer", "Get-Member printer"], reponse: 1,
+    explication: "Get-Command liste les commandes installées ; le joker * filtre par nom (Microsoft Learn, Discover PowerShell)." },
+  { q: "Que passe la barre | à la commande suivante ?",
+    options: ["Du texte", "Un fichier temporaire", "Une capture d'écran", "Des objets"], reponse: 3,
+    explication: "PowerShell accepte et renvoie des objets .NET, pas du texte (Microsoft Learn, What is PowerShell?)." },
+  { q: "Get-Service | Format-Table | Export-Csv s.csv donne un fichier illisible. Pourquoi ?",
+    options: ["Format-Table a remplacé les services par des objets de mise en page", "Le poste n'est pas dans le domaine", "Export-Csv exige un administrateur", "Il manque -WhatIf"], reponse: 0,
+    explication: "Format-Table renvoie des objets de mise en forme : elle se place en fin de ligne, pour l'écran (Microsoft Learn, Format-Table)." },
+  { q: "À quoi sert -WhatIf ?",
+    options: ["À demander un mot de passe", "À annuler la dernière commande", "À décrire ce que la commande ferait, sans le faire", "À lancer en administrateur"], reponse: 2,
+    explication: "WhatIf affiche l'effet de la commande au lieu de l'exécuter (Microsoft Learn, about_CommonParameters)." },
+  { q: "Sur un Windows client, un script .ps1 est refusé. Quelle est la cause la plus courante ?",
+    options: ["Un disque plein", "La stratégie d'exécution par défaut, Restricted, refuse les scripts", "PowerShell est désinstallé", "Le pare-feu"], reponse: 1,
+    explication: "Restricted est la valeur par défaut des clients : commandes permises, scripts refusés (Microsoft Learn, about_Execution_Policies)." },
+  { q: "Quel est le meilleur moyen de lire les erreurs du journal Système depuis hier ?",
+    options: ["Exporter tout le journal", "Get-WinEvent, puis Where-Object", "Get-Service", "Get-WinEvent avec -FilterHashtable"], reponse: 3,
+    explication: "Le filtre s'applique pendant la lecture ; Where-Object charge d'abord tous les événements (Microsoft Learn, Get-WinEvent)." }
+] };
+
+window.IT_QUIZZES["module-windows-server"] = { titre: "Quiz : rôles de base de Windows Server", questions: [
+  { q: "Un serveur affiche une console noire, sans bureau. Que peut-on en dire ?",
+    options: ["Il est en panne", "Il est infecté", "C'est peut-être une installation Server Core, sans bureau", "Sa carte graphique est morte"], reponse: 2,
+    explication: "Server Core n'installe pas l'interface graphique ; c'est l'option que Microsoft recommande (Microsoft Learn, Server Core vs Server with Desktop Experience)." },
+  { q: "Comment un poste trouve-t-il un contrôleur de domaine ?",
+    options: ["En interrogeant le DNS", "En demandant au serveur de fichiers", "Par le navigateur", "Par l'imprimante"], reponse: 0,
+    explication: "AD DS s'appuie sur le DNS pour localiser les contrôleurs de domaine (Microsoft Learn, What is DNS?)." },
+  { q: "Les postes déjà allumés marchent, ceux qu'on allume n'ont pas d'adresse. Première piste ?",
+    options: ["Les droits du partage", "Le compte des utilisateurs", "L'écran des postes", "Le DHCP"], reponse: 3,
+    explication: "Les premiers gardent leur bail, les suivants n'en obtiennent pas (Microsoft Learn, What is DHCP Server?)." },
+  { q: "Qu'est-ce qu'une réservation DHCP ?",
+    options: ["Une adresse interdite", "Toujours la même adresse pour un appareil donné", "Un second serveur", "Une panne de bail"], reponse: 1,
+    explication: "Une adresse réservée est associée à un client précis (Microsoft Learn, What is DHCP Server?)." },
+  { q: "Que fait Get-WindowsFeature ?",
+    options: ["Elle installe un rôle", "Elle redémarre le serveur", "Elle liste les rôles et fonctionnalités, installés ou disponibles", "Elle crée un compte"], reponse: 2,
+    explication: "Get-WindowsFeature liste ; Install-WindowsFeature ajoute (Microsoft Learn, Add or remove roles and features)." },
+  { q: "Le nom du serveur répond, la connexion passe, puis « accès refusé » sur un dossier. Où chercher ?",
+    options: ["Le DNS", "Les droits du compte sur ce dossier", "Le DHCP", "Le câble réseau"], reponse: 1,
+    explication: "Nom et connexion ont réussi : il reste les droits. On les vérifie, on ne les élargit pas soi-même." }
+] };
+
+window.IT_QUIZZES["module-hyper-v"] = { titre: "Quiz : Hyper-V, machines virtuelles", questions: [
+  { q: "Quelle édition de Windows 11 permet d'activer Hyper-V, selon Microsoft ?",
+    options: ["Toutes", "Familiale seulement", "Aucune", "Professionnel ou Entreprise"], reponse: 3,
+    explication: "Les éditions citées sont Professionnel et Entreprise (Microsoft Learn, System requirements for Hyper-V)." },
+  { q: "Une machine doit joindre Internet. Quel commutateur ?",
+    options: ["Externe", "Privé", "Interne", "Aucun"], reponse: 0,
+    explication: "Le commutateur externe se lie à une carte réseau physique (Microsoft Learn, Plan for Hyper-V networking)." },
+  { q: "Comment passer une machine de génération 1 en génération 2 ?",
+    options: ["Dans ses paramètres", "Avec un point de contrôle", "On ne peut pas : on crée une nouvelle machine", "En ajoutant de la mémoire"], reponse: 2,
+    explication: "La génération ne change plus après la création (Microsoft Learn, Generation 1 or 2?)." },
+  { q: "L'installation d'un système échoue faute de mémoire, alors que le maximum est à 8 Go. Pourquoi ?",
+    options: ["Le maximum est trop haut", "Pendant l'installation, seule la mémoire de démarrage compte", "Le commutateur est privé", "Le disque est en .vhdx"], reponse: 1,
+    explication: "Pendant l'installation, la machine n'utilise que la valeur Startup RAM (Microsoft Learn, Hyper-V Dynamic Memory)." },
+  { q: "Comment récupérer la place prise par des fichiers .avhdx ?",
+    options: ["Supprimer les points de contrôle depuis la console", "Effacer les fichiers dans l'Explorateur", "Les renommer", "Les compresser"], reponse: 0,
+    explication: "À la suppression, Hyper-V fusionne les fichiers ; il ne faut pas les effacer directement (Microsoft Learn, Using checkpoints)." },
+  { q: "Pourquoi un point de contrôle n'est-il pas une sauvegarde ?",
+    options: ["Il est payant", "Il ne dure qu'une heure", "Il efface la machine", "Il est rangé avec les disques de la machine : si le disque meurt, il meurt aussi"], reponse: 3,
+    explication: "Les fichiers .avhdx sont au même endroit que les .vhdx (Microsoft Learn, Using checkpoints)." }
+] };
+
+window.IT_QUIZZES["module-docker"] = { titre: "Quiz : conteneurs Docker, les bases", questions: [
+  { q: "Quelle différence entre un conteneur et une machine virtuelle ?",
+    options: ["Aucune", "Le conteneur partage le noyau de l'hôte", "Le conteneur a son propre noyau", "La machine virtuelle n'a pas de système"], reponse: 1,
+    explication: "Chaque machine virtuelle démarre son système et son noyau ; les conteneurs partagent celui de l'hôte (Docker Docs, What is a container?)." },
+  { q: "Dans -p 8080:80, que désigne 8080 ?",
+    options: ["Le port du conteneur", "Le nombre de copies", "Le port de l'hôte", "La mémoire"], reponse: 2,
+    explication: "À gauche l'hôte, à droite le conteneur (Docker Docs, Run your first container)." },
+  { q: "Un conteneur n'apparaît pas dans docker ps. Que lances-tu ?",
+    options: ["docker ps -a", "docker rm", "docker run", "docker compose down"], reponse: 0,
+    explication: "docker ps ne montre que les conteneurs en marche ; -a ajoute ceux qui sont arrêtés (Docker Docs, Run your first container)." },
+  { q: "Que deviennent les données écrites dans la couche d'un conteneur après docker rm ?",
+    options: ["Elles vont dans l'image", "Elles vont sur Docker Hub", "Elles restent 30 jours", "Elles sont effacées avec lui"], reponse: 3,
+    explication: "La couche d'écriture ne survit pas au conteneur (Docker Docs, Storage)." },
+  { q: "Que garde docker compose down par défaut ?",
+    options: ["Les conteneurs", "Les volumes nommés", "Les réseaux du projet", "Rien"], reponse: 1,
+    explication: "Conteneurs et réseaux sont supprimés ; il faut --volumes pour effacer aussi les volumes (Docker Docs, docker compose down)." },
+  { q: "Comment publier un port pour l'hôte seulement ?",
+    options: ["-p 80", "--name local", "-p 127.0.0.1:8080:80", "-p 0.0.0.0:8080:80"], reponse: 2,
+    explication: "Avec l'adresse 127.0.0.1, seul l'hôte accède au port (Docker Docs, Port publishing and mapping)." }
+] };

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyper-V : machines virtuelles — Modules · Apprentissage IT</title>
+<meta name="description" content="Hyper-V pour débuter : prérequis, générations de machines virtuelles, commutateurs externe, interne et privé, mémoire dynamique, points de contrôle et dépannage.">
+<meta property="og:title" content="Hyper-V : machines virtuelles — Modules · Apprentissage IT">
+<meta property="og:description" content="Hyper-V pour débuter : prérequis, générations de machines virtuelles, commutateurs externe, interne et privé, mémoire dynamique, points de contrôle et dépannage.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('it.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/data.js" defer></script>
+<script src="../assets/modules.js" defer></script>
+<script src="../assets/modules-quiz.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/modules-ui.js" defer></script>
+</head>
+<body data-root="../" data-nav="modules">
+<main id="contenu" class="wrap page">
+<div class="prose">
+<p class="kicker">Module · Virtualisation et conteneurs</p>
+<h1>Hyper-V, <em>machines virtuelles</em></h1>
+<p class="lead">Une machine virtuelle est un ordinateur complet qui tourne dans un autre. C'est la base des salles serveurs, et le moyen le plus sûr de s'entraîner. Tu apprends ici à choisir les bons réglages avant de créer, et à comprendre pourquoi une machine n'a pas de réseau.</p>
+<div data-module-meta="hyper-v"></div>
+
+<h2 id="objectifs">À la fin de ce module, tu sauras</h2>
+<ul class="objectifs">
+  <li>vérifier si un PC peut faire tourner Hyper-V ;</li>
+  <li>choisir la génération et le type de commutateur ;</li>
+  <li>expliquer la mémoire dynamique ;</li>
+  <li>utiliser un point de contrôle sans le confondre avec une sauvegarde ;</li>
+  <li>diagnostiquer une machine virtuelle sans réseau ou qui ne démarre pas.</li>
+</ul>
+<aside class="callout umons"><p>L'hyperviseur utilisé à l'UMONS, et ce qu'un stagiaire peut y voir : à vérifier sur place.</p></aside>
+
+<span class="phase">Je montre</span>
+
+<h2 id="principe">1. Hyperviseur et prérequis</h2>
+<p>Hyper-V est l'hyperviseur de Microsoft, présent dans Windows Server et dans Windows 10 et 11 <strong>Professionnel et Entreprise</strong>. Il est de <strong>type 1</strong> : il tourne directement sur le matériel. Le PC qui héberge s'appelle l'<strong>hôte</strong>, le système dans la machine virtuelle l'<strong>invité</strong>.</p>
+<ul>
+  <li><strong>Processeur</strong> 64 bits avec traduction d'adresses de second niveau (SLAT).</li>
+  <li><strong>Virtualisation activée</strong> dans le BIOS ou l'UEFI : Intel VT ou AMD-V, avec la prévention d'exécution des données.</li>
+  <li><strong>Mémoire</strong> : au moins 4 Go selon Microsoft, en comptant l'hôte et toutes les machines allumées en même temps.</li>
+</ul>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview">Hyper-V overview</a> (type 1, Windows et Windows Server), <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/host-hardware-requirements">System requirements for Hyper-V</a> (processeur, mémoire, BIOS).</p></aside>
+
+<h2 id="generation">2. Génération 1 ou 2</h2>
+<p>La génération fixe le matériel virtuel. <strong>Elle ne se change plus après la création.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Génération 1</th><th>Génération 2</th></tr></thead>
+<tbody>
+<tr><td>Démarrage</td><td>BIOS</td><td>UEFI</td></tr>
+<tr><td>Démarrage sécurisé</td><td>non</td><td>oui, activé par défaut</td></tr>
+<tr><td>Windows 11</td><td>non pris en charge</td><td>pris en charge</td></tr>
+<tr><td>Windows 10 32 bits</td><td>pris en charge</td><td>non pris en charge</td></tr>
+<tr><td>Disque de démarrage</td><td>2 To au plus</td><td>64 To au plus</td></tr>
+</tbody></table></div>
+<p>Microsoft conseille la génération 2, sauf si le système ou le disque existant ne la supporte pas. Pour un Linux, il faut choisir le modèle de démarrage sécurisé prévu pour lui (autorité UEFI).</p>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/should-i-create-a-generation-1-or-2-virtual-machine-in-hyper-v">Generation 1 or 2?</a> (tableaux de compatibilité).</p></aside>
+
+<h2 id="reseau">3. Le commutateur virtuel</h2>
+<p>Une machine virtuelle se branche sur un <strong>commutateur virtuel</strong>. Son type décide de ce qu'elle peut joindre.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Les machines entre elles</th><th>L'hôte</th><th>Le réseau physique</th></tr></thead>
+<tbody>
+<tr><td>Externe</td><td>oui</td><td>selon le réglage</td><td>oui, par la carte réseau de l'hôte</td></tr>
+<tr><td>Interne</td><td>oui</td><td>oui</td><td>non</td></tr>
+<tr><td>Privé</td><td>oui</td><td>non</td><td>non</td></tr>
+</tbody></table></div>
+<aside class="callout attention"><p>Créer un commutateur externe peut couper un instant le réseau de l'hôte. À éviter pendant une prise en main à distance.</p></aside>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-hyper-v-networking-in-windows-server">Plan for Hyper-V networking</a> (externe, interne, privé), <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines">Create a virtual switch</a> (avertissement de coupure).</p></aside>
+
+<h2 id="memoire">4. La mémoire dynamique</h2>
+<p>Avec la mémoire dynamique, Hyper-V prête plus ou moins de mémoire selon le besoin. Trois valeurs comptent : celle du <strong>démarrage</strong>, le <strong>minimum</strong> et le <strong>maximum</strong>.</p>
+<aside class="callout retenir"><p>Pendant l'installation du système, la machine ne dispose que de la mémoire de démarrage, même en dynamique. Trop basse, l'installation échoue ou refuse de commencer.</p></aside>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/dynamic-memory">Hyper-V Dynamic Memory</a> (démarrage, minimum, installation).</p></aside>
+
+<h2 id="points">5. Les points de contrôle</h2>
+<p>Un <strong>point de contrôle</strong> enregistre l'état d'une machine pour y revenir. On en prend un avant une mise à jour ou un réglage risqué.</p>
+<ul>
+  <li><strong>De production</strong> (par défaut) : état cohérent des données, sans la mémoire vive.</li>
+  <li><strong>Standard</strong> : disque et mémoire vive ; peut poser des problèmes de cohérence sur un système qui se réplique, comme Active Directory.</li>
+</ul>
+<p>Hyper-V écrit les changements dans des fichiers <code>.avhdx</code>, à côté du disque <code>.vhdx</code>. On supprime un point de contrôle <strong>depuis la console</strong>, qui fusionne les fichiers ; jamais en effaçant les <code>.avhdx</code> à la main.</p>
+<aside class="callout attention"><p>Un point de contrôle n'est pas une sauvegarde : il vit sur le même disque que la machine. Si ce disque meurt, les deux disparaissent.</p></aside>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints">Using checkpoints</a> (types, fusion, fichiers avhdx).</p></aside>
+
+<span class="phase">On fait ensemble</span>
+
+<h2 id="labo">Labo : ton PC peut-il le faire ?</h2>
+<p>Ici, on lit seulement. Activer Hyper-V demande un redémarrage et de la mémoire : ne le fais que si ton PC s'y prête.</p>
+<ol>
+  <li>Lance <code>systeminfo</code> et va à la fin, à la partie sur Hyper-V. Note les réponses.</li>
+  <li>Dans le Gestionnaire des tâches, onglet Performance, Processeur : la virtualisation est-elle activée ?</li>
+  <li>Relève ta mémoire totale. Combien reste-t-il pour une machine si Windows en garde 6 Go ?</li>
+  <li>Sur papier, choisis génération et commutateur pour : un Windows 11 à mettre à jour par Internet ; deux serveurs de test qui ne doivent joindre personne ; un serveur que seul ton PC doit atteindre.</li>
+</ol>
+<details class="correction"><summary>Voir ce que tu dois constater</summary>
+<ul>
+  <li>Si tout est à « Oui », le PC peut accueillir Hyper-V. Un « Non » sur la virtualisation renvoie au BIOS ou à l'UEFI. Si un hyperviseur tourne déjà, <code>systeminfo</code> peut l'annoncer à la place de ces lignes (observation courante, à vérifier chez toi).</li>
+  <li>L'état affiché doit concorder avec <code>systeminfo</code>.</li>
+  <li>Mémoire totale moins 6 Go. Avec 8 Go, il reste 2 Go : trop peu pour un Windows confortable. Les 6 Go sont une hypothèse de l'exercice.</li>
+  <li>Windows 11 : génération 2, commutateur externe. Deux serveurs isolés : privé. Serveur joint par ton PC seulement : interne.</li>
+</ul>
+</details>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/host-hardware-requirements">System requirements for Hyper-V</a> (systeminfo), <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v">Install Hyper-V</a> (activation et redémarrage).</p></aside>
+
+<span class="phase">Tu fais seul</span>
+
+<h2 id="cas">Mises en situation</h2>
+<h3>1. « Ma machine n'a pas Internet »</h3>
+<p>Un collègue a créé une machine virtuelle. Elle répond au ping de son PC, mais n'atteint rien d'autre.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>L'hôte répond, le reste non : c'est le comportement d'un commutateur <strong>interne</strong>. Il faut la brancher sur un commutateur externe, si la règle du réseau autorise une machine de plus. À vérifier avant, surtout dans une université.</p>
+</details>
+<h3>2. « Je dois passer en génération 2 »</h3>
+<p>Une machine Windows 10 de génération 1 doit évoluer vers Windows 11. Où est le réglage ?</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>Il n'y en a pas : la génération est fixée à la création, et Windows 11 n'est pas pris en charge en génération 1. On crée une nouvelle machine de génération 2 et on y installe le système.</p>
+</details>
+<h3>3. « Il n'y a plus de place, j'ai effacé les gros fichiers »</h3>
+<p>Le disque de l'hôte est plein. Un collègue s'apprête à supprimer des <code>.avhdx</code> de 80 Go.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>Tu l'arrêtes : ces fichiers contiennent les changements depuis un point de contrôle. Les effacer casse la machine. On supprime les points de contrôle inutiles depuis le Gestionnaire Hyper-V, qui fusionne, après avoir vérifié qu'une vraie sauvegarde existe.</p>
+</details>
+<aside class="callout source"><p>Corrections fondées sur les sources des sections. Microsoft Learn : <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-hyper-v-networking-in-windows-server">Plan for Hyper-V networking</a>, <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints">Using checkpoints</a>.</p></aside>
+
+<h2 id="quiz">Quiz</h2>
+<div data-quiz="module-hyper-v"></div>
+
+<h2 id="memo">Fiche mémo</h2>
+<div class="bloc">
+<ul>
+  <li><strong>Prérequis</strong> : Windows Pro ou Entreprise, SLAT, virtualisation activée, mémoire.</li>
+  <li><strong>Génération</strong> : 2 par défaut ; définitive ; obligatoire pour Windows 11.</li>
+  <li><strong>Commutateur</strong> : externe = réseau ; interne = hôte ; privé = machines entre elles.</li>
+  <li><strong>Mémoire</strong> : l'installation n'utilise que la mémoire de démarrage.</li>
+  <li><strong>Point de contrôle</strong> : retour en arrière, pas sauvegarde ; jamais d'<code>.avhdx</code> effacé à la main.</li>
+</ul>
+</div>
+<aside class="callout umons" data-titre="Questions pour ton tuteur — à vérifier sur place">
+<ul>
+  <li>Quel hyperviseur est utilisé, et par quelle équipe ?</li>
+  <li>Peut-on créer une machine virtuelle de test sur un poste de travail ?</li>
+  <li>À qui signale-t-on une machine virtuelle qui ne répond plus ?</li>
+</ul>
+</aside>
+
+<p><label class="done"><input type="checkbox" data-done="module-hyper-v"> Module terminé</label></p>
+<div data-module-suite="hyper-v"></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell pour l'administration — Modules · Apprentissage IT</title>
+<meta name="description" content="PowerShell côté support : trouver une commande, filtrer avec le pipeline, exporter un relevé, simuler avant d'agir, comprendre la stratégie d'exécution et lire un script.">
+<meta property="og:title" content="PowerShell pour l'administration — Modules · Apprentissage IT">
+<meta property="og:description" content="PowerShell côté support : trouver une commande, filtrer avec le pipeline, exporter un relevé, simuler avant d'agir, comprendre la stratégie d'exécution et lire un script.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('it.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/data.js" defer></script>
+<script src="../assets/modules.js" defer></script>
+<script src="../assets/modules-quiz.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/modules-ui.js" defer></script>
+</head>
+<body data-root="../" data-nav="modules">
+<main id="contenu" class="wrap page">
+<div class="prose">
+<p class="kicker">Module · Windows et annuaire</p>
+<h1>PowerShell pour <em>l'administration</em></h1>
+<p class="lead">PowerShell permet de poser une question précise à un poste et de garder la réponse. Ici, tu apprends à trouver une commande, à filtrer, à exporter un relevé pour un ticket, et à reconnaître ce qui modifie la machine. Tout le labo se fait en lecture sur ton propre Windows.</p>
+<div data-module-meta="powershell"></div>
+
+<h2 id="objectifs">À la fin de ce module, tu sauras</h2>
+<ul class="objectifs">
+  <li>trouver la bonne commande et son mode d'emploi sans moteur de recherche ;</li>
+  <li>enchaîner des commandes avec le pipeline pour filtrer, choisir et trier ;</li>
+  <li>exporter un relevé en CSV à joindre à un ticket ;</li>
+  <li>repérer une commande qui modifie, et la simuler avec <code>-WhatIf</code> ;</li>
+  <li>expliquer pourquoi un script refuse de se lancer, sans contourner la règle.</li>
+</ul>
+<aside class="callout umons"><p>Ce que le service desk a le droit de lancer sur un poste ou sur un serveur, avec quel compte, et où sont rangés les scripts validés : à vérifier sur place. Sans consigne, tu restes en lecture.</p></aside>
+
+<span class="phase">Je montre</span>
+
+<h2 id="commandes">1. Trouver une commande</h2>
+<p>PowerShell est à la fois un interpréteur de commandes et un langage de script. Ses commandes, les <strong>cmdlets</strong>, se nomment <strong>Verbe-Nom</strong> : <code>Get-Process</code> lit les processus. Le verbe annonce l'intention : <code>Get</code> lit, <code>Set</code>, <code>Stop</code>, <code>Restart</code> ou <code>Remove</code> agissent.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Commande</th><th>Ce qu'elle t'apprend</th></tr></thead>
+<tbody>
+<tr><td><code>Get-Command</code></td><td>les commandes installées sur la machine</td></tr>
+<tr><td><code>Get-Help Get-Service</code></td><td>le mode d'emploi d'une commande</td></tr>
+<tr><td><code>Get-Service | Get-Member</code></td><td>les propriétés et méthodes de ce que la commande renvoie</td></tr>
+<tr><td><code>Get-Verb</code></td><td>les verbes admis et leur sens</td></tr>
+</tbody></table></div>
+<aside class="callout astuce"><p>Cherche par nom avec un joker : <code>Get-Command *printer*</code> liste ce qui touche aux imprimantes.</p></aside>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/powershell/scripting/discover-powershell">Discover PowerShell</a> (cmdlets, Verbe-Nom, quatre commandes de découverte).</p></aside>
+
+<h2 id="pipeline">2. Filtrer avec le pipeline</h2>
+<p>Une commande PowerShell renvoie des <strong>objets</strong>, pas du texte : un service a un nom, un état, un type de démarrage. La barre <code>|</code> passe ces objets à la commande suivante.</p>
+<pre data-copy data-langage="PowerShell"><code>Get-Service |
+    Where-Object Status -eq 'Stopped' |
+    Sort-Object DisplayName |
+    Select-Object Name, DisplayName, Status</code></pre>
+<ul>
+  <li><strong><code>Where-Object</code></strong> : garde les objets qui répondent à la condition.</li>
+  <li><strong><code>Sort-Object</code></strong> : trie.</li>
+  <li><strong><code>Select-Object</code></strong> : choisit les propriétés à garder.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Opérateur</th><th>Sens</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td><code>-eq</code> / <code>-ne</code></td><td>égal / différent</td><td><code>Status -eq 'Running'</code></td></tr>
+<tr><td><code>-gt</code> / <code>-lt</code></td><td>plus grand / plus petit</td><td><code>Id -gt 1000</code></td></tr>
+<tr><td><code>-like</code></td><td>correspond à un motif avec joker</td><td><code>Name -like 'Win*'</code></td></tr>
+</tbody></table></div>
+<p>Les comparaisons de texte ne tiennent pas compte de la casse, sauf si on le demande.</p>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/04-pipelines">One-liners and the pipeline</a> (pipeline, Where-Object, Select-Object), <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators">about_Comparison_Operators</a> (opérateurs, casse).</p></aside>
+
+<h2 id="releve">3. Garder une trace : le relevé pour le ticket</h2>
+<p><code>Export-Csv</code> écrit les objets dans un fichier que le tableur sait ouvrir. <code>-NoTypeInformation</code> retire la ligne d'en-tête technique ; <code>-UseCulture</code> prend le séparateur de liste de la langue du poste.</p>
+<pre data-copy data-langage="PowerShell"><code>Get-Service |
+    Where-Object Status -eq 'Stopped' |
+    Select-Object Name, DisplayName, Status |
+    Export-Csv -Path .\services.csv -NoTypeInformation -UseCulture</code></pre>
+<p>Pour les journaux, filtre <strong>à la source</strong> : <code>-FilterHashtable</code> ne lit que ce qui t'intéresse, alors que <code>Where-Object</code> charge d'abord tous les événements.</p>
+<pre data-copy data-langage="PowerShell"><code>Get-WinEvent -FilterHashtable @{
+    LogName   = 'System'
+    Level     = 2
+    StartTime = (Get-Date).AddDays(-1)
+}</code></pre>
+<aside class="callout attention"><p><code>Format-Table</code> sert à l'écran, en toute fin de ligne. Placé avant <code>Export-Csv</code>, il remplace tes objets par des consignes de mise en page, et le fichier devient illisible.</p></aside>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-5.1">Export-Csv</a> (NoTypeInformation, UseCulture), <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-5.1">Get-WinEvent</a> (exemples 16 et 17), <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/format-table?view=powershell-5.1">Format-Table</a> (mise en forme).</p></aside>
+
+<h2 id="agir">4. Agir : droits et simulation</h2>
+<p>Certaines commandes échouent dans une console ordinaire : arrêter un service demande une console ouverte <strong>en tant qu'administrateur</strong>. PowerShell n'affiche pas la demande d'élévation de Windows ; il renvoie une erreur.</p>
+<p>Avant une commande qui modifie, ajoute <code>-WhatIf</code> : elle décrit ce qu'elle ferait, sans le faire. <code>-Confirm</code> demande une confirmation avant d'agir.</p>
+<pre data-copy data-langage="PowerShell"><code>Restart-Service -Name Spooler -WhatIf</code></pre>
+<aside class="callout retenir"><p>Toutes les commandes n'acceptent pas <code>-WhatIf</code>. <code>Get-Help</code> te le dit : si le paramètre n'est pas dans la syntaxe, il n'y a pas de filet.</p></aside>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started">Getting started with PowerShell</a> (console ordinaire ou administrateur), <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-5.1">about_CommonParameters</a> (WhatIf, Confirm).</p></aside>
+
+<h2 id="scripts">5. Scripts et stratégie d'exécution</h2>
+<p>Un script est un fichier <code>.ps1</code>. La <strong>stratégie d'exécution</strong> décide dans quelles conditions PowerShell accepte d'en lancer un. <code>Get-ExecutionPolicy -List</code> affiche la valeur à chaque niveau.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Stratégie</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Restricted</code></td><td>défaut sur un Windows client : commandes permises, scripts refusés</td></tr>
+<tr><td><code>RemoteSigned</code></td><td>défaut sur Windows Server : un script téléchargé doit être signé, un script local non</td></tr>
+<tr><td><code>AllSigned</code></td><td>tout script doit être signé par un éditeur approuvé</td></tr>
+</tbody></table></div>
+<p>Quand elle est fixée par une stratégie de groupe, elle l'emporte et ne se change pas sur le poste. Microsoft précise que ce n'est pas une barrière de sécurité, mais un garde-fou contre les erreurs.</p>
+<aside class="callout attention"><p>Un script bloqué n'est pas une panne. Ne change pas la stratégie pour « faire passer » un script : demande d'où il vient et qui l'a validé.</p></aside>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1">about_Execution_Policies</a> (stratégies, portées, limites).</p></aside>
+
+<span class="phase">On fait ensemble</span>
+
+<h2 id="labo">Labo : interroger ton propre PC</h2>
+<p>Ouvre <strong>Windows PowerShell</strong>, sans droits d'administrateur. Aucune de ces commandes ne modifie quoi que ce soit.</p>
+<ol>
+  <li><code>Get-Command *service*</code> : repère les commandes qui lisent et celles qui agissent.</li>
+  <li><code>Get-Service | Get-Member</code> : trouve la propriété qui dit si le service tourne.</li>
+  <li>Écris la ligne qui affiche seulement les services arrêtés, triés par nom.</li>
+  <li>Ajoute <code>| Measure-Object</code> : combien y en a-t-il ?</li>
+  <li><code>Get-ExecutionPolicy -List</code> : quelle valeur à chaque niveau ?</li>
+  <li><code>Stop-Service -Name W32Time -WhatIf</code> : que répond la console ?</li>
+</ol>
+<details class="correction"><summary>Voir ce que tu dois constater</summary>
+<ul>
+  <li>Le verbe suffit : <code>Get-Service</code> lit ; <code>Start-</code>, <code>Stop-</code>, <code>Restart-</code>, <code>Set-</code> et <code>New-Service</code> agissent.</li>
+  <li>La propriété <code>Status</code>. <code>StartType</code> donne le type de démarrage : un service arrêté dont le démarrage est manuel n'est pas forcément en panne.</li>
+  <li><code>Get-Service | Where-Object Status -eq 'Stopped' | Sort-Object Name</code></li>
+  <li><code>Measure-Object</code> affiche le nombre dans <code>Count</code>. Il varie d'un PC à l'autre.</li>
+  <li>Souvent <code>Undefined</code> partout : sur un Windows client, cela revient à <code>Restricted</code>.</li>
+  <li>Un message qui commence par « WhatIf » (le texte dépend de la langue) décrit l'action, et le service n'est pas arrêté.</li>
+</ul>
+</details>
+<aside class="callout source"><p>Microsoft Learn : <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service?view=powershell-5.1">Get-Service</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1">about_Execution_Policies</a> (valeur effective quand tout est Undefined).</p></aside>
+
+<span class="phase">Tu fais seul</span>
+
+<h2 id="cas">Mises en situation</h2>
+<h3>1. « Voilà la liste des services arrêtés »</h3>
+<p>Un expert te demande les services arrêtés d'un poste, en pièce jointe. Tu lances <code>Get-Service | Format-Table | Export-Csv s.csv</code>. Il répond que le fichier est inutilisable. Pourquoi, et que lui renvoies-tu ?</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p><code>Format-Table</code> a transformé les services en objets de mise en page. Tu retires cette étape, tu filtres et tu choisis les colonnes : <code>Get-Service | Where-Object Status -eq 'Stopped' | Select-Object Name, DisplayName, Status | Export-Csv s.csv -NoTypeInformation -UseCulture</code>. Avant d'envoyer, tu ouvres le fichier.</p>
+</details>
+<h3>2. « Tape Set-ExecutionPolicy Bypass »</h3>
+<p>Un script trouvé sur un forum refuse de se lancer. Le forum conseille d'ouvrir la stratégie d'exécution.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>Tu ne le fais pas. <code>Bypass</code> ne bloque plus rien et n'avertit plus. Le vrai sujet est le script : origine inconnue, contenu non relu. Tu décris le besoin dans le ticket et tu demandes s'il existe un script validé.</p>
+</details>
+<h3>3. « Redémarre le spouleur, vite »</h3>
+<p>Tu as le droit de redémarrer le service d'impression d'un poste. <code>Restart-Service Spooler</code> renvoie une erreur d'accès dans ta console.</p>
+<details class="correction"><summary>Voir la correction</summary>
+<p>La console n'est pas ouverte en tant qu'administrateur. Tu l'ouvres avec le compte prévu, tu vérifies avec <code>-WhatIf</code> que tu vises le bon service, tu préviens l'utilisateur que l'impression en cours peut être perdue, puis tu agis et tu notes l'heure.</p>
+</details>
+<aside class="callout source"><p>Corrections fondées sur les sources des sections. Microsoft Learn : <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/format-table?view=powershell-5.1">Format-Table</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1">about_Execution_Policies</a> (Bypass).</p></aside>
+
+<h2 id="quiz">Quiz</h2>
+<div data-quiz="module-powershell"></div>
+
+<h2 id="memo">Fiche mémo</h2>
+<div class="bloc">
+<ul>
+  <li><strong>Trouver</strong> : <code>Get-Command *mot*</code> · <code>Get-Help commande</code> · <code>| Get-Member</code>.</li>
+  <li><strong>Lire ou agir</strong> : <code>Get</code> lit ; <code>Set</code>, <code>Stop</code>, <code>Restart</code>, <code>Remove</code> agissent.</li>
+  <li><strong>Filtrer</strong> : <code>Where-Object Status -eq 'Stopped'</code> · <code>Sort-Object</code> · <code>Select-Object</code>.</li>
+  <li><strong>Exporter</strong> : <code>Export-Csv -NoTypeInformation -UseCulture</code>, jamais après <code>Format-Table</code>.</li>
+  <li><strong>Journaux</strong> : <code>Get-WinEvent -FilterHashtable @{…}</code>.</li>
+  <li><strong>Simuler</strong> : <code>-WhatIf</code>. <strong>Script bloqué</strong> : on demande, on ne contourne pas.</li>
+</ul>
+</div>
+<aside class="callout umons" data-titre="Questions pour ton tuteur — à vérifier sur place">
+<ul>
+  <li>Quelles commandes PowerShell le service desk utilise-t-il au quotidien ?</li>
+  <li>Où sont les scripts validés, et qui peut les modifier ?</li>
+  <li>Avec quel compte ouvre-t-on une console d'administrateur ?</li>
+</ul>
+</aside>
+
+<p><label class="done"><input type="checkbox" data-done="module-powershell"> Module terminé</label></p>
+<div data-module-suite="powershell"></div>
+</div>
+</main>
+</body>
+</html>
